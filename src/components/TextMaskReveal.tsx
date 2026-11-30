@@ -42,7 +42,14 @@ export default function TextMaskReveal({
       { threshold: 0.15, rootMargin: "0px 0px -50px 0px" }
     );
     obs.observe(el);
-    return () => obs.disconnect();
+
+    // Safety net: a race during the splash hand-off (or any other timing
+    // edge) can leave this stuck translated off-screen forever if neither
+    // the sync check above nor the observer ever fires. Force it visible
+    // after a short grace period no matter what -- worst case it skips the
+    // slide-up animation, which beats permanently hiding real content.
+    const watchdog = setTimeout(() => setInView(true), 1200);
+    return () => { obs.disconnect(); clearTimeout(watchdog); };
   }, []);
 
   return (

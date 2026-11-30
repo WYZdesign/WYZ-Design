@@ -73,11 +73,18 @@ h1, h2, h3, h4, h5, h6 {
   text-align: center;
 }
 
+/* 2026-11-30 (Claude): overflow-wrap: anywhere is spec'd to count its own
+   break opportunities toward min/max-content intrinsic sizing (unlike
+   break-word, which protects against overflow without touching intrinsic
+   size). That made width: min-content (.wz-stack, used on every hero h1)
+   collapse to a single character's width, forcing plain-text headings like
+   "DIGITAL PRINTING" to wrap one letter per line. break-word gives the same
+   long-word overflow protection without that collapse. */
 h1 { 
   max-width: 100%; 
   line-height: 0.9; 
   text-wrap: wrap; 
-  overflow-wrap: anywhere; 
+  overflow-wrap: break-word; 
   hyphens: manual; 
 }
 h2 { 
@@ -85,7 +92,7 @@ h2 {
   margin-left: auto; 
   margin-right: auto; 
   text-wrap: wrap; 
-  overflow-wrap: anywhere; 
+  overflow-wrap: break-word; 
   hyphens: manual; 
 }
 h3 { 
@@ -93,7 +100,7 @@ h3 {
   margin-left: auto; 
   margin-right: auto; 
   text-wrap: wrap; 
-  overflow-wrap: anywhere; 
+  overflow-wrap: break-word; 
   hyphens: manual; 
 }
 
@@ -626,9 +633,19 @@ button:not(:disabled):active, a:active, [role="button"]:active { transform: scal
   color: var(--dm-text);
 }
 
-.dark [class*="bg-[#FFFFFF]"],
+.dark [class*="bg-[#FFFFFF]"]:not([class*="bg-[#FFFFFF]/"]),
 .dark .bg-white,
-.dark [class*="bg-white"] {
+.dark [class~="bg-white"] {
+  /* 2026-11-30 (Claude): [class*="bg-white"] matched the substring, so it
+     also caught every bg-white/NN opacity variant (nav active-item
+     highlight, photo-modal overlays, admin glass panels, etc.) and solidified
+     them to an opaque dark surface in dark mode -- killing the intended
+     translucent-on-video/translucent-on-image effect everywhere that
+     pattern is used (see the "More" nav dropdown, which should keep the
+     brand video visible through its bg-white/10 active state).
+     [class~="bg-white"] matches only the exact "bg-white" class token, so
+     bg-white/5, bg-white/10, bg-white/20, bg-white/70, bg-white/80 etc. are
+     left alone and stay translucent, as in light mode. */
   background: var(--dm-surface) !important;
 }
 

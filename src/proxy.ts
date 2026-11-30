@@ -111,7 +111,16 @@ export async function proxy(req: NextRequest) {
     }
 
     const ct = req.headers.get("content-type") || "";
-    if (req.method !== "GET" && req.method !== "HEAD" && !ct.includes("application/json") && !ct.includes("multipart/form-data") && !ct.includes("application/x-www-form-urlencoded")) {
+    // 2026-11-30 (Claude): a bodyless POST (content-length 0/absent, no
+    // chunked transfer-encoding -- e.g. fetch(url, { method: "POST" }) with
+    // no body, used by "just do the action" endpoints like age
+    // verification) carries no Content-Type header at all, since there is
+    // no body to describe. The check below was requiring one anyway, so
+    // every such call was rejected with 415 before it ever reached its
+    // route handler (reproduced live: POST /api/nsfw/verify from the 18+
+    // gate). Only enforce the allow-list when a body is actually present.
+    const hasBody = cl > 0 || req.headers.get("transfer-encoding") === "chunked";
+    if (hasBody && req.method !== "GET" && req.method !== "HEAD" && !ct.includes("application/json") && !ct.includes("multipart/form-data") && !ct.includes("application/x-www-form-urlencoded")) {
       return NextResponse.json({ error: "Unsupported Content-Type", code: "UNSUPPORTED_MEDIA_TYPE", timestamp: new Date().toISOString() }, { status: 415 });
     }
 
