@@ -2,11 +2,11 @@
 import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { FiCamera, FiMonitor, FiVideo, FiMessageCircle, FiGlobe, FiSearch, FiAward } from "react-icons/fi";
+import { FiCamera, FiMonitor, FiVideo, FiMessageCircle, FiGlobe, FiSearch, FiAward } from "@/components/icons/wyz-icons";
 import ScrollReveal from "@/components/ScrollReveal";
 import { SmoothCarousel, LogoCarousel, VideoPlaylist } from "@/components/home/HomeCarousels";
 import { MIXED_CAROUSEL_1, MIXED_CAROUSEL_2, MIXED_CAROUSEL_3 } from "@/lib/data/mixed-carousel";
-import { LOGO_INTROS_RAW, HERO_IMAGES_RAW, CLIENT_LOGOS_RAW, DESIGN_SHOWCASE_RAW, MODELS_RAW_RECORDS, FAQ_ITEMS } from "@/lib/data/home";
+import { LOGO_INTROS_RAW, CLIENT_LOGOS_RAW, FAQ_ITEMS } from "@/lib/data/home";
 
 import Testimonials from "@/components/Testimonials";
 import LeadMagnet from "@/components/LeadMagnet";
@@ -20,6 +20,7 @@ import TextSplit from "@/components/TextSplit";
 import ImageReveal from "@/components/ImageReveal";
 import { shuffleArray } from "@/lib/utils";
 
+import { FiArrowRight as GlArrowRight } from "@/components/icons/wyz-icons";
 const SERVICES = [
  { icon: <FiCamera />, name: "Artist Launch Kit", desc: "Creative direction, photoshoot, cover art, social graphics, landing page. For musicians, models, performers ready to level up.", href: "/services#plans", tab: "FOR ARTISTS" },
  { icon: <FiMonitor />, name: "Brand Identity System", desc: "Logo refresh, visual identity, web design, photo content, social kit. For businesses tired of looking forgettable.", href: "/services#plans", tab: "FOR BRANDS" },
@@ -181,7 +182,7 @@ export default function HomePage() {
 <ScrollReveal animation="fadeIn" duration={1}>
    <ImageReveal direction="up">
    <section className="py-2 w-full relative overflow-hidden">
-   <SmoothCarousel items={MIXED_CAROUSEL_1} speed={0.55} direction="right" />
+   <SmoothCarousel items={MIXED_CAROUSEL_1} speed={0.55} direction="right" shuffleOnMount />
    </section>
    </ImageReveal>
    </ScrollReveal>
@@ -203,7 +204,7 @@ export default function HomePage() {
   </div>
 {/* Full-width carousel - full bleed stretching to both sides */}
     <div className="relative z-10 my-16 sm:my-24 w-full overflow-hidden">
-       <SmoothCarousel items={MIXED_CAROUSEL_2} speed={0.55} />
+       <SmoothCarousel items={MIXED_CAROUSEL_2} speed={0.55} shuffleOnMount />
     </div>
   <div className="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
   {/* Animated tab switcher. data-chat-avoid (2026-10-10, Claude): this pair
@@ -233,7 +234,7 @@ export default function HomePage() {
   {spTab === "services" && (
 <div className="max-w-6xl mx-auto animate-fadeIn">
    <h2 className="text-[1.5rem] sm:text-[1.75rem] md:text-[2rem] lg:text-[2.5rem] font-heading font-black text-[#333] dark:text-white tracking-[0.1em] uppercase text-center mb-8">Services</h2>
-   <div className="flex gap-3 overflow-x-auto pb-4 scrollbar-hide mb-10 -mx-6 px-6">
+   <div className="flex gap-3 overflow-x-auto pt-3 pb-4 scrollbar-hide mb-10 -mx-6 px-6 [&>:first-child]:ml-auto [&>:last-child]:mr-auto">
    <button onClick={() => setActiveTab("ALL")}
     className={`min-h-[44px] px-6 py-2.5 text-xs font-heading font-bold tracking-[0.1em] uppercase border transition-all duration-300 relative overflow-hidden group whitespace-nowrap flex-shrink-0 ${
    activeTab === "ALL"
@@ -256,13 +257,13 @@ export default function HomePage() {
 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
    {SERVICES.filter(s => activeTab === "ALL" || s.tab === activeTab).map((s) => (
      <div key={s.name} className="group relative p-6 sm:p-7 lg:p-8 border border-[#E2E2E2] dark:border-[#444] hover:border-[#DF3131] transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-[#DF3131]/10 bg-white dark:bg-[#252528] text-center">
-       <div className="w-14 h-14 mx-auto flex items-center justify-center bg-[#DF3131]/10 text-[#DF3131] text-2xl mb-6 group-hover:bg-[#DF3131] group-hover:text-white transition-all duration-300 group-hover:scale-110 group-hover:rotate-3">
+       <div className="wz-svc-icon w-14 h-14 mx-auto flex items-center justify-center bg-[#DF3131]/10 text-[#DF3131] text-2xl mb-6 group-hover:bg-[#DF3131] group-hover:text-white transition-all duration-300 group-hover:scale-[1.02] group-hover:rotate-3">
          {s.icon}
        </div>
        <h3 className="font-heading font-bold text-[#333] dark:text-white text-[15px] tracking-[0.05em] uppercase mb-4">{s.name}</h3>
        <p className="text-[13px] text-[#666] dark:text-white/70 leading-relaxed mb-6 max-w-[22rem] mx-auto">{s.desc}</p>
        <Link href={s.href} className="inline-flex items-center gap-1 text-[#DF3131] text-sm font-bold tracking-[0.08em] uppercase hover:underline">
-         Read More <span className="group-hover:translate-x-1 transition-transform">&rarr;</span>
+         Read More <span className="group-hover:translate-x-1 transition-transform"><GlArrowRight aria-hidden="true" /></span>
        </Link>
      </div>
    ))}
@@ -303,7 +304,7 @@ export default function HomePage() {
   </h2>
   <p className="text-white/80 tracking-[0.12em] sm:tracking-[0.3em] text-[9px] sm:text-sm uppercase mb-3 whitespace-nowrap">Flyers | Stickers | Posters | Prints</p>
   <Link href="/printing" className="inline-block px-8 py-4 bg-white text-[#111] border-2 border-white text-[14px] font-bold tracking-[0.12em] hover:bg-[#DF3131] hover:text-white hover:border-[#DF3131] transition-all whitespace-nowrap mt-4">
-  CUSTOM PRINTING →
+  CUSTOM PRINTING <GlArrowRight aria-hidden="true" />
   </Link>
   </div>
   </section>
@@ -400,7 +401,7 @@ export default function HomePage() {
 {/* DESIGN SHOWCASE CAROUSEL ═══ */}
   <ScrollReveal animation="fadeIn" duration={1}>
   <section className="py-6">
-  <SmoothCarousel items={MIXED_CAROUSEL_3} speed={0.55} />
+  <SmoothCarousel items={MIXED_CAROUSEL_3} speed={0.55} shuffleOnMount />
    </section>
    </ScrollReveal>
 

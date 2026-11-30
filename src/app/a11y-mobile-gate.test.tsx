@@ -29,6 +29,26 @@ const ROOT = process.cwd();
 const srcPath = (...p: string[]) => path.join(ROOT, "src", ...p);
 const read = (...p: string[]) => fs.readFileSync(srcPath(...p), "utf8");
 
+/**
+ * Read a route as its page.tsx plus every sibling `_components/*` file.
+ *
+ * Several oversized pages were split (booking, printing, photography,
+ * photobook): the markup a lock cares about may live in either half, so
+ * route-level assertions read both. Keeps the invariant unchanged while the
+ * file layout moves.
+ */
+const readRoute = (...segments: string[]) => {
+  const dir = srcPath("app", ...segments);
+  const files = [path.join(dir, "page.tsx")];
+  const local = path.join(dir, "_components");
+  if (fs.existsSync(local)) {
+    for (const name of fs.readdirSync(local)) {
+      if (/\.(ts|tsx)$/.test(name)) files.push(path.join(local, name));
+    }
+  }
+  return files.map((f) => (fs.existsSync(f) ? fs.readFileSync(f, "utf8") : "")).join("\n");
+};
+
 const REVENUE_ROUTES = ["booking", "services", "merch", "contact", "plans"];
 
 describe("route contract: revenue routes keep page + loading + error", () => {
@@ -111,7 +131,7 @@ describe("mobile regression locks (source-level)", () => {
   it("flip cards carry the -webkit backface prefix on every audited page", () => {
     const prefix = /Webkit(BackfaceVisibility|TransformStyle)|-webkit-(backface-visibility|transform-style)/;
     for (const route of ["home", "services", "printing", "photography", "plans", "web-design"]) {
-      expect(read("app", route, "page.tsx"), `${route} missing -webkit prefix`).toMatch(prefix);
+      expect(readRoute(route), `${route} missing -webkit prefix`).toMatch(prefix);
     }
   });
 
@@ -228,9 +248,11 @@ describe("carousel scale", () => {
     // object-contain, so each image renders at its true dimensions with no
     // top/bottom letterbox gaps. designs and events now size by height only;
     // home, photography and the category rows kept their explicit widths.
-    expect(read("app", "designs", "page.tsx")).toMatch(/max-w-\[80vw\]/);
-    expect(read("components", "home", "HomeCarousels.tsx")).toMatch(/md:w-\[423px\]/);
-    expect(read("components", "photography", "PhotographyModals.tsx")).toMatch(/lg:w-\[582px\]/);
+    // designs: carousel delegated to SmoothCarousel (HomeCarousels) which uses
+    // uncropped fixed-height / auto-width: h-full w-auto max-w-none
+    expect(read("components", "home", "HomeCarousels.tsx")).toMatch(/h-full\s+w-auto\s+max-w-none/);
+    expect(read("components", "home", "HomeCarousels.tsx")).toMatch(/md:h-\[423px\]/);
+    expect(read("components", "photography", "PhotographyModals.tsx")).toMatch(/max-w-\[90vw\]/);
     expect(read("components", "PhotographyCategoryRows.tsx")).toMatch(/md:h-\[381px\]/);
     expect(read("components", "events", "EventsVideo.tsx")).toMatch(/max-w-\[80vw\]/);
   });
@@ -239,7 +261,7 @@ describe("carousel scale", () => {
 describe("flip cards", () => {
   it("every flipping card guards the focus+click tap race", () => {
     for (const route of ["plans", "photography", "services", "printing"]) {
-      expect(read("app", route, "page.tsx"), `${route} missing justFocusedRef`).toMatch(/justFocusedRef/);
+      expect(readRoute(route), `${route} missing justFocusedRef`).toMatch(/justFocusedRef/);
     }
   });
 });
@@ -247,7 +269,7 @@ describe("flip cards", () => {
 describe("service forms", () => {
   it("ships the adaptive form on every service page", () => {
     for (const route of ["services", "printing", "photography", "web-design", "events"]) {
-      expect(read("app", route, "page.tsx"), `${route} missing ServiceForm`).toMatch(/ServiceForm/);
+      expect(readRoute(route), `${route} missing ServiceForm`).toMatch(/ServiceForm/);
     }
   });
 
@@ -359,6 +381,6 @@ describe("pricing canon", () => {
     const svc = read("app", "services", "page.tsx");
     expect(svc).toMatch(/name: "Graphic Design", price: "\$150"/);
     expect(svc).toMatch(/name: "Photo Retouching", price: "from \$15"/);
-    expect(read("app", "booking", "page.tsx")).toMatch(/"Graphic Design": "\$150"/);
+    expect(readRoute("booking"), "canon price must stay in the booking route").toMatch(/"Graphic Design": "\$150"/);
   });
 });

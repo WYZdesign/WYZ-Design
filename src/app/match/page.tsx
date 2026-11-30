@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { FiArrowRight, FiCheck } from "react-icons/fi";
+import { FiArrowRight, FiCheck } from "@/components/icons/wyz-icons";
 import StrategyWizard from "@/components/StrategyWizard";
 
 const STEPS = [
@@ -52,7 +52,7 @@ export default function MatchPage() {
         <StrategyWizard />
 
         <div className="text-center mt-12">
-          <Link href="/booking" className="inline-flex items-center gap-2 px-10 py-4 bg-[#DF3131] text-white font-semibold tracking-[0.15em] rounded-full hover:bg-[#B82020] transition-all hover:scale-105">
+          <Link href="/booking" className="inline-flex items-center gap-2 px-10 py-4 bg-[#DF3131] text-white font-semibold tracking-[0.15em] rounded-full hover:bg-[#B82020] transition-all hover:scale-[1.02]">
             Skip to Booking <FiArrowRight className="w-4 h-4" />
           </Link>
         </div>

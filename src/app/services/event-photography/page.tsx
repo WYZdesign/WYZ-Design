@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 
+import { FiArrowRight as GlArrowRight } from "@/components/icons/wyz-icons";
 export default function EventPhotography() {
   return (
     <>
@@ -58,12 +59,12 @@ export default function EventPhotography() {
             <div>
               <h2 className="text-[1.5rem] sm:text-[1.75rem] md:text-[2rem] lg:text-[2.5rem] font-heading font-bold tracking-[0.15em] uppercase text-[#333333] dark:text-[#e0e0e0] mb-4">Event Types</h2>
               <ul className="space-y-3 text-[#666665] dark:text-white/60">
-                <li className="flex items-start gap-3"><span className="text-[#DF3131] mt-1">→</span> Corporate events &amp; conferences</li>
-                <li className="flex items-start gap-3"><span className="text-[#DF3131] mt-1">→</span> Parties &amp; celebrations</li>
-                <li className="flex items-start gap-3"><span className="text-[#DF3131] mt-1">→</span> Product launches &amp; brand activations</li>
-                <li className="flex items-start gap-3"><span className="text-[#DF3131] mt-1">→</span> Concerts &amp; live performances</li>
-                <li className="flex items-start gap-3"><span className="text-[#DF3131] mt-1">→</span> Networking mixers &amp; community events</li>
-                <li className="flex items-start gap-3"><span className="text-[#DF3131] mt-1">→</span> Private functions &amp; intimate gatherings</li>
+                <li className="flex items-start gap-3"><span className="text-[#DF3131] mt-1"><GlArrowRight aria-hidden="true" /></span> Corporate events &amp; conferences</li>
+                <li className="flex items-start gap-3"><span className="text-[#DF3131] mt-1"><GlArrowRight aria-hidden="true" /></span> Parties &amp; celebrations</li>
+                <li className="flex items-start gap-3"><span className="text-[#DF3131] mt-1"><GlArrowRight aria-hidden="true" /></span> Product launches &amp; brand activations</li>
+                <li className="flex items-start gap-3"><span className="text-[#DF3131] mt-1"><GlArrowRight aria-hidden="true" /></span> Concerts &amp; live performances</li>
+                <li className="flex items-start gap-3"><span className="text-[#DF3131] mt-1"><GlArrowRight aria-hidden="true" /></span> Networking mixers &amp; community events</li>
+                <li className="flex items-start gap-3"><span className="text-[#DF3131] mt-1"><GlArrowRight aria-hidden="true" /></span> Private functions &amp; intimate gatherings</li>
               </ul>
             </div>
             <div className="bg-[#333333] text-white p-8">

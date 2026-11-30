@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import Link from "next/link";
-import { FiArrowRight, FiTarget, FiTrendingUp, FiUsers, FiCheck, FiCalendar } from "react-icons/fi";
+import { FiArrowRight, FiTarget, FiTrendingUp, FiUsers, FiCheck, FiCalendar } from "@/components/icons/wyz-icons";
 import ScrollReveal from "@/components/ScrollReveal";
 
 const PILLARS = [

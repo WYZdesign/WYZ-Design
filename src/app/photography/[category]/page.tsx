@@ -7,7 +7,7 @@ import { useNsfwSession } from "@/hooks/useNsfwSession";
 import { useParams } from "next/navigation";
 import Link from "next/link";
 import { useSession } from "next-auth/react";
-import { FiChevronLeft, FiX, FiChevronRight } from "react-icons/fi";
+import { FiChevronLeft, FiX, FiChevronRight } from "@/components/icons/wyz-icons";
 import { NSFW_CATEGORIES } from "@/lib/nsfw-constants";
 import { AutoScrollRow, MarqueeTitle } from "@/components/PhotographyCategoryRows";
 const GATED_CATEGORIES = NSFW_CATEGORIES;

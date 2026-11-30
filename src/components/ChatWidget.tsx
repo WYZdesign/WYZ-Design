@@ -2,6 +2,7 @@
 
 import { useState, useRef, useEffect } from "react";
 import { useZeal } from "@/components/ZealProvider";
+import ChatRichText from "@/components/ChatRichText";
 
 interface Message {
   role: "user" | "assistant";
@@ -23,6 +24,18 @@ export default function ChatWidget() {
   const { earn } = useZeal();
   const [isOpen, setIsOpen] = useState(false);
   const [scrollHidden, setScrollHidden] = useState(false);
+  const [inputFocused, setInputFocused] = useState(false);
+
+  // Hide the bubble while the visitor types in any form field outside the chat
+  // (it used to cover the right side of textareas on small phones).
+  useEffect(() => {
+    const isField = (t: EventTarget | null) => t instanceof HTMLElement && /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) && !t.closest("#wyz-chat-panel");
+    const on = (e: FocusEvent) => { if (isField(e.target)) setInputFocused(true); };
+    const off = () => setInputFocused(false);
+    document.addEventListener("focusin", on);
+    document.addEventListener("focusout", off);
+    return () => { document.removeEventListener("focusin", on); document.removeEventListener("focusout", off); };
+  }, []);
   // Mirrors the fix in ScrollToTop.tsx: Navbar's mobile menu sets
   // document.body.dataset.mobileOpen reactively off its own state, but that's
   // a plain DOM read with nothing to make THIS component re-render when it
@@ -211,14 +224,14 @@ export default function ChatWidget() {
   // declarations -- so the pulse kept the bubble visibly rendered at ~0.5-1
   // opacity even while opacity-0 was active (live-verified on f464966).
   // Drop the pulse whenever the bubble is meant to be hidden.
-  const bubbleHidden = !isOpen && (scrollHidden || bodyLocked || clearZone);
+  const bubbleHidden = !isOpen && (scrollHidden || bodyLocked || clearZone || inputFocused);
 
   return (
     <>
       {/* Chat Bubble */}
       <button
         onClick={() => { if (!isOpen) void earn("open-chat"); setIsOpen(!isOpen); }}
-        className={`fixed bottom-6 right-6 z-[100] w-14 h-14 rounded-full flex items-center justify-center shadow-2xl transition-all duration-300 hover:scale-110 ${
+        className={`fixed bottom-6 right-6 z-[100] w-14 h-14 rounded-full flex items-center justify-center shadow-2xl transition-all duration-300 hover:scale-[1.02] ${
           isOpen ? "bg-[#333] rotate-90" : bubbleHidden ? "bg-[#DF3131]" : "bg-[#DF3131] animate-pulse"
         } ${bubbleHidden ? "opacity-0 pointer-events-none translate-y-2" : ""}`}
         aria-label={isOpen ? "Close chat" : "Open chat assistant"}
@@ -236,7 +249,7 @@ export default function ChatWidget() {
 
       {/* Chat Window */}
       {isOpen && (
-        <div className="fixed bottom-24 right-6 z-[100] w-[360px] max-w-[calc(100vw-3rem)] bg-white dark:bg-[#1a1a1a] rounded-2xl shadow-2xl border border-[#E2E2E2] dark:border-[#333] overflow-hidden flex flex-col" style={{ height: "min(520px, calc(100vh - 8rem))" }}>
+        <div id="wyz-chat-panel" className="fixed bottom-24 right-6 z-[100] w-[360px] max-w-[calc(100vw-3rem)] bg-white dark:bg-[#1a1a1a] rounded-2xl shadow-2xl border border-[#E2E2E2] dark:border-[#333] overflow-hidden flex flex-col" style={{ height: "min(520px, calc(100vh - 8rem))" }}>
           {/* Header */}
           <div className="bg-[#DF3131] px-5 py-4 flex items-center gap-3">
             <div className="w-9 h-9 bg-white/20 rounded-full flex items-center justify-center">
@@ -263,7 +276,7 @@ export default function ChatWidget() {
                     ? "bg-[#DF3131] text-white rounded-br-md"
                     : "bg-[#f0f0f0] dark:bg-[#2a2a2a] text-[#333] dark:text-[#e0e0e0] rounded-bl-md"
                 }`}>
-                  {msg.content}
+                  {msg.role === "assistant" ? <ChatRichText text={msg.content} /> : msg.content}
                   {isStreaming && i === messages.length - 1 && msg.role === "assistant" && (
                     <span className="inline-block w-1.5 h-4 bg-[#DF3131] ml-1 animate-pulse" />
                   )}

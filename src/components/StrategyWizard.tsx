@@ -3,10 +3,11 @@
 import { useRef, useState } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import { FiChevronRight, FiCheck, FiRotateCcw } from "react-icons/fi";
+import { FiChevronRight, FiCheck, FiRotateCcw } from "@/components/icons/wyz-icons";
 import { useZeal } from "@/components/ZealProvider";
 import { useModalA11y } from "@/hooks/useModalA11y";
 
+import { FiX as GlX } from "@/components/icons/wyz-icons";
 interface Step { q: string; options: { label: string; value: string }[]; }
 
 const STEPS: Step[] = [
@@ -180,7 +181,7 @@ export default function StrategyWizard() {
                   {step < STEPS.length ? `Question ${step + 1} of ${STEPS.length}` : "Your Recommendation"}
                 </p>
               </div>
-              <button onClick={() => setOpen(false)} className="text-[#666] dark:text-white/60 hover:text-[#333] dark:hover:text-white text-xl leading-none">&times;</button>
+              <button onClick={() => setOpen(false)} className="text-[#666] dark:text-white/60 hover:text-[#333] dark:hover:text-white text-xl leading-none"><GlX aria-hidden="true" /></button>
             </div>
 
             {/* Progress bar */}

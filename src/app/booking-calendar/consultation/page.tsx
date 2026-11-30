@@ -7,6 +7,7 @@ import Link from "next/link";
 import { useZeal } from "@/components/ZealProvider";
 
 import { CheckIcon } from "@/components/icons";
+import { FiArrowLeft as GlArrowLeft, FiArrowRight as GlArrowRight } from "@/components/icons/wyz-icons";
 const HOURS = Array.from({ length: 10 }, (_, i) => i + 10);
 
 export default function ConsultationCalendar() {
@@ -126,9 +127,9 @@ export default function ConsultationCalendar() {
             <div className="lg:col-span-3">
               <div className="border border-gray-200 dark:border-[#444] p-6">
                 <div className="flex items-center justify-between mb-6">
-                  <button onClick={prevMonth} className="text-[#666665] dark:text-white/60 hover:text-[#DF3131] text-xl px-2">←</button>
+                  <button onClick={prevMonth} className="text-[#666665] dark:text-white/60 hover:text-[#DF3131] text-xl px-2"><GlArrowLeft aria-hidden="true" /></button>
                   <h2 className="text-lg font-heading font-bold tracking-[0.15em] uppercase mb-4">{monthNames[viewMonth]} {viewYear}</h2>
-                  <button onClick={nextMonth} className="text-[#666665] dark:text-white/60 hover:text-[#DF3131] text-xl px-2">→</button>
+                  <button onClick={nextMonth} className="text-[#666665] dark:text-white/60 hover:text-[#DF3131] text-xl px-2"><GlArrowRight aria-hidden="true" /></button>
                 </div>
                 <div className="grid grid-cols-7 gap-1 mb-2">
                   {["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].map((d) => (

@@ -83,9 +83,23 @@ function FAQAccordion({ items }: { items: typeof FAQ_ITEMS }) {
   );
 }
 
+const GOALS = [
+  { label: "I need a new look", hint: "Logo + brand identity", picks: ["Logo Design", "Brand Identity Package"] },
+  { label: "I need photos + video", hint: "Shoot + edit", picks: ["Photoshoot", "Video Shoot", "Video Editing"] },
+  { label: "I need a website", hint: "Site + SEO", picks: ["Website Design", "SEO Audit"] },
+  { label: "I need it all", hint: "Full brand launch", picks: ["Brand Identity Package", "Photoshoot", "Video Shoot", "Website Design"] },
+];
+
 export default function PricingCalculator() {
   const [selected, setSelected] = useState<Record<string, number>>({});
   const [showFAQ, setShowFAQ] = useState(false);
+
+  const pickGoal = (picks: string[]) => {
+    const next: Record<string, number> = {};
+    picks.forEach((n) => { next[n] = 1; });
+    setSelected(next);
+  };
+  const reset = () => setSelected({});
 
   const toggle = (name: string) => {
     setSelected(prev => ({
@@ -108,59 +122,65 @@ export default function PricingCalculator() {
     }, 0);
   }, [selected]);
 
-  const comparison = useMemo(() => {
-    if (total === 0) return null;
-    const under = PLANS.filter(p => p.price <= total).sort((a, b) => b.price - a.price);
-    if (under.length > 0) {
-      const plan = under[0];
-      return {
-        plan,
-        beats: true,
-        headline: `${plan.name} is $${plan.price}/mo`,
-        body: `Your estimate runs $${total.toLocaleString()} for one month of this workload. ${plan.name} includes $${plan.value.toLocaleString()} in services monthly, so you'd come out ahead and keep the rest of your budget.`,
-      };
-    }
-    const closest = PLANS.reduce((best, p) =>
-      Math.abs(p.price - total) < Math.abs(best.price - total) ? p : best
-    , PLANS[0]);
-    return {
-      plan: closest,
-      beats: false,
-      headline: `Need work like this every month? ${closest.name} runs $${closest.price}/mo`,
-      body: `It covers $${closest.value.toLocaleString()} in services per month. One-off projects like this estimate are fine too, no pressure.`,
-    };
-  }, [total]);
-
   const activeCount = Object.values(selected).filter(q => q > 0).length;
+
+  // Gamified meter: each plan is a level. Level unlocks when the a-la-carte
+  // total reaches the plan's monthly price (that is when the plan starts to
+  // cost less than buying the same work one piece at a time).
+  const unlocked = PLANS.filter((p) => total >= p.price);
+  const best = unlocked.length ? unlocked[unlocked.length - 1] : null;
+  const next = PLANS.find((p) => total < p.price) || null;
+  const maxPrice = PLANS[PLANS.length - 1].price;
+  const pct = Math.min(100, (total / maxPrice) * 100);
+  const saved = best ? best.value - best.price : 0;
 
   return (
     <div>
       <div className="bg-white dark:bg-[#252528] border border-[#E2E2E2] dark:border-[#444] rounded-2xl overflow-hidden">
-        {/* Service Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-px bg-[#E2E2E2] dark:bg-[#444]">
+        {/* Step 1 - quick start goals */}
+        <div className="p-5 sm:p-6 text-center border-b border-[#E2E2E2] dark:border-[#444]">
+          <p className="text-[11px] font-bold tracking-[0.25em] uppercase text-[#DF3131] mb-1">STEP 1</p>
+          <h3 className="font-heading font-black text-[18px] tracking-[0.04em] text-[#333] dark:text-[#e0e0e0] mb-4">What are you trying to do?</h3>
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-3">
+            {GOALS.map((g) => (
+              <button key={g.label} type="button" onClick={() => pickGoal(g.picks)}
+                className="px-3 py-4 border-2 border-[#E2E2E2] dark:border-[#444] hover:border-[#DF3131] hover:-translate-y-0.5 transition-all text-center">
+                <span className="block font-heading font-bold text-[14px] text-[#333] dark:text-[#e0e0e0]">{g.label}</span>
+                <span className="block text-[12px] text-[#666] dark:text-[#aaa] mt-1">{g.hint}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* Step 2 - tweak */}
+        <div className="px-5 sm:px-6 pt-5 text-center">
+          <p className="text-[11px] font-bold tracking-[0.25em] uppercase text-[#DF3131] mb-1">STEP 2</p>
+          <h3 className="font-heading font-black text-[18px] tracking-[0.04em] text-[#333] dark:text-[#e0e0e0]">Tap to add or remove</h3>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-px bg-[#E2E2E2] dark:bg-[#444] mt-5 border-t border-[#E2E2E2] dark:border-[#444]">
           {SERVICES.map(service => {
             const qty = selected[service.name] || 0;
             const isActive = qty > 0;
             return (
               <div key={service.name}
                 className={`p-4 bg-white dark:bg-[#252528] transition-all ${isActive ? "ring-2 ring-[#DF3131] ring-inset" : ""}`}>
-                <button onClick={() => toggle(service.name)}
+                <button onClick={() => toggle(service.name)} aria-pressed={isActive}
                   className={`w-full text-left mb-2 transition-colors ${isActive ? "text-[#DF3131]" : "text-[#333] dark:text-[#e0e0e0] hover:text-[#DF3131]"}`}>
-                  <p className="font-heading font-bold text-[13px] tracking-[0.02em]">{service.name}</p>
+                  <p className="font-heading font-bold text-[14px] tracking-[0.02em]">{service.name}</p>
                   <p className="text-[12px] text-[#666] dark:text-[#aaa]">${service.price}/{service.unit}</p>
                 </button>
                 {isActive && (
                   <div className="flex items-center gap-2 mt-2">
-                    <button onClick={() => updateQty(service.name, -1)}
-                      className="w-7 h-7 border border-[#E2E2E2] dark:border-[#444] rounded flex items-center justify-center text-[#333] dark:text-[#e0e0e0] hover:border-[#DF3131] transition-colors text-sm">
+                    <button onClick={() => updateQty(service.name, -1)} aria-label={`Remove one ${service.name}`}
+                      className="w-9 h-9 border border-[#E2E2E2] dark:border-[#444] rounded flex items-center justify-center text-[#333] dark:text-[#e0e0e0] hover:border-[#DF3131] transition-colors text-base">
                       -
                     </button>
-                    <span className="text-[13px] font-bold text-[#333] dark:text-[#e0e0e0] w-6 text-center">{qty}</span>
-                    <button onClick={() => updateQty(service.name, 1)}
-                      className="w-7 h-7 border border-[#E2E2E2] dark:border-[#444] rounded flex items-center justify-center text-[#333] dark:text-[#e0e0e0] hover:border-[#DF3131] transition-colors text-sm">
+                    <span className="text-[14px] font-bold text-[#333] dark:text-[#e0e0e0] w-6 text-center">{qty}</span>
+                    <button onClick={() => updateQty(service.name, 1)} aria-label={`Add one ${service.name}`}
+                      className="w-9 h-9 border border-[#E2E2E2] dark:border-[#444] rounded flex items-center justify-center text-[#333] dark:text-[#e0e0e0] hover:border-[#DF3131] transition-colors text-base">
                       +
                     </button>
-                    <span className="text-[11px] text-[#666] dark:text-[#aaa] ml-auto">${(service.price * qty).toLocaleString()}</span>
+                    <span className="text-[12px] text-[#666] dark:text-[#aaa] ml-auto">${(service.price * qty).toLocaleString()}</span>
                   </div>
                 )}
               </div>
@@ -168,35 +188,61 @@ export default function PricingCalculator() {
           })}
         </div>
 
-        {/* Summary */}
-        <div className="p-6 bg-[#f9f9f9] dark:bg-[#1a1a1a] border-t border-[#E2E2E2] dark:border-[#444]">
-          <div className="flex items-center justify-between mb-4">
-            <div>
-              <p className="text-[12px] font-bold tracking-[0.1em] uppercase text-[#666] dark:text-[#aaa]">Estimated Total</p>
-              <p className="text-[2rem] font-heading font-black text-[#DF3131]">${total.toLocaleString()}</p>
-            </div>
-            <div className="text-right">
-              <p className="text-[12px] text-[#666] dark:text-[#aaa]">{activeCount} service{activeCount !== 1 ? "s" : ""} selected</p>
-            </div>
+        {/* Step 3 - result + savings meter */}
+        <div className="p-5 sm:p-6 bg-[#f9f9f9] dark:bg-[#1a1a1a] border-t border-[#E2E2E2] dark:border-[#444] text-center">
+          <p className="text-[11px] font-bold tracking-[0.25em] uppercase text-[#DF3131] mb-1">STEP 3</p>
+          <p className="text-[12px] font-bold tracking-[0.1em] uppercase text-[#666] dark:text-[#aaa]">Your a la carte total</p>
+          <p className="text-[2.5rem] font-heading font-black text-[#DF3131] leading-none my-1">${total.toLocaleString()}</p>
+          <p className="text-[12px] text-[#666] dark:text-[#aaa] mb-5">{activeCount} service{activeCount !== 1 ? "s" : ""} selected</p>
+
+          {/* Level meter */}
+          <div className="relative h-3 bg-[#E2E2E2] dark:bg-[#333] rounded-full mx-2 mb-9" role="progressbar" aria-valuemin={0} aria-valuemax={maxPrice} aria-valuenow={Math.min(total, maxPrice)} aria-label="Plan savings meter">
+            <div className="absolute inset-y-0 left-0 bg-[#DF3131] rounded-full transition-all duration-500" style={{ width: `${pct}%` }} />
+            {PLANS.map((p) => {
+              const on = total >= p.price;
+              return (
+                <div key={p.name} className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 text-center" style={{ left: `${(p.price / maxPrice) * 100}%` }}>
+                  <div className={`w-5 h-5 rounded-full border-2 transition-all ${on ? "bg-[#DF3131] border-[#DF3131] scale-125" : "bg-white dark:bg-[#252528] border-[#999]"}`} />
+                  <span className={`absolute top-6 left-1/2 -translate-x-1/2 whitespace-nowrap text-[10px] sm:text-[11px] font-bold tracking-[0.04em] ${on ? "text-[#DF3131]" : "text-[#666] dark:text-[#aaa]"}`}>${p.price}</span>
+                </div>
+              );
+            })}
           </div>
 
-          {comparison && (
-            <div className="p-4 bg-[#DF3131]/5 dark:bg-[#DF3131]/10 border border-[#DF3131]/20 rounded-lg">
-              <p className="text-[14px] font-heading font-bold tracking-[0.03em] text-[#333] dark:text-[#e0e0e0] mb-1">{comparison.headline}</p>
-              <p className="text-[13px] text-[#666] dark:text-[#aaa] leading-relaxed mb-3">{comparison.body}</p>
-              <div className="flex items-center gap-4">
-                <Link href="/services#plans" className="inline-block px-5 py-2 bg-[#DF3131] text-white text-[12px] font-bold tracking-[0.1em] uppercase hover:bg-[#B82020] transition-all">
-                  Compare plans
+          {total === 0 ? (
+            <p className="text-[14px] text-[#666] dark:text-[#aaa]">Pick a goal above to get started.</p>
+          ) : (
+            <div className="p-4 bg-[#DF3131]/5 dark:bg-[#DF3131]/10 border border-[#DF3131]/20 rounded-lg max-w-xl mx-auto">
+              {best ? (
+                <>
+                  <p className="text-[16px] font-heading font-bold tracking-[0.03em] text-[#333] dark:text-[#e0e0e0] mb-1">
+                    {best.name} unlocked: ${best.price}/mo
+                  </p>
+                  <p className="text-[14px] text-[#666] dark:text-[#aaa] leading-relaxed mb-3">
+                    It includes ${best.value.toLocaleString()} in services every month, which is ${saved.toLocaleString()} more than the plan costs.
+                    {next ? ` Add $${(next.price - total).toLocaleString()} more of work to unlock ${next.name}.` : " You have reached the top tier."}
+                  </p>
+                </>
+              ) : (
+                <>
+                  <p className="text-[16px] font-heading font-bold tracking-[0.03em] text-[#333] dark:text-[#e0e0e0] mb-1">
+                    ${(PLANS[0].price - total).toLocaleString()} away from your first plan
+                  </p>
+                  <p className="text-[14px] text-[#666] dark:text-[#aaa] leading-relaxed mb-3">
+                    {PLANS[0].name} is ${PLANS[0].price}/mo and covers ${PLANS[0].value.toLocaleString()} in services. One-off projects like this estimate are fine too, no pressure.
+                  </p>
+                </>
+              )}
+              <div className="flex flex-wrap items-center justify-center gap-3">
+                <Link href="/services#plans" className="inline-block px-5 py-2.5 bg-[#DF3131] text-white text-[12px] font-bold tracking-[0.1em] uppercase hover:bg-[#B82020] transition-all">
+                  See the plans
                 </Link>
-                {comparison.beats && (
-                  <span className="text-[12px] text-[#666] dark:text-[#aaa]">Cancel anytime, no lock-in</span>
-                )}
+                <Link href="/booking" className="inline-block px-5 py-2.5 border-2 border-[#DF3131] text-[#DF3131] text-[12px] font-bold tracking-[0.1em] uppercase hover:bg-[#DF3131] hover:text-white transition-all">
+                  Book this
+                </Link>
+                <button type="button" onClick={reset} className="text-[12px] underline text-[#666] dark:text-[#aaa] hover:text-[#DF3131]">Start over</button>
               </div>
             </div>
-          )}
-
-          {total === 0 && (
-            <p className="text-[13px] text-[#666] dark:text-[#aaa] text-center">Tap services above to estimate your cost</p>
           )}
         </div>
       </div>

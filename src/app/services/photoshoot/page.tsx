@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 
+import { FiArrowRight as GlArrowRight } from "@/components/icons/wyz-icons";
 export default function Photoshoot() {
   return (
     <>
@@ -58,12 +59,12 @@ export default function Photoshoot() {
             <div>
               <h2 className="text-[1.5rem] sm:text-[1.75rem] md:text-[2rem] lg:text-[2.5rem] font-heading font-bold tracking-[0.15em] uppercase text-[#333333] dark:text-[#e0e0e0] mb-4">What&apos;s Included</h2>
               <ul className="space-y-3 text-[#666665] dark:text-white/60">
-                <li className="flex items-start gap-3"><span className="text-[#DF3131] mt-1">→</span> Professional photographer with premium gear</li>
-                <li className="flex items-start gap-3"><span className="text-[#DF3131] mt-1">→</span> Pre-shoot creative consultation</li>
-                <li className="flex items-start gap-3"><span className="text-[#DF3131] mt-1">→</span> Direction on posing, styling, and setup</li>
-                <li className="flex items-start gap-3"><span className="text-[#DF3131] mt-1">→</span> Professional color grading and retouching</li>
-                <li className="flex items-start gap-3"><span className="text-[#DF3131] mt-1">→</span> High-res digital delivery within 5 business days</li>
-                <li className="flex items-start gap-3"><span className="text-[#DF3131] mt-1">→</span> Online gallery for viewing and downloads</li>
+                <li className="flex items-start gap-3"><span className="text-[#DF3131] mt-1"><GlArrowRight aria-hidden="true" /></span> Professional photographer with premium gear</li>
+                <li className="flex items-start gap-3"><span className="text-[#DF3131] mt-1"><GlArrowRight aria-hidden="true" /></span> Pre-shoot creative consultation</li>
+                <li className="flex items-start gap-3"><span className="text-[#DF3131] mt-1"><GlArrowRight aria-hidden="true" /></span> Direction on posing, styling, and setup</li>
+                <li className="flex items-start gap-3"><span className="text-[#DF3131] mt-1"><GlArrowRight aria-hidden="true" /></span> Professional color grading and retouching</li>
+                <li className="flex items-start gap-3"><span className="text-[#DF3131] mt-1"><GlArrowRight aria-hidden="true" /></span> High-res digital delivery within 5 business days</li>
+                <li className="flex items-start gap-3"><span className="text-[#DF3131] mt-1"><GlArrowRight aria-hidden="true" /></span> Online gallery for viewing and downloads</li>
               </ul>
             </div>
             <div className="bg-[#333333] dark:bg-[#252528] text-white p-8">

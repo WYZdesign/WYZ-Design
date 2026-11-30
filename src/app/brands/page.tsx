@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { FiArrowRight } from "react-icons/fi";
+import { FiArrowRight } from "@/components/icons/wyz-icons";
 import { BRANDS } from "@/lib/brands";
 
 const SITE = "https://www.wyzdesign.com";

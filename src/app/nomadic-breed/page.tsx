@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { FiArrowRight } from "react-icons/fi";
+import { FiArrowRight } from "@/components/icons/wyz-icons";
 import { InterviewIcon, PhotoEssayIcon, ProcessIcon, StatusIcon } from "@/components/magazine/NomadicIcons";
 
 const SITE = "https://www.wyzdesign.com";
@@ -45,7 +45,7 @@ export default function NomadicBreedPage({ asSection = false }: { asSection?: bo
     return (
       <Link
         key={s.title}
-        href={`/nomadic-breed/category/${s.title.toLowerCase().replace(/\s+/g, "-")}`}
+        href="/nomadic-breed/issue-001"
         className="group block h-full"
       >
         <div className="h-full min-h-[260px] flex flex-col items-center justify-center text-center bg-white dark:bg-[#252528] p-8 hover:bg-[#DF3131]/[0.04] dark:hover:bg-[#DF3131]/10 transition-colors">
@@ -156,7 +156,7 @@ export default function NomadicBreedPage({ asSection = false }: { asSection?: bo
                       src={issue.coverImage}
                       alt={issue.title}
                       fill
-                      className="object-cover group-hover:scale-105 transition-transform duration-500"
+                      className="object-cover group-hover:scale-[1.02] transition-transform duration-500"
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent" />
@@ -217,18 +217,12 @@ export default function NomadicBreedPage({ asSection = false }: { asSection?: bo
               The magazine runs on contributors: photographers, writers, and the people doing the work.
               If you have a story that belongs in it, start the conversation.
             </p>
-            <Link href="/contact" className="inline-flex items-center gap-2 px-8 py-4 bg-[#6E6E6E] text-[#0A0A0A] font-heading font-bold text-[14px] tracking-[0.08em] uppercase hover:bg-[#00CCE6] transition-all">
+            <Link href="/contact" className="inline-flex items-center gap-2 px-8 py-4 bg-[#DF3131] text-white font-heading font-bold text-[14px] tracking-[0.08em] uppercase hover:bg-[#B82020] transition-all">
               Get in Touch <FiArrowRight className="w-4 h-4" />
             </Link>
           </div>
         </section>
 
-        {/* Back to brands */}
-        <div className="text-center">
-          <Link href="/brands" className="inline-flex items-center gap-2 text-[#666] dark:text-[#666] text-[14px] hover:text-[#DF3131] transition-colors">
-            <FiArrowRight className="w-4 h-4 rotate-180" /> Back to all brands
-          </Link>
-        </div>
       </section>
     </>
   );

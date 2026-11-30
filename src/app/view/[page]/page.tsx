@@ -5,6 +5,7 @@ import { useParams } from "next/navigation";
 import Link from "next/link";
 import { sanitizeHtml } from "@/lib/dompurify";
 
+import { FiArrowLeft as GlArrowLeft } from "@/components/icons/wyz-icons";
 export default function ViewPage() {
   const params = useParams();
   const pageName = (params?.page as string) || "home";
@@ -28,12 +29,12 @@ export default function ViewPage() {
       <div dangerouslySetInnerHTML={{ __html: sanitizeHtml(html) }} />
       <div className="fixed bottom-4 right-4 z-50">
         <Link href="/" className="px-4 py-2.5 bg-[#DF3131] text-white text-sm font-semibold rounded-lg shadow-lg hover:bg-[#B82020]">
-          ← Back to Home
+          <GlArrowLeft aria-hidden="true" /> Back to Home
         </Link>
       </div>
       <div className="fixed bottom-4 left-4 z-50">
         <Link href="/" className="px-4 py-2.5 bg-gray-800 text-white text-sm font-semibold rounded-lg shadow-lg hover:bg-gray-700">
-          ← Home
+          <GlArrowLeft aria-hidden="true" /> Home
         </Link>
       </div>
     </div>

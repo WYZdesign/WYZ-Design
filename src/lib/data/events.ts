@@ -94,3 +94,35 @@ export const ALL_EVENT_IMAGES = [
  { title: "Vibrant Vibes Vol. 2", img: "/images/event-flyers/Vibrant Vibes Vol. 2.jpg" },
  { title: "Vibrant Vibes Vol. 3", img: "/images/event-flyers/Vibrant Vibes Vol. 3.jpg" },
 ];
+
+/**
+ * Hero-banner copies of the DIY recap videos (public/videos/diy-shows/hero/).
+ * Each is cut to start at the 5 second mark of the original recap, 30s long,
+ * silent, <=1280px wide, H.264 CRF 28 with faststart (about 1 to 3 MB each),
+ * so the events hero can pick one at random on every load and loop it without
+ * seeking.
+ */
+export const DIY_HERO_CLIPS = [
+  "/videos/diy-shows/hero/action-sack-vol-5.mp4",
+  "/videos/diy-shows/hero/action-sack-vol-6.mp4",
+  "/videos/diy-shows/hero/c-o-reloaded-vol-1-recap.mp4",
+  "/videos/diy-shows/hero/c-o-reloaded-vol-3-recap.mp4",
+  "/videos/diy-shows/hero/creative-cloud-vol-1.mp4",
+  "/videos/diy-shows/hero/creative-cloud-vol-2.mp4",
+  "/videos/diy-shows/hero/frequinox-vol-1.mp4",
+  "/videos/diy-shows/hero/frequinox-vol-3.mp4",
+  "/videos/diy-shows/hero/local-love-vol-2.mp4",
+  "/videos/diy-shows/hero/local-love-vol-3.mp4",
+  "/videos/diy-shows/hero/local-love-vol-4.mp4",
+  "/videos/diy-shows/hero/local-love-vol-5.mp4",
+  "/videos/diy-shows/hero/secret-stash-vol-1.mp4",
+];
+
+/**
+ * Photo Mixers recap videos (horizontal versions only, labeled "recap").
+ * Source: G:\My Drive\Videos\FD Events\FD Mixers. Copy the optimized files into
+ * public/videos/photo-mixers/ and add one entry per video, same shape as
+ * CLIENT_EVENTS_RAW. The Events page renders the PHOTO MIXERS carousel
+ * automatically as soon as this array is non-empty.
+ */
+export const PHOTO_MIXERS_RAW: { title: string; video: string }[] = [];

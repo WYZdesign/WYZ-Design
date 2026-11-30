@@ -195,14 +195,31 @@ export function BundleSets({ products }: { products: Product[] }) {
   addSet("Double Top", [apparel, apparel2]);
   addSet("The Alt Fit", [apparel2 ?? apparel, headwear2 ?? headwear, accessory2 ?? accessory]);
 
+  // Guarantee at least 3 sets even when the live catalog is small: fall back
+  // to real pairings (different categories first, then any two products).
+  if (sets.length < 3 && products.length >= 2) {
+    const pairs: [Product, Product][] = [];
+    for (let i = 0; i < products.length; i++) {
+      for (let j = i + 1; j < products.length; j++) pairs.push([products[i], products[j]]);
+    }
+    pairs.sort((a, b) => Number(a[0].category === a[1].category) - Number(b[0].category === b[1].category));
+    for (const [a, b] of pairs) {
+      if (sets.length >= 3) break;
+      addSet(`${a.category === b.category ? "The Pair" : "The Duo"}: ${a.name.split(" ")[0]} + ${b.name.split(" ")[0]}`, [a, b]);
+    }
+  }
+  if (sets.length < 3 && products.length >= 3) {
+    addSet("The Trio", products.slice(0, 3));
+  }
+
   if (sets.length === 0) return null;
 
   return (
-    <section className="py-14 bg-[#F5F5F3] dark:bg-[#1C1C1E]">
+    <section className="py-14 bg-[#F5F5F3] dark:bg-[#1C1C1E] text-center">
       <div className="max-w-[82rem] mx-auto px-6 lg:px-12">
-        <p className="text-[11px] font-bold tracking-[0.22em] uppercase text-[#DF3131] mb-2">Sets</p>
-        <h2 className="text-[2rem] sm:text-[2.5rem] font-heading font-black text-[#333] dark:text-white mb-2">Complete the fit</h2>
-        <p className="text-[#666] dark:text-[#aaa] text-[15px] mb-8 max-w-xl">
+        <p className="text-[11px] font-bold tracking-[0.22em] uppercase text-[#DF3131] mb-2 text-center">Sets</p>
+        <h2 className="text-[2rem] sm:text-[2.5rem] font-heading font-black text-[#333] dark:text-white mb-2 text-center">Complete the fit</h2>
+        <p className="text-[#666] dark:text-[#aaa] text-[15px] mb-8 max-w-xl mx-auto text-center">
           Pieces we actually shoot together. Everything is printed to order, so a set is made when you order it.
           Buy any 2 or more pieces in one order and 10% comes off the item subtotal at checkout. Prices above are
           the exact sum of the items before that bundle discount.
@@ -212,20 +229,20 @@ export function BundleSets({ products }: { products: Product[] }) {
             const total = set.items.reduce((n, p) => n + p.price, 0);
             return (
               <div key={set.name} className="bg-white dark:bg-[#252528] border border-[#E2E2E2] dark:border-[#333] rounded-xl overflow-hidden">
-                <div className="grid grid-cols-2 gap-1 p-2 bg-[#f7f7f5] dark:bg-[#1C1C1E]">
+                <div className="grid grid-cols-2 gap-1 p-2 bg-[#f7f7f5] dark:bg-[#1C1C1E] place-items-center">
                   {set.items.map((p) => (
                     <div key={p.id} className="relative aspect-square">
                       <SafeImage src={p.image} alt={p.name} fill sizes="200px" className="object-contain p-2" />
                     </div>
                   ))}
                 </div>
-                <div className="p-5">
+                <div className="p-5 text-center">
                   <h3 className="font-heading font-bold uppercase tracking-[0.04em] text-[#333] dark:text-white mb-1">{set.name}</h3>
                   <p className="text-[12px] text-[#666] dark:text-[#aaa] mb-3">{set.items.map((p) => p.name).join(" + ")}</p>
                   <p className="text-[#DF3131] font-black mb-4">
                     {fmt(total)} <span className="text-[11px] font-bold text-[#999] uppercase tracking-[0.08em]">set</span>
                   </p>
-                  <div className="flex flex-wrap gap-2">
+                  <div className="flex flex-wrap justify-center gap-2">
                     {set.items.map((p) => (
                       <Link key={p.id} href={`/merch/${p.id}`} className="px-3 py-2 border border-[#d9d6d3] dark:border-[#444] text-[11px] font-bold uppercase tracking-[0.06em] text-[#333] dark:text-white hover:border-[#DF3131] hover:text-[#DF3131] transition-colors">
                         {p.name}

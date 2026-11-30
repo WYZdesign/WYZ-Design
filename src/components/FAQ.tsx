@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { FiPlus, FiMinus } from "react-icons/fi";
+import { FiPlus, FiMinus } from "@/components/icons/wyz-icons";
 
 const FAQS = [
   { q: "What services does WYZ Design offer?", a: "WYZ Design offers photography, graphic design, videography, web design, digital printing, and marketing/branding consultations." },

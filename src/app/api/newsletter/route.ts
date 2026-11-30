@@ -24,12 +24,20 @@ function signToken(email: string, purpose: string): string {
 }
 
 function verifyToken(token: string, purpose: string): string | null {
+  // Email addresses contain dots (encodeURIComponent leaves "." intact), so
+  // parse from the right: <email>.<timestamp>.<purpose>.<hash>
   const parts = token.split(".");
-  if (parts.length !== 4) return null;
-  const email = decodeURIComponent(parts[0]);
-  const timestamp = parseInt(parts[1], 10);
-  const tokenPurpose = parts[2];
-  const hash = parts[3];
+  if (parts.length < 4) return null;
+  const hash = parts.pop() as string;
+  const tokenPurpose = parts.pop() as string;
+  const timestamp = parseInt(parts.pop() as string, 10);
+  if (!Number.isFinite(timestamp)) return null;
+  let email: string;
+  try {
+    email = decodeURIComponent(parts.join("."));
+  } catch {
+    return null;
+  }
   if (tokenPurpose !== purpose) return null;
   if (Date.now() - timestamp > 30 * 24 * 60 * 60 * 1000) return null; // 30 day expiry
   const secret = process.env.NEXTAUTH_SECRET;

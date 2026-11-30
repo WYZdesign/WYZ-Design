@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getAllPosts, getPostBySlug, BLOG_AUTHOR } from "@/lib/blog";
-import { FiArrowLeft, FiClock, FiTag, FiCalendar } from "react-icons/fi";
+import { FiArrowLeft, FiClock, FiTag, FiCalendar } from "@/components/icons/wyz-icons";
 import SocialShare from "@/components/SocialShare";
 import ReadTracker from "./ReadTracker";
 

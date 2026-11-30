@@ -7,7 +7,7 @@ import { useState, useEffect } from "react";
 import { logger } from "@/lib/logger";
 import Image from "next/image";
 import Link from "next/link";
-import { FiUser, FiFileText, FiCamera, FiGift, FiCreditCard, FiStar, FiMessageCircle, FiLogOut, FiMail, FiCheck, FiChevronDown, FiChevronUp, FiAlertCircle } from "react-icons/fi";
+import { FiUser, FiFileText, FiCamera, FiGift, FiCreditCard, FiStar, FiMessageCircle, FiLogOut, FiMail, FiCheck, FiChevronDown, FiChevronUp, FiAlertCircle } from "@/components/icons/wyz-icons";
 
 export function ProfileTab({ session, update, signOut }: { session: import("next-auth").Session; update: () => Promise<import("next-auth").Session | null>; signOut: (options?: { callbackUrl?: string }) => Promise<void> }) {
   const [editMode, setEditMode] = useState(false);

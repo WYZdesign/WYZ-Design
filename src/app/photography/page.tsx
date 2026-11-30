@@ -6,7 +6,7 @@ import { useState, useEffect, useRef } from "react";
 import toast from "react-hot-toast";
 import Image from "next/image";
 import Link from "next/link";
-import { FiChevronLeft, FiChevronRight, FiLock } from "react-icons/fi";
+import { FiChevronLeft, FiChevronRight, FiLock } from "@/components/icons/wyz-icons";
 import ScrollReveal from "@/components/ScrollReveal";
 import SuccessBurst from "@/components/SuccessBurst";
 import EnhancedMarquee from "@/components/EnhancedMarquee";
@@ -19,72 +19,9 @@ import { useNsfwSession } from "@/hooks/useNsfwSession";
 import AgeGateModal from "@/components/AgeGateModal";
 import { AlbumModal, AutoScrollRow } from "@/components/photography/PhotographyModals";
 
+import PhotoFlipCard from "./_components/PhotoFlipCard";
 import { ALBUM_COVERS_STATIC, ALBUM_DESC, ALBUMS } from "@/lib/data/photography";
 import { themeColor } from "@/lib/theme-colors";
-
- function PhotoFlipCard({ s }: { s: { name: string; price: string; dur: string; cat: string; desc: string; bookLink: string; img: string } }) {
-  const [flipped, setFlipped] = useState(false);
-  const canHover = useRef(false);
-  const justFocusedRef = useRef(false);
-  useEffect(() => { canHover.current = window.matchMedia("(hover: hover)").matches; }, []);
-
-  return (
-    <div
-      className="group relative cursor-pointer min-h-[368px] sm:min-h-[575px] lg:min-h-[718px]"
-      style={{ perspective: "1200px" }}
-      tabIndex={0}
-      onFocus={() => { justFocusedRef.current = true; setFlipped(true); }}
-      onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node)) setFlipped(false); }}
-      onClick={() => {
-        if (justFocusedRef.current) { justFocusedRef.current = false; return; }
-        setFlipped(f => !f);
-      }}
-      onMouseEnter={() => { if (canHover.current) setFlipped(true); }}
-      onMouseLeave={() => { if (canHover.current) setFlipped(false); }}
-    >
-  {/* Front */}
-  <div className="absolute inset-0 transition-all duration-700 ease-in-out" style={{ backfaceVisibility: "hidden", WebkitBackfaceVisibility: "hidden", transform: flipped ? "rotateY(-180deg)" : "rotateY(0deg)" }}>
-  <div className="bg-white dark:bg-[#252528] overflow-hidden border border-[#E2E2E2] dark:border-[#444] hover:border-[#DF3131] transition-all duration-300 shadow-sm hover:shadow-xl hover:shadow-[#DF3131]/10 hover:-translate-y-1 h-full">
-   <div className="absolute inset-0 overflow-hidden">
-  <Image src={s.img} alt={s.name} fill sizes="(max-width:640px) 50vw, (max-width:768px) 33vw, 25vw" className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
-  <div className="absolute inset-0 bg-black/80" />
-  <div className="absolute inset-0 flex items-center justify-center z-10">
-  <h3 className="font-heading font-black text-white text-[24px] sm:text-[28px] tracking-[0.06em] text-center drop-shadow-lg px-4 uppercase">{s.name}</h3>
-  </div>
-  </div>
-  </div>
-  </div>
-  {/* Back */}
-  <div
-  className="absolute inset-0 transition-all duration-700 ease-in-out"
-  style={{ backfaceVisibility: "hidden", WebkitBackfaceVisibility: "hidden", transform: flipped ? "rotateY(0deg)" : "rotateY(180deg)" }}
-  >
-   <div className="w-full h-full bg-[#DF3131] text-white p-5 sm:p-6 flex flex-col items-center justify-center gap-4 overflow-y-auto relative">
-   <div className="absolute inset-0 opacity-10">
-     <Image src={s.img} alt={s.name} fill sizes="100vw" className="w-full h-full object-cover" />
-    </div>
-    <div className="relative z-10 text-center flex flex-col items-center justify-center w-full">
-   <span className="text-[11px] font-bold tracking-[0.2em] uppercase text-white mb-2 block">{s.cat}</span>
-   <h3 className="font-heading font-black text-white text-[25.3px] sm:text-[27.6px] tracking-[0.03em] mb-3 uppercase">{s.name}</h3>
-   <p className="text-white text-[14px] sm:text-[15px] leading-relaxed mb-5 line-clamp-3 max-w-xs">{s.desc}</p>
-   <div className="flex flex-col items-center justify-center gap-0 mb-5">
-   <span className="text-[42px] sm:text-[48px] font-black leading-none">{s.price}</span>
-   <span className="text-white text-[14px] mt-1">{s.dur}</span>
-   </div>
-   </div>
-   <div className="relative z-10 flex gap-2 shrink-0 w-full max-w-xs">
-   <Link href={s.bookLink} className="flex-1 text-center py-2.5 sm:py-3 bg-white text-[#111] text-[14px] font-bold tracking-[0.08em] hover:bg-[#333] hover:text-white transition-all" onClick={(e) => e.stopPropagation()}>
-    BOOK NOW
-   </Link>
-   <Link href="/services#plans" className="flex-1 text-center py-2.5 sm:py-3 border-2 border-white text-white text-[14px] font-bold tracking-[0.08em] hover:bg-white hover:text-[#DF3131] transition-all" onClick={(e) => e.stopPropagation()}>
-    VIEW PLANS
-   </Link>
-   </div>
-  </div>
-  </div>
-  </div>
-  );
- }
 
  export default function PhotographyPage() {
  const [activeAlbum, setActiveAlbum] = useState<string | null>(null);
@@ -362,10 +299,10 @@ return (
     </div>
     <div className="md:hidden absolute inset-0 z-10 flex items-center justify-center">
      <div className="text-center px-6 sm:px-10 lg:px-16 pt-20 pb-12">
-    <h1 className="text-[2rem] sm:text-[2.5rem] md:text-[3rem] lg:text-[4rem] font-heading font-black text-white tracking-[0.08em] mb-4 sm:mb-9" style={{ lineHeight: 0.9 }}>
+    <div role="presentation" className="text-[2rem] sm:text-[2.5rem] md:text-[3rem] lg:text-[4rem] font-heading font-black text-white tracking-[0.08em] mb-4 sm:mb-9" style={{ lineHeight: 0.9 }}>
       <span className="text-[#DF3131]">CAPTURING</span> MOMENTS<br />
       <span className="text-[#DF3131]">CREATING</span> MEMORIES
-      </h1>
+      </div>
       <p className="text-[16px] sm:text-[16px] text-white/70 max-w-sm leading-relaxed mb-6 sm:mb-9 mx-auto">
        Our custom photography services bring your vision to life. We specialize in creative, brand-focused images.
        </p>
@@ -410,7 +347,7 @@ return (
   </p>
           <div className="wz-hscroll mb-8 justify-start sm:justify-center">
 
-   <Link href="/model-archive" className="inline-block px-8 py-4 border-2 border-[#333] text-[#333] text-[12px] font-bold tracking-[0.12em] text-center hover:bg-[#333] hover:text-white transition-all hover:scale-105">
+   <Link href="/model-archive" className="inline-block px-8 py-4 border-2 border-[#333] text-[#333] text-[12px] font-bold tracking-[0.12em] text-center hover:bg-[#333] hover:text-white transition-all hover:scale-[1.02]">
   ARCHIVE
   </Link>
  <button
@@ -419,13 +356,13 @@ return (
   showModelForm 
   ? "bg-[#333] text-white border-[#333]" 
   : "bg-[#DF3131] text-white border-[#DF3131] hover:bg-[#B82020]"
-  } hover:scale-105 hover:shadow-lg`}
+  } hover:scale-[1.02] hover:shadow-lg`}
  >
    {showModelForm ? "BACK" : "BECOME A MODEL"}
   </button>
  </div>
 {/* Model Count Stats */}
-  <div className="flex gap-8 justify-center">
+  <div className="flex flex-wrap gap-x-5 sm:gap-x-8 gap-y-3 justify-center">
   <div className="text-center">
   <p className="text-[2.5rem] font-heading font-black text-[#DF3131]">117+</p>
   <p className="text-[14px] text-[#666] tracking-[0.1em] uppercase">Models</p>
@@ -491,10 +428,10 @@ return (
  </div>
  </div>
   {/* Nav Arrows */}
-<button onClick={() => setModelIdx((modelIdx - 1 + featuredModels.length) % featuredModels.length)} aria-label="Previous model" className="absolute left-2 top-1/2 -translate-y-1/2 z-20 w-10 h-10 min-w-[44px] min-h-[44px] flex items-center justify-center bg-white/80 hover:bg-white rounded-full shadow-lg text-[#333] transition-all hover:scale-110">
+<button onClick={() => setModelIdx((modelIdx - 1 + featuredModels.length) % featuredModels.length)} aria-label="Previous model" className="absolute left-2 top-1/2 -translate-y-1/2 z-20 w-10 h-10 min-w-[44px] min-h-[44px] flex items-center justify-center bg-white/80 hover:bg-white rounded-full shadow-lg text-[#333] transition-all hover:scale-[1.02]">
   <FiChevronLeft className="w-5 h-5" />
   </button>
-  <button onClick={() => setModelIdx((modelIdx + 1) % featuredModels.length)} aria-label="Next model" className="absolute right-2 top-1/2 -translate-y-1/2 z-20 w-10 h-10 min-w-[44px] min-h-[44px] flex items-center justify-center bg-white/80 hover:bg-white rounded-full shadow-lg text-[#333] transition-all hover:scale-110">
+  <button onClick={() => setModelIdx((modelIdx + 1) % featuredModels.length)} aria-label="Next model" className="absolute right-2 top-1/2 -translate-y-1/2 z-20 w-10 h-10 min-w-[44px] min-h-[44px] flex items-center justify-center bg-white/80 hover:bg-white rounded-full shadow-lg text-[#333] transition-all hover:scale-[1.02]">
   <FiChevronRight className="w-5 h-5" />
   </button>
  </div>
@@ -612,7 +549,7 @@ return (
      className="album-card group relative overflow-hidden aspect-square cursor-pointer block"
      style={{ opacity: archiveVis ? 1 : 0, transform: archiveVis ? "translateY(0)" : "translateY(20px)", transition: `all .5s ease ${i * 0.06}s` }}>
       <Image src={albumCovers[a]} alt={a} fill sizes="(max-width:640px) 50vw, (max-width:768px) 33vw, 25vw"
-        className={`w-full h-full object-cover object-center transition-all duration-500 group-hover:scale-110 ${
+        className={`w-full h-full object-cover object-center transition-all duration-500 group-hover:scale-[1.02] ${
           isNsfw && !nsfwSession.ageVerified ? "blur-xl scale-110" : ""
         }`} />
       <div className="absolute inset-0 z-10 bg-black/30" />

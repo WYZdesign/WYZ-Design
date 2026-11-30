@@ -3,8 +3,9 @@ import HeroDots from "@/components/HeroDots";
 import { useState, useRef, useEffect } from "react";
 import ScrollReveal from "@/components/ScrollReveal";
 import Link from "next/link";
-import { FiCpu, FiLayers, FiBarChart2, FiZap, FiFolder, FiMaximize } from "react-icons/fi";
+import { FiCpu, FiLayers, FiBarChart2, FiZap, FiFolder, FiMaximize } from "@/components/icons/wyz-icons";
 
+import { FiChevronDown as GlChevronDown } from "@/components/icons/wyz-icons";
 const FEATURES = [
   {
     id: "ai",
@@ -254,7 +255,7 @@ export default function WYZMiNDPage() {
                         <p className="text-[#333] dark:text-white text-[14px] font-heading font-bold tracking-[0.03em] mb-2">{item.name}</p>
                         <p className="text-[#666] dark:text-white/40 text-[12px] mt-0.5">{item.layman}</p>
                       </div>
-                      <span className={`text-[#666] dark:text-white/40 text-[14px] transition-transform duration-300 shrink-0 ${isOpen ? "rotate-180" : ""}`}>▼</span>
+                      <span className={`text-[#666] dark:text-white/40 text-[14px] transition-transform duration-300 shrink-0 ${isOpen ? "rotate-180" : ""}`}><GlChevronDown aria-hidden="true" /></span>
                     </div>
                     <div className={`transition-all duration-300 overflow-hidden ${isOpen ? "max-h-[200px] opacity-100 pb-4" : "max-h-0 opacity-0"}`}>
                       <div className="px-5 border-t border-[#E2E2E2] dark:border-white/10 pt-3">

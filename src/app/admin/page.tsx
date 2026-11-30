@@ -6,7 +6,7 @@
 import { useState, useEffect } from "react";
 import { useSession, signOut } from "next-auth/react";
 import Link from "next/link";
-import { FiMenu, FiLogOut, FiChevronLeft } from "react-icons/fi";
+import { FiMenu, FiLogOut, FiChevronLeft } from "@/components/icons/wyz-icons";
 import { logger } from "@/lib/logger";
 import { NAV_SECTIONS, type TabId } from "@/lib/types/admin";
 import { Loader, PageLoader, AccountAuth, NotAuthorized } from "@/components/admin/AdminShared";
@@ -17,6 +17,7 @@ import { AnalyticsTab, SeoTab, TrafficTab } from "@/components/admin/AdminGrowth
 import { FormsTab, UsersTab, NewsletterTab, ChatsTab, NsfwContentTab } from "@/components/admin/AdminManageTabs";
 import { HealthTab, AutomationsTab, ExportTab } from "@/components/admin/AdminSystemTabs";
 
+import { FiArrowLeft as GlArrowLeft } from "@/components/icons/wyz-icons";
 const ADMIN_STYLES = `
 .admin-scrollbar { scrollbar-width: thin; scrollbar-color: #3a3a3a #1a1a1a; }
 .admin-scrollbar::-webkit-scrollbar { width: 8px; height: 8px; }
@@ -166,7 +167,7 @@ export default function AdminDashboard() {
           </div>
           <div className="flex items-center gap-3 shrink-0">
             <span className="px-3 py-1 bg-[#DF3131]/20 text-[#DF3131] text-[10px] font-bold tracking-[0.1em] uppercase border border-[#DF3131]/30 whitespace-nowrap">ADMIN</span>
-            <Link href="/home" className="text-[12px] text-white/50 hover:text-white transition-colors whitespace-nowrap">← <span className="hidden sm:inline">Site</span></Link>
+            <Link href="/home" className="text-[12px] text-white/50 hover:text-white transition-colors whitespace-nowrap"><GlArrowLeft aria-hidden="true" /> <span className="hidden sm:inline">Site</span></Link>
           </div>
         </header>
         <div key={tab} className="admin-tab-enter p-4 sm:p-8 max-w-full">

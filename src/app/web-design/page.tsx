@@ -5,12 +5,12 @@ import Link from "next/link";
 import Image from "next/image";
 import { useState, useEffect, useRef } from "react";
 import { logger } from "@/lib/logger";
-import { FiExternalLink, FiMonitor, FiSmartphone, FiTrendingUp, FiZap, FiGlobe, FiLock } from "react-icons/fi";
+import { FiExternalLink, FiMonitor, FiSmartphone, FiTrendingUp, FiZap, FiGlobe, FiLock } from "@/components/icons/wyz-icons";
 import ScrollReveal from "@/components/ScrollReveal";
 
 import EnhancedMarquee from "@/components/EnhancedMarquee";
 
-import { CheckIcon } from "@/components/icons";
+import { CheckIcon, StarIcon } from "@/components/icons";
 function FlipCard({ plan }: { plan: { name: string; price: string; features: string[]; accent: boolean; img: string } }) {
   const [flipped, setFlipped] = useState(false);
 
@@ -42,7 +42,7 @@ function FlipCard({ plan }: { plan: { name: string; price: string; features: str
       <div className="absolute inset-0" style={{ transform: "rotateY(180deg)", backfaceVisibility: "hidden", WebkitBackfaceVisibility: "hidden" }}>
         <div className={`w-full h-full p-8 flex flex-col items-center justify-center gap-4 overflow-hidden ${plan.accent ? "bg-[#DF3131] text-white border-4 border-[#DF3131]" : "bg-[#333] dark:bg-[#111] text-white border border-[#444] dark:border-[#333]"}`}>
           <div className="text-center">
-            {plan.accent && <span className="inline-block bg-white text-[#DF3131] text-[11px] font-bold tracking-[0.1em] px-4 py-1 uppercase mb-2">★ Most Popular</span>}
+            {plan.accent && <span className="inline-block bg-white text-[#DF3131] text-[11px] font-bold tracking-[0.1em] px-4 py-1 uppercase mb-2"><StarIcon className="inline w-[1em] h-[1em] -mt-0.5 mr-1" /> Most Popular</span>}
             <h3 className={`font-heading font-bold text-[16px] tracking-[0.1em] uppercase mb-1 ${plan.accent ? "text-white" : "text-[#DF3131]"}`}>{plan.name}</h3>
             <p className={`font-heading font-black text-[1.8rem] mb-4 ${plan.accent ? "text-white" : "text-[#DF3131]"}`}>{plan.price}</p>
             <ul className="space-y-2 text-[13px]">
@@ -153,7 +153,7 @@ function SiteCard({ site, index }: { site: typeof CLIENT_SITES[0]; index: number
       {/* Content */}
       <div className="relative z-10 h-full flex flex-col items-center justify-center p-6 text-center">
         <span className="text-[11px] font-bold tracking-[0.25em] uppercase text-white/70 group-hover:text-white/90 transition-colors mb-2">{site.category}</span>
-        <h3 className="font-heading font-black text-white text-[1.1rem] sm:text-[1.3rem] tracking-[0.04em] uppercase group-hover:scale-105 transition-transform duration-300 mb-3">{site.name}</h3>
+        <h3 className="font-heading font-black text-white text-[1.1rem] sm:text-[1.3rem] tracking-[0.04em] uppercase group-hover:scale-[1.02] transition-transform duration-300 mb-3">{site.name}</h3>
         {/* Hover reveal */}
         <div className="flex items-center gap-2 mt-3 sm:opacity-0 sm:group-hover:opacity-100 opacity-100 transition-all duration-300 sm:translate-y-3 sm:group-hover:translate-y-0">
           <span className="text-[12px] font-bold tracking-[0.1em] uppercase mb-2" style={{ color: site.accent }}>Visit Live Site</span>
@@ -214,7 +214,7 @@ return (
                 {CAPABILITIES.map((c, i) => (
                   <div key={c.title} className="group text-center p-6 sm:p-8 lg:p-10 border border-[#E2E2E2] dark:border-[#444] hover:border-[#DF3131] transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-[#DF3131]/10 cursor-default"
                     style={{ animationDelay: `${i * 0.08}s` }}>
-                    <div className="w-14 h-14 mx-auto flex items-center justify-center bg-[#DF3131]/10 text-[#DF3131] text-xl mb-5 group-hover:bg-[#DF3131] group-hover:text-white transition-all duration-300 group-hover:rotate-6 group-hover:scale-110">
+                    <div className="w-14 h-14 mx-auto flex items-center justify-center bg-[#DF3131]/10 text-[#DF3131] text-xl mb-5 group-hover:bg-[#DF3131] group-hover:text-white transition-all duration-300 group-hover:rotate-6 group-hover:scale-[1.02]">
                       {c.icon}
                     </div>
                     <h3 className="font-heading font-bold text-[#333] dark:text-[#e0e0e0] text-[15px] tracking-[0.05em] uppercase mb-2.5">{c.title}</h3>
@@ -297,7 +297,7 @@ return (
             <div className="max-w-3xl mx-auto px-6">
 <h2 className="text-[1.5rem] sm:text-[1.75rem] md:text-[2rem] lg:text-[2.5rem] font-heading font-black tracking-[0.08em] uppercase text-[#333] dark:text-white mb-4">READY TO BUILD?</h2>
  <p className="text-[#666] dark:text-white/50 text-[15px] mb-8 max-w-lg mx-auto">Book a free 30-minute call. We will tell you what your site needs and what it costs.</p>
-              <Link href="/booking" className="inline-block px-12 py-4 bg-[#DF3131] text-white font-heading font-bold tracking-[0.15em] uppercase text-[15px] hover:bg-[#B82020] transition-all hover:scale-105 hover:shadow-lg hover:shadow-[#DF3131]/30">
+              <Link href="/booking" className="inline-block px-8 sm:px-12 py-4 text-center bg-[#DF3131] text-white font-heading font-bold tracking-[0.15em] uppercase text-[15px] hover:bg-[#B82020] transition-all hover:scale-[1.02] hover:shadow-lg hover:shadow-[#DF3131]/30">
                 BOOK CONSULTATION
               </Link>
             </div>

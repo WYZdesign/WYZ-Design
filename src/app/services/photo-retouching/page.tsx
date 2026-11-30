@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 
+import { FiArrowRight as GlArrowRight } from "@/components/icons/wyz-icons";
 export default function PhotoRetouching() {
   return (
     <>
@@ -58,13 +59,13 @@ export default function PhotoRetouching() {
             <div>
               <h2 className="text-[1.5rem] sm:text-[1.75rem] md:text-[2rem] lg:text-[2.5rem] font-heading font-bold tracking-[0.15em] uppercase text-[#333333] dark:text-[#e0e0e0] mb-4">Services</h2>
               <ul className="space-y-3 text-[#666665] dark:text-white/60">
-                <li className="flex items-start gap-3"><span className="text-[#DF3131] mt-1">→</span> Skin smoothing &amp; blemish removal</li>
-                <li className="flex items-start gap-3"><span className="text-[#DF3131] mt-1">→</span> Color correction &amp; grading</li>
-                <li className="flex items-start gap-3"><span className="text-[#DF3131] mt-1">→</span> Background removal &amp; replacement</li>
-                <li className="flex items-start gap-3"><span className="text-[#DF3131] mt-1">→</span> Object removal &amp; cleanup</li>
-                <li className="flex items-start gap-3"><span className="text-[#DF3131] mt-1">→</span> Teeth whitening &amp; eye enhancement</li>
-                <li className="flex items-start gap-3"><span className="text-[#DF3131] mt-1">→</span> Body contouring (subtle, natural)</li>
-                <li className="flex items-start gap-3"><span className="text-[#DF3131] mt-1">→</span> Composite &amp; manipulation work</li>
+                <li className="flex items-start gap-3"><span className="text-[#DF3131] mt-1"><GlArrowRight aria-hidden="true" /></span> Skin smoothing &amp; blemish removal</li>
+                <li className="flex items-start gap-3"><span className="text-[#DF3131] mt-1"><GlArrowRight aria-hidden="true" /></span> Color correction &amp; grading</li>
+                <li className="flex items-start gap-3"><span className="text-[#DF3131] mt-1"><GlArrowRight aria-hidden="true" /></span> Background removal &amp; replacement</li>
+                <li className="flex items-start gap-3"><span className="text-[#DF3131] mt-1"><GlArrowRight aria-hidden="true" /></span> Object removal &amp; cleanup</li>
+                <li className="flex items-start gap-3"><span className="text-[#DF3131] mt-1"><GlArrowRight aria-hidden="true" /></span> Teeth whitening &amp; eye enhancement</li>
+                <li className="flex items-start gap-3"><span className="text-[#DF3131] mt-1"><GlArrowRight aria-hidden="true" /></span> Body contouring (subtle, natural)</li>
+                <li className="flex items-start gap-3"><span className="text-[#DF3131] mt-1"><GlArrowRight aria-hidden="true" /></span> Composite &amp; manipulation work</li>
               </ul>
             </div>
             <div className="bg-[#f5f5f5] dark:bg-[#252528] p-8">

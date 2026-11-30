@@ -95,10 +95,10 @@ onClick={() => {
     style={{ backfaceVisibility: "hidden", WebkitBackfaceVisibility: "hidden", transform: flipped ? "rotateY(-180deg)" : "rotateY(0deg)" } as React.CSSProperties}
   >
    <div className="relative w-full h-full overflow-hidden border border-[#E2E2E2] dark:border-[#444] hover:border-[#DF3131] transition-all duration-300 shadow-sm hover:shadow-xl hover:shadow-[#DF3131]/10">
-   <Image src={service.img} alt={service.name} fill sizes="(max-width:640px) 50vw, (max-width:768px) 33vw, 25vw" className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
+   <Image src={service.img} alt={service.name} fill sizes="(max-width:640px) 50vw, (max-width:768px) 33vw, 25vw" className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-700" />
   <div className="absolute inset-0 bg-black/80" />
   <div className="absolute inset-0 flex items-center justify-center z-10">
-  <h3 className="font-heading font-black text-white text-[1.75rem] sm:text-[26px] md:text-[45px] tracking-[0.06em] text-center drop-shadow-lg px-4">{service.name}</h3>
+  <h3 className="font-heading font-black text-white text-[clamp(1.35rem,6.2vw,2.5rem)] sm:text-[clamp(1.5rem,6.5vw,2.75rem)] md:text-[clamp(2rem,7vw,3.25rem)] tracking-[0.06em] text-center drop-shadow-lg px-4">{service.name}</h3>
   </div>
  </div>
  </div>
@@ -114,7 +114,7 @@ onClick={() => {
    </div>
    <div className="relative z-10 text-center flex flex-col items-center justify-center w-full">
  <span className="text-[11px] font-bold tracking-[0.2em] uppercase text-white mb-2 block">{service.cat}</span>
- <h3 className="font-heading font-black text-white text-[27.6px] sm:text-[29.9px] tracking-[0.03em] mb-3">{service.name}</h3>
+ <h3 className="font-heading font-black text-white text-[clamp(1.35rem,6.2vw,2.5rem)] sm:text-[clamp(1.5rem,6.5vw,2.75rem)] md:text-[clamp(2rem,7vw,3.25rem)] tracking-[0.03em] mb-3">{service.name}</h3>
  <p className="text-white text-[15px] leading-relaxed mb-5 max-w-xs">{service.desc}</p>
  <div className="flex flex-col items-center justify-center gap-0">
  <span className="text-[46px] sm:text-[52px] font-black leading-none">{service.price}</span>
@@ -122,12 +122,12 @@ onClick={() => {
  </div>
  </div>
  <div className="relative z-10 flex gap-2 w-full max-w-xs shrink-0">
-  <Link href={service.bookLink} className="flex-1 text-center py-3 bg-white text-[#111] text-[14px] font-bold tracking-[0.08em] hover:bg-[#DF3131] hover:text-white transition-all" onClick={(e) => e.stopPropagation()}>
- BOOK NOW
-  </Link>
-  <Link href="#plans" className="flex-1 text-center py-3 border-2 border-white text-white text-[14px] font-bold tracking-[0.08em] hover:bg-white hover:text-[#DF3131] transition-all" onClick={(e) => e.stopPropagation()}>
- VIEW PLANS
-  </Link>
+<Link href={service.bookLink} className="flex-1 text-center py-3 bg-white text-[#111] text-[clamp(0.875rem,6vw,1rem)] font-bold tracking-[0.08em] hover:bg-[#DF3131] hover:text-white transition-all" onClick={(e) => e.stopPropagation()}>
+  BOOK NOW
+</Link>
+  <Link href="#plans" className="flex-1 text-center py-3 border-2 border-white text-white text-[clamp(0.875rem,6vw,1rem)] font-bold tracking-[0.08em] hover:bg-white hover:text-[#DF3131] transition-all" onClick={(e) => e.stopPropagation()}>
+  VIEW PLANS
+</Link>
  </div>
  </div>
  </div>
@@ -161,7 +161,7 @@ return (
     <div className="absolute inset-0 hero-grad-services z-0" />
     <div className="absolute inset-0 bg-black/20 z-[1]" />
     <div className="relative z-10 text-center max-w-xl mx-auto flex flex-col items-center justify-center h-full">
-    <h1 className="wz-stack text-[2rem] sm:text-[2.5rem] md:text-[3rem] lg:text-[4rem] font-heading font-black text-white tracking-[0.12em] mb-4 sm:mb-8" style={{ lineHeight: 0.9 }}>
+    <h1 className="wz-stack text-[clamp(1.5rem,6.5vw,2.5rem)] sm:text-[clamp(2rem,6.5vw,3rem)] md:text-[clamp(2.5rem,7vw,3.5rem)] lg:text-[clamp(3rem,8vw,4rem)] font-heading font-black text-white tracking-[0.12em] mb-4 sm:mb-8" style={{ lineHeight: 0.9 }}>
     <TextSplit stagger={0.03} direction="up">CREATIVE</TextSplit><br />
     <span className="text-[#DF3131]"><TextSplit stagger={0.03} direction="up">SERVICES</TextSplit></span>
     </h1>
@@ -182,10 +182,10 @@ return (
     <div className="absolute inset-0 bg-black/65 z-[1]" />
    </div>
     <div className="relative z-10 max-w-lg mx-auto px-6 sm:px-10 py-16 sm:py-20 pt-32 lg:pt-40 flex flex-col items-center justify-center h-full">
-    <h1 className="text-[2rem] sm:text-[2.5rem] font-heading font-black text-white tracking-[0.12em] mb-4 sm:mb-8" style={{ lineHeight: 0.9 }}>
+    <div role="presentation" className="text-[2rem] sm:text-[2.5rem] font-heading font-black text-white tracking-[0.12em] mb-4 sm:mb-8" style={{ lineHeight: 0.9 }}>
     <TextSplit stagger={0.03} direction="up">CREATIVE</TextSplit><br />
     <span className="text-[#DF3131]"><TextSplit stagger={0.03} direction="up">SERVICES</TextSplit></span>
-    </h1>
+    </div>
     <p className="text-white/70 text-[16px] sm:text-base leading-relaxed mb-6 max-w-sm mx-auto">
     From photography to web design, we handle the full creative process to make your brand stand out.
     </p>
@@ -225,7 +225,7 @@ return (
     className={`relative px-5 py-2.5 text-[12px] font-bold tracking-[0.1em] uppercase rounded-full transition-all duration-300 shrink-0 whitespace-nowrap ${
     isActive
     ? "bg-[#DF3131] text-white shadow-lg shadow-[#DF3131]/30 scale-105"
-      : "bg-white dark:bg-[#252528] text-[#666] dark:text-[#e0e0e0] border border-[#E2E2E2] dark:border-[#444] hover:border-[#DF3131] hover:text-[#DF3131] hover:scale-105"
+      : "bg-white dark:bg-[#252528] text-[#666] dark:text-[#e0e0e0] border border-[#E2E2E2] dark:border-[#444] hover:border-[#DF3131] hover:text-[#DF3131] hover:scale-[1.02]"
     }`}>
     {cat}
     </button>

@@ -15,7 +15,7 @@ const CONTACT_FIELDS = [
 
 export default function ContactPage() {
   return (
-    <main className="pb-10 sm:pb-16 lg:pb-20 bg-white dark:bg-[#1C1C1E] min-h-screen">
+    <main className="pb-10 sm:pb-16 lg:pb-20 bg-white dark:bg-[#1C1C1E] min-h-screen" data-chat-avoid>
       <ScrollReveal animation="fadeUp">
         <div className="relative max-w-2xl mx-auto px-6 pt-20 sm:pt-28 lg:pt-32 pb-12 sm:pb-16 lg:pb-20">
           <div className="relative z-10">

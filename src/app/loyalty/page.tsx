@@ -1,10 +1,11 @@
 "use client";
 
+import { CheckIcon } from "@/components/icons";
 import { useState, useEffect } from "react";
 import { useSession } from "next-auth/react";
 import Link from "next/link";
 import toast from "react-hot-toast";
-import { FiStar, FiGift, FiZap, FiShield, FiTarget, FiAward, FiRefreshCw } from "react-icons/fi";
+import { FiStar, FiGift, FiZap, FiShield, FiTarget, FiAward, FiRefreshCw } from "@/components/icons/wyz-icons";
 
 import GiftCardPage from "@/app/gift-card/page";
 import ReferralPage from "@/app/referral/page";
@@ -52,6 +53,7 @@ export default function LoyaltyPage() {
   // Keep in sync with ZEAL_REWARDS in src/lib/zeal.ts (server is the price of record).
   const REWARDS: ZealReward[] = [
     { id: "discount-25",      title: "$25 off any service",           cost: 500,  note: "Discount code honored on any booking" },
+    { id: "free-print",       title: "Free 11x17 print",              cost: 600,  note: "$25 value, one print, any design or photo" },
     { id: "merch-item",       title: "Any merch item under $40",      cost: 800,  note: "Applied at fulfillment" },
     { id: "free-retouch",     title: "Free photo retouching session", cost: 1000, note: "$50 value, one session" },
     { id: "shoot-extra-hour", title: "Extra hour on any photoshoot",  cost: 2000, note: "$100 value, mention when booking" },
@@ -185,7 +187,7 @@ export default function LoyaltyPage() {
                         const stepDone = data.actionsEarned.includes(s);
                         return (
                           <li key={s} className={`text-[13px] flex items-start gap-2 ${stepDone ? "text-[#333] dark:text-white/80" : "text-[#666] dark:text-white/50"}`}>
-                            <span className={stepDone ? "text-[#DF3131]" : "text-[#666] dark:text-white/40"}>{stepDone ? "✓" : "○"}</span> {actionLabel(s)}
+                            <span className={stepDone ? "text-[#DF3131]" : "text-[#666] dark:text-white/40"}>{stepDone ? <CheckIcon /> : <span aria-hidden="true" className="inline-block w-[0.8em] h-[0.8em] rounded-full border-2 border-current align-middle" />}</span> {actionLabel(s)}
                           </li>
                         );
                       })}

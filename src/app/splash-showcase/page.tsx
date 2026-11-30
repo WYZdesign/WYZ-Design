@@ -122,7 +122,7 @@ export default function SplashShowcasePage() {
  transition: "transform 0.3s ease-out",
  }}
  >
-   <Image src={s.src} alt={s.title} fill sizes="(max-width:768px) 50vw, 33vw" className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
+   <Image src={s.src} alt={s.title} fill sizes="(max-width:768px) 50vw, 33vw" className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-700" />
  </div>
  <div
  className="absolute inset-0 bg-black/0 sm:group-hover:bg-black/50 bg-black/30 sm:bg-black/0 transition-colors flex items-end p-3 md:p-4 sm:opacity-0 sm:group-hover:opacity-100 opacity-100"

@@ -6,6 +6,7 @@ import { type Product, CATEGORIES, SORT_OPTIONS, ARCHIVE_IMAGES } from "@/lib/da
 import { ParallaxHero, DynamicContentUnderHero, SquareQuote, BundleSets, ProductGrid, QuickViewModal } from "@/components/merch/MerchSections";
 import { usePrintfulCatalog } from "@/hooks/usePrintfulCatalog";
 
+import { FiX as GlX } from "@/components/icons/wyz-icons";
 export default function MerchPage() {
   const [activeCategory, setActiveCategory] = useState("All");
   const [sortBy, setSortBy] = useState("featured");
@@ -81,7 +82,7 @@ export default function MerchPage() {
           <div className="flex gap-4 overflow-x-auto snap-x snap-mandatory px-6 lg:px-12 pb-2">
             {ARCHIVE_IMAGES.map((img, i) => (
               <div key={i} className="relative flex-none w-[62vw] sm:w-[300px] aspect-[4/5] snap-start overflow-hidden rounded-xl group bg-[#1C1C1E]">
-                <SafeImage src={img} alt={`Dying Breed Crew lookbook ${i + 1}`} width={600} loading="lazy" className="w-full h-full object-contain transition-transform duration-700 group-hover:scale-105" />
+                <SafeImage src={img} alt={`Dying Breed Crew lookbook ${i + 1}`} width={600} loading="lazy" className="w-full h-full object-contain transition-transform duration-700 group-hover:scale-[1.02]" />
                 <span className="absolute bottom-3 left-3 px-2 py-1 bg-black/70 text-white text-[10px] font-bold tracking-[0.1em] uppercase opacity-0 group-hover:opacity-100 transition-opacity">DBC Archive</span>
               </div>
             ))}
@@ -97,7 +98,7 @@ export default function MerchPage() {
           <div role="dialog" aria-modal="true" aria-label="Size guide" className="bg-white dark:bg-[#252528] max-w-lg w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-start justify-between gap-4 mb-5">
               <h2 className="text-[1.25rem] font-heading font-black tracking-[0.06em] uppercase text-[#333] dark:text-white">Size Guide</h2>
-              <button type="button" onClick={() => setSizeGuide(false)} aria-label="Close size guide" className="min-h-11 min-w-11 text-[#666] dark:text-[#aaa] hover:text-[#DF3131] text-xl leading-none">&times;</button>
+              <button type="button" onClick={() => setSizeGuide(false)} aria-label="Close size guide" className="min-h-11 min-w-11 text-[#666] dark:text-[#aaa] hover:text-[#DF3131] text-xl leading-none"><GlX aria-hidden="true" /></button>
             </div>
             <h3 className="text-[11px] font-bold tracking-[0.12em] uppercase text-[#DF3131] mb-2">Tops</h3>
             <table className="w-full text-[13px] text-[#444] dark:text-[#ccc] mb-6 border-collapse">

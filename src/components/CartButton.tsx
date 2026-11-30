@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRef } from "react";
-import { FiShoppingBag, FiX, FiPlus, FiMinus, FiTrash2 } from "react-icons/fi";
+import { FiShoppingBag, FiX, FiPlus, FiMinus, FiTrash2 } from "@/components/icons/wyz-icons";
 import { useCart } from "@/lib/cart";
 import { formatUSD } from "@/lib/merch";
 import { useModalA11y } from "@/hooks/useModalA11y";

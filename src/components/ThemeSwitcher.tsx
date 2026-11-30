@@ -3,8 +3,9 @@
 import { useColorTheme } from "@/lib/color-theme-context";
 import { useTheme as useLightDarkMode } from "@/components/ThemeProvider";
 import { useState, useRef, useEffect } from "react";
-import { FiDroplet, FiX, FiCheck, FiLock, FiUser } from "react-icons/fi";
+import { FiDroplet, FiX, FiCheck, FiLock, FiUser } from "@/components/icons/wyz-icons";
 import { useModalA11y } from "@/hooks/useModalA11y";
+import { ThemeCustomizer } from "@/components/ThemeCustomizer";
 
 export function ThemeSwitcher({ compact = false }: { compact?: boolean } = {}) {
   const { theme, setTheme, availableThemes, isPersisted } = useColorTheme();
@@ -50,7 +51,7 @@ export function ThemeSwitcher({ compact = false }: { compact?: boolean } = {}) {
       </button>
 
       {open && (
-        <div className="absolute right-0 top-full mt-2 w-72 bg-white dark:bg-[#252528] border border-[#E2E2E2] dark:border-[#444] rounded-xl shadow-2xl overflow-hidden z-50 animate-fadeIn">
+        <div className="absolute right-0 top-full mt-2 w-72 max-w-[calc(100vw-1.5rem)] max-h-[85vh] overflow-y-auto bg-white dark:bg-[#252528] border border-[#E2E2E2] dark:border-[#444] rounded-xl shadow-2xl z-50 animate-fadeIn">
           <div className="p-4 border-b border-[#E2E2E2] dark:border-[#444] flex items-center justify-between">
             <div>
               <h3 className="font-heading font-black text-[#333] dark:text-white text-[14px] tracking-[0.04em] flex items-center gap-2">
@@ -92,6 +93,8 @@ export function ThemeSwitcher({ compact = false }: { compact?: boolean } = {}) {
               );
             })}
           </div>
+
+          <ThemeCustomizer />
 
           <div className="px-4 py-3 border-t border-[#E2E2E2] dark:border-[#444] flex items-start gap-2">
             {isPersisted ? (

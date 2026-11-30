@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { FiPlus, FiMinus, FiTrash2 } from "react-icons/fi";
+import { FiPlus, FiMinus, FiTrash2 } from "@/components/icons/wyz-icons";
 import { useCart } from "@/lib/cart";
 import { SHIPPING_OPTIONS, shippingCentsFor, formatUSD } from "@/lib/merch";
 

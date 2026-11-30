@@ -1,7 +1,7 @@
 import { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import { FiArrowLeft, FiShare2, FiHeart, FiBookmark, FiClock, FiUser, FiTag } from "react-icons/fi";
+import { FiArrowLeft, FiShare2, FiHeart, FiBookmark, FiClock, FiUser, FiTag } from "@/components/icons/wyz-icons";
 import ScrollReveal from "@/components/ScrollReveal";
 
 interface ArticleProps {
@@ -18,6 +18,8 @@ export async function generateMetadata({ params }: ArticleProps): Promise<Metada
   return {
     title: `${article.title} | Nomadic Breed`,
     description: article.excerpt,
+    // Hero/author images for these sample articles are not in /public yet; keep them out of search until they are.
+    robots: { index: false, follow: false },
     alternates: { canonical: `https://www.wyzdesign.com/nomadic-breed/article/${slug}` },
     openGraph: {
       title: article.title,
@@ -331,7 +333,7 @@ export default async function ArticlePage({ params }: ArticleProps) {
                         src={related.image}
                         alt={related.title}
                         fill
-                        className="object-cover group-hover:scale-105 transition-transform duration-500"
+                        className="object-cover group-hover:scale-[1.02] transition-transform duration-500"
                         sizes="(max-width: 768px) 100vw, 33vw"
                       />
                     </div>

@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { rateLimit } from "@/lib/rate-limit";
 import { listStoreProductsStrict, printfulConfigured } from "@/lib/printful";
 
 /**
@@ -15,6 +16,11 @@ function categoryFor(title: string): string {
 }
 
 export async function GET(req: NextRequest) {
+  {
+    const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
+    const rl = await rateLimit(`printful-catalog:${ip}`, 60, 60_000);
+    if (!rl.ok) return NextResponse.json({ error: "Too many requests" }, { status: 429, headers: { "Retry-After": "60" } });
+  }
   if (!printfulConfigured()) {
     return NextResponse.json({ error: "PRINTFUL_API_KEY not set" }, { status: 500 });
   }

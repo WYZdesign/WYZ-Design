@@ -1,8 +1,8 @@
 "use client";
 
 import { useState, useCallback } from "react";
-import { signIn } from "next-auth/react";
-import { FiX, FiAlertTriangle, FiLock } from "react-icons/fi";
+import { signIn, useSession } from "next-auth/react";
+import { FiX, FiAlertTriangle, FiLock } from "@/components/icons/wyz-icons";
 
 interface AgeGateModalProps {
   open: boolean;
@@ -20,6 +20,8 @@ export default function AgeGateModal({ open, onClose, onVerified, categoryLabel 
   const [step, setStep] = useState<"confirm" | "login">("confirm");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const { status: sessionStatus } = useSession();
+  const signedIn = sessionStatus === "authenticated";
 
   const handleConfirmAge = useCallback(async () => {
     setLoading(true);
@@ -34,37 +36,39 @@ export default function AgeGateModal({ open, onClose, onVerified, categoryLabel 
           return;
         }
       }
-      // Not authenticated yet, go to login step
-      setStep("login");
+      if (res.status === 401 && !signedIn) {
+        // Genuinely not signed in: go to the login step.
+        setStep("login");
+      } else {
+        // Signed in (or a server hiccup): never bounce a signed-in visitor to a
+        // second sign-in screen, which looked like the button did nothing.
+        setError("We couldn't save your verification just now. Please try again.");
+      }
     } catch {
-      setStep("login");
+      setError(signedIn ? "Network error. Please try again." : "");
+      if (!signedIn) setStep("login");
     } finally {
       setLoading(false);
     }
-  }, [onVerified]);
+  }, [onVerified, signedIn]);
 
   const handleLogin = useCallback(async () => {
     setLoading(true);
     setError("");
     try {
-      // Sign in with Google (primary method)
-      const result = await signIn("google", { redirect: false });
-      if (result?.error) {
-        setError("Login failed. Please try again.");
-      } else {
-        // After login, record age verification
-        const res = await fetch("/api/nsfw/verify", { method: "POST" });
-        if (res.ok) {
-          onVerified();
-          setStep("confirm");
-        }
-      }
+      // OAuth providers must redirect: signIn("google", { redirect: false })
+      // returns without opening Google at all, which is why this button used
+      // to do nothing. Remember that we are mid-verification so the hook can
+      // record it as soon as the visitor returns signed in.
+      try { sessionStorage.setItem("wyz-nsfw-pending", "1"); } catch {}
+      await signIn("google", { callbackUrl: window.location.href });
+      return;
     } catch {
       setError("Login failed. Please try again.");
     } finally {
       setLoading(false);
     }
-  }, [onVerified]);
+  }, []);
 
   if (!open) return null;
 

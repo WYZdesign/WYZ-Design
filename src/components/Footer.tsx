@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { FiTwitter, FiFacebook, FiInstagram, FiLinkedin, FiYoutube, FiArrowRight, FiMapPin, FiPhone, FiMail } from "react-icons/fi";
+import { FiTwitter, FiFacebook, FiInstagram, FiLinkedin, FiYoutube, FiArrowRight, FiMapPin, FiPhone, FiMail } from "@/components/icons/wyz-icons";
 import toast from "react-hot-toast";
 import { FaTiktok } from "react-icons/fa6";
 import { trackMetaEvent } from "@/components/AnalyticsProvider";
@@ -103,6 +103,14 @@ export default function Footer() {
           <div className="text-center md:text-left">
             <h3 className="text-white dark:text-white font-heading font-bold text-xl sm:text-2xl tracking-[0.08em] whitespace-nowrap">STAY IN THE LOOP</h3>
             <p className={`${textSecondary} text-[14px] mt-1`}>Get exclusive updates, promotions, and behind-the-scenes content.</p>
+            <div className="flex flex-wrap justify-center md:justify-start gap-3 mt-4">
+              {SOCIALS.map((s, i) => (
+                <a key={i} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label}
+                  className={`h-11 w-11 flex items-center justify-center border ${socialBorder} ${socialText} hover:border-white hover:text-white hover:bg-white/10 transition-all rounded-full`}>
+                  <s.icon className="w-4 h-4" />
+                </a>
+              ))}
+            </div>
           </div>
           <form onSubmit={h} className="flex flex-col sm:flex-row w-full max-w-full mx-auto md:mx-0 md:w-auto md:max-w-md gap-2">
             <input
@@ -119,16 +127,6 @@ export default function Footer() {
           </form>
         </div>
       </div>
-        <div className="relative z-20 max-w-[115rem] mx-auto px-6 lg:px-12 pt-2 pb-28 sm:pb-24 flex justify-center">
-          <div className="flex flex-wrap justify-center gap-3">
-            {SOCIALS.map((s, i) => (
-              <a key={i} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label}
-                className={`h-11 w-11 flex items-center justify-center border ${socialBorder} ${socialText} hover:border-white hover:text-white hover:bg-white/10 transition-all rounded-full`}>
-                <s.icon className="w-4 h-4" />
-              </a>
-            ))}
-          </div>
-        </div>
 
       {/* Main footer */}
       <div className={footerBg}>
@@ -158,7 +156,7 @@ export default function Footer() {
                 <h4 className={`font-heading font-bold ${headingColor} text-[13px] tracking-[0.15em] uppercase mb-4`}>{title}</h4>
                 <div className="flex flex-wrap justify-center gap-x-4 gap-y-2 sm:block sm:space-y-2">
                   {links.map(l => (
-                    <Link key={l.label} href={l.href} className={`block text-[14px] ${textLink} hover:translate-x-1 transition-all duration-200`}>{l.label}</Link>
+                    <Link key={l.label} href={l.href} className={`block min-h-[44px] py-3 px-4 text-[14px] ${textLink} hover:translate-x-1 transition-all duration-200`}>{l.label}</Link>
                   ))}
                 </div>
               </div>

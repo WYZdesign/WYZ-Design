@@ -32,6 +32,7 @@ import { prefersReducedMotion } from "@/lib/utils";
 import { R, OW, DK, CSS, Brand, stageBox, type VProps } from "@/components/splash/SplashBrand";
 import { Constellation, Depth, Glitch, Smoke, Ripple, Spotlight, Magnetic, TiltGlass, Duotone, GemBurst, MeshDrift, Vortex, WaveRipple, GrainReveal, CursorRibbon, LiquidChrome, TiltLevel, TiltSheen } from "@/components/splash/SplashVariantComponents";
 
+import { FiArrowLeft as GlArrowLeft, FiArrowRight as GlArrowRight } from "@/components/icons/wyz-icons";
 /* ============ REGISTRY + RANDOM + GALLERY ============ */
 const VARIANTS: { name: string; desc: string; Comp: (p: VProps) => React.JSX.Element; bg: string; mobile: boolean }[] = [
  { name: "Constellation", desc: "Particle web links to your cursor or tilt", Comp: Constellation, bg: DK, mobile: true },
@@ -126,7 +127,7 @@ export default function SplashGallery() {
  <div style={{ maxWidth: 1180, margin: "0 auto" }}>
  <h1 style={{ fontFamily: "'Montserrat',sans-serif", fontWeight: 900, color: OW, textAlign: "center", letterSpacing: ".05em", fontSize: 38, margin: 0 }}>SPLASH <span style={{ color: R }}>GALLERY</span></h1>
  <p style={{ color: "#757575", textAlign: "center", marginTop: 8, fontSize: 15 }}>{VARIANTS.length} variants. Phones get only the {VARIANTS.filter((v) => v.mobile).length} tilt-native ones; desktop gets all {VARIANTS.length}. Only the one you open animates.</p>
- <div style={{ textAlign: "center", margin: "18px 0 28px" }}><button onClick={surprise} style={{ fontFamily: "'Montserrat',sans-serif", fontWeight: 700, letterSpacing: ".1em", textTransform: "uppercase", fontSize: 13, color: OW, background: R, border: "none", padding: "12px 26px", borderRadius: 3, cursor: "pointer" }}>Surprise me &rarr;</button></div>
+ <div style={{ textAlign: "center", margin: "18px 0 28px" }}><button onClick={surprise} style={{ fontFamily: "'Montserrat',sans-serif", fontWeight: 700, letterSpacing: ".1em", textTransform: "uppercase", fontSize: 13, color: OW, background: R, border: "none", padding: "12px 26px", borderRadius: 3, cursor: "pointer" }}>Surprise me <GlArrowRight aria-hidden="true" /></button></div>
  <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(240px,1fr))", gap: 18 }}>
  {VARIANTS.map((v, i) => (
  <button key={i} className="wyz-card" style={{ background: v.bg }} onClick={() => setOpen(i)}>
@@ -142,7 +143,7 @@ export default function SplashGallery() {
  {Active !== null && (
  <div style={{ position: "fixed", inset: 0, zIndex: 200 }}>
  <div style={{ position: "absolute", inset: 0 }}><Active onEnter={() => setOpen(null)} /></div>
- <button onClick={() => setOpen(null)} style={{ position: "absolute", top: 16, right: 16, zIndex: 210, padding: "8px 16px", borderRadius: 999, border: "1px solid rgba(255,255,255,.25)", background: "rgba(255,255,255,.1)", backdropFilter: "blur(6px)", color: "#fff", fontSize: 13, cursor: "pointer" }}>&larr; Back to gallery</button>
+ <button onClick={() => setOpen(null)} style={{ position: "absolute", top: 16, right: 16, zIndex: 210, padding: "8px 16px", borderRadius: 999, border: "1px solid rgba(255,255,255,.25)", background: "rgba(255,255,255,.1)", backdropFilter: "blur(6px)", color: "#fff", fontSize: 13, cursor: "pointer" }}><GlArrowLeft aria-hidden="true" /> Back to gallery</button>
  <div style={{ position: "absolute", top: 18, left: 18, zIndex: 210, color: "rgba(255,255,255,.45)", fontSize: 13, fontFamily: "'Montserrat',sans-serif", letterSpacing: ".1em" }}>{VARIANTS[open!].name}</div>
  </div>
  )}

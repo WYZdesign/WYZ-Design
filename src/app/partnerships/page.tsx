@@ -1,7 +1,7 @@
 "use client";
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import { FiUsers, FiTarget, FiTrendingUp } from "react-icons/fi";
+import { FiUsers, FiTarget, FiTrendingUp } from "@/components/icons/wyz-icons";
 import { SUB_BRANDS, taglineColor } from "@/lib/brands";
 import { themeColor, themeText } from "@/lib/theme-colors";
 
@@ -105,25 +105,25 @@ export default function PartnershipsPage() {
             </h2>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-8">
-            <div className="text-center">
+            <div className="text-center min-w-0">
               <div className="w-14 h-14 mx-auto mb-4 bg-[#DF3131]/10 flex items-center justify-center rounded-xl">
                 <FiUsers className="w-7 h-7 text-[#DF3131]" />
               </div>
-              <h3 className="font-heading font-bold text-[16px] tracking-[0.05em] text-[#333] dark:text-white uppercase mb-3">Expand Your Reach</h3>
+              <h3 className="font-heading font-bold text-[15px] sm:text-[16px] tracking-[0.03em] sm:tracking-[0.05em] break-words text-[#333] dark:text-white uppercase mb-3">Expand Your Reach</h3>
               <p className="text-[15px] text-[#666] dark:text-white/60">Tap into our network of artists, brands, and creative communities across Chicago and Los Angeles.</p>
             </div>
-            <div className="text-center">
+            <div className="text-center min-w-0">
               <div className="w-14 h-14 mx-auto mb-4 bg-[#DF3131]/10 flex items-center justify-center rounded-xl">
                 <FiTarget className="w-7 h-7 text-[#DF3131]" />
               </div>
-              <h3 className="font-heading font-bold text-[16px] tracking-[0.05em] text-[#333] dark:text-white uppercase mb-3">Professional Execution</h3>
+              <h3 className="font-heading font-bold text-[15px] sm:text-[16px] tracking-[0.03em] sm:tracking-[0.05em] break-words text-[#333] dark:text-white uppercase mb-3">Professional Execution</h3>
               <p className="text-[15px] text-[#666] dark:text-white/60">Every project gets the full WYZ Design treatment, bold creative direction, professional production, zero shortcuts.</p>
             </div>
-            <div className="text-center">
+            <div className="text-center min-w-0">
               <div className="w-14 h-14 mx-auto mb-4 bg-[#DF3131]/10 flex items-center justify-center rounded-xl">
                 <FiTrendingUp className="w-7 h-7 text-[#DF3131]" />
               </div>
-              <h3 className="font-heading font-bold text-[16px] tracking-[0.05em] text-[#333] dark:text-white uppercase mb-3">Mutual Growth</h3>
+              <h3 className="font-heading font-bold text-[15px] sm:text-[16px] tracking-[0.03em] sm:tracking-[0.05em] break-words text-[#333] dark:text-white uppercase mb-3">Mutual Growth</h3>
               <p className="text-[15px] text-[#666] dark:text-white/60">Partnerships are built on shared success. We invest in relationships that create real value for both sides.</p>
             </div>
           </div>
@@ -215,11 +215,11 @@ export default function PartnershipsPage() {
           <p className="text-white/80 text-[16px] max-w-xl mx-auto mb-8">
             Whether you are an artist, brand, studio, or community, we are ready to partner with you. Let us talk about what we can create together.
           </p>
-          <div className="flex flex-row gap-4 justify-center">
-            <Link href="/contact" className="inline-block px-8 py-3 bg-white text-[#111] font-heading font-bold tracking-[0.12em] uppercase text-[14px] hover:bg-[#DF3131] hover:text-white transition-all">
+          <div className="flex flex-row flex-wrap gap-4 justify-center">
+            <Link href="/contact" className="inline-block px-6 sm:px-8 py-3 bg-white text-[#111] font-heading font-bold tracking-[0.12em] uppercase text-[14px] hover:bg-[#DF3131] hover:text-white transition-all">
               Get In Touch
             </Link>
-            <Link href="/services" className="inline-block px-8 py-3 bg-white text-[#111] border-2 border-white font-heading font-bold tracking-[0.12em] uppercase text-[14px] hover:bg-[#DF3131] hover:text-white hover:border-[#DF3131] transition-all">
+            <Link href="/services" className="inline-block px-6 sm:px-8 py-3 bg-white text-[#111] border-2 border-white font-heading font-bold tracking-[0.12em] uppercase text-[14px] hover:bg-[#DF3131] hover:text-white hover:border-[#DF3131] transition-all">
               View Services
             </Link>
           </div>

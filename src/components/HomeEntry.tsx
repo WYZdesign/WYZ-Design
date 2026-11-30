@@ -16,7 +16,13 @@ export default function HomeEntry() {
     try {
       if (sessionStorage.getItem(SEEN_KEY) === "1") setEntered(true);
     } catch {}
+    // Safety net: never leave the pre-splash black guard on if we unmount.
+    return () => document.documentElement.classList.remove("wyz-splash-pending");
   }, []);
+
+  useEffect(() => {
+    if (entered) document.documentElement.classList.remove("wyz-splash-pending");
+  }, [entered]);
 
   useSplashScrollLock(!entered);
 
@@ -34,6 +40,7 @@ export default function HomeEntry() {
     <>
       {!entered && (
         <div
+          data-splash-overlay
           className="fixed inset-0 z-[9999]"
           style={{ backgroundColor: "#111" }}
         >

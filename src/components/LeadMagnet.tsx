@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import toast from "react-hot-toast";
-import { FiArrowRight, FiCheck } from "react-icons/fi";
+import { FiArrowRight, FiCheck } from "@/components/icons/wyz-icons";
 
 export default function LeadMagnet() {
   const [email, setEmail] = useState("");
@@ -27,22 +27,24 @@ export default function LeadMagnet() {
 
   if (done) {
     return (
-      <section className="section-gap bg-[#DF3131]">
-        <div className="max-w-2xl mx-auto px-6 text-center text-white">
+      <section className="relative overflow-hidden section-gap hero-grad-services mt-12">
+      <div className="absolute inset-0 bg-black/20" aria-hidden="true" />
+        <div className="relative z-10 max-w-2xl mx-auto px-6 text-center text-white">
           <FiCheck className="w-10 h-10 mx-auto mb-3" />
           <h3 className="text-2xl font-heading font-bold mb-2">You're on the list</h3>
-          <p className="text-white/80 text-sm">Check your inbox for your free brand audit guide.</p>
+          <p className="text-white/80 text-sm">Check your inbox and tap the confirm button. Your free brand audit guide is in that email.</p>
         </div>
       </section>
     );
   }
 
   return (
-    <section className="section-gap bg-[#DF3131]">
-      <div className="max-w-2xl mx-auto px-6 text-center text-white">
-        <h3 className="text-xl sm:text-2xl font-heading font-bold mb-2">Free Brand Audit Guide</h3>
+    <section className="relative overflow-hidden section-gap hero-grad-services mt-12">
+      <div className="absolute inset-0 bg-black/20" aria-hidden="true" />
+      <div className="relative z-10 max-w-2xl mx-auto px-6 text-center text-white">
+        <h3 className="text-xl sm:text-2xl font-heading font-bold mb-2 break-words">Free Brand Audit Guide</h3>
         <p className="text-white text-sm mb-6 max-w-md mx-auto">
-          7 questions to diagnose what your brand is missing, plus what to do about it.
+          7 scored questions, real stats, and a 30-day fix plan. A 12-page guide to find what your brand is missing.
         </p>
         <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-2 max-w-sm mx-auto w-full">
           <input

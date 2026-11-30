@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { staticSrc } from "@/lib/static-src";
 import { useEffect, useMemo, useState } from "react";
-import { FiChevronLeft, FiChevronRight, FiX } from "react-icons/fi";
+import { FiChevronLeft, FiChevronRight, FiX } from "@/components/icons/wyz-icons";
 import { MarqueeTitle } from "@/components/PhotographyCategoryRows";
 
 export type GalleryItem = { src: string; title: string; sub: string };

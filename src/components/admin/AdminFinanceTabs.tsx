@@ -8,6 +8,7 @@ import { logger } from "@/lib/logger";
 import type { Transaction, FinancialSummary, Category, Client } from "@/lib/types/admin";
 import { KpiCard, SectionTitle, Empty } from "@/components/admin/AdminShared";
 
+import { FiArrowDown as GlArrowDown } from "@/components/icons/wyz-icons";
 export function BookkeepingDashboard({ data, onRefresh }: { data: FinancialSummary; onRefresh: () => void }) {
   const [showForm, setShowForm] = useState<"income" | "expense" | null>(null);
   if (!data?.year) return <Empty>Loading bookkeeping...</Empty>;
@@ -46,8 +47,8 @@ return (
        <div className="flex gap-3 flex-wrap">
         <button onClick={() => setShowForm("income")} className="px-5 py-3 bg-[#DF3131]/20 text-[#DF3131] border border-[#DF3131]/30 text-[12px] font-heading font-bold tracking-[0.1em] uppercase hover:bg-[#DF3131]/30 transition-all">+ Log Income</button>
         <button onClick={() => setShowForm("expense")} className="px-5 py-3 bg-[#C00000]/20 text-[#C00000] border border-[#C00000]/30 text-[12px] font-heading font-bold tracking-[0.1em] uppercase hover:bg-[#C00000]/30 transition-all">+ Log Expense</button>
-        <a href="/api/bookkeeping?tab=csv&type=business" className="px-5 py-3 bg-white/5 text-white/50 border border-white/10 text-[12px] font-heading font-bold tracking-[0.1em] uppercase hover:bg-white/10 transition-all inline-block">↓ Export CSV</a>
-        <a href="/api/bookkeeping?tab=schedule-c" className="px-5 py-3 bg-white/5 text-white/50 border border-white/10 text-[12px] font-heading font-bold tracking-[0.1em] uppercase hover:bg-white/10 transition-all inline-block">↓ Schedule C (tax form)</a>
+        <a href="/api/bookkeeping?tab=csv&type=business" className="px-5 py-3 bg-white/5 text-white/50 border border-white/10 text-[12px] font-heading font-bold tracking-[0.1em] uppercase hover:bg-white/10 transition-all inline-block"><GlArrowDown aria-hidden="true" /> Export CSV</a>
+        <a href="/api/bookkeeping?tab=schedule-c" className="px-5 py-3 bg-white/5 text-white/50 border border-white/10 text-[12px] font-heading font-bold tracking-[0.1em] uppercase hover:bg-white/10 transition-all inline-block"><GlArrowDown aria-hidden="true" /> Schedule C (tax form)</a>
       </div>
       {showForm && <TransactionForm type={showForm} onClose={() => { setShowForm(null); onRefresh(); }} />}
       <RevenueByCategoryCard year={data.year} />
@@ -164,7 +165,7 @@ export function IncomeTab({ data, onRefresh }: { data: { transactions: Transacti
         </div>
         <div className="flex gap-3">
           <button onClick={() => setShowForm(!showForm)} className="px-5 py-3 bg-[#DF3131]/20 text-[#DF3131] border border-[#DF3131]/30 text-[12px] font-heading font-bold tracking-[0.1em] uppercase hover:bg-[#DF3131]/30 transition-all">+ Log Income</button>
-          <a href="/api/bookkeeping?tab=csv&type=income" className="px-5 py-3 bg-white/5 text-white/50 border border-white/10 text-[12px] font-heading font-bold tracking-[0.1em] uppercase hover:bg-white/10 transition-all inline-block">↓ CSV</a>
+          <a href="/api/bookkeeping?tab=csv&type=income" className="px-5 py-3 bg-white/5 text-white/50 border border-white/10 text-[12px] font-heading font-bold tracking-[0.1em] uppercase hover:bg-white/10 transition-all inline-block"><GlArrowDown aria-hidden="true" /> CSV</a>
         </div>
       </div>
       {showForm && <TransactionForm type="income" onClose={() => { setShowForm(false); onRefresh(); }} />}
@@ -187,7 +188,7 @@ export function ExpensesTab({ data, onRefresh }: { data: { transactions: Transac
         </div>
         <div className="flex gap-3">
           <button onClick={() => setShowForm(!showForm)} className="px-5 py-3 bg-[#C00000]/20 text-[#C00000] border border-[#C00000]/30 text-[12px] font-heading font-bold tracking-[0.1em] uppercase hover:bg-[#C00000]/30 transition-all">+ Log Expense</button>
-          <a href="/api/bookkeeping?tab=csv&type=expense" className="px-5 py-3 bg-white/5 text-white/50 border border-white/10 text-[12px] font-heading font-bold tracking-[0.1em] uppercase hover:bg-white/10 transition-all inline-block">↓ CSV</a>
+          <a href="/api/bookkeeping?tab=csv&type=expense" className="px-5 py-3 bg-white/5 text-white/50 border border-white/10 text-[12px] font-heading font-bold tracking-[0.1em] uppercase hover:bg-white/10 transition-all inline-block"><GlArrowDown aria-hidden="true" /> CSV</a>
         </div>
       </div>
       {showForm && <TransactionForm type="expense" onClose={() => { setShowForm(false); onRefresh(); }} />}
@@ -262,9 +263,9 @@ export function ReportsTab({ data }: { data: FinancialSummary }) {
         </div>
       )}
       <div className="flex gap-3">
-        <a href="/api/bookkeeping?tab=csv&type=business" className="px-5 py-3 bg-white/5 text-white/50 border border-white/10 text-[12px] font-heading font-bold tracking-[0.1em] uppercase hover:bg-white/10 transition-all inline-block">↓ Export CSV (Business Only)</a>
-        <a href="/api/bookkeeping?tab=csv" className="px-5 py-3 bg-white/5 text-white/50 border border-white/10 text-[12px] font-heading font-bold tracking-[0.1em] uppercase hover:bg-white/10 transition-all inline-block">↓ Export CSV (All)</a>
-        <a href="/api/bookkeeping?tab=schedule-c" className="px-5 py-3 bg-[#C9A227]/20 text-[#C9A227] border border-[#C9A227]/30 text-[12px] font-heading font-bold tracking-[0.1em] uppercase hover:bg-[#C9A227]/30 transition-all inline-block">↓ Schedule C Export (tax form)</a>
+        <a href="/api/bookkeeping?tab=csv&type=business" className="px-5 py-3 bg-white/5 text-white/50 border border-white/10 text-[12px] font-heading font-bold tracking-[0.1em] uppercase hover:bg-white/10 transition-all inline-block"><GlArrowDown aria-hidden="true" /> Export CSV (Business Only)</a>
+        <a href="/api/bookkeeping?tab=csv" className="px-5 py-3 bg-white/5 text-white/50 border border-white/10 text-[12px] font-heading font-bold tracking-[0.1em] uppercase hover:bg-white/10 transition-all inline-block"><GlArrowDown aria-hidden="true" /> Export CSV (All)</a>
+        <a href="/api/bookkeeping?tab=schedule-c" className="px-5 py-3 bg-[#C9A227]/20 text-[#C9A227] border border-[#C9A227]/30 text-[12px] font-heading font-bold tracking-[0.1em] uppercase hover:bg-[#C9A227]/30 transition-all inline-block"><GlArrowDown aria-hidden="true" /> Schedule C Export (tax form)</a>
       </div>
     </div>
   );

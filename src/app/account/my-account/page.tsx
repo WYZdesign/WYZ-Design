@@ -8,7 +8,7 @@ import toast from "react-hot-toast";
 import {
   FiUser, FiMail, FiEdit2, FiZap, FiGift, FiUsers, FiLogOut,
   FiCamera, FiMessageCircle, FiCreditCard, FiHeart, FiStar, FiHelpCircle, FiDroplet,
-} from "react-icons/fi";
+} from "@/components/icons/wyz-icons";
 import { ThemeSwitcher } from "@/components/ThemeSwitcher";
 import { themeColor } from "@/lib/theme-colors";
 

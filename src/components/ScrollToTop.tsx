@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, useRef } from "react";
-import { FiArrowUp } from "react-icons/fi";
+import { FiArrowUp } from "@/components/icons/wyz-icons";
 import { useCart } from "@/lib/cart";
 
 export default function ScrollToTop() {
@@ -122,7 +122,7 @@ export default function ScrollToTop() {
     <button
       onClick={scrollUp}
       aria-label="Scroll to top"
-      className={`fixed ${count > 0 ? "bottom-24" : "bottom-6"} left-6 z-[var(--z-toast)] w-11 h-11 bg-[#DF3131] text-white rounded-full flex items-center justify-center shadow-lg hover:bg-[#B82020] hover:scale-110 transition-all duration-300 ${!visible || hidden ? "opacity-0 pointer-events-none translate-y-2" : "opacity-100"}`}
+      className={`fixed ${count > 0 ? "bottom-24" : "bottom-6"} left-6 z-[var(--z-toast)] w-11 h-11 bg-[#DF3131] text-white rounded-full flex items-center justify-center shadow-lg hover:bg-[#B82020] hover:scale-[1.02] transition-all duration-300 ${!visible || hidden ? "opacity-0 pointer-events-none translate-y-2" : "opacity-100"}`}
     >
       <FiArrowUp className="w-5 h-5" />
     </button>

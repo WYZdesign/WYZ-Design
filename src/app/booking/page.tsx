@@ -3,81 +3,11 @@
 import { useState, useRef, useEffect } from "react";
 import { logger } from "@/lib/logger";
 import Link from "next/link";
-import { FiCheck } from "react-icons/fi";
+import { FiCheck } from "@/components/icons/wyz-icons";
 import toast from "react-hot-toast";
 import ConfettiBurst from "@/components/ConfettiBurst";
-
-const SERVICES = [
-  "Photoshoot",
-  "Photo Retouching",
-  "Event Photography",
-  "Product Photography",
-  "Headshot Session",
-  "Behind the Scenes",
-  "Graphic Design",
-  "Logo Design",
-  "Brand Identity Package",
-  "Social Media Kit",
-  "Business Card Design",
-  "Flyer Design",
-  "Video Shoot",
-  "Video Editing",
-  "Motion Graphics",
-  "Music Video Production",
-  "Short Form Content",
-  "Creative Consultation",
-  "Logo Consultation",
-  "Marketing Consultation",
-  "Brand Strategy Session",
-  "Content Planning",
-  "Website Design",
-  "SEO Audit",
-  "Landing Page",
-  "E-Commerce Setup",
-  "Website Redesign",
-  "Custom Printing",
-  "Branding Package",
-];
-
-const PRICING_MAP: Record<string, string> = {
-  "Photoshoot": "$100/hr",
-  "Photo Retouching": "from $15",
-  "Event Photography": "from $200",
-  "Product Photography": "$120",
-  "Headshot Session": "$100",
-  "Behind the Scenes": "$150",
-  "Graphic Design": "$150",
-  "Logo Design": "$100+",
-  "Brand Identity Package": "$300+",
-  "Social Media Kit": "$200+",
-  "Business Card Design": "$75+",
-  "Flyer Design": "$75+",
-  "Video Shoot": "$200/event",
-  "Video Editing": "$100+",
-  "Motion Graphics": "$150+",
-  "Music Video Production": "$350+",
-  "Short Form Content": "$100+",
-  "Creative Consultation": "Free",
-  "Logo Consultation": "$50",
-  "Marketing Consultation": "$50",
-  "Brand Strategy Session": "$75",
-  "Content Planning": "$50",
-  "Website Design": "$500+",
-  "SEO Audit": "$50",
-  "Landing Page": "$250+",
-  "E-Commerce Setup": "$400+",
-  "Website Redesign": "$350+",
-  "Custom Printing": "Custom",
-  "Branding Package": "Custom",
-};
-
-const SERVICE_PRICES: Record<string, number> = {
-  "Photoshoot": 100,
-  "Event Photography": 200,
-  "Logo Consultation": 50,
-  "Marketing Consultation": 50,
-  "SEO Audit": 50,
-};
+import { SERVICES, PRICING_MAP, SERVICE_PRICES } from "./_components/booking-data";
+import CalBooking from "./_components/CalBooking";
 
 export default function BookingPage() {
   const calLink = "torree-harris-ddqqep";
@@ -329,74 +259,4 @@ export default function BookingPage() {
       </div>
     </main>
   );
-}
-
-interface CalNamespaceStub {
-  (...args: unknown[]): void;
-  q: unknown[][];
-}
-
-interface CalStub {
-  (...args: unknown[]): void;
-  q: unknown[][];
-  loaded: boolean;
-  ns: Record<string, CalNamespaceStub>;
-}
-
-interface CalWindow extends Window {
-  Cal?: CalStub;
-}
-
-function CalBooking({ calLink }: { calLink: string }) {
-  useEffect(() => {
-    if (!calLink || typeof window === "undefined") return;
-
-    const w = window as CalWindow;
-    if (!w.Cal) {
-      // Official Cal.com embed stub. Namespace APIs must be created
-      // SYNCHRONOUSLY during init, before embed.js loads, or callers
-      // that invoke Cal.ns.<name> right after init will crash.
-      w.Cal = function (...args: unknown[]) {
-        const cal = w.Cal as CalStub;
-        if (!cal.loaded) {
-          cal.ns = {};
-          cal.q = cal.q || [];
-          document.head.appendChild(document.createElement("script")).src =
-            "https://app.cal.com/embed/embed.js";
-          cal.loaded = true;
-        }
-        if (args[0] === "init") {
-          const namespace = String(args[1] || "");
-          if (!namespace) return;
-          const api: CalNamespaceStub = (...inner: unknown[]) => {
-            api.q.push(inner);
-          };
-          api.q = [];
-          cal.ns[namespace] = api;
-          return;
-        }
-        cal.q.push(args);
-      } as CalStub;
-      w.Cal.q = [];
-      w.Cal.loaded = false;
-    }
-
-    if (!w.Cal.ns?.booking) {
-      w.Cal("init", "booking", { origin: "https://app.cal.com" });
-    }
-    w.Cal.ns.booking("inline", { elementOrSelector: "#cal-embed", calLink });
-  }, [calLink]);
-
-  if (!calLink) {
-    return (
-      <div className="text-center p-8 bg-white dark:bg-[#252528] border border-[#E2E2E2] dark:border-[#333] rounded-lg">
-        <p className="text-[#666] dark:text-[#b0b0b0] text-[14px] mb-4">Calendar booking is being set up.</p>
-        <a href="mailto:info@wyzdesign.com" className="inline-block px-8 py-3 bg-[#DF3131] text-white font-heading font-bold tracking-[0.1em] uppercase text-[14px] hover:bg-[#B82020] transition-all">
-          Email to Book
-        </a>
-      </div>
-    );
-  }
-
-  return <div id="cal-embed" style={{ width: "100%", minHeight: "650px", overflow: "hidden" }} />;
 }

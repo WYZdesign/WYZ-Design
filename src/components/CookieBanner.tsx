@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import { FiX, FiGlobe } from "react-icons/fi";
+import { FiX, FiGlobe } from "@/components/icons/wyz-icons";
 
 interface CookieConsent {
   necessary: boolean;

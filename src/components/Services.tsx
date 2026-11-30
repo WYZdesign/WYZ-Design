@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
-import { FiCamera, FiPenTool, FiVideo, FiUsers, FiGlobe } from "react-icons/fi";
+import { FiCamera, FiPenTool, FiVideo, FiUsers, FiGlobe } from "@/components/icons/wyz-icons";
 
 const SERVICE_CATEGORIES = [
   { icon: FiCamera, title: "Photography", href: "/photography" },
@@ -33,7 +33,7 @@ export default function Services() {
             return (
               <Link key={s.title} href={s.href}
                 className="flex flex-col items-center gap-2 p-5 border border-[#E2E2E2] dark:border-[#444] hover:border-[#DF3131] hover:shadow-sm transition-all group">
-                <I className="w-6 h-6 text-[#DF3131] group-hover:scale-110 transition-transform" />
+                <I className="w-6 h-6 text-[#DF3131] group-hover:scale-[1.02] transition-transform" />
                 <span className="text-[15px] tracking-[0.1em] font-semibold text-[#333333] dark:text-white text-center">{s.title}</span>
               </Link>
             );

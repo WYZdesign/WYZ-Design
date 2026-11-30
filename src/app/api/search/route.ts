@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { rateLimit } from "@/lib/rate-limit";
 
 const IS_VERCEL = !!process.env.VERCEL;
 
@@ -57,6 +58,11 @@ async function qdrantSearchFallback(query: string, limit: number) {
  * @response JSON with results array
  */
 export async function GET(req: NextRequest) {
+  {
+    const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
+    const rl = await rateLimit(`search:${ip}`, 60, 60_000);
+    if (!rl.ok) return NextResponse.json({ error: "Too many requests" }, { status: 429, headers: { "Retry-After": "60" } });
+  }
   try {
     const query = (req.nextUrl.searchParams.get("q") || req.nextUrl.searchParams.get("query") || "").slice(0, 200);
     if (!query) return NextResponse.json({ results: [] });
@@ -74,6 +80,11 @@ export async function GET(req: NextRequest) {
 }
 
 export async function POST(req: NextRequest) {
+  {
+    const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
+    const rl = await rateLimit(`search:${ip}`, 60, 60_000);
+    if (!rl.ok) return NextResponse.json({ error: "Too many requests" }, { status: 429, headers: { "Retry-After": "60" } });
+  }
   try {
     const { query: rawQuery } = await req.json();
     const query = String(rawQuery ?? "").slice(0, 200);

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
-import { FiUpload, FiFolder, FiX } from "react-icons/fi";
+import { FiUpload, FiFolder, FiX } from "@/components/icons/wyz-icons";
 import { useModalA11y } from "@/hooks/useModalA11y";
 import { logger } from "@/lib/logger";
 

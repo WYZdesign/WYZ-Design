@@ -1,4 +1,5 @@
-import { NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
+import { rateLimit } from "@/lib/rate-limit";
 
 const DRIVE_API = "https://www.googleapis.com/drive/v3";
 const ROOT_FOLDER = "1x4Ya8VMdtt8wfG8jil-V_TxRuaEWht0T";
@@ -24,7 +25,12 @@ async function findCoverImage(folderId: string, apiKey: string): Promise<string>
   return file ? `/api/gdrive-image?id=${file.id}` : "";
 }
 
-export async function GET() {
+export async function GET(req: NextRequest) {
+  {
+    const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
+    const rl = await rateLimit(`models:${ip}`, 60, 60_000);
+    if (!rl.ok) return NextResponse.json({ error: "Too many requests" }, { status: 429, headers: { "Retry-After": "60" } });
+  }
   const apiKey = process.env.GOOGLE_DRIVE_API_KEY;
   if (!apiKey) return NextResponse.json({ models: [] });
 

@@ -51,7 +51,7 @@ export default function ConceptArchivePage() {
                 className={`px-5 py-2.5 text-[12px] font-bold tracking-[0.1em] uppercase rounded-full transition-all duration-300 ${
                   activeCollection === col
                     ? "bg-[#DF3131] text-white shadow-lg shadow-[#DF3131]/30 scale-105"
-                    : "bg-white dark:bg-[#252528] text-[#666] dark:text-[#b0b0b0] border border-[#E2E2E2] dark:border-[#444] hover:border-[#DF3131] hover:text-[#DF3131] hover:scale-105"
+                    : "bg-white dark:bg-[#252528] text-[#666] dark:text-[#b0b0b0] border border-[#E2E2E2] dark:border-[#444] hover:border-[#DF3131] hover:text-[#DF3131] hover:scale-[1.02]"
                 }`}>
                 {col}
               </button>
@@ -68,7 +68,7 @@ export default function ConceptArchivePage() {
                 onClick={() => setExpandedConcept(expandedConcept === i ? null : i)}
               >
                 <div className="relative aspect-[4/5] overflow-hidden bg-[#f5f5f5] dark:bg-[#252528] border border-[#E2E2E2] dark:border-[#444] hover:border-[#DF3131] transition-all duration-500 hover:shadow-2xl hover:shadow-[#DF3131]/10">
-                   <SafeImage src={concept.img} alt={concept.name} width={500} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
+                   <SafeImage src={concept.img} alt={concept.name} width={500} className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-700" />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
                   <div className="absolute bottom-0 left-0 right-0 p-6">
                     <span className="text-[11px] font-bold tracking-[0.2em] uppercase text-[#DF3131] mb-2 block">{concept.category}</span>
@@ -91,7 +91,7 @@ export default function ConceptArchivePage() {
           <div className="text-center mt-16 py-12 border-t border-[#E2E2E2] dark:border-[#444]">
             <h2 className="font-heading font-black text-[1.5rem] sm:text-[2rem] text-[#333] dark:text-[#e0e0e0] tracking-[0.06em] mb-4">WEAR THE STORY</h2>
             <p className="text-[#666] dark:text-[#b0b0b0] text-[15px] mb-8 max-w-md mx-auto">Every concept becomes a product. Pick the story that resonates with you.</p>
-            <Link href="/merch" className="inline-block px-10 py-4 bg-[#DF3131] text-white font-heading font-bold tracking-[0.15em] uppercase text-[14px] hover:bg-[#B82020] transition-all hover:scale-105 hover:shadow-lg hover:shadow-[#DF3131]/30">
+            <Link href="/merch" className="inline-block px-10 py-4 bg-[#DF3131] text-white font-heading font-bold tracking-[0.15em] uppercase text-[14px] hover:bg-[#B82020] transition-all hover:scale-[1.02] hover:shadow-lg hover:shadow-[#DF3131]/30">
               SHOP MERCH
             </Link>
           </div>

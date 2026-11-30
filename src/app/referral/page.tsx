@@ -2,7 +2,7 @@
 import { useState, useEffect } from "react";
 import { useSession } from "next-auth/react";
 import Link from "next/link";
-import { FiShare2, FiCopy, FiCheck, FiUsers, FiDollarSign, FiTrendingUp, FiAward, FiClock } from "react-icons/fi";
+import { FiShare2, FiCopy, FiCheck, FiUsers, FiDollarSign, FiTrendingUp, FiAward, FiClock } from "@/components/icons/wyz-icons";
 import toast from "react-hot-toast";
 
 interface ReferralData {

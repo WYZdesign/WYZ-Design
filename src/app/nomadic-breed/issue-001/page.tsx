@@ -3,6 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { InterviewIcon, PhotoEssayIcon, TransitIcon, PackIcon, ExitWoundsIcon, StatusIcon, FoldIcon, LookbookIcon } from "@/components/magazine/NomadicIcons";
 
+import { FiArrowLeft as GlArrowLeft } from "@/components/icons/wyz-icons";
 export const metadata: Metadata = {
   title: "Nomadic Breed Issue 001 | A Wild Yet Zealous Publication",
   description:
@@ -120,7 +121,7 @@ export default function Issue001Page() {
         {/* Navigation */}
         <div className="text-center">
           <Link href="/" className="inline-flex items-center gap-2 text-[#666] dark:text-[#666] text-[14px] hover:text-[#DF3131] transition-colors">
-            ← Back to Site
+            <GlArrowLeft aria-hidden="true" /> Back to Site
           </Link>
         </div>
       </main>

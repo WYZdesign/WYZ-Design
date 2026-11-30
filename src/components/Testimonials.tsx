@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useCallback, useRef } from "react";
-import { FiChevronLeft, FiChevronRight, FiStar, FiTwitter, FiLinkedin } from "react-icons/fi";
+import { FiChevronLeft, FiChevronRight, FiStar, FiTwitter, FiLinkedin } from "@/components/icons/wyz-icons";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
 
 const TESTIMONIALS = [

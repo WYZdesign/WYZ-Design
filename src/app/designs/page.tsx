@@ -1,10 +1,11 @@
 "use client";
+import { SmoothCarousel } from "@/components/home/HomeCarousels";
 import HeroDots from "@/components/HeroDots";
 
-import { useState, useEffect, useRef, useCallback } from "react";
+import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { FiArrowRight, FiSearch } from "react-icons/fi";
+import { FiArrowRight, FiSearch } from "@/components/icons/wyz-icons";
 import ScrollReveal from "@/components/ScrollReveal";
 import ParallaxVideo from "@/components/ParallaxVideo";
 import { LOGOS_IMAGES, COVER_ART_WYZ, FLYERS_IMAGES } from "@/data/designs-data";
@@ -13,190 +14,17 @@ import ScrollParallaxCard from "@/components/ScrollParallaxCard";
 import ImageHoverReveal from "@/components/ImageHoverReveal";
 import TextSplit from "@/components/TextSplit";
 import { shuffleArray } from "@/lib/utils";
-import { useModalA11y } from "@/hooks/useModalA11y";
 import { usePrintfulCatalog } from "@/hooks/usePrintfulCatalog";
+import SimpleLightbox from "./_components/SimpleLightbox";
+import AccordionServiceCard from "./_components/AccordionServiceCard";
+import { CASE_STUDIES } from "./_components/case-studies";
 import { QuickViewModal } from "@/components/merch/MerchSections";
 import { type Product, fmt } from "@/lib/data/merch";
-import { themeColor, themeOn, themeText } from "@/lib/theme-colors";
+import { StarIcon } from "@/components/icons";
 
-function SimpleLightbox({ src, alt, onClose }: { src: string; alt?: string; onClose: () => void }) {
- useModalA11y(onClose);
- const hk = useCallback((e: KeyboardEvent) => { if (e.key === "Escape") onClose(); }, [onClose]);
- useEffect(() => {
- document.addEventListener("keydown", hk);
- document.body.style.overflow = "hidden";
- return () => { document.removeEventListener("keydown", hk); document.body.style.overflow = ""; };
- }, [hk]);
-  return (
-  <div className="fixed inset-0 z-[200] bg-black flex items-center justify-center cursor-pointer" onClick={onClose} style={{ animation: "wzFadeIn 0.2s ease-out both" }} role="dialog" aria-modal="true" aria-label="Design preview">
-  <button onClick={onClose} aria-label="Close preview" className="absolute top-4 right-4 sm:top-6 sm:right-6 z-[210] text-white/60 hover:text-white transition-colors w-10 h-10 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full border border-white/20 hover:border-white/40">✕</button>
-   <Image src={src} alt={alt || "Design preview"} width={1200} height={800} className="max-w-[92vw] max-h-[92vh] object-contain" onClick={(e) => e.stopPropagation()} loading="lazy" style={{ animation: "wzScaleIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) both" }} />
-  </div>
- );
-}
-
-const CASE_STUDIES = [
-  { slug: "artfinix", name: "Artfinix Foundation", tag: "Nonprofit", blurb: "Brand system, talent-show campaign, and merch for a youth arts foundation.", stat: "Youth Arts", accent: "#e94560" },
-  { slug: "kid-bode", name: "Kid Bode", tag: "Music", blurb: "Artist identity and campaign strategy for a rising musician.", stat: "Artist Brand", accent: "#DF3131" },
-  { slug: "dawneeahs-glow", name: "Dawneeah's Glow", tag: "Skincare", blurb: "Brand identity, product photography, and a Shopify build for a skincare founder.", stat: "$180K in 90 days", accent: "#b39dfb" },
-  { slug: "gft-foods", name: "GFT Foods", tag: "Food & Beverage", blurb: "Complete rebrand, packaging design, and e-commerce for a food brand.", stat: "Full Rebrand", accent: "#6fcf6f" },
-];
-
-function Carousel({ images, direction = "left" }: { images: string[]; direction?: "left" | "right"; scrollRef?: React.RefObject<HTMLDivElement | null> }) {
-  const trackRef = useRef<HTMLDivElement>(null);
-  const offsetRef = useRef(0);
-  const paused = useRef(false);
-  const sectionRef = useRef<HTMLDivElement>(null);
-  const clickTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const touchStartX = useRef<number | null>(null);
-  const dirRef = useRef(direction === "right" ? -1 : 1);
-  const imgRefs = useRef<Map<number, HTMLImageElement>>(new Map());
-
-  const CAROUSEL_H = "h-[232px] sm:h-[338px] md:h-[423px]";
-
-  // Preload images for instant display
-  useEffect(() => {
-    images.forEach((src) => {
-      const link = document.createElement("link");
-      link.rel = "preload";
-      link.as = "image";
-      link.href = src;
-      document.head.appendChild(link);
-      return () => document.head.removeChild(link);
-    });
-  }, [images]);
-
-  useEffect(() => { dirRef.current = direction === "right" ? -1 : 1; }, [direction]);
-
-  useEffect(() => {
-    const sec = sectionRef.current;
-    if (!sec) return;
-    const obs = new IntersectionObserver(([e]) => { paused.current = !e.isIntersecting; }, { threshold: 0 });
-    obs.observe(sec);
-    return () => obs.disconnect();
-  }, []);
-
-  useEffect(() => {
-    const el = trackRef.current;
-    if (!el) return;
-    let raf: number;
-    const speed = 0.55;
-    const tick = () => {
-      if (!paused.current && el) {
-        offsetRef.current -= speed * dirRef.current;
-        const half = el.scrollWidth / 2;
-        // 2026-10-29 (Claude): offsetRef drifts negative for direction="left"
-        // (dirRef=1) but positive for direction="right" (dirRef=-1) -- the old
-        // single-branch `+= half` only wrapped the negative case back toward
-        // 0; for the positive case it pushed the offset even further away
-        // (+half -> +half+half), so it never wrapped and grew unbounded,
-        // eventually scrolling the whole track out of view (confirmed live:
-        // the Flyers carousel -- the only one using direction="right" --
-        // renders blank once its translateX passes the viewport). Wrap both
-        // directions back toward [-half, half) explicitly.
-        if (offsetRef.current <= -half) offsetRef.current += half;
-        else if (offsetRef.current >= half) offsetRef.current -= half;
-        el.style.transform = `translateX(${offsetRef.current}px)`;
-      }
-      raf = requestAnimationFrame(tick);
-    };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, []);
-
-  const handleClick = () => {
-    paused.current = true;
-    if (clickTimer.current) clearTimeout(clickTimer.current);
-    clickTimer.current = setTimeout(() => { paused.current = false; }, 3000);
-  };
-
-  const handleTouchStart = (e: React.TouchEvent) => {
-    touchStartX.current = e.touches[0].clientX;
-    paused.current = true;
-  };
-
-  const handleTouchEnd = (e: React.TouchEvent) => {
-    if (touchStartX.current !== null) {
-      const dx = e.changedTouches[0].clientX - touchStartX.current;
-      offsetRef.current += dx * 2;
-      if (trackRef.current) trackRef.current.style.transform = `translateX(${offsetRef.current}px)`;
-    }
-    touchStartX.current = null;
-    if (clickTimer.current) clearTimeout(clickTimer.current);
-    clickTimer.current = setTimeout(() => { paused.current = false; }, 3000);
-  };
-
-  const handleImgLoad = (idx: number) => (e: React.SyntheticEvent<HTMLImageElement>) => {
-    const img = e.currentTarget;
-    img.style.opacity = "1";
-    imgRefs.current.set(idx, img);
-  };
-
-  // Never show the same piece twice in one carousel.
-  const unique = Array.from(new Set(images));
-  const doubled = [...unique, ...unique];
-
-  return (
-    <div ref={sectionRef} aria-hidden="true" className="overflow-hidden" onClick={handleClick} onTouchStart={handleTouchStart} onTouchEnd={handleTouchEnd}>
-      <div ref={trackRef} className="flex flex-nowrap items-start gap-4 py-2 will-change-transform cursor-pointer">
-        {doubled.map((src, i) => (
-          <div key={i} className={`flex-none ${CAROUSEL_H} flex items-center justify-center overflow-hidden rounded-sm bg-[#f5f5f5] dark:bg-[#252528]`}>
-            <Image
-              src={src}
-              alt="WYZ Design portfolio"
-              width={423}
-              height={423}
-              loading="eager"
-              decoding="async"
-              onLoad={handleImgLoad(i)}
-              className="h-full w-auto max-w-[80vw] object-contain opacity-0 transition-opacity duration-300"
-            />
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-function AccordionServiceCard({ img, title, desc, accent = "#DF3131", isOpen, onToggle }: {
- img: string; title: string; desc: string; accent?: string; isOpen: boolean; onToggle: () => void;
-}) {
- const contentRef = useRef<HTMLDivElement>(null);
- return (
-  <div className="w-full overflow-hidden border-b border-[#E2E2E2] dark:border-[#444] last:border-b-0">
- <button
- onClick={onToggle}
- className="w-full flex items-center gap-4 py-5 px-6 lg:px-10 text-left hover:bg-gray-50 transition-colors group"
- >
- <div className="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0 transition-all duration-300" style={{ background: isOpen ? themeColor(accent) : "transparent", border: isOpen ? "none" : `2px solid ${themeColor(accent)}` }}>
- <span className="text-[18px] font-bold transition-all duration-300" style={{ color: isOpen ? themeOn(accent) : themeText(accent), transform: isOpen ? "rotate(45deg)" : "rotate(0deg)" }}>+</span>
- </div>
- <div className="flex-1">
-  <h3 className="font-heading font-black text-[#333] dark:text-[#e0e0e0] text-[20px] sm:text-[24px] tracking-[0.04em] leading-snug mb-3">{title}</h3>
- </div>
-  <div className="hidden sm:block w-[60px] h-[60px] relative rounded-lg overflow-hidden flex-shrink-0">
-  <Image src={img} alt={title} fill sizes="60px" className="w-full h-full object-cover" />
-   </div>
-  </button>
-  <div
-   ref={contentRef}
- className="overflow-hidden transition-all duration-500 ease-in-out"
- style={{ maxHeight: isOpen ? `${contentRef.current?.scrollHeight || 500}px` : "0px" }}
- >
- <div className="flex flex-col sm:flex-row">
-  <div className="w-full sm:w-[45%] h-[200px] sm:h-[250px] overflow-hidden relative">
-  <Image src={img} alt={title} fill sizes="(max-width:640px) 100vw, 45vw" className="w-full h-full object-cover" />
-   </div>
-  <div className="w-full sm:w-[55%] px-6 lg:px-10 py-6 flex flex-col justify-center">
-  <p className="text-[17px] text-[#666] dark:text-[#b0b0b0] leading-[1.7] mb-5">{desc}</p>
-  <Link href="/booking" className="inline-flex items-center gap-2 px-6 py-3 text-[12px] sm:text-[15px] font-bold tracking-[0.08em] text-white text-center transition-all hover:scale-105" style={{ background: themeColor(accent), color: themeOn(accent) }}>
-  GET A QUOTE <FiArrowRight className="w-4 h-4" />
-  </Link>
- </div>
- </div>
- </div>
- </div>
- );
+function Carousel({ images, direction = "left", onOpen }: { images: string[]; direction?: "left" | "right"; scrollRef?: React.RefObject<HTMLDivElement | null>; onOpen?: (src: string) => void }) {
+  // Shared carousel: uniform height, natural width, preloaded before it shows, seamless loop.
+  return <SmoothCarousel items={images} direction={direction} speed={0.55} onItemClick={onOpen} />;
 }
 
 export default function DesignsPage() {
@@ -327,7 +155,7 @@ export default function DesignsPage() {
   <h2 className="text-[1.25rem] sm:text-[1.5rem] md:text-[1.75rem] lg:text-[2rem] xl:text-[3rem] font-heading font-black text-[#333] dark:text-[#e0e0e0] tracking-[0.06em] mb-2 sm:mb-4">Cover Art</h2>
   <Link href="/designs/gallery/cover-art" className="text-[14px] font-bold tracking-[0.08em] text-[#333] dark:text-[#e0e0e0] hover:text-[#DF3131] transition-colors flex items-center gap-1">Browse all <FiArrowRight className="w-3 h-3" /></Link>
  </div>
-<Carousel images={shuffledCovers} direction="left" scrollRef={coverArtScrollRef} />
+<Carousel images={shuffledCovers} direction="left" scrollRef={coverArtScrollRef} onOpen={setLbSrc} />
   <div className="max-w-[130rem] mx-auto px-6 lg:px-12 flex justify-end mt-3">
   </div>
   </section>
@@ -340,7 +168,7 @@ export default function DesignsPage() {
    <h2 className="text-[1.25rem] sm:text-[1.5rem] md:text-[1.75rem] lg:text-[2rem] xl:text-[3rem] font-heading font-black text-[#333] dark:text-[#e0e0e0] tracking-[0.06em] mb-2 sm:mb-4">Flyers</h2>
    <Link href="/designs/gallery/flyers" className="text-[14px] font-bold tracking-[0.08em] text-[#333] dark:text-[#e0e0e0] hover:text-[#DF3131] transition-colors flex items-center gap-1">Browse all <FiArrowRight className="w-3 h-3" /></Link>
   </div>
-  <Carousel images={shuffledFlyers} direction="right" scrollRef={flyersScrollRef} />
+  <Carousel images={shuffledFlyers} direction="right" scrollRef={flyersScrollRef} onOpen={setLbSrc} />
   <div className="max-w-[130rem] mx-auto px-6 lg:px-12 flex justify-end mt-3">
   </div>
   </section>
@@ -353,7 +181,7 @@ export default function DesignsPage() {
    <h2 className="text-[1.25rem] sm:text-[1.5rem] md:text-[1.75rem] lg:text-[2rem] xl:text-[3rem] font-heading font-black text-[#333] dark:text-[#e0e0e0] tracking-[0.06em] mb-2 sm:mb-4">Logos</h2>
    <Link href="/designs/gallery/logos" className="text-[14px] font-bold tracking-[0.08em] text-[#333] dark:text-[#e0e0e0] hover:text-[#DF3131] transition-colors flex items-center gap-1">Browse all <FiArrowRight className="w-3 h-3" /></Link>
   </div>
-  <Carousel images={shuffledLogos} direction="left" scrollRef={logosScrollRef} />
+  <Carousel images={shuffledLogos} direction="left" scrollRef={logosScrollRef} onOpen={setLbSrc} />
   <div className="max-w-[130rem] mx-auto px-6 lg:px-12 flex justify-end mt-3">
   </div>
    </section>
@@ -411,7 +239,7 @@ export default function DesignsPage() {
    <ScrollParallaxCard tiltAmount={4} scaleAmount={1.02}>
    <ImageHoverReveal>
    <div className="aspect-[4/5] relative overflow-hidden rounded-xl border border-[#E2E2E2] dark:border-[#444] bg-white dark:bg-[#252528] group-hover:border-[#DF3131] group-hover:shadow-lg group-hover:shadow-[#DF3131]/10 transition-all duration-300">
-     <Image src="/images/danny-davis.png" alt="Donte 'Danny' Davis, Featured Artist of the Month" fill sizes="(max-width:640px) 90vw, 28rem" className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700" />
+     <Image src="/images/danny-davis.png" alt="Donte 'Danny' Davis, Featured Artist of the Month" fill sizes="(max-width:640px) 90vw, 28rem" className="w-full h-full object-cover object-top group-hover:scale-[1.02] transition-transform duration-700" />
      </div>
    </ImageHoverReveal>
    </ScrollParallaxCard>
@@ -443,15 +271,26 @@ export default function DesignsPage() {
 {merchProducts.map((p) => (
  <button key={p.id} type="button" onClick={() => setSelectedMerchProduct(p)} className="flex-none w-[27.8vw] min-w-[252px] sm:w-[17.2vw] sm:min-w-[159px] group cursor-pointer block text-left bg-transparent border-0 p-0" aria-label={`Quick view ${p.name}`}>
     <div className="aspect-square relative dark:bg-[#252528] overflow-hidden mb-2 rounded-md">
-      <Image src={p.image} alt={p.name} fill sizes="17vw" loading="eager" className="w-full h-full object-contain group-hover:scale-110 transition-transform duration-500" />
-      <div className="absolute inset-0 bg-black/40 flex items-center justify-center transition-opacity duration-300 opacity-0 group-hover:opacity-100">
-        <span className="bg-white text-[#333] text-[8px] font-bold tracking-[0.1em] uppercase px-4 py-2">Quick View</span>
+      <Image src={p.image} alt={p.name} fill sizes="17vw" loading="eager" className="w-full h-full object-contain group-hover:scale-[1.02] transition-transform duration-500" />
+      <div className="absolute inset-x-0 bottom-0 flex justify-center pb-2 pt-8 bg-gradient-to-t from-black/60 to-transparent transition-opacity duration-300 opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 [@media(hover:none)]:opacity-100">
+        <span className="bg-white text-[#333] text-[11px] font-bold tracking-[0.1em] uppercase px-5 py-2">Quick View</span>
       </div>
    </div>
    <p className="text-[12px] font-bold text-[#333] dark:text-[#e0e0e0] truncate tracking-wide mb-2">{p.name}</p>
   <p className="text-[13px] text-[#666] dark:text-[#b0b0b0]">{fmt(p.price)}</p>
  </button>
  ))}
+ {merchProducts.length > 0 && merchProducts.length < 6 && (
+  <Link href="/merch" className="flex-none w-[27.8vw] min-w-[252px] sm:w-[17.2vw] sm:min-w-[159px] group block" aria-label="Shop the full merch collection">
+    <div className="aspect-square relative overflow-hidden mb-2 rounded-md bg-[#333] dark:bg-[#252528] flex flex-col items-center justify-center text-center p-4 border-2 border-dashed border-[#DF3131]/60 group-hover:border-[#DF3131] transition-colors">
+      <span className="font-heading font-black text-white text-[1.1rem] tracking-[0.06em] uppercase">New drops</span>
+      <span className="text-white/70 text-[12px] mt-1">More pieces printed to order</span>
+      <span className="mt-3 text-[11px] font-bold tracking-[0.1em] uppercase text-white bg-[#DF3131] px-4 py-2">Shop all</span>
+    </div>
+    <p className="text-[12px] font-bold text-[#333] dark:text-[#e0e0e0] tracking-wide mb-2">Full collection</p>
+    <p className="text-[13px] text-[#666] dark:text-[#b0b0b0]">See everything</p>
+  </Link>
+ )}
  </div>
  </div>
  </div>
@@ -491,30 +330,30 @@ export default function DesignsPage() {
   <textarea value={conceptText} onChange={(e) => setConceptText(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); generateConcept(); } }} rows={2} className="w-full border border-[#E2E2E2] dark:border-[#444] py-3 px-5 pr-12 text-[16px] text-[#333] dark:text-[#e0e0e0] dark:bg-[#252528] focus:outline-none focus:border-[#DF3131] transition-colors rounded-lg resize-none" placeholder="Describe your vision..." />
  <FiSearch className="absolute right-4 top-1/2 -translate-y-1/2 text-[#CBCBCA] w-4 h-4" />
  </div>
- <button onClick={generateConcept} disabled={conceptLoading || !conceptText.trim()} className="w-full py-3 bg-[#DF3131] text-white text-[15px] font-bold tracking-[0.12em] hover:bg-[#B82020] transition-all flex items-center justify-center gap-2 rounded-lg disabled:opacity-50 disabled:cursor-not-allowed">{"\u2728"} GENERATE IDEAS</button>
+ <button onClick={generateConcept} disabled={conceptLoading || !conceptText.trim()} className="w-full py-3 bg-[#DF3131] text-white text-[15px] font-bold tracking-[0.12em] hover:bg-[#B82020] transition-all flex items-center justify-center gap-2 rounded-lg disabled:opacity-50 disabled:cursor-not-allowed"><StarIcon className="w-4 h-4 inline mr-1" /> GENERATE IDEAS</button>
  </div>
  </div>
  </section>
  </ScrollReveal>
 
-  <section className="max-w-6xl mx-auto px-6 pb-24">
+  <section className="max-w-[130rem] mx-auto px-6 lg:px-12 pb-24">
     <div className="text-center mb-10">
       <span className="text-[11px] font-bold tracking-[0.25em] uppercase text-[#DF3131] block mb-2">Proof</span>
       <h2 className="font-heading font-black text-[1.5rem] sm:text-[2rem] tracking-[0.08em] uppercase text-[#333] dark:text-white">Case Studies</h2>
     </div>
-    <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
       {CASE_STUDIES.map((c) => (
         <Link key={c.slug} href={`/designs/${c.slug}`}
           className="group relative overflow-hidden rounded-xl border border-[#E2E2E2] dark:border-[#444] p-7 min-h-[190px] flex flex-col justify-between transition-all duration-500 hover:-translate-y-1.5 hover:shadow-2xl"
           style={{ background: `linear-gradient(135deg, ${c.accent}14, transparent 60%)` }}>
           <span className="pointer-events-none absolute -right-12 -top-12 w-44 h-44 rounded-full opacity-20 transition-all duration-700 group-hover:scale-150 group-hover:opacity-30" style={{ background: `radial-gradient(circle, ${c.accent}, transparent 70%)` }} />
           <div className="relative z-10">
-            <span className="text-[11px] font-bold tracking-[0.25em] uppercase" style={{ color: c.accent }}>{c.tag}</span>
+            <span className="text-[11px] font-bold tracking-[0.25em] uppercase text-[color:var(--ci)] dark:text-[color:var(--ca)]" style={{ "--ci": (c as { ink?: string }).ink || c.accent, "--ca": c.accent } as React.CSSProperties}>{c.tag}</span>
             <h3 className="font-heading font-black text-[1.35rem] sm:text-[1.6rem] tracking-[0.02em] text-[#333] dark:text-white mt-2 leading-tight">{c.name}</h3>
             <p className="text-[14px] text-[#666] dark:text-white/60 mt-2 max-w-md leading-relaxed">{c.blurb}</p>
           </div>
           <div className="relative z-10 flex items-end justify-between mt-6">
-            <span className="font-heading font-black text-[1.5rem] leading-none" style={{ color: c.accent }}>{c.stat}</span>
+            <span className="font-heading font-black text-[1.15rem] xl:text-[1.35rem] leading-none text-[color:var(--ci)] dark:text-[color:var(--ca)]" style={{ "--ci": (c as { ink?: string }).ink || c.accent, "--ca": c.accent } as React.CSSProperties}>{c.stat}</span>
             <span className="inline-flex items-center gap-2 text-[12px] font-bold tracking-[0.12em] uppercase text-[#333] dark:text-white transition-all">
               Read <FiArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
             </span>

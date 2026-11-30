@@ -6,7 +6,8 @@
 
 import { useRef, useEffect, useCallback, useState } from "react";
 import Image from "next/image";
-import { FiX, FiChevronLeft, FiChevronRight, FiCamera } from "react-icons/fi";
+import { FiX, FiChevronLeft, FiChevronRight, FiCamera } from "@/components/icons/wyz-icons";
+import { SmoothCarousel } from "@/components/home/HomeCarousels";
 import { useSwipe } from "@/hooks/useSwipe";
 import { useModalA11y } from "@/hooks/useModalA11y";
 
@@ -59,7 +60,7 @@ return (
   <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2">
   {imgs.map((img, i) => (
   <button key={i} onClick={() => setLIdx(i)} className="aspect-square relative bg-gray-100 overflow-hidden hover:ring-2 hover:ring-[#DF3131] transition-all cursor-pointer group">
-     <Image src={img} alt={`${album}`} fill sizes="(max-width:640px) 50vw, (max-width:768px) 33vw, 25vw" className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+     <Image src={img} alt={`${album}`} fill sizes="(max-width:640px) 50vw, (max-width:768px) 33vw, 25vw" className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-500" />
    </button>
   ))}
   </div>
@@ -72,67 +73,7 @@ return (
   );
 }
 
-export function AutoScrollRow({ items, speed = 0.88, className = "" }: { items: string[]; speed?: number; className?: string }) {
-  const trackRef = useRef<HTMLDivElement>(null);
-  const offsetRef = useRef(0);
-  const paused = useRef(false);
-  const resumeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const imgRefs = useRef<Map<number, HTMLImageElement>>(new Map());
-
-  // Preload images for instant display
-  useEffect(() => {
-    items.forEach((src) => {
-      const link = document.createElement("link");
-      link.rel = "preload";
-      link.as = "image";
-      link.href = src;
-      document.head.appendChild(link);
-      return () => document.head.removeChild(link);
-    });
-  }, [items]);
-
-  useEffect(() => {
-  const el = trackRef.current;
-  if (!el || items.length === 0) return;
-  let raf: number;
-  const tick = () => {
-  if (!paused.current && el) {
-  offsetRef.current += speed;
-  const half = el.scrollWidth / 2;
-  if (half > 0 && offsetRef.current >= half) offsetRef.current -= half;
-  el.style.transform = `translateX(${-offsetRef.current}px)`;
-  }
-  raf = requestAnimationFrame(tick);
-  };
-  raf = requestAnimationFrame(tick);
-  return () => cancelAnimationFrame(raf);
-  }, [items, speed]);
-
-  useEffect(() => {
-  return () => { if (resumeTimer.current) clearTimeout(resumeTimer.current); };
-  }, []);
-
-  const handleClick = () => {
-   paused.current = true;
-   if (resumeTimer.current) clearTimeout(resumeTimer.current);
-   resumeTimer.current = setTimeout(() => { paused.current = false; }, 3000);
-  };
-
-  const handleImgLoad = (idx: number) => (e: React.SyntheticEvent<HTMLImageElement>) => {
-    const img = e.currentTarget;
-    img.style.opacity = "1";
-    imgRefs.current.set(idx, img);
-  };
-
-  return (
-  <div className={`overflow-hidden ${className}`} onClick={handleClick}>
-   <div ref={trackRef} className="flex flex-nowrap gap-4 py-2 will-change-transform">
-{[...Array.from(new Set(items)), ...Array.from(new Set(items))].map((src, i) => (
-          <div key={i} className={`flex-none w-[52.9vw] sm:w-[370px] md:w-[503px] lg:w-[582px] ${CAROUSEL_H} relative overflow-hidden cursor-pointer group`}>
-        <Image src={src} alt="Photography portfolio" fill sizes="(max-width:640px) 53vw, 582px" loading="eager" onLoad={handleImgLoad(i)} className="absolute inset-0 w-full h-full object-contain opacity-0 transition-opacity duration-300 group-hover:scale-105 transition-transform duration-300" />
-     </div>
-        ))}
-   </div>
-  </div>
-  );
+export function AutoScrollRow({ items, speed = 0.7, className = "" }: { items: string[]; speed?: number; className?: string }) {
+  // Shared engine: uniform height, natural width, fully preloaded before it shows, seamless loop.
+  return <SmoothCarousel items={items} speed={speed} className={className} />;
 }

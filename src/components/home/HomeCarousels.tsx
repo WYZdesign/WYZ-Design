@@ -3,13 +3,16 @@
 // Carousel/playlist components extracted verbatim from src/app/home/page.tsx
 // (oversized-file split, board S9 follow-up). No behavior change.
 
-import { useRef, useEffect, useCallback } from "react";
+import { useRef, useEffect, useCallback, useState } from "react";
 import Image from "next/image";
 
 const CAROUSEL_H = "h-[232px] sm:h-[338px] md:h-[423px]";
 
-// Support both string paths and objects with src/type
-type CarouselItem = string | { src: string; type?: string; alt?: string };
+// Items may be plain paths or objects. type "video" renders a muted looping
+// <video>; everything else renders an <img>. Every tile has the same height
+// (CAROUSEL_H) and its width follows the media's own aspect ratio, so nothing
+// is cropped or letterboxed inside its rectangle.
+export type CarouselItem = string | { src: string; type?: string; alt?: string };
 
 function getSrc(item: CarouselItem): string {
   return typeof item === "string" ? item : item.src;
@@ -20,7 +23,51 @@ function getAlt(item: CarouselItem): string {
   return item.alt || "";
 }
 
-export function SmoothCarousel({ items, className = "", speed = 0.5, direction = "left" }: { items: CarouselItem[]; className?: string; speed?: number; direction?: "left" | "right" }) {
+function isVideo(item: CarouselItem): boolean {
+  return typeof item !== "string" && item.type === "video";
+}
+
+/** Keep the type order (photo, design, video, ...) but randomize which item lands in each slot. */
+function reshuffleWithinType(items: CarouselItem[]): CarouselItem[] {
+  const typeOf = (i: CarouselItem) => (typeof i === "string" ? "photography" : i.type || "photography");
+  const groups = new Map<string, CarouselItem[]>();
+  items.forEach((i) => { const t = typeOf(i); groups.set(t, [...(groups.get(t) || []), i]); });
+  groups.forEach((arr) => { for (let k = arr.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [arr[k], arr[j]] = [arr[j], arr[k]]; } });
+  const cursor = new Map<string, number>();
+  return items.map((i) => {
+    const t = typeOf(i);
+    const arr = groups.get(t) as CarouselItem[];
+    const n = cursor.get(t) || 0;
+    cursor.set(t, n + 1);
+    return arr[n % arr.length];
+  });
+}
+
+/** Resolve once the media is fully usable (decoded image / playable video), or after a cap so a bad file never blocks the strip. */
+function preload(item: CarouselItem, capMs: number): Promise<void> {
+  return new Promise((resolve) => {
+    const done = () => resolve();
+    const timer = setTimeout(done, capMs);
+    const finish = () => { clearTimeout(timer); done(); };
+    if (isVideo(item)) {
+      const v = document.createElement("video");
+      v.preload = "auto";
+      v.muted = true;
+      v.oncanplaythrough = finish;
+      v.onloadeddata = finish;
+      v.onerror = finish;
+      v.src = getSrc(item);
+      v.load();
+    } else {
+      const img = new window.Image();
+      img.onload = () => { (img.decode ? img.decode().catch(() => {}) : Promise.resolve()).then(finish); };
+      img.onerror = finish;
+      img.src = getSrc(item);
+    }
+  });
+}
+
+export function SmoothCarousel({ items, className = "", speed = 0.5, direction = "left", shuffleOnMount = false, onItemClick }: { items: CarouselItem[]; className?: string; speed?: number; direction?: "left" | "right"; shuffleOnMount?: boolean; onItemClick?: (src: string) => void }) {
   const trackRef = useRef<HTMLDivElement>(null);
   const offsetRef = useRef(0);
   const paused = useRef(false);
@@ -28,98 +75,117 @@ export function SmoothCarousel({ items, className = "", speed = 0.5, direction =
   const clickTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const touchStartX = useRef<number | null>(null);
   const dirRef = useRef(direction === "right" ? -1 : 1);
-  const imgRefs = useRef<Map<number, HTMLImageElement>>(new Map());
+  const [list, setList] = useState<CarouselItem[]>(() => Array.from(new Map(items.map((item) => [getSrc(item), item])).values()));
+  const [ready, setReady] = useState(false);
 
   useEffect(() => { dirRef.current = direction === "right" ? -1 : 1; }, [direction]);
 
+  // Pick the final list (optionally reshuffled within each type), then wait for
+  // ALL of it to be loaded before anything is shown or scrolled, so tiles never
+  // pop in or leave gaps mid-scroll.
   useEffect(() => {
-  const sec = sectionRef.current;
-  if (!sec) return;
-  const obs = new IntersectionObserver(([e]) => { paused.current = !e.isIntersecting; }, { threshold: 0 });
-  obs.observe(sec);
-  return () => obs.disconnect();
-  }, []);
+    let cancelled = false;
+    const base = Array.from(new Map(items.map((item) => [getSrc(item), item])).values());
+    const finalList = shuffleOnMount ? reshuffleWithinType(base) : base;
+    // reshuffle can repeat sources when a type has fewer items than slots; that is fine for the loop.
+    setList(finalList);
+    setReady(false);
+    Promise.all(finalList.map((it) => preload(it, 12000))).then(() => { if (!cancelled) setReady(true); });
+    return () => { cancelled = true; };
+  }, [items, shuffleOnMount]);
 
   useEffect(() => {
-  const el = trackRef.current;
-  if (!el) return;
-  let raf: number;
-  const tick = () => {
-  if (!paused.current && el) {
-  offsetRef.current -= speed * dirRef.current;
-  const half = el.scrollWidth / 2;
-  // 2026-10-29 (Claude): offsetRef drifts negative for direction="left"
-  // (dirRef=1) but positive for direction="right" (dirRef=-1) -- the old
-  // single-branch `+= half` only wrapped the negative case back toward 0;
-  // for direction="right" it pushed the offset even further positive
-  // instead of wrapping, so it grew unbounded and eventually scrolled the
-  // whole track out of view (same bug confirmed live on the designs page's
-  // Flyers carousel, the only one there using direction="right" -- this
-  // component's hero image-gallery-strip instance uses it too). Wrap both
-  // directions back toward [-half, half) explicitly.
-  if (offsetRef.current <= -half) offsetRef.current += half;
-  else if (offsetRef.current >= half) offsetRef.current -= half;
-  el.style.transform = `translateX(${offsetRef.current}px)`;
-  }
-  raf = requestAnimationFrame(tick);
-  };
-  raf = requestAnimationFrame(tick);
-  return () => cancelAnimationFrame(raf);
-  }, [speed]);
+    const sec = sectionRef.current;
+    if (!sec) return;
+    const obs = new IntersectionObserver(([e]) => {
+      paused.current = !e.isIntersecting;
+      // Pause off-screen videos so a long strip of clips does not burn CPU/battery.
+      sec.querySelectorAll("video").forEach((v) => { if (e.isIntersecting) v.play().catch(() => {}); else v.pause(); });
+    }, { threshold: 0 });
+    obs.observe(sec);
+    return () => obs.disconnect();
+  }, [ready]);
+
+  useEffect(() => {
+    const el = trackRef.current;
+    if (!el || !ready) return;
+    let raf: number;
+    const tick = () => {
+      if (!paused.current && el) {
+        offsetRef.current -= speed * dirRef.current;
+        // The track holds the list twice plus one trailing gap, so exactly half
+        // of scrollWidth is one full period. Wrap both directions seamlessly.
+        const half = el.scrollWidth / 2;
+        if (offsetRef.current <= -half) offsetRef.current += half;
+        else if (offsetRef.current >= half) offsetRef.current -= half;
+        el.style.transform = `translateX(${offsetRef.current}px)`;
+      }
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [speed, ready, list]);
 
   const handleClick = () => {
-  paused.current = true;
-  if (clickTimer.current) clearTimeout(clickTimer.current);
-  clickTimer.current = setTimeout(() => { paused.current = false; }, 3000);
+    paused.current = true;
+    if (clickTimer.current) clearTimeout(clickTimer.current);
+    clickTimer.current = setTimeout(() => { paused.current = false; }, 3000);
   };
 
   const handleTouchStart = (e: React.TouchEvent) => {
-  touchStartX.current = e.touches[0].clientX;
-  paused.current = true;
+    touchStartX.current = e.touches[0].clientX;
+    paused.current = true;
   };
 
   const handleTouchEnd = (e: React.TouchEvent) => {
-  if (touchStartX.current !== null) {
-  const dx = e.changedTouches[0].clientX - touchStartX.current;
-  offsetRef.current += dx * 2;
-  if (trackRef.current) trackRef.current.style.transform = `translateX(${offsetRef.current}px)`;
-  }
-  touchStartX.current = null;
-  if (clickTimer.current) clearTimeout(clickTimer.current);
-  clickTimer.current = setTimeout(() => { paused.current = false; }, 3000);
+    if (touchStartX.current !== null) {
+      const dx = e.changedTouches[0].clientX - touchStartX.current;
+      offsetRef.current += dx * 2;
+      if (trackRef.current) trackRef.current.style.transform = `translateX(${offsetRef.current}px)`;
+    }
+    touchStartX.current = null;
+    if (clickTimer.current) clearTimeout(clickTimer.current);
+    clickTimer.current = setTimeout(() => { paused.current = false; }, 3000);
   };
 
-  const handleImgLoad = (idx: number) => (e: React.SyntheticEvent<HTMLImageElement>) => {
-    const img = e.currentTarget;
-    img.style.opacity = "1";
-    imgRefs.current.set(idx, img);
-  };
-
-const unique = Array.from(new Map(items.map((item) => [getSrc(item), item])).values());
-  const doubled = [...unique, ...unique];
+  const doubled = [...list, ...list];
 
   return (
-    <div ref={sectionRef} aria-hidden="true" className={`overflow-hidden ${className}`} onClick={handleClick} onTouchStart={handleTouchStart} onTouchEnd={handleTouchEnd}>
-         <div ref={trackRef} className="flex flex-nowrap items-start gap-4 py-2 will-change-transform cursor-pointer" aria-hidden="true">
-      {doubled.map((item, i) => {
-            const src = getSrc(item);
-            const alt = getAlt(item);
-            return (
-            <div key={i} className={`group flex-none w-[42.32vw] sm:w-[305px] md:w-[423px] ${CAROUSEL_H} relative overflow-hidden rounded-sm`}>
-         <Image
-           src={src}
-           alt={alt}
-           fill
-           sizes="(max-width:640px) 42vw, 423px"
-           loading="eager"
-           decoding="async"
-           onLoad={handleImgLoad(i)}
-           className="absolute inset-0 w-full h-full object-contain opacity-0 transition-opacity duration-300 group-hover:scale-[1.035]"
-         />
-       </div>
-            );
-          })}
-    </div>
+    <div ref={sectionRef} aria-hidden="true" className={`overflow-hidden ${CAROUSEL_H} ${className}`} onClick={handleClick} onTouchStart={handleTouchStart} onTouchEnd={handleTouchEnd}>
+      <div
+        ref={trackRef}
+        className="flex flex-nowrap items-start gap-4 pr-4 h-full will-change-transform cursor-pointer transition-opacity duration-500"
+        style={{ opacity: ready ? 1 : 0 }}
+        aria-hidden="true"
+      >
+        {ready && doubled.map((item, i) => {
+          const src = getSrc(item);
+          return (
+            <div key={i} className="group flex-none h-full relative overflow-hidden rounded-sm" onClick={onItemClick && !isVideo(item) ? () => onItemClick(src) : undefined}>
+              {isVideo(item) ? (
+                <video
+                  src={src}
+                  className="h-full w-auto max-w-none block"
+                  muted
+                  loop
+                  autoPlay
+                  playsInline
+                  preload="auto"
+                  tabIndex={-1}
+                />
+              ) : (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={src}
+                  alt={getAlt(item)}
+                  className="h-full w-auto max-w-none block transition-transform duration-300 group-hover:scale-[1.035]"
+                  draggable={false}
+                />
+              )}
+            </div>
+          );
+        })}
+      </div>
     </div>
   );
 }
@@ -186,7 +252,7 @@ export function LogoCarousel({ items, speed = 0.5 }: { items: { name: string; im
  <div ref={sectionRef} className="overflow-hidden" onClick={handleClick} onTouchStart={handleTouchStart} onTouchEnd={handleTouchEnd}>
   <div ref={trackRef} className="flex gap-8 sm:gap-12 lg:gap-16 items-center py-3 will-change-transform cursor-pointer">
   {tripled.map((logo, i) => (
-  <div key={i} className="flex-none flex items-center justify-center opacity-70 hover:opacity-100 transition-all duration-300 hover:scale-110">
+  <div key={i} className="flex-none flex items-center justify-center opacity-70 hover:opacity-100 transition-all duration-300 hover:scale-[1.02]">
     {/* 2026-10-30 (Claude): grayscale-by-default, full color on hover -- a
        small, common agency-site touch that makes an otherwise-static logo
        strip feel alive without adding any new motion for folks with

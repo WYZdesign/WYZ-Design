@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { FiArrowRight, FiUsers, FiStar, FiCalendar } from "react-icons/fi";
+import { FiArrowRight, FiUsers, FiStar, FiCalendar } from "@/components/icons/wyz-icons";
 
 const SITE = "https://www.wyzdesign.com";
 
@@ -74,7 +74,7 @@ export default function DyingBreedCrewPage() {
           {merchItems.map((item) => (
             <Link key={item.name} href="/merch" className="group block bg-white dark:bg-[#252528] border border-[#E2E2E2] dark:border-[#333] rounded-xl overflow-hidden hover:-translate-y-1 hover:shadow-lg transition-all">
               <div className="relative aspect-square bg-[#F5F5F3] dark:bg-[#1C1C1E] overflow-hidden">
-                <Image src={item.img} alt={item.name} fill className="object-contain group-hover:scale-105 transition-transform duration-300" sizes="(max-width: 640px) 50vw, 33vw" />
+                <Image src={item.img} alt={item.name} fill className="object-contain group-hover:scale-[1.02] transition-transform duration-300" sizes="(max-width: 640px) 50vw, 33vw" />
               </div>
               <div className="p-4">
                 <p className="font-heading font-bold text-[#333] dark:text-[#e0e0e0] text-[14px] tracking-[0.02em]">{item.name}</p>
@@ -100,12 +100,6 @@ export default function DyingBreedCrewPage() {
         </div>
       </section>
 
-      {/* Back to brands */}
-      <div className="text-center">
-        <Link href="/brands" className="inline-flex items-center gap-2 text-[#666] dark:text-[#666] text-[14px] hover:text-[#DF3131] transition-colors">
-          <FiArrowRight className="w-4 h-4 rotate-180" /> Back to all brands
-        </Link>
-      </div>
     </section>
   );
 }

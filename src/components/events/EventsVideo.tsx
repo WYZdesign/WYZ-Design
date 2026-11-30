@@ -5,7 +5,7 @@
 // behavior change -- moved as-is.
 
 import { useRef, useState, useEffect, useCallback, createContext, useContext } from "react";
-import { FiChevronLeft, FiChevronRight, FiPlay, FiX } from "react-icons/fi";
+import { FiChevronLeft, FiChevronRight, FiPlay, FiX } from "@/components/icons/wyz-icons";
 import { useModalA11y } from "@/hooks/useModalA11y";
 import { useZeal } from "@/components/ZealProvider";
 
@@ -219,7 +219,7 @@ export function VideoCarousel({ items, onPlay }: { items: { title: string; video
     muted
     preload="metadata"
     data-video-id={v.title}
-    className="h-full w-auto max-w-[80vw] object-contain group-hover:scale-105 transition-transform duration-500"
+    className="h-full w-auto max-w-[80vw] object-contain group-hover:scale-[1.02] transition-transform duration-500"
    ref={(el) => { if (el) { el.volume = 0.3; } }}
    onLoadedMetadata={(e) => { e.currentTarget.currentTime = 6; }}
    onMouseEnter={(e) => {
@@ -238,7 +238,7 @@ export function VideoCarousel({ items, onPlay }: { items: { title: string; video
   {activeVideoId !== v.title ? SPEAKER_MUTED_SVG : SPEAKER_ON_SVG}
   </button>
   <div className="absolute inset-0 bg-black/10 group-hover:bg-black/30 transition-colors duration-300 flex items-center justify-center pointer-events-none opacity-100 group-hover:opacity-0">
-  <div className="w-10 h-10 rounded-full bg-[#DF3131]/80 flex items-center justify-center transition-all duration-300 group-hover:scale-110">
+  <div className="w-10 h-10 rounded-full bg-[#DF3131]/80 flex items-center justify-center transition-all duration-300 group-hover:scale-[1.02]">
   <FiPlay className="w-4 h-4 text-white ml-0.5" />
   </div>
   </div>

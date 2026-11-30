@@ -1,6 +1,6 @@
 "use client";
 
-import { FiShare2, FiTwitter, FiFacebook, FiLinkedin, FiLink, FiCheck } from "react-icons/fi";
+import { FiShare2, FiTwitter, FiFacebook, FiLinkedin, FiLink, FiCheck } from "@/components/icons/wyz-icons";
 import { useState } from "react";
 import { useZeal } from "@/components/ZealProvider";
 

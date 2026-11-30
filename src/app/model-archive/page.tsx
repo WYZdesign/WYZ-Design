@@ -1,5 +1,6 @@
 "use client";
 
+import { CheckIcon } from "@/components/icons";
 import { useState, useEffect, useCallback } from "react";
 import toast from "react-hot-toast";
 import { logger } from "@/lib/logger";
@@ -7,104 +8,11 @@ import Image from "next/image";
 import { staticSrc } from "@/lib/static-src";
 import Link from "next/link";
 import MODEL_GALLERIES from "@/lib/data/model-galleries.json";
-import { FiSend, FiX, FiChevronLeft, FiChevronRight } from "react-icons/fi";
+import { FiSend, FiX, FiChevronLeft, FiChevronRight } from "@/components/icons/wyz-icons";
 import ImageHoverReveal from "@/components/ImageHoverReveal";
 import { useZeal } from "@/components/ZealProvider";
 import { useModalA11y } from "@/hooks/useModalA11y";
-
-const MODELS = [
- { name: "ADRIENNE", img: "/images/models/ADRIENNE.jpg" },
- { name: "AECH DOT", img: "/images/models/AECH_DOT.jpg" },
- { name: "AJA", img: "/images/models/AJA.jpg" },
- { name: "ALEXANDRIA", img: "/images/models/ALEXANDRIA.JPG" },
- { name: "ANGEL", img: "/images/models/ANGEL.JPG" },
- { name: "ANGELICA", img: "/images/models/ANGELICA.JPG" },
- { name: "ANTHONIA", img: "/images/models/ANTHONIA.JPG" },
- { name: "ARCANA", img: "/images/models/ARCANA.JPG" },
- { name: "ASH", img: "/images/models/ASH.jpg" },
- { name: "ASHONDI", img: "/images/models/ASHONDI.jpg" },
- { name: "AUDREY", img: "/images/models/AUDREY.jpg" },
- { name: "BRIAN", img: "/images/models/BRIAN.JPG" },
- { name: "BRIYANNA", img: "/images/models/BRIYANNA.JPG" },
- { name: "BROCK", img: "/images/models/BROCK.JPG" },
- { name: "BROOK", img: "/images/models/BROOK.jpg" },
- { name: "BROOKE", img: "/images/models/BROOKE.JPG" },
- { name: "BRYSON", img: "/images/models/BRYSON.jpg" },
- { name: "CAMILLE", img: "/images/models/CAMILLE.JPG" },
- { name: "CHER", img: "/images/models/CHER.jpg" },
- { name: "CHHAVI", img: "/images/models/CHHAVI.JPG" },
- { name: "CITLALI", img: "/images/models/CITLALI.JPG" },
- { name: "CLAIRE", img: "/images/models/CLAIRE.jpg" },
- { name: "CLAUDIA", img: "/images/models/CLAUDIA.jpg" },
- { name: "CORI", img: "/images/models/CORI.JPG" },
- { name: "CRISTINA", img: "/images/models/CRISTINA.JPG" },
- { name: "CRYSTAL", img: "/images/models/CRYSTAL.JPG" },
- { name: "DANIELLE", img: "/images/models/DANIELLE.JPG" },
- { name: "DARRYL", img: "/images/models/DARRYL.jpg" },
- { name: "DEKETRA", img: "/images/models/DEKETRA.jpg" },
- { name: "DOT", img: "/images/models/DOT.jpg" },
- { name: "DRAKE", img: "/images/models/DRAKE.JPG" },
- { name: "EBONIE", img: "/images/models/EBONIE.JPG" },
- { name: "EBONY", img: "/images/models/EBONY.JPG" },
- { name: "EDEN", img: "/images/models/EDEN.JPG" },
- { name: "FARREN", img: "/images/models/FARREN.jpg" },
- { name: "FLUFFY", img: "/images/models/FLUFFY.jpg" },
- { name: "GREYSON", img: "/images/models/GREYSON.jpg" },
- { name: "HANNAH", img: "/images/models/HANNAH.jpg" },
- { name: "HEADY", img: "/images/models/HEADY.jpg" },
- { name: "IVY", img: "/images/models/IVY.jpg" },
- { name: "J. RED", img: "/images/models/J.RED.JPG" },
- { name: "JAKALA", img: "/images/models/JAKALA.jpg" },
- { name: "JANELLE", img: "/images/models/JANELLE.JPG" },
- { name: "JATOHN", img: "/images/models/JATOHN.jpg" },
- { name: "JEREMY", img: "/images/models/JEREMY.jpg" },
- { name: "JERMAINE", img: "/images/models/JERMAINE.jpg" },
- { name: "JIMMY", img: "/images/models/JIMMY.JPG" },
- { name: "JORDAN", img: "/images/models/JORDAN.JPG" },
- { name: "KATARA", img: "/images/models/KATARA.jpg" },
- { name: "KATHRYN", img: "/images/models/KATHRYN.jpg" },
- { name: "KAYLEN", img: "/images/models/KAYLEN.jpg" },
- { name: "KIDLYN", img: "/images/models/KIDLYN.JPG" },
- { name: "LAUREN", img: "/images/models/LAUREN.JPG" },
- { name: "LAUSHERN", img: "/images/models/LAUSHERN.JPG" },
- { name: "LORIE", img: "/images/models/LORIE.jpg" },
- { name: "MAKAYLA", img: "/images/models/MAKAYLA.jpg" },
- { name: "MALIKA", img: "/images/models/MALIKA.jpg" },
- { name: "MARISSA", img: "/images/models/MARISSA.JPG" },
- { name: "MARSHAWNA", img: "/images/models/MARSHAWNA.JPG" },
- { name: "MAYA", img: "/images/models/MAYA.jpg" },
- { name: "MITRI", img: "/images/models/MITRI.jpg" },
- { name: "MONICA", img: "/images/models/MONICA.JPG" },
- { name: "NAKIA", img: "/images/models/NAKIA.jpg" },
- { name: "NICO + DRACO", img: "/images/models/NICO___DRACO.JPG" },
- { name: "NIK", img: "/images/models/NIK.jpg" },
- { name: "NIISHA + PATRICK", img: "/images/models/NIISHA___PATRICK.jpg" },
- { name: "NIYAH", img: "/images/models/NIYAH.JPG" },
- { name: "ODU", img: "/images/models/ODU.jpg" },
- { name: "PEYTON", img: "/images/models/PEYTON.JPG" },
- { name: "PRADIA", img: "/images/models/PRADIA.JPG" },
- { name: "QUANISHA", img: "/images/models/QUANISHA.JPG" },
- { name: "RANISHA", img: "/images/models/RANISHA.jpg" },
- { name: "REBECCA", img: "/images/models/REBECCA.JPG" },
- { name: "ROBERT", img: "/images/models/ROBERT.JPG" },
- { name: "ROY", img: "/images/models/ROY.jpg" },
- { name: "SIMONE", img: "/images/models/SIMONE.jpg" },
- { name: "STAR", img: "/images/models/STAR.jpg" },
- { name: "SYDNEY", img: "/images/models/SYDNEY.JPG" },
- { name: "SYETA", img: "/images/models/SYETA.JPG" },
- { name: "TE'JUAN", img: "/images/models/TE_JUAN.JPG" },
- { name: "TED + SYLVIA", img: "/images/models/TED___SYLVIA.jpg" },
- { name: "TEREZA", img: "/images/models/TEREZA.jpg" },
- { name: "TONI", img: "/images/models/TONI.jpg" },
- { name: "TORREE", img: "/images/models/TORREE.jpg" },
- { name: "TOSH", img: "/images/models/TOSH.jpg" },
- { name: "TYLIN", img: "/images/models/TYLIN.jpg" },
- { name: "VAHN", img: "/images/models/VAHN.JPG" },
- { name: "VERONICA", img: "/images/models/VERONICA.JPG" },
- { name: "WESLEY", img: "/images/models/WESLEY.jpg" },
- { name: "WOLF", img: "/images/models/WOLF.jpg" },
- { name: "XOCHI", img: "/images/models/XOCHI.JPG" },
-];
+import { MODELS } from "./_components/models-data";
 
 export default function ModelArchivePage() {
  const { earn } = useZeal();
@@ -229,7 +137,7 @@ export default function ModelArchivePage() {
   <ImageHoverReveal key={i}>
   <div onClick={() => loadAlbum(m.name)}
   className="group relative aspect-[3/4] overflow-hidden rounded-lg cursor-pointer">
-     <Image src={m.img} alt={m.name} fill sizes="(max-width:640px) 50vw, (max-width:768px) 33vw, (max-width:1024px) 12.5vw, 12.5vw" className="w-full h-full object-cover object-top group-hover:scale-110 transition-transform duration-500" />
+     <Image src={m.img} alt={m.name} fill sizes="(max-width:640px) 50vw, (max-width:768px) 33vw, (max-width:1024px) 12.5vw, 12.5vw" className="w-full h-full object-cover object-top group-hover:scale-[1.02] transition-transform duration-500" />
   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent sm:opacity-0 sm:group-hover:opacity-100 opacity-100 transition-opacity" />
   <div className="absolute bottom-0 left-0 right-0 p-3 sm:translate-y-full sm:group-hover:translate-y-0 translate-y-0 transition-transform">
   <p className="text-white text-xs font-bold tracking-[0.15em] mb-2">{m.name}</p>
@@ -309,7 +217,7 @@ export default function ModelArchivePage() {
  <div className="bg-white dark:bg-white/5 border border-[#E2E2E2] dark:border-white/10 p-8">
  {submitted ? (
  <div className="text-center py-12">
- <div className="w-16 h-16 mx-auto flex items-center justify-center bg-green-500 text-white text-3xl font-bold mb-4">✓</div>
+ <div className="w-16 h-16 mx-auto flex items-center justify-center bg-green-500 text-white text-3xl font-bold mb-4"><CheckIcon /></div>
  <h3 className="font-heading font-bold text-[#333] dark:text-white text-xl tracking-[0.05em] mb-3">APPLICATION SUBMITTED</h3>
  <p className="text-[#666] dark:text-white/60 text-sm">We&apos;ll review your submission and get back to you within 48 hours.</p>
  <button onClick={() => { setSubmitted(false); setFormData({ name: "", email: "", phone: "", experience: "", message: "" }); }} className="mt-6 px-6 py-3 border border-[#E2E2E2] dark:border-white/30 text-[#333] dark:text-white text-sm font-bold tracking-[0.1em] hover:bg-[#F5F5F3] dark:hover:bg-white/10 transition-colors">

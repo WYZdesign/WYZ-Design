@@ -17,6 +17,7 @@ import CartButton from "@/components/CartButton";
 import ScrollToTop from "@/components/ScrollToTop";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
 import PageTransition from "@/components/PageTransition";
+import TitleDescBalancer from "@/components/TitleDescBalancer";
 
 export default function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -42,6 +43,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
         </div>
         <Footer />
         <ScrollToTop />
+        <TitleDescBalancer />
       </ErrorBoundary>
       <CartButton />
     </>

@@ -9,6 +9,7 @@ import { logger } from "@/lib/logger";
 import type { FormEntry, User, Subscriber, ChatsData, ChatSession, NsfwAdminData } from "@/lib/types/admin";
 import { Empty } from "@/components/admin/AdminShared";
 
+import { FiArrowDown as GlArrowDown } from "@/components/icons/wyz-icons";
 export function FormsTab({ data }: { data: FormEntry[] }) {
   // Hook must run before the early return below, or React throws
   // 'Rendered more hooks than during the previous render' the moment
@@ -81,7 +82,7 @@ export function NewsletterTab({ data }: { data: Subscriber[] }) {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <p className="text-[13px] text-white/50">{data.length} subscriber{data.length !== 1 ? "s" : ""}</p>
-        <a href="/api/admin?tab=newsletter&format=csv" className="px-4 py-2 bg-white/5 text-white/50 border border-white/10 text-[11px] font-heading font-bold tracking-[0.1em] uppercase hover:bg-white/10 transition-all inline-block">↓ Export CSV</a>
+        <a href="/api/admin?tab=newsletter&format=csv" className="px-4 py-2 bg-white/5 text-white/50 border border-white/10 text-[11px] font-heading font-bold tracking-[0.1em] uppercase hover:bg-white/10 transition-all inline-block"><GlArrowDown aria-hidden="true" /> Export CSV</a>
       </div>
       <div className="bg-white/5 border border-white/10 overflow-hidden">
         {data.map((s, i) => (

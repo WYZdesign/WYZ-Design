@@ -9,6 +9,7 @@ import { useCart } from "@/lib/cart";
 import { formatUSD } from "@/lib/merch";
 import type { MerchProduct as Product, MerchVariant as Variant } from "@/lib/printful";
 
+import { FiArrowLeft as GlArrowLeft, FiArrowRight as GlArrowRight } from "@/components/icons/wyz-icons";
 export default function MerchProductClient({ product }: { product: Product }) {
   const [color, setColor] = useState<string | null>(() => {
     const pricedVariants = product.variants.filter((v) => v.price > 0);
@@ -92,7 +93,7 @@ export default function MerchProductClient({ product }: { product: Product }) {
     <main className="min-h-screen bg-white dark:bg-[#1C1C1E]">
       <div className="max-w-7xl mx-auto px-6 py-12 lg:py-20">
         <Link href="/merch" className="inline-flex items-center gap-2 text-[#666] dark:text-white/70 hover:text-[#DF3131] transition-colors mb-8 text-sm font-semibold tracking-[0.1em] uppercase">
-          ← Back to Shop
+          <GlArrowLeft aria-hidden="true" /> Back to Shop
         </Link>
 
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-20">
@@ -192,7 +193,7 @@ export default function MerchProductClient({ product }: { product: Product }) {
 
               <div className="mt-8 pt-8 border-t border-[#E2E2E2] dark:border-[#444]">
                 <Link href="/merch" className="text-[#DF3131] hover:underline text-sm font-semibold tracking-[0.05em]">
-                  Continue Shopping →
+                  Continue Shopping <GlArrowRight aria-hidden="true" />
                 </Link>
               </div>
             </div>
@@ -216,7 +217,7 @@ export default function MerchProductClient({ product }: { product: Product }) {
                         alt={p.title}
                         fill
                         sizes="(max-width: 1024px) 50vw, 25vw"
-                        className="object-cover transition-transform duration-500 group-hover:scale-105"
+                        className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
                       />
                     ) : null}
                   </div>

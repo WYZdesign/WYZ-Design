@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { rateLimit } from "@/lib/rate-limit";
 import { v2 as cloudinary } from "cloudinary";
 import MODEL_GALLERIES from "@/lib/data/model-galleries.json";
 
@@ -244,6 +245,11 @@ const PHOTO_COVERS: Record<string, string> = {
  * @auth None
  */
 export async function GET(req: NextRequest) {
+  {
+    const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
+    const rl = await rateLimit(`album-images:${ip}`, 120, 60_000);
+    if (!rl.ok) return NextResponse.json({ error: "Too many requests" }, { status: 429, headers: { "Retry-After": "60" } });
+  }
   const album = (req.nextUrl.searchParams.get("album") || "").trim();
   const mode = req.nextUrl.searchParams.get("mode") || "full";
   const limit = Math.min(parseInt(req.nextUrl.searchParams.get("limit") || "30"), 200);

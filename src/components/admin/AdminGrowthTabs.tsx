@@ -7,6 +7,7 @@
 import type { AnalyticsSummary, SeoData } from "@/lib/types/admin";
 import { KpiCard, SectionTitle, Empty } from "@/components/admin/AdminShared";
 
+import { FiCheck as GlCheck, FiX as GlX } from "@/components/icons/wyz-icons";
 export function AnalyticsTab({ data }: { data: AnalyticsSummary }) {
   if (!data?.period) return <Empty>No analytics data yet. Traffic tracking starts once the AnalyticsTracker component is live.</Empty>;
   return (
@@ -135,7 +136,7 @@ export function SeoTab({ data }: { data: SeoData }) {
         {data.checks.map((c, i: number) => (
           <div key={i} className="flex items-center gap-4 px-5 py-3 border-b border-white/5 last:border-0">
             <span className={`text-[14px] ${c.status === "pass" ? "text-[#DF3131]" : c.status === "warn" ? "text-[#C9A227]" : "text-[#C00000]"}`}>
-              {c.status === "pass" ? "\u2713" : c.status === "warn" ? "\u26A0" : "\u2717"}
+              {c.status === "pass" ? <><GlCheck aria-hidden="true" /></> : c.status === "warn" ? "\u26A0" : <><GlX aria-hidden="true" /></>}
             </span>
             <div className="flex-1">
               <p className="text-[13px] text-white/70">{c.check}</p>

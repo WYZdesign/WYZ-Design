@@ -82,7 +82,7 @@ export const viewport: Viewport = {
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const session = await auth();
   return (
-    <html lang="en" className={`${montserrat.variable} ${inter.variable} h-full`}>
+    <html lang="en" suppressHydrationWarning className={`${montserrat.variable} ${inter.variable} h-full`}>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
@@ -101,7 +101,10 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <meta name="format-detection" content="telephone=no" />
         <meta name="theme-color" content="#DF3131" media="(prefers-color-scheme: light)" />
         <meta name="theme-color" content="#1C1C1E" media="(prefers-color-scheme: dark)" />
-        <style dangerouslySetInnerHTML={{ __html: `*,*::before,*::after{box-sizing:border-box}html,body{margin:0;padding:0;background:#fff;color:#111;font-family:'Inter',system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}img{max-width:100%;height:auto}` }} />
+        <style dangerouslySetInnerHTML={{ __html: `*,*::before,*::after{box-sizing:border-box}html,body{margin:0;padding:0;background:#fff;color:#111;font-family:'Inter',system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}img{max-width:100%;height:auto}html.wyz-splash-pending,html.wyz-splash-pending body{background:#111 !important}html.wyz-splash-pending body>*{visibility:hidden}html.wyz-splash-pending [data-splash-overlay],html.wyz-splash-pending [data-splash-overlay] *{visibility:visible}` }} />
+        {/* First visit to "/" in a session: paint solid black immediately and hide the
+            home page + header until the splash takes over (HomeEntry clears the class). */}
+        <script dangerouslySetInnerHTML={{ __html: `try{if(location.pathname==="/"&&sessionStorage.getItem("wyz-splash-seen")!=="1")document.documentElement.classList.add("wyz-splash-pending")}catch(e){}` }} />
         <script dangerouslySetInnerHTML={{ __html: `
           (function () {
             try {

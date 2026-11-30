@@ -139,6 +139,7 @@ export const ZEAL_TIERS = [
  */
 export const ZEAL_REWARDS = [
   { id: "discount-25",       title: "$25 off any service",              cost: 500,  note: "Discount code honored on any booking" },
+  { id: "free-print",        title: "Free 11x17 print",                 cost: 600,  note: "$25 value, one print, any design or photo" },
   { id: "free-retouch",      title: "Free photo retouching session",    cost: 1000, note: "$50 value, one session" },
   { id: "merch-item",        title: "Any merch item under $40",         cost: 800,  note: "Applied at fulfillment" },
   { id: "shoot-extra-hour",  title: "Extra hour on any photoshoot",     cost: 2000, note: "$100 value, mention when booking" },

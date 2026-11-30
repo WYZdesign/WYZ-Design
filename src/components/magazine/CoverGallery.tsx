@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { FiArrowRight, FiSearch, FiGrid } from "react-icons/fi";
+import { FiArrowRight, FiSearch, FiGrid } from "@/components/icons/wyz-icons";
 import { useState } from "react";
 
 export interface Cover {
@@ -115,7 +115,7 @@ export default function CoverGallery({
                     src={cover.image}
                     alt={cover.alt}
                     fill
-                    className="object-cover group-hover:scale-105 transition-transform duration-500"
+                    className="object-cover group-hover:scale-[1.02] transition-transform duration-500"
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent pointer-events-none" />

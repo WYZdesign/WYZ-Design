@@ -41,7 +41,7 @@
 :root { --background: #FFFFFF; --foreground: #333333; }
 
 /* ── BASE ── */
-html { overflow-x: clip; }
+html { overflow-x: clip; overflow-y: visible; }
 
 html {
   scroll-padding-top: 7rem;
@@ -59,7 +59,7 @@ body {
   font-size: 17px;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  overflow-x: clip;
   width: 100%;
   max-width: 100vw;
 }
@@ -73,9 +73,29 @@ h1, h2, h3, h4, h5, h6 {
   text-align: center;
 }
 
-h1 { max-width: 100%; line-height: 0.9; }
-h2 { max-width: 85%; margin-left: auto; margin-right: auto; }
-h3 { max-width: 75%; margin-left: auto; margin-right: auto; }
+h1 { 
+  max-width: 100%; 
+  line-height: 0.9; 
+  text-wrap: wrap; 
+  overflow-wrap: anywhere; 
+  hyphens: manual; 
+}
+h2 { 
+  max-width: 85%; 
+  margin-left: auto; 
+  margin-right: auto; 
+  text-wrap: wrap; 
+  overflow-wrap: anywhere; 
+  hyphens: manual; 
+}
+h3 { 
+  max-width: 75%; 
+  margin-left: auto; 
+  margin-right: auto; 
+  text-wrap: wrap; 
+  overflow-wrap: anywhere; 
+  hyphens: manual; 
+}
 
 /* Stack headings should never exceed H1 width on any device */
 @media (max-width: 767px) {
@@ -595,7 +615,7 @@ button:not(:disabled):active, a:active, [role="button"]:active { transform: scal
 :root {
   --dm-surface: #252528;
   --dm-page: #1C1C1E;
-  --dm-deep: #111;
+  --dm-deep: #19191B;
   --dm-text: #e0e0e0;
   --dm-muted: #b0b0b0;
   --dm-border: #444;
@@ -2067,10 +2087,10 @@ h3, h4 { margin-bottom: 0.5rem; }
    color, so CSS vars cannot recolor it; hue-rotate the video to the theme
    hue instead. The gradient fallback behind it is already themed. Default
    theme is untouched (stays the exact brand red). */
-[data-color-theme="ocean"] video[src*="wyz-nav-bg-new"] { filter: hue-rotate(189deg); }
+[data-color-theme="ocean"] video[src*="wyz-nav-bg-new"] { filter: hue-rotate(173deg); }
 [data-color-theme="forest"] video[src*="wyz-nav-bg-new"] { filter: hue-rotate(142deg); }
 [data-color-theme="sunset"] video[src*="wyz-nav-bg-new"] { filter: hue-rotate(25deg); }
-[data-color-theme="midnight"] video[src*="wyz-nav-bg-new"] { filter: hue-rotate(258deg); }
+[data-color-theme="midnight"] video[src*="wyz-nav-bg-new"] { filter: hue-rotate(271deg); }
 [data-color-theme="rose"] video[src*="wyz-nav-bg-new"] { filter: hue-rotate(330deg); }
 [data-color-theme="sky"] video[src*="wyz-nav-bg-new"] { filter: hue-rotate(217deg); }
 [data-color-theme="indigo"] video[src*="wyz-nav-bg-new"] { filter: hue-rotate(239deg); }
@@ -2101,3 +2121,74 @@ h3, h4 { margin-bottom: 0.5rem; }
 .focus\:bg-\[\#DF3131\].focus\:text-white:focus {
   color: var(--wyz-on-primary) !important;
 }
+
+
+/* 2026-11-27 (Claude) dark mode: nothing is true black.
+   Page is #1C1C1E, deep areas (footer, insets) #19191B, and the formerly
+   pure-black / near-black solid fills (bg-black, #000, #0A0A0A) sit one
+   shade up at #161618 so they read as charcoal, not ink. Opacity overlays
+   (bg-black/60 etc.) are separate classes and are left alone. */
+.dark .bg-black,
+.dark .bg-\[\#000\],
+.dark .bg-\[\#000000\],
+.dark .bg-\[\#0A0A0A\],
+.dark .bg-\[\#0a0a0a\],
+.dark .dark\:bg-black {
+  background-color: #161618 !important;
+}
+
+/* 2026-11-27 (Claude) header text. The desktop nav + More dropdown sit on the
+   themed brand gradient/video. Light mode: bright white text with a white
+   glow. Dark mode: near-black text (the on-primary ink, which clears AA on
+   every theme's dark primary) with a soft dark glow, since a white glow
+   disappears on the bright bar. Only plain text-white tokens that are not on
+   their own colored background are touched, so the sign-in pill, avatar
+   initial and search field keep their colors. */
+nav[aria-label="Main navigation"] :is(.text-white, [class*="text-white/"]):not(.bg-white):not(.bg-\[\#DF3131\]) {
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.55);
+}
+.dark nav[aria-label="Main navigation"] :is(.text-white, [class*="text-white/"]):not(.bg-white):not(.bg-\[\#DF3131\]) {
+  color: #0B0B0C !important;
+  text-shadow: 0 0 10px rgba(0, 0, 0, 0.35) !important;
+}
+.dark nav[aria-label="Main navigation"] [class*="text-white/"]:not(.bg-white):not(.bg-\[\#DF3131\]) {
+  color: rgba(11, 11, 12, 0.78) !important;
+}
+.dark nav[aria-label="Main navigation"] :is(a, button):hover:not(.bg-white):not(.bg-\[\#DF3131\]) {
+  color: #000 !important;
+}
+.dark nav[aria-label="Main navigation"] [aria-current="page"] {
+  color: #000 !important;
+  font-weight: 800;
+}
+.dark nav[aria-label="Main navigation"] button[aria-label="Open search"] {
+  border-color: rgba(11, 11, 12, 0.35);
+}
+
+/* Service-card icon: must turn white on card hover in every theme (the theme
+   remap of .text-[#DF3131] is !important and would otherwise keep it tinted). */
+html:root .group:hover .wz-svc-icon.wz-svc-icon,
+html:root .group:hover .wz-svc-icon.wz-svc-icon svg {
+  color: var(--wyz-on-primary, #fff) !important;
+  stroke: currentColor;
+}
+
+/* Tap targets: touch devices get >=44px hit areas on footer/legal links and the header logo. */
+@media (pointer: coarse) {
+  footer a:not([aria-label]),
+  header a[href="/"],
+  nav a[href="/"] {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+  footer li > a { display: flex; }
+}
+
+/* Hover motion cap: hover effects only on devices that can hover. */
+@media (hover: none) {
+  .hover\:scale-\[1\.02\]:hover { transform: none; }
+}
+
+/* Custom theme: rotate the baked-in nav video by the chosen hue (set on :root by the theme context). */
+[data-color-theme="custom"] video[src*="wyz-nav-bg-new"] { filter: hue-rotate(var(--wyz-hue-rotate, 0deg)); }

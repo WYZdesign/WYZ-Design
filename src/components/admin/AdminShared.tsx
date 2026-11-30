@@ -6,8 +6,9 @@
 import { useState } from "react";
 import { signIn } from "next-auth/react";
 import Link from "next/link";
-import { FiAlertCircle } from "react-icons/fi";
+import { FiAlertCircle } from "@/components/icons/wyz-icons";
 
+import { FiArrowLeft as GlArrowLeft } from "@/components/icons/wyz-icons";
 export function KpiCard({ label, value, color, icon, format, hint }: { label: string; value: number; color: string; icon: string; format?: string; hint?: string }) {
   const display = format === "currency" ? `$${value.toLocaleString(undefined,{minimumFractionDigits:2})}` : value.toLocaleString();
   return (
@@ -93,7 +94,7 @@ export function AccountAuth() {
         </form>
 
         <p className="text-center text-[12px] text-white/40 mt-8">
-          <Link href="/home" className="hover:text-white transition-colors">&larr; Back to site</Link>
+          <Link href="/home" className="hover:text-white transition-colors"><GlArrowLeft aria-hidden="true" /> Back to site</Link>
         </p>
       </div>
     </main>

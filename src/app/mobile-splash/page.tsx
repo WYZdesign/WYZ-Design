@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { FiMapPin, FiCamera } from "react-icons/fi";
+import { FiMapPin, FiCamera } from "@/components/icons/wyz-icons";
 
+import { FiX as GlX } from "@/components/icons/wyz-icons";
 const WYZ_RED = "#DF3131";
 const WYZ_GREEN = "#C9A227";
 const WHITE = "#FFFFFF";
@@ -220,7 +221,7 @@ export default function MobileSplashPage() {
                 aria-label="Close concept"
                 className="text-[#666] hover:text-white text-xl min-w-[44px] min-h-[44px] flex items-center justify-center"
               >
-                ×
+                <GlX aria-hidden="true" />
               </button>
             </div>
             <div className="space-y-4">

@@ -3,7 +3,7 @@
 import { useState, useMemo, useEffect } from "react";
 import Link from "next/link";
 import SafeImage from "@/components/SafeImage";
-import { FiArrowRight, FiClock, FiSearch, FiTrendingUp } from "react-icons/fi";
+import { FiArrowRight, FiClock, FiSearch, FiTrendingUp } from "@/components/icons/wyz-icons";
 import ScrollReveal from "@/components/ScrollReveal";
 import TextReveal from "@/components/TextReveal";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
@@ -59,10 +59,10 @@ export default function BlogPage() {
  </div>
   {featured && (
   <Link href={`/blog/${featured.slug}`} className="hidden lg:block relative overflow-hidden group">
-  <SafeImage src={featured.img} alt={featured.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" priority />
+  <SafeImage src={featured.img} alt={featured.title} className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-700" priority />
   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
-  <div className="absolute bottom-0 left-0 right-0 p-10">
-  <span className="inline-block px-3 py-1 bg-[#DF3131] text-white text-[11px] font-bold tracking-[0.1em] uppercase rounded mb-2">Featured</span>
+  <div className="absolute bottom-0 left-0 right-0 p-10 flex flex-col items-start">
+  <span className="inline-flex w-fit px-2 py-0.5 bg-[#DF3131] text-white text-[11px] font-bold tracking-[0.1em] uppercase mb-2">Featured</span>
   <h2 className="font-heading font-black text-white text-[1.5rem] tracking-[0.04em] mb-4">{featured.title}</h2>
    <p className="text-white/70 text-[16px] max-w-md">{featured.excerpt}</p>
   </div>
@@ -117,7 +117,7 @@ export default function BlogPage() {
       <div className="relative h-56 overflow-hidden">
       <SafeImage src={p.img} alt={p.title} width={600} className="blog-img w-full h-full object-cover dark:brightness-110" loading="lazy" priority={false} />
       {/* 2026-10-10 (Claude, board K14): moved from top-left to top-right per request. */}
-      <span className="absolute top-3 right-3 px-3 py-1 bg-[#DF3131] text-white text-[11px] font-bold tracking-[0.1em] uppercase rounded z-10">{p.cat}</span>
+      <span className="absolute top-0 inset-x-0 px-3 py-1.5 bg-[#DF3131] text-white text-center text-[11px] font-bold tracking-[0.1em] uppercase z-10 opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 [@media(hover:none)]:opacity-100 transition-opacity duration-300">{p.cat}</span>
       </div>
     <div className="p-5 sm:p-6 text-center">
     <div className="flex items-center justify-center gap-3 text-[#666] dark:text-[#aaa] text-[12px] mb-3">

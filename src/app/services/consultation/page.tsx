@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 
+import { FiArrowRight as GlArrowRight } from "@/components/icons/wyz-icons";
 export default function CreativeConsultation() {
   return (
     <>
@@ -59,28 +60,28 @@ export default function CreativeConsultation() {
               <h2 className="text-[1.5rem] sm:text-[1.75rem] md:text-[2rem] lg:text-[2.5rem] font-heading font-bold tracking-[0.15em] uppercase text-[#333333] dark:text-[#e0e0e0] mb-4">What to Expect</h2>
               <ul className="space-y-4 text-[#666665] dark:text-white/60">
                 <li className="flex items-start gap-3">
-                  <span className="text-[#DF3131] mt-1 text-xl">→</span>
+                  <span className="text-[#DF3131] mt-1 text-xl"><GlArrowRight aria-hidden="true" /></span>
                   <div>
                     <strong className="text-[#333333] dark:text-[#e0e0e0]">Brand Review</strong>
                     <p className="text-sm mt-1">We look at your current branding, assets, and online presence to identify strengths and gaps.</p>
                   </div>
                 </li>
                 <li className="flex items-start gap-3">
-                  <span className="text-[#DF3131] mt-1 text-xl">→</span>
+                  <span className="text-[#DF3131] mt-1 text-xl"><GlArrowRight aria-hidden="true" /></span>
                   <div>
                     <strong className="text-[#333333] dark:text-[#e0e0e0]">Project Scoping</strong>
                     <p className="text-sm mt-1">Define deliverables, timelines, and budget so you know exactly what to expect.</p>
                   </div>
                 </li>
                 <li className="flex items-start gap-3">
-                  <span className="text-[#DF3131] mt-1 text-xl">→</span>
+                  <span className="text-[#DF3131] mt-1 text-xl"><GlArrowRight aria-hidden="true" /></span>
                   <div>
                     <strong className="text-[#333333] dark:text-[#e0e0e0]">Creative Direction</strong>
                     <p className="text-sm mt-1">Get professional insight on what will work best for your audience and goals.</p>
                   </div>
                 </li>
                 <li className="flex items-start gap-3">
-                  <span className="text-[#DF3131] mt-1 text-xl">→</span>
+                  <span className="text-[#DF3131] mt-1 text-xl"><GlArrowRight aria-hidden="true" /></span>
                   <div>
                     <strong className="text-[#333333] dark:text-[#e0e0e0]">Action Plan</strong>
                     <p className="text-sm mt-1">Walk away with a clear next steps, whether you book with us or not.</p>
