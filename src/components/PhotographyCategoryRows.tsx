@@ -53,7 +53,7 @@ export function AutoScrollRow({ images, label, speed, onImageClick, isNsfw, canR
           {tripledImages.map((src, index) => (
             <div
               key={index}
-              className="flex-shrink-0 h-[297px] sm:h-[338px] md:h-[381px] overflow-hidden group rounded-sm"
+              className="flex-shrink-0 h-[240px] sm:h-[297px] md:h-[338px] lg:h-[381px] overflow-hidden group rounded-sm"
               onClick={() => {
                 paused.current = true;
                 if (resumeTimer.current) clearTimeout(resumeTimer.current);

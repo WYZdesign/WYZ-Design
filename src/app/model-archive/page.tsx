@@ -132,12 +132,12 @@ export default function ModelArchivePage() {
  <>
  <input type="text" placeholder="Search models..." aria-label="Search models" value={search} onChange={e => setSearch(e.target.value)}
  className="w-full max-w-md px-5 py-3 bg-[#F5F5F3] dark:bg-white/10 border border-[#E2E2E2] dark:border-white/20 rounded-full text-[#333] dark:text-white placeholder-[#757575] dark:placeholder-white/40 text-sm outline-none focus:border-[#DF3131] transition-colors mb-8" />
- <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 xl:grid-cols-8 gap-4">
+ <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3 sm:gap-4">
   {filtered.map((m, i) => (
   <ImageHoverReveal key={i}>
   <div onClick={() => loadAlbum(m.name)}
   className="group relative aspect-[3/4] overflow-hidden rounded-lg cursor-pointer">
-     <Image src={m.img} alt={m.name} fill sizes="(max-width:640px) 50vw, (max-width:768px) 33vw, (max-width:1024px) 12.5vw, 12.5vw" className="w-full h-full object-cover object-top group-hover:scale-[1.02] transition-transform duration-500" />
+     <Image src={m.img} alt={m.name} fill sizes="(max-width:640px) 50vw, (max-width:768px) 33vw, (max-width:1024px) 25vw, (max-width:1280px) 20vw, 16.66vw" className="w-full h-full object-cover object-top group-hover:scale-[1.02] transition-transform duration-500" />
   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent sm:opacity-0 sm:group-hover:opacity-100 opacity-100 transition-opacity" />
   <div className="absolute bottom-0 left-0 right-0 p-3 sm:translate-y-full sm:group-hover:translate-y-0 translate-y-0 transition-transform">
   <p className="text-white text-xs font-bold tracking-[0.15em] mb-2">{m.name}</p>
@@ -165,11 +165,11 @@ export default function ModelArchivePage() {
  ) : albumImages.length === 0 ? (
  <p className="text-center text-[#666] dark:text-white/40 py-20">No images found in this model&apos;s album.</p>
  ) : (
- <div className="columns-2 sm:columns-3 md:columns-4 lg:columns-5 gap-3 space-y-3">
+ <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3">
  {albumImages.map((src, i) => (
  <div key={i} onClick={() => setLightboxIdx(i)}
- className="break-inside-avoid cursor-pointer group">
-   <Image src={src} alt={`${selectedModel}`} width={400} height={533} className="w-full object-cover rounded-sm group-hover:opacity-80 transition-opacity" />
+ className="cursor-pointer group">
+   <Image src={src} alt={`${selectedModel}`} width={400} height={533} className="w-full h-auto object-cover rounded-sm group-hover:opacity-80 transition-opacity" />
  </div>
  ))}
  </div>
