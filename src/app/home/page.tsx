@@ -102,7 +102,7 @@ export default function HomePage() {
  .backface-hidden { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
  `}</style>
 
-    <section ref={heroRef} className="relative -mt-20 lg:-mt-24 pt-20 lg:pt-24 min-h-[80vh] sm:min-h-[90vh] lg:min-h-screen flex items-center justify-center overflow-hidden hero-banner">
+    <section ref={heroRef} className="relative -mt-20 lg:-mt-24 pt-20 lg:pt-24 min-h-[80vh] sm:min-h-[90vh] lg:min-h-screen flex items-center justify-center overflow-hidden hero-banner hero-glow hero-particles">
     {/* Single wrapper - keeps this the only direct child of .hero-banner so mobile padding-stripping CSS doesn't hit the text container */}
     <div className="absolute inset-0 flex items-center justify-center">
     {/* Background: video fills entire hero */}
@@ -131,13 +131,13 @@ export default function HomePage() {
 <div className="flex flex-wrap gap-3 justify-center w-full px-2">
       <MagneticElement tag="div" strength={0.25}>
       <Link href="/booking"
-       className="inline-block bg-[#DF3131] text-white border-2 border-[#DF3131] px-6 py-3 font-heading font-bold tracking-[0.15em] uppercase text-[12px] sm:text-[15px] text-center hover:bg-[#B82020] hover:border-[#B82020] transition-all">
+       className="inline-block bg-[#DF3131] text-white border-2 border-[#DF3131] px-6 py-3 font-heading font-bold tracking-[0.15em] uppercase text-[12px] sm:text-[15px] text-center hover:bg-[#B82020] hover:border-[#B82020] transition-all ripple">
       BOOK A FREE CALL
       </Link>
       </MagneticElement>
       <MagneticElement tag="div" strength={0.25}>
       <Link href="/designs"
-       className="inline-block bg-transparent text-white border-2 border-white px-6 py-3 font-heading font-bold tracking-[0.15em] uppercase text-[12px] sm:text-[15px] text-center hover:bg-white hover:text-[#111] transition-all">
+       className="inline-block bg-transparent text-white border-2 border-white px-6 py-3 font-heading font-bold tracking-[0.15em] uppercase text-[12px] sm:text-[15px] text-center hover:bg-white hover:text-[#111] transition-all ripple">
       SEE THE WORK
       </Link>
       </MagneticElement>
@@ -256,7 +256,7 @@ export default function HomePage() {
    </div>
 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
    {SERVICES.filter(s => activeTab === "ALL" || s.tab === activeTab).map((s) => (
-     <div key={s.name} className="group relative p-6 sm:p-7 lg:p-8 border border-[#E2E2E2] dark:border-[#444] hover:border-[#DF3131] transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-[#DF3131]/10 bg-white dark:bg-[#252528] text-center">
+     <div key={s.name} className="group relative p-6 sm:p-7 lg:p-8 border border-[#E2E2E2] dark:border-[#444] hover:border-[#DF3131] transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-[#DF3131]/10 bg-white dark:bg-[#252528] text-center shine-sweep glow-border">
        <div className="wz-svc-icon w-14 h-14 mx-auto flex items-center justify-center bg-[#DF3131]/10 text-[#DF3131] text-2xl mb-6 group-hover:bg-[#DF3131] group-hover:text-white transition-all duration-300 group-hover:scale-[1.02] group-hover:rotate-3">
          {s.icon}
        </div>
@@ -269,7 +269,7 @@ export default function HomePage() {
    ))}
    </div>
     <div className="text-center mt-16 relative z-10">
-    <Link href="/services" className="inline-block px-8 py-3 bg-[#333] text-white dark:bg-white dark:text-[#111] border-2 border-[#333] dark:border-white font-heading font-bold tracking-[0.12em] uppercase text-sm hover:bg-[#DF3131] hover:border-[#DF3131] hover:text-white dark:hover:bg-[#DF3131] dark:hover:text-white dark:hover:border-[#DF3131] transition-all duration-300 hover:shadow-lg hover:shadow-[#DF3131]/20">
+    <Link href="/services" className="inline-block px-8 py-3 bg-[#333] text-white dark:bg-white dark:text-[#111] border-2 border-[#333] dark:border-white font-heading font-bold tracking-[0.12em] uppercase text-sm hover:bg-[#DF3131] hover:border-[#DF3131] hover:text-white dark:hover:bg-[#DF3131] dark:hover:text-white dark:hover:border-[#DF3131] transition-all duration-300 hover:shadow-lg hover:shadow-[#DF3131]/20 ripple">
     VIEW ALL SERVICES
     </Link>
     </div>
@@ -281,7 +281,7 @@ export default function HomePage() {
   <div className="max-w-2xl mx-auto text-center animate-fadeIn">
     <h2 className="text-[1.5rem] sm:text-[2rem] font-heading font-black text-[#333] dark:text-white tracking-[0.1em] uppercase mb-4">Pricing Plans</h2>
     <p className="text-[#666] dark:text-white/60 text-[15px] mb-8">Monthly plans from $250. Each plan includes design time, revisions, and priority booking.</p>
-    <Link href="/services#plans" className="inline-block px-8 py-4 bg-[#DF3131] text-white font-heading font-bold tracking-[0.12em] uppercase text-[13px] hover:bg-[#B82020] transition-all">See plans and prices</Link>
+    <Link href="/services#plans" className="inline-block px-8 py-4 bg-[#DF3131] text-white font-heading font-bold tracking-[0.12em] uppercase text-[13px] hover:bg-[#B82020] transition-all ripple">See plans and prices</Link>
   </div>
   )}
   </div>
@@ -298,7 +298,7 @@ export default function HomePage() {
    <Image src="/images/printing/wix_0164.jpg" alt="Digital Printing" fill sizes="100vw" className="w-full h-full object-cover opacity-60" priority />
   </div>
   <div className="absolute inset-0 bg-black/20 z-[1]" />
-  <div className="relative z-10 flex flex-col items-center justify-center h-full text-center">
+  <div className="relative z-10 flex flex-col items-center justify-center h-full text-center shine-sweep glow-border">
 <h2 className="text-[0.78rem] sm:text-[1.25rem] md:text-[2.5rem] lg:text-[3rem] font-heading font-black text-white tracking-[0.15em] uppercase whitespace-nowrap mb-3 max-w-[calc(100vw-3rem)] mx-auto" style={{ textShadow: "0 2px 12px rgba(0,0,0,0.5)" }}>
   DIGITAL <span className="text-[#DF3131]">PRINTING</span>
   </h2>
@@ -383,7 +383,7 @@ export default function HomePage() {
  <button
  onClick={() => setFaqCount(prev => Math.min(prev + 7, filteredFaq.length))}
  data-chat-avoid
-   className="mt-6 w-full py-3 border-2 border-[#E2E2E2] dark:border-[#444] text-[#333] dark:text-white text-sm font-bold tracking-[0.08em] hover:border-[#DF3131] hover:text-[#DF3131] transition-all rounded-lg text-center">
+   className="mt-6 w-full py-3 border-2 border-[#E2E2E2] dark:border-[#444] text-[#333] dark:text-white text-sm font-bold tracking-[0.08em] hover:border-[#DF3131] hover:text-[#DF3131] transition-all rounded-lg text-center shine-sweep glow-border">
   Load More ({filteredFaq.length - faqCount} remaining)
  </button>
  )}
