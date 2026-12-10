@@ -103,11 +103,17 @@ export default function Footer() {
           <div className="text-center md:text-left">
             <h3 className="text-white dark:text-white font-heading font-bold text-xl sm:text-2xl tracking-[0.08em] whitespace-nowrap">STAY IN THE LOOP</h3>
             <p className={`${textSecondary} text-[14px] mt-1`}>Get exclusive updates, promotions, and behind-the-scenes content.</p>
-            <div className="flex flex-wrap justify-center md:justify-start gap-3 mt-4">
+            {/* 2026-12-09 (Claude): flex-wrap let this row break onto a second
+                line on narrow phones (confirmed on iPhone 13). Smaller icons +
+                a tighter gap keep all six comfortably under the available
+                width, and flex-nowrap means it can never wrap again even if a
+                7th icon is added later; overflow-x-auto is just a safety net
+                so nothing gets clipped on an even narrower device. */}
+            <div className="flex flex-nowrap items-center overflow-x-auto no-scrollbar justify-center md:justify-start gap-2 sm:gap-3 mt-4">
               {SOCIALS.map((s, i) => (
                 <a key={i} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label}
-                  className={`h-11 w-11 flex items-center justify-center border ${socialBorder} ${socialText} hover:border-white hover:text-white hover:bg-white/10 transition-all rounded-full`}>
-                  <s.icon className="w-4 h-4" />
+                  className={`shrink-0 h-9 w-9 sm:h-11 sm:w-11 flex items-center justify-center border ${socialBorder} ${socialText} hover:border-white hover:text-white hover:bg-white/10 transition-all rounded-full`}>
+                  <s.icon className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                 </a>
               ))}
             </div>
@@ -164,7 +170,7 @@ export default function Footer() {
             </div>
           </div>
 
-          <div className={`mt-16 pt-10 ${borderColor} flex flex-col sm:flex-row items-center justify-between gap-3`}>
+          <div className={`mt-16 pt-10 pb-8 sm:pb-10 ${borderColor} flex flex-col sm:flex-row items-center justify-between gap-3`}>
             <p className={`text-[13px] ${copyrightColor}`}>&copy; {new Date().getFullYear()} WYZ Design LLC. All rights reserved.</p>
             <div className="flex items-center gap-4">
               <button

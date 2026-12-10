@@ -198,12 +198,24 @@ export default function PricingCalculator() {
           {/* Level meter */}
           <div className="relative h-3 bg-[#E2E2E2] dark:bg-[#333] rounded-full mx-2 mb-9" role="progressbar" aria-valuemin={0} aria-valuemax={maxPrice} aria-valuenow={Math.min(total, maxPrice)} aria-label="Plan savings meter">
             <div className="absolute inset-y-0 left-0 bg-[#DF3131] rounded-full transition-all duration-500" style={{ width: `${pct}%` }} />
-            {PLANS.map((p) => {
+            {PLANS.map((p, i) => {
               const on = total >= p.price;
+              // 2026-12-09 (Claude): the price label under each tick is
+              // whitespace-nowrap and was always centered under its dot
+              // (left-1/2 -translate-x-1/2). The first tick sits at the very
+              // left edge of the meter and the last at the very right edge
+              // (mx-2 only gives it 8px of margin), so on a narrow phone
+              // those two labels' centered text bled out past the card's own
+              // padding. The end ticks now anchor their label to the inward
+              // edge instead of centering it, so the text grows toward the
+              // middle of the meter rather than off the side of the screen.
+              const isFirst = i === 0;
+              const isLast = i === PLANS.length - 1;
+              const labelPos = isFirst ? "left-0 translate-x-0" : isLast ? "right-0 left-auto translate-x-0" : "left-1/2 -translate-x-1/2";
               return (
                 <div key={p.name} className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 text-center" style={{ left: `${(p.price / maxPrice) * 100}%` }}>
                   <div className={`w-5 h-5 rounded-full border-2 transition-all ${on ? "bg-[#DF3131] border-[#DF3131] scale-125" : "bg-white dark:bg-[#252528] border-[#999]"}`} />
-                  <span className={`absolute top-6 left-1/2 -translate-x-1/2 whitespace-nowrap text-[10px] sm:text-[11px] font-bold tracking-[0.04em] ${on ? "text-[#DF3131]" : "text-[#666] dark:text-[#aaa]"}`}>${p.price}</span>
+                  <span className={`absolute top-6 ${labelPos} whitespace-nowrap text-[10px] sm:text-[11px] font-bold tracking-[0.04em] ${on ? "text-[#DF3131]" : "text-[#666] dark:text-[#aaa]"}`}>${p.price}</span>
                 </div>
               );
             })}
@@ -250,21 +262,20 @@ export default function PricingCalculator() {
       {/* FAQ Section */}
       <div className="mt-8 bg-white dark:bg-[#252528] border border-[#E2E2E2] dark:border-[#444] rounded-2xl overflow-hidden">
         <div className="p-4 sm:p-6 border-b border-[#E2E2E2] dark:border-[#444]">
-          {/* 2026-10-10 (Claude, full-site audit): items-center + no gap let
-              "Frequently Asked" wrap to 2 lines at narrow widths (its own
-              letter-spacing/weight push it past the available width next to
-              the button) while the button re-centered against that taller
-              row, landing right against the wrapped second line. items-start
-              + gap-3 + shrink-0 keeps the button pinned to the top with
-              breathing room regardless of how many lines the heading wraps to. */}
-          <div className="flex items-start justify-between gap-3">
-            <div>
-              <h3 className="font-heading font-black text-[18px] text-[#333] dark:text-[#e0e0e0] tracking-[0.05em]">FREQUENTLY ASKED</h3>
-              <p className="text-[12px] text-[#666] dark:text-[#aaa] mt-1">Common questions about pricing and services</p>
-            </div>
+          {/* 2026-12-09 (Claude): previously a side-by-side row (title+desc
+              on the left, button on the right) -- the title could still wrap
+              to 2 lines at narrow widths even after an earlier items-start
+              fix, and Torreé asked for the button to sit stacked below the
+              description instead of beside it. whitespace-nowrap + a smaller
+              mobile size keeps "FREQUENTLY ASKED" on one line, and the whole
+              block is now a simple vertical stack: title, description,
+              button -- no side-by-side row left to fight for width. */}
+          <div>
+            <h3 className="font-heading font-black text-[15px] sm:text-[18px] text-[#333] dark:text-[#e0e0e0] tracking-[0.03em] sm:tracking-[0.05em] whitespace-nowrap">FREQUENTLY ASKED</h3>
+            <p className="text-[12px] text-[#666] dark:text-[#aaa] mt-1">Common questions about pricing and services</p>
             <button
               onClick={() => setShowFAQ(!showFAQ)}
-              className={`shrink-0 px-4 py-2 text-[12px] font-bold tracking-[0.1em] uppercase border-2 transition-all ${
+              className={`mt-3 px-4 py-2 text-[12px] font-bold tracking-[0.1em] uppercase border-2 transition-all ${
                 showFAQ
                   ? "bg-[#DF3131] text-white border-[#DF3131]"
                   : "border-[#DF3131] text-[#DF3131] hover:bg-[#DF3131] hover:text-white"

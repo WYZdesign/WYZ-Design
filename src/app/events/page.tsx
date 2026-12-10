@@ -149,12 +149,20 @@ const [heroVideo, setHeroVideo] = useState<string | null>(null);
    <p className="text-[16px] sm:text-[16px] lg:text-[17px] text-white/70 max-w-[calc(100vw-3rem)] sm:max-w-sm leading-relaxed mb-8 sm:mb-10 mx-auto">
    Let our team handle the planning, from the first idea to the final encore. You&apos;ll get an event that&apos;s easy, stress-free, and unforgettable.
    </p>
-   <Link href="/booking" className="inline-block px-6 sm:px-10 py-3 sm:py-4 bg-white text-[#111] border-2 border-white text-[12px] sm:text-[15px] font-bold tracking-[0.12em] text-center hover:bg-[#DF3131] hover:text-white hover:border-[#DF3131] transition-all mt-2 sm:mt-4">
+   {/* 2026-12-09 (Claude): these two were inline-block with ad-hoc
+       margin-top/margin-left spacing -- on mobile, where they stack, that
+       left only a 12px top margin between them (felt cramped), per the
+       "make gap between buttons on event page hero section" request. A flex
+       row with an explicit gap gives consistent, proper spacing on every
+       screen size instead of relying on margins. */}
+   <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 mt-2 sm:mt-4">
+   <Link href="/booking" className="px-6 sm:px-10 py-3 sm:py-4 bg-white text-[#111] border-2 border-white text-[12px] sm:text-[15px] font-bold tracking-[0.12em] text-center hover:bg-[#DF3131] hover:text-white hover:border-[#DF3131] transition-all">
    BOOK NOW
     </Link>
-   <Link href="/events/gallery" className="inline-block px-6 sm:px-10 py-3 sm:py-4 bg-transparent text-white border-2 border-white/60 text-[12px] sm:text-[15px] font-bold tracking-[0.12em] text-center hover:bg-white hover:text-[#111] transition-all mt-3 sm:mt-4 sm:ml-4">
+   <Link href="/events/gallery" className="px-6 sm:px-10 py-3 sm:py-4 bg-transparent text-white border-2 border-white/60 text-[12px] sm:text-[15px] font-bold tracking-[0.12em] text-center hover:bg-white hover:text-[#111] transition-all">
    PHOTO GALLERIES
     </Link>
+   </div>
     </div>
    </div>
    </section>
