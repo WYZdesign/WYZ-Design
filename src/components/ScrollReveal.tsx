@@ -68,7 +68,19 @@ export default function ScrollReveal({
         opacity: show ? 1 : 0,
         transform: show ? "none" : from,
         transition: hydrated ? `opacity ${duration}s ease-out ${delay}s, transform ${duration}s ease-out ${delay}s` : undefined,
-      }}
+        // 2026-12-01 (Claude): while this wrapper's own entrance transform is
+        // mid-transition (translateY/scale -> none, ~duration+delay seconds
+        // right after the section scrolls into view), its default
+        // transform-style:flat flattens any nested 3D content -- e.g. the
+        // printing-page flip cards' rotateY backface-visibility flip, which
+        // a user scrolling-then-immediately-tapping can land on mid-flight.
+        // Flattened, the front face can render through/over the "back"
+        // instead of being hidden, which is exactly the bug report ("back
+        // shows front info"). preserve-3d has no visible effect on ordinary
+        // (non-3D) children, so this is safe for every other ScrollReveal use.
+        transformStyle: "preserve-3d",
+        WebkitTransformStyle: "preserve-3d",
+      } as React.CSSProperties}
       onTransitionEnd={(e) => {
         if (e.target === ref.current && e.propertyName === "transform") {
           e.currentTarget.style.willChange = "auto";

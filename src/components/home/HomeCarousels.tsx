@@ -5,6 +5,7 @@
 
 import { useRef, useEffect, useCallback, useState } from "react";
 import Image from "next/image";
+import { staticSrc } from "@/lib/static-src";
 
 const CAROUSEL_H = "h-[232px] sm:h-[338px] md:h-[423px]";
 
@@ -15,7 +16,14 @@ const CAROUSEL_H = "h-[232px] sm:h-[338px] md:h-[423px]";
 export type CarouselItem = string | { src: string; type?: string; alt?: string };
 
 function getSrc(item: CarouselItem): string {
-  return typeof item === "string" ? item : item.src;
+  // 2026-12-01 (Claude): a literal "+" in a local path (e.g. "TED + SYLVIA/...")
+  // 404s on production when served raw -- these carousels render unoptimized
+  // <img>/<video> tags (not next/image), which don't auto-encode it the way
+  // the image optimizer does. Route every src through the same staticSrc()
+  // helper the gallery pages already use, so a dead tile doesn't collapse to
+  // near-zero width and make the carousel appear to "go blank" partway through.
+  const raw = typeof item === "string" ? item : item.src;
+  return staticSrc(raw);
 }
 
 function getAlt(item: CarouselItem): string {
