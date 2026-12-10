@@ -164,7 +164,7 @@ export default function Footer() {
             </div>
           </div>
 
-          <div className={`mt-12 pt-6 ${borderColor} flex flex-col sm:flex-row items-center justify-between gap-3`}>
+          <div className={`mt-16 pt-10 ${borderColor} flex flex-col sm:flex-row items-center justify-between gap-3`}>
             <p className={`text-[13px] ${copyrightColor}`}>&copy; {new Date().getFullYear()} WYZ Design LLC. All rights reserved.</p>
             <div className="flex items-center gap-4">
               <button

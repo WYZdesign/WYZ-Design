@@ -50,57 +50,57 @@ export default function HomePage() {
   setClientLogos(shuffleArray(CLIENT_LOGOS_RAW));
   }, []);
 
- useEffect(() => {
- const el = heroRef.current;
- if (!el) return;
- const obs = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setHeroVis(true); obs.disconnect(); } }, { threshold: 0.1 });
- obs.observe(el);
- const t = setTimeout(() => setHeroVis(true), 1200);
- return () => { obs.disconnect(); clearTimeout(t); };
- }, []);
+  useEffect(() => {
+  const el = heroRef.current;
+  if (!el) return;
+  const obs = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setHeroVis(true); obs.disconnect(); } }, { threshold: 0.1 });
+  obs.observe(el);
+  const t = setTimeout(() => setHeroVis(true), 1200);
+  return () => { obs.disconnect(); clearTimeout(t); };
+  }, []);
 
- const filteredFaq = FAQ_ITEMS.filter(f =>
- f.q.toLowerCase().includes(faqSearch.toLowerCase()) || f.a.toLowerCase().includes(faqSearch.toLowerCase())
- );
+  const filteredFaq = FAQ_ITEMS.filter(f =>
+  f.q.toLowerCase().includes(faqSearch.toLowerCase()) || f.a.toLowerCase().includes(faqSearch.toLowerCase())
+  );
 
   return (
- <main className="pt-0">
- <script
-  type="application/ld+json"
-  dangerouslySetInnerHTML={{
-    __html: JSON.stringify({
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Home", item: "https://www.wyzdesign.com" },
-      ],
-    }),
-  }}
- />
- <script
-  type="application/ld+json"
-  dangerouslySetInnerHTML={{
-    __html: JSON.stringify({
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      mainEntity: FAQ_ITEMS.map((item) => ({
-        "@type": "Question",
-        name: item.q,
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: item.a,
-        },
-      })),
-    }),
-  }}
- />
- <style>{`
- @keyframes heroSlideIn { from { opacity: 0; transform: translateX(-40px); } to { opacity: 1; transform: none; } }
- @keyframes heroSlideInR { from { opacity: 0; transform: translateX(40px); } to { opacity: 1; transform: none; } }
- @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
- .animate-fadeIn { animation: fadeIn 0.5s ease-out forwards; }
- .backface-hidden { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
- `}</style>
+  <main className="pt-0">
+  <script
+   type="application/ld+json"
+   dangerouslySetInnerHTML={{
+     __html: JSON.stringify({
+       "@context": "https://schema.org",
+       "@type": "BreadcrumbList",
+       itemListElement: [
+         { "@type": "ListItem", position: 1, name: "Home", item: "https://www.wyzdesign.com" },
+       ],
+     }),
+   }}
+  />
+  <script
+   type="application/ld+json"
+   dangerouslySetInnerHTML={{
+     __html: JSON.stringify({
+       "@context": "https://schema.org",
+       "@type": "FAQPage",
+       mainEntity: FAQ_ITEMS.map((item) => ({
+         "@type": "Question",
+         name: item.q,
+         acceptedAnswer: {
+           "@type": "Answer",
+           text: item.a,
+         },
+       })),
+     }),
+   }}
+  />
+  <style>{`
+  @keyframes heroSlideIn { from { opacity: 0; transform: translateX(-40px); } to { opacity: 1; transform: none; } }
+  @keyframes heroSlideInR { from { opacity: 0; transform: translateX(40px); } to { opacity: 1; transform: none; } }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  .animate-fadeIn { animation: fadeIn 0.5s ease-out forwards; }
+  .backface-hidden { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+  `}</style>
 
     <section ref={heroRef} className="relative -mt-20 lg:-mt-24 pt-20 lg:pt-24 min-h-[80vh] sm:min-h-[90vh] lg:min-h-screen flex items-center justify-center overflow-hidden hero-banner hero-glow hero-particles">
     {/* Single wrapper - keeps this the only direct child of .hero-banner so mobile padding-stripping CSS doesn't hit the text container */}
@@ -199,7 +199,7 @@ export default function HomePage() {
       <h2 className="text-[1.25rem] sm:text-[2.3rem] md:text-[2.875rem] font-heading font-black text-[#333] dark:text-white tracking-[0.08em] mb-6">
       <TextSplit stagger={0.02} direction="up">WHAT</TextSplit> <span className="text-[#DF3131]"><TextSplit stagger={0.02} direction="up">WE DO</TextSplit></span>
      </h2>
-     <p className="text-[#666] dark:text-white/70 text-[15px] sm:text-base max-w-xl mx-auto leading-relaxed mt-4">Every service we offer comes from one simple place: we make things that look good and actually work. WYZ Design started in Chicago&apos;s DIY art and music scene, making flyers for friends, shooting shows in basements, and learning every part of the creative process by doing it. Founder Torreé Marcel built this from the ground up: 90+ events produced, 45+ clients served. Now based in Los Angeles, we help artists, brands, studios, and anyone with a creative vision turn scattered ideas into work that looks and feels like them.</p>
+     <p className="text-[#666] dark:text-white/70 text-[15px] sm:text-base max-w-xl mx-auto leading-relaxed mt-4">Every service we offer comes from one simple place: we make things that look good and actually work. WYZ Design started in Chicago&apos;s DIY art and music scene, making flyers for friends, shooting shows in basements, and learning every part of the creative process by doing it. Founder Torre&eacute; Marcel built this from the ground up: 90+ events produced, 45+ clients served. Now based in Los Angeles, we help artists, brands, studios, and anyone with a creative vision turn scattered ideas into work that looks and feels like them.</p>
     </div>
   </div>
 {/* Full-width carousel - full bleed stretching to both sides */}
@@ -268,15 +268,48 @@ export default function HomePage() {
      </div>
    ))}
    </div>
-    <div className="text-center mt-16 relative z-10">
-    <Link href="/services" className="inline-block px-8 py-3 bg-[#333] text-white dark:bg-white dark:text-[#111] border-2 border-[#333] dark:border-white font-heading font-bold tracking-[0.12em] uppercase text-sm hover:bg-[#DF3131] hover:border-[#DF3131] hover:text-white dark:hover:bg-[#DF3131] dark:hover:text-white dark:hover:border-[#DF3131] transition-all duration-300 hover:shadow-lg hover:shadow-[#DF3131]/20 ripple">
-    VIEW ALL SERVICES
-    </Link>
-    </div>
+
+     {/* ═══ MUSE BETA — Closed Beta Waitlist ═══ */}
+     <div className="mt-16 relative z-10">
+       <Link href="https://muse.wyzdesign.com/muse/landing" target="_blank" rel="noopener noreferrer"
+         className="block max-w-2xl mx-auto group"
+         aria-label="Join the MUSE closed beta waitlist"
+       >
+         <div className="relative overflow-hidden rounded-2xl border border-[#E2E2E2] dark:border-[#444] bg-white dark:bg-[#252528] p-6 sm:p-8 lg:p-10 text-center hover:border-[#DF3131] hover:shadow-xl hover:shadow-[#DF3131]/10 transition-all duration-500 shine-sweep glow-border">
+           <div className="absolute inset-0 bg-gradient-to-br from-[#DF3131]/5 via-transparent to-[#C9A227]/5 pointer-events-none" />
+           <div className="relative flex flex-col items-center gap-4">
+             <div className="w-16 h-16 mx-auto flex items-center justify-center rounded-full bg-[#DF3131]/10 text-[#DF3131] group-hover:bg-[#DF3131] group-hover:text-white transition-all duration-300 group-hover:scale-[1.02] group-hover:rotate-3">
+               <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M13 10V3L4 14h7v7l9-11h-7z" />
+               </svg>
+             </div>
+             <div>
+               <h3 className="font-heading font-black text-[#333] dark:text-white text-[1.125rem] sm:text-[1.375rem] tracking-[0.08em] uppercase mb-2">MUSE — Closed Beta</h3>
+               <p className="text-[#666] dark:text-white/70 text-[14px] sm:text-[15px] leading-relaxed max-w-sm mx-auto mb-4">
+                 The creative growth app for artists &amp; brands. AI-powered strategy, content planning, and fan engagement — built by WYZ Design.
+               </p>
+               <div className="inline-flex items-center gap-2 px-4 py-2 bg-[#DF3131] text-white text-xs font-bold tracking-[0.15em] uppercase rounded-full group-hover:bg-[#B82020] transition-all">
+                 <span className="relative w-1.5 h-1.5 rounded-full bg-white animate-pulse" aria-hidden="true" />
+                 Join Waitlist
+               </div>
+             </div>
+             <p className="text-white/50 dark:text-white/40 text-[11px] font-bold tracking-[0.1em] uppercase mt-2">
+               muse.wyzdesign.com/muse/landing
+             </p>
+           </div>
+         </div>
+       </Link>
+     </div>
+
+     <div className="text-center mt-16 relative z-10">
+     <Link href="/services" className="inline-block px-8 py-3 bg-[#333] text-white dark:bg-white dark:text-[#111] border-2 border-[#333] dark:border-white font-heading font-bold tracking-[0.12em] uppercase text-sm hover:bg-[#DF3131] hover:border-[#DF3131] hover:text-white dark:hover:bg-[#DF3131] dark:hover:text-white dark:hover:border-[#DF3131] transition-all duration-300 hover:shadow-lg hover:shadow-[#DF3131]/20 ripple">
+     VIEW ALL SERVICES
+     </Link>
+     </div>
   </div>
   )}
 
- {/* ── PLANS TAB ── */}
+  {/* ── PLANS TAB ── */}
   {spTab === "plans" && (
   <div className="max-w-2xl mx-auto text-center animate-fadeIn">
     <h2 className="text-[1.5rem] sm:text-[2rem] font-heading font-black text-[#333] dark:text-white tracking-[0.1em] uppercase mb-4">Pricing Plans</h2>
@@ -310,13 +343,13 @@ export default function HomePage() {
   </section>
   </ScrollReveal>
 
- {/* ═══ CLIENTS ═══ */}
- <ScrollReveal animation="fadeUp" delay={0.1}>
- <section className="section-gap bg-white dark:bg-[#1C1C1E] overflow-hidden">
-  <div className="max-w-6xl mx-auto px-6 text-center mb-4">
-  <h2 className="text-[1.5rem] sm:text-[1.75rem] md:text-[2rem] lg:text-[2.5rem] font-heading font-black text-[#333] dark:text-white tracking-[0.1em] uppercase mb-4">Clients</h2>
- </div>
- <LogoCarousel items={clientLogos} speed={0.5} />
+{/* ═══ CLIENTS ═══ */}
+  <ScrollReveal animation="fadeUp" delay={0.1}>
+  <section className="section-gap bg-white dark:bg-[#1C1C1E] overflow-hidden">
+   <div className="max-w-6xl mx-auto px-6 text-center mb-4">
+   <h2 className="text-[1.5rem] sm:text-[1.75rem] md:text-[2rem] lg:text-[2.5rem] font-heading font-black text-[#333] dark:text-white tracking-[0.1em] uppercase mb-4">Clients</h2>
+  </div>
+  <LogoCarousel items={clientLogos} speed={0.5} />
   </section>
   </ScrollReveal>
 
@@ -334,40 +367,40 @@ export default function HomePage() {
    <h2 className="text-[1.5rem] sm:text-[1.75rem] md:text-[2rem] lg:text-[3rem] xl:text-[3.5rem] font-heading font-black text-[#333] dark:text-white tracking-[0.08em] uppercase mb-4">FAQ</h2>
    <div className="w-16 h-1 bg-[#DF3131] mx-auto mb-3"></div>
   <p className="text-[#666] dark:text-white/70 text-[15px] leading-relaxed mb-4">Have questions? We have answers. If you can&apos;t find what you&apos;re looking for, reach out to our team.</p>
- <div className="relative mb-4">
- <FiSearch className="absolute left-3 top-1/2 -translate-y-1/2 text-[#666] dark:text-white/50 w-5 h-5" />
-  <input
-  type="text"
-  placeholder="Search questions..."
-  value={faqSearch}
-  onChange={(e) => setFaqSearch(e.target.value)}
-  aria-label="Search frequently asked questions"
-  className="w-full pl-10 pr-4 py-3 border-2 border-[#E2E2E2] dark:border-[#444] bg-white dark:bg-[#252528] text-sm text-[#333] dark:text-white outline-none focus:border-[#DF3131] transition-colors rounded-lg"
-  />
- </div>
- <p className="text-[13px] text-[#666] dark:text-white/50">{filteredFaq.length} question{filteredFaq.length !== 1 ? "s" : ""} found</p>
- </div>
+  <div className="relative mb-4">
+  <FiSearch className="absolute left-3 top-1/2 -translate-y-1/2 text-[#666] dark:text-white/50 w-5 h-5" />
+   <input
+   type="text"
+   placeholder="Search questions..."
+   value={faqSearch}
+   onChange={(e) => setFaqSearch(e.target.value)}
+   aria-label="Search frequently asked questions"
+   className="w-full pl-10 pr-4 py-3 border-2 border-[#E2E2E2] dark:border-[#444] bg-white dark:bg-[#252528] text-sm text-[#333] dark:text-white outline-none focus:border-[#DF3131] transition-colors rounded-lg"
+   />
+  </div>
+  <p className="text-[13px] text-[#666] dark:text-white/50">{filteredFaq.length} question{filteredFaq.length !== 1 ? "s" : ""} found</p>
+  </div>
   <div className="lg:w-2/3 pr-2">
- <div className="space-y-3">
- {filteredFaq.slice(0, faqCount).map((faq, i) => (
- <div key={i}
-  className="border border-[#E2E2E2] dark:border-[#444] rounded-lg overflow-hidden transition-all duration-300"
- style={{
- boxShadow: openFaq === i ? "0 4px 20px rgba(0,0,0,0.08)" : "none",
- }}>
+  <div className="space-y-3">
+  {filteredFaq.slice(0, faqCount).map((faq, i) => (
+  <div key={i}
+   className="border border-[#E2E2E2] dark:border-[#444] rounded-lg overflow-hidden transition-all duration-300"
+  style={{
+  boxShadow: openFaq === i ? "0 4px 20px rgba(0,0,0,0.08)" : "none",
+  }}>
   <button
   onClick={() => setOpenFaq(openFaq === i ? null : i)}
   aria-expanded={openFaq === i}
   aria-controls={`home-faq-answer-${i}`}
    className="w-full text-left px-4 sm:px-6 py-3 sm:py-4 flex items-center gap-2 hover:bg-gray-50 dark:hover:bg-white/5 transition-colors">
-   <span className={`w-8 h-8 flex items-center justify-center text-sm font-bold transition-all duration-300 flex-shrink-0 ${
-   openFaq === i ? "bg-[#DF3131] text-white rotate-45" : "bg-[#F5F5F3] dark:bg-[#252528] text-[#333] dark:text-white"
-   }`}>+</span>
-    <span className={`font-heading font-bold text-[13px] sm:text-sm tracking-[0.02em] transition-colors whitespace-normal min-w-0 leading-tight ${
-   openFaq === i ? "text-[#DF3131]" : "text-[#333] dark:text-white"
-   }`}>
-     {faq.q}
-   </span>
+  <span className={`w-8 h-8 flex items-center justify-center text-sm font-bold transition-all duration-300 flex-shrink-0 ${
+  openFaq === i ? "bg-[#DF3131] text-white rotate-45" : "bg-[#F5F5F3] dark:bg-[#252528] text-[#333] dark:text-white"
+  }`}>+</span>
+   <span className={`font-heading font-bold text-[13px] sm:text-sm tracking-[0.02em] transition-colors whitespace-normal min-w-0 leading-tight ${
+  openFaq === i ? "text-[#DF3131]" : "text-[#333] dark:text-white"
+  }`}>
+    {faq.q}
+  </span>
   </button>
  <div id={`home-faq-answer-${i}`} className="grid transition-[grid-template-rows,opacity] duration-300" style={{ gridTemplateRows: openFaq === i ? "1fr" : "0fr", opacity: openFaq === i ? 1 : 0 }} aria-hidden={openFaq !== i}>
  <div className="overflow-hidden">
@@ -407,5 +440,5 @@ export default function HomePage() {
 
   <LeadMagnet />
   </main>
- );
+  );
 }
