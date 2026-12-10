@@ -105,6 +105,16 @@ export function SmoothCarousel({ items, className = "", speed = 0.5, direction =
   useEffect(() => {
     const sec = sectionRef.current;
     if (!sec) return;
+    // 2026-12-09 (Claude): this observer used to be recreated every time
+    // `ready` flipped (dep [ready]). Re-subscribing right at the exact
+    // moment the carousel's media finishes preloading -- a big layout
+    // moment -- could race the observer's very first callback into
+    // reporting isIntersecting:false even though the strip was plainly on
+    // screen, permanently setting paused.current=true with nothing left to
+    // ever flip it back (no further intersection change was coming). That
+    // read as "the carousel is just frozen" / "stopped scrolling" to anyone
+    // who landed on it mid-load. Observing once on mount removes the race
+    // entirely; a real scroll in/out still pauses and resumes it normally.
     const obs = new IntersectionObserver(([e]) => {
       paused.current = !e.isIntersecting;
       // Pause off-screen videos so a long strip of clips does not burn CPU/battery.
@@ -112,6 +122,13 @@ export function SmoothCarousel({ items, className = "", speed = 0.5, direction =
     }, { threshold: 0 });
     obs.observe(sec);
     return () => obs.disconnect();
+  }, []);
+
+  // Belt-and-suspenders: if the strip is marked ready (fully preloaded,
+  // about to fade in and start scrolling) but somehow still flagged paused
+  // from a stale observer read, un-stick it rather than sit frozen forever.
+  useEffect(() => {
+    if (ready) paused.current = false;
   }, [ready]);
 
   useEffect(() => {
@@ -266,7 +283,7 @@ export function LogoCarousel({ items, speed = 0.5 }: { items: { name: string; im
        strip feel alive without adding any new motion for folks with
        prefers-reduced-motion (the color transition still respects that,
        since it's just a filter/opacity tween, not movement). */}
-    <Image src={logo.img} alt={logo.name} width={96} height={96} className="h-10 sm:h-12 max-w-[110px] sm:max-w-[150px] w-auto object-contain grayscale hover:grayscale-0 transition-all duration-300" />
+    <Image src={logo.img} alt={logo.name} width={96} height={96} className="h-10 sm:h-12 max-w-[110px] sm:max-w-[150px] w-auto object-contain grayscale hover:grayscale-0 dark:invert dark:hover:invert-0 transition-all duration-300" />
  </div>
  ))}
  </div>

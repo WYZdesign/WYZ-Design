@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo, useEffect } from "react";
+import { useState, useMemo, useEffect, useRef } from "react";
 import SafeImage from "@/components/SafeImage";
 import { type Product, CATEGORIES, SORT_OPTIONS, ARCHIVE_IMAGES } from "@/lib/data/merch";
 import { ParallaxHero, DynamicContentUnderHero, SquareQuote, BundleSets, ProductGrid, QuickViewModal } from "@/components/merch/MerchSections";
@@ -30,6 +30,33 @@ export default function MerchPage() {
     return result;
   }, [activeCategory, sortBy, products]);
 
+  // 2026-12-09 (Claude): "DBC in the wild" used to be swipe-only (overflow-x-auto
+  // with no automatic motion), unlike every other gallery strip on the site.
+  // This brings it in line with the rest: gentle constant auto-scroll, paused
+  // on hover/touch, looping seamlessly via the same doubled-track +
+  // half-scrollWidth wrap technique the other carousels use -- just applied to
+  // a real scrollLeft instead of a translateX, since this strip keeps its own
+  // native scroll-snap feel.
+  const dbcTrackRef = useRef<HTMLDivElement>(null);
+  const dbcPaused = useRef(false);
+  const dbcDoubled = useMemo(() => [...ARCHIVE_IMAGES, ...ARCHIVE_IMAGES], []);
+
+  useEffect(() => {
+    const el = dbcTrackRef.current;
+    if (!el || ARCHIVE_IMAGES.length === 0) return;
+    let raf: number;
+    const tick = () => {
+      if (!dbcPaused.current) {
+        const half = el.scrollWidth / 2;
+        el.scrollLeft += 0.6;
+        if (el.scrollLeft >= half) el.scrollLeft -= half;
+      }
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, []);
+
   return (
     <>
       <main className="min-h-screen bg-[#FEFEFD] dark:bg-[#1C1C1E]">
@@ -42,7 +69,7 @@ export default function MerchPage() {
                 <h2 className="text-[2rem] sm:text-[2.5rem] sm:whitespace-nowrap font-heading font-black tracking-[0.03em] text-[#333] dark:text-white">Shop the collection</h2>
                 <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-[#666] dark:text-[#aaa]">Crew-made pieces, printed to order. Pick a piece, choose your options, and check out securely.</p>
               </div>
-              <div className="flex flex-wrap gap-2">
+              <div className="wz-hscroll">
                 {CATEGORIES.map((category) => (
                   <button key={category} type="button" onClick={() => setActiveCategory(category)} aria-pressed={activeCategory === category}
                     className={`min-h-11 px-4 text-[11px] font-bold tracking-[0.08em] uppercase border transition-colors ${activeCategory === category ? "bg-[#333] text-white border-[#333] dark:bg-white dark:text-[#111] dark:border-white" : "bg-white text-[#333] border-[#d9d6d3] hover:border-[#DF3131] dark:bg-[#252528] dark:text-white dark:border-[#444]"}`}>
@@ -79,10 +106,17 @@ export default function MerchPage() {
             </div>
             <p className="hidden sm:block text-white/50 text-[13px] max-w-xs">Crew shots from the archive. Swipe through the full set.</p>
           </div>
-          <div className="flex gap-4 overflow-x-auto snap-x snap-mandatory px-6 lg:px-12 pb-2">
-            {ARCHIVE_IMAGES.map((img, i) => (
-              <div key={i} className="relative flex-none w-[62vw] sm:w-[300px] aspect-[4/5] snap-start overflow-hidden rounded-xl group bg-[#1C1C1E]">
-                <SafeImage src={img} alt={`Dying Breed Crew lookbook ${i + 1}`} width={600} loading="lazy" className="w-full h-full object-contain transition-transform duration-700 group-hover:scale-[1.02]" />
+          <div
+            ref={dbcTrackRef}
+            className="flex gap-4 overflow-x-auto no-scrollbar px-6 lg:px-12 pb-2"
+            onMouseEnter={() => { dbcPaused.current = true; }}
+            onMouseLeave={() => { dbcPaused.current = false; }}
+            onTouchStart={() => { dbcPaused.current = true; }}
+            onTouchEnd={() => { setTimeout(() => { dbcPaused.current = false; }, 2500); }}
+          >
+            {dbcDoubled.map((img, i) => (
+              <div key={i} className="relative flex-none w-[62vw] sm:w-[300px] aspect-[4/5] overflow-hidden rounded-xl group bg-[#1C1C1E]">
+                <SafeImage src={img} alt={`Dying Breed Crew lookbook ${(i % ARCHIVE_IMAGES.length) + 1}`} width={600} loading="lazy" className="w-full h-full object-contain transition-transform duration-700 group-hover:scale-[1.02]" />
                 <span className="absolute bottom-3 left-3 px-2 py-1 bg-black/70 text-white text-[10px] font-bold tracking-[0.1em] uppercase opacity-0 group-hover:opacity-100 transition-opacity">DBC Archive</span>
               </div>
             ))}

@@ -518,16 +518,10 @@ nav a, nav button { letter-spacing: 0.18em; font-size: 15px; }
   --z-toast: 99999;
 }
 
-/* ═══════════════════════════════════════════════════════════
-   THEMED SCROLLBAR
-   ═══════════════════════════════════════════════════════════ */
-@media (hover: hover) and (pointer: fine) {
-  ::-webkit-scrollbar { width: 8px; height: 8px; }
-  ::-webkit-scrollbar-track { background: #f5f5f5; }
-  ::-webkit-scrollbar-thumb { background: #ccc; border-radius: 4px; }
-  ::-webkit-scrollbar-thumb:hover { background: var(--wyz-secondary); }
-  * { scrollbar-width: thin; scrollbar-color: #ccc #f5f5f5; }
-}
+/* Scrollbar styling lives in one place now -- see "SUBTLE SCROLLBAR" near
+   the end of this file. (Used to be defined three times across this file,
+   each one overriding the last; the dark-mode overrides a bit further down
+   still target the shared rule by element, so they keep working.) */
 
 /* ═══════════════════════════════════════════════════════════
    GOLD TERTIARY ACCENT (logo gold)
@@ -802,18 +796,6 @@ select {
 .dark input::placeholder,
 .dark textarea::placeholder {
   color: #888 !important;
-}
-
-.dark ::-webkit-scrollbar-track {
-  background: var(--dm-page);
-}
-
-.dark ::-webkit-scrollbar-thumb {
-  background: #444;
-}
-
-.dark ::-webkit-scrollbar-thumb:hover {
-  background: #555;
 }
 
 /* Merch carousel fade edges — adapt to dark mode */
@@ -2468,20 +2450,36 @@ html:root .group:hover .wz-svc-icon.wz-svc-icon svg {
   font-weight: 600;
 }
 
-/* ── Premium scrollbar ── */
-::-webkit-scrollbar { width: 8px; height: 8px; }
+/* ═══════════════════════════════════════════════════════════
+   SUBTLE SCROLLBAR (2026-12-09, Claude)
+   One scrollbar treatment for the whole site: thin, faded, no visible
+   up/down buttons, and dim until the page is actually being scrolled, at
+   which point it brightens slightly so it is easy to grab. This used to be
+   defined three separate times in this file (a light-gray 8px one gated to
+   hover-capable pointers, a gradient "premium" 8px one with no media guard
+   that always won the cascade, and dark-mode overrides for the first one
+   that no longer matched anything) -- all replaced by this single rule.
+   `html.is-scrolling` is toggled by a small capture-phase listener in
+   ClientComponents so ANY scrollable element (not just <html>) gets the
+   brighter thumb for a moment after it scrolls; see that file.
+   ═══════════════════════════════════════════════════════════ */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, var(--wyz-primary), var(--wyz-secondary));
-  border-radius: 4px;
-  border: 2px solid transparent;
-  background-clip: content-box;
+  background: rgba(17, 17, 17, 0.12);
+  border-radius: 999px;
+  transition: background-color 0.3s ease;
 }
-::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(180deg, var(--wyz-primary-hover), var(--wyz-secondary));
-  background-clip: content-box;
-}
+html.is-scrolling ::-webkit-scrollbar-thumb { background: rgba(17, 17, 17, 0.32); }
+::-webkit-scrollbar-thumb:hover { background: rgba(223, 49, 49, 0.45); }
 ::-webkit-scrollbar-corner { background: transparent; }
+* { scrollbar-width: thin; scrollbar-color: rgba(17, 17, 17, 0.12) transparent; }
+
+.dark ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.14); }
+.dark html.is-scrolling ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.32); }
+.dark ::-webkit-scrollbar-thumb:hover { background: rgba(223, 49, 49, 0.55); }
+.dark * { scrollbar-color: rgba(255, 255, 255, 0.14) transparent; }
 
 /* ── Selection glow ──
    Subtle glow around selected text. */

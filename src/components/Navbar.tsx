@@ -22,6 +22,7 @@ export default function Navbar() {
   const { earn, points } = useZeal();
  const { count: cartCount, setOpen: setCartOpen } = useCart();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [acctPanelOpen, setAcctPanelOpen] = useState(true);
   const [openCat, setOpenCat] = useState<string | null>(null);
   const [profileOpen, setProfileOpen] = useState(false);
   const [visible, setVisible] = useState(true);
@@ -326,8 +327,14 @@ export default function Navbar() {
               className="absolute top-4 right-4 z-30 w-7 h-7 flex items-center justify-center text-[#333] dark:text-[#e0e0e0] active:scale-95 transition-transform">
               <HiX className="w-full h-full" />
             </button>
-            {/* Profile / Account / Login - pinned to top of side menu */}
-             <div className="pl-6 pr-16 pt-3 pb-4 border-b border-[#E2E2E2] dark:border-[#333]">
+            {/* Profile / Account / Login - pinned to top of side menu, collapsible
+                (2026-12-09, Claude) so the search bar below can be brought up to the
+                top of the drawer without a rebuild -- a tap on the chevron handle
+                collapses this whole panel via a CSS grid-row transition (no JS height
+                measuring needed), and tapping it again brings the panel back. */}
+             <div className={`grid transition-[grid-template-rows] duration-300 ease-in-out ${acctPanelOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}>
+             <div className="overflow-hidden">
+             <div className="pl-6 pr-16 pt-3 pb-4">
 {session?.user ? (
                  <div className="flex items-center gap-3 mb-3">
                    <div className="w-12 h-12 rounded-full overflow-hidden border-2 border-[#DF3131] flex items-center justify-center bg-[#DF3131]/10 shrink-0">
@@ -401,6 +408,17 @@ export default function Navbar() {
                  )}
                </div>
              </div>
+             </div>
+             </div>
+            <button
+              type="button"
+              onClick={() => setAcctPanelOpen((v) => !v)}
+              aria-expanded={acctPanelOpen}
+              aria-label={acctPanelOpen ? "Hide account panel" : "Show account panel"}
+              className="flex items-center justify-center w-full py-1.5 text-[#bbb] dark:text-[#555] hover:text-[#DF3131] transition-colors border-b border-[#E2E2E2] dark:border-[#333]"
+            >
+              <IoChevronDown className={`w-4 h-4 transition-transform duration-300 ${acctPanelOpen ? "rotate-180" : ""}`} />
+            </button>
             {/* Mobile search */}
             <div className="px-6 pt-3 pb-2">
               <input type="text" placeholder="Search WYZ..." aria-label="Search WYZ Design"

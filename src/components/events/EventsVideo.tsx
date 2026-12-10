@@ -242,12 +242,18 @@ export function VideoCarousel({ items, onPlay }: { items: { title: string; video
   <FiPlay className="w-4 h-4 text-white ml-0.5" />
   </div>
   </div>
-  </div>
-<div className="px-0.5 py-1.5">
-    <h3 className="font-heading font-bold text-[#333] dark:text-[#e0e0e0] carousel-video-title group-hover:text-[#DF3131] transition-colors leading-tight line-clamp-2 mb-3"
-        style={{ writingMode: 'vertical-rl', textOrientation: 'mixed', height: '100%', maxWidth: '1.2em', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+  {/* 2026-12-09 (Claude): title used to render as a sideways (writingMode:
+      vertical-rl) sliver squeezed into a 1.2em-wide column, combined with
+      whiteSpace:nowrap -- a combination that routinely pushed the text
+      past the edge of its own box on anything but a very short title.
+      Replaced with a normal horizontal caption docked to the bottom of the
+      video box itself, contained by this box's own overflow-hidden, always
+      white over a dark scrim so it reads the same in light or dark mode. */}
+  <div className="absolute inset-x-0 bottom-0 z-10 px-2 pt-6 pb-2 pointer-events-none bg-gradient-to-t from-black/85 via-black/40 to-transparent">
+    <h3 className="font-heading font-bold text-white carousel-video-title leading-tight line-clamp-2 text-[12px] sm:text-[13px]">
       {v.title}
     </h3>
+  </div>
   </div>
   </div>
   ))}

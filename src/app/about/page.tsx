@@ -193,11 +193,11 @@ export default function AboutPage() {
                     Now in Los Angeles, Torreé continues to grow WYZ Design's reach while staying true to the values that built it: wild vision, zealous execution, and doing the work the right way, every time.
                   </p>
                 </div>
-                 <div className="mt-8 flex flex-wrap gap-4 justify-center">
-                  <Link href="/services" className="inline-block px-8 py-4 bg-[#DF3131] text-white font-heading font-bold tracking-[0.12em] uppercase text-[13px] hover:bg-[#B82020] transition-all">
+                 <div className="mt-8 flex flex-nowrap gap-3 sm:gap-4 justify-center">
+                  <Link href="/services" className="flex-1 sm:flex-initial text-center px-3 sm:px-8 py-4 bg-[#DF3131] text-white font-heading font-bold tracking-[0.08em] sm:tracking-[0.12em] uppercase text-[11px] sm:text-[13px] hover:bg-[#B82020] transition-all">
                     SEE OUR SERVICES
                   </Link>
-                  <Link href="/contact" className="inline-block px-8 py-4 bg-[#333] text-white dark:bg-white dark:text-[#111] border-2 border-[#333] dark:border-white font-heading font-bold tracking-[0.12em] uppercase text-[13px] hover:bg-[#DF3131] hover:text-white hover:border-[#DF3131] dark:hover:bg-[#DF3131] dark:hover:text-white dark:hover:border-[#DF3131] transition-all">
+                  <Link href="/contact" className="flex-1 sm:flex-initial text-center px-3 sm:px-8 py-4 bg-[#333] text-white dark:bg-white dark:text-[#111] border-2 border-[#333] dark:border-white font-heading font-bold tracking-[0.08em] sm:tracking-[0.12em] uppercase text-[11px] sm:text-[13px] hover:bg-[#DF3131] hover:text-white hover:border-[#DF3131] dark:hover:bg-[#DF3131] dark:hover:text-white dark:hover:border-[#DF3131] transition-all">
                     GET IN TOUCH
                   </Link>
                 </div>
@@ -293,11 +293,11 @@ export default function AboutPage() {
             <p className="text-white text-[16px] leading-relaxed mb-8 max-w-xl mx-auto">
                Whether you're an artist launching your brand, a business building your identity, or a studio scaling your presence, we're ready when you are.
             </p>
-            <div className="flex flex-wrap justify-center gap-4">
-              <Link href="/booking" className="inline-block whitespace-normal px-6 sm:px-10 py-4 bg-white text-[#111] font-heading font-bold tracking-[0.12em] uppercase text-[13px] hover:bg-[#DF3131] hover:text-white transition-all">
+            <div className="flex flex-nowrap justify-center gap-3 sm:gap-4">
+              <Link href="/booking" className="flex-1 sm:flex-initial whitespace-normal text-center px-3 sm:px-10 py-4 bg-white text-[#111] font-heading font-bold tracking-[0.08em] sm:tracking-[0.12em] uppercase text-[11px] sm:text-[13px] hover:bg-[#DF3131] hover:text-white transition-all">
                 BOOK A FREE CONSULTATION
               </Link>
-              <Link href="/services#plans" className="inline-block whitespace-normal px-6 sm:px-10 py-4 bg-white text-[#111] border-2 border-white font-heading font-bold tracking-[0.12em] uppercase text-[13px] hover:bg-[#DF3131] hover:text-white hover:border-[#DF3131] transition-all">
+              <Link href="/services#plans" className="flex-1 sm:flex-initial whitespace-normal text-center px-3 sm:px-10 py-4 bg-white text-[#111] border-2 border-white font-heading font-bold tracking-[0.08em] sm:tracking-[0.12em] uppercase text-[11px] sm:text-[13px] hover:bg-[#DF3131] hover:text-white hover:border-[#DF3131] transition-all">
                 VIEW PLANS
               </Link>
             </div>

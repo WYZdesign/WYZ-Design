@@ -415,7 +415,7 @@ return (
  >
  <div className={`w-full h-full bg-white dark:bg-[#252528] rounded-lg overflow-hidden shadow-2xl ${isActive ? "ring-2 ring-[#DF3131] ring-offset-4 dark:ring-offset-[#252528]" : ""}`}>
  <div className="aspect-[3/4] overflow-hidden relative">
-    <Image src={m.cover} alt={m.name} fill sizes="(max-width:768px) 80vw, 40vw" className="w-full h-full object-cover" />
+    <Image src={m.cover} alt={m.name} fill sizes="(max-width:768px) 80vw, 40vw" className="w-full h-full object-cover object-top" />
   </div>
  <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent p-4 pt-12">
  <p className="text-white font-heading font-black text-lg tracking-[0.08em] uppercase">{m.name}</p>
@@ -549,7 +549,7 @@ return (
      className="album-card group relative overflow-hidden aspect-square cursor-pointer block"
      style={{ opacity: archiveVis ? 1 : 0, transform: archiveVis ? "translateY(0)" : "translateY(20px)", transition: `all .5s ease ${i * 0.06}s` }}>
       <Image src={albumCovers[a]} alt={a} fill sizes="(max-width:640px) 50vw, (max-width:768px) 33vw, 25vw"
-        className={`w-full h-full object-cover object-center transition-all duration-500 group-hover:scale-[1.02] ${
+        className={`w-full h-full object-cover object-top transition-all duration-500 group-hover:scale-[1.02] ${
           isNsfw && !nsfwSession.ageVerified ? "blur-xl scale-110" : ""
         }`} />
       <div className="absolute inset-0 z-10 bg-black/30" />

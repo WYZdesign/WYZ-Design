@@ -84,12 +84,13 @@ export default function DIYShowsPage() {
          playsInline
          preload="auto"
          style={{ opacity: heroReady ? 1 : 0, transition: "opacity 0.7s ease-in" }}
-         className="absolute inset-0 w-full h-full object-cover md:[filter:saturate(1.2)_contrast(1.1)]"
+         className="absolute inset-0 w-full h-full object-cover md:[filter:saturate(1.2)_contrast(1.1)] z-[1]"
+         onLoadedMetadata={(e) => { e.currentTarget.currentTime = 7; }}
          onCanPlay={(e) => { void e.currentTarget.play().catch(() => {}); setHeroReady(true); }}
         />
         )}
         <div className="absolute inset-0 bg-black z-0" />
-        <div className="absolute inset-0 bg-black/75 z-[1]" />
+        <div className="absolute inset-0 bg-black/75 z-[2]" />
        </div>
       {/* Text overlay */}
       <div className="absolute inset-0 z-10 flex flex-col items-center justify-center px-6 sm:px-10 lg:px-16 text-center">

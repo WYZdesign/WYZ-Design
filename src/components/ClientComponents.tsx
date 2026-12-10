@@ -1,6 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import ScrollbarActivity from "@/components/ScrollbarActivity";
 
 const ChatWidget = dynamic(() => import("@/components/ChatWidget"), { ssr: false });
 const CookieBanner = dynamic(() => import("@/components/CookieBanner"), { ssr: false });
@@ -16,6 +17,7 @@ export default function ClientComponents() {
     <>
       <A11yAudit />
       <WebVitalsTracker />
+      <ScrollbarActivity />
       <ChatWidget />
       <NoiseOverlay />
       <CookieBanner />

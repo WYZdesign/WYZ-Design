@@ -49,7 +49,7 @@ export default function ArtistGallery() {
 
  return (
  <div className="sticky top-28">
- <div className="relative" style={{ perspective: "1200px" }}>
+ <div className="relative" style={{ perspective: "2200px" }}>
  <div
  className="relative w-full aspect-[3/4] overflow-hidden bg-[#f5f5f5] cursor-pointer"
  style={{

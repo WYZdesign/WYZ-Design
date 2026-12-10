@@ -177,15 +177,25 @@ export function BundleSets({ products }: { products: Product[] }) {
   const accessory = accessoryAll[0];
   const accessory2 = accessoryAll[1];
 
-  const sets: { name: string; items: Product[] }[] = [];
+  const sets: { name: string; items: Product[]; ids: Set<number> }[] = [];
   const seenCombos = new Set<string>();
+  // 2026-12-09 (Claude): the old check only rejected an EXACT repeat combo.
+  // With a small catalog, "Top + Cap" and "The Full Fit" (Top + Cap + Carry)
+  // both still got through -- the second is just the first plus one more
+  // item, so the two cards sit on the page showing basically the same set
+  // twice. Now a new set is also skipped if every one of its items is
+  // already fully covered by a set already on the page (a strict subset),
+  // so only genuinely different combinations make it through.
   const addSet = (name: string, items: (Product | undefined)[]) => {
     const real = items.filter((p): p is Product => !!p);
     if (real.length !== items.length) return;
-    const key = real.map((p) => p.id).sort((a, b) => a - b).join("-");
+    const ids = new Set(real.map((p) => p.id));
+    const key = [...ids].sort((a, b) => a - b).join("-");
     if (seenCombos.has(key)) return;
+    const isRedundant = sets.some((existing) => [...ids].every((id) => existing.ids.has(id)));
+    if (isRedundant) return;
     seenCombos.add(key);
-    sets.push({ name, items: real });
+    sets.push({ name, items: real, ids });
   };
 
   addSet("Top + Cap", [apparel, headwear]);

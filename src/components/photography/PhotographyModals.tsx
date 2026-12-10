@@ -60,7 +60,7 @@ return (
   <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2">
   {imgs.map((img, i) => (
   <button key={i} onClick={() => setLIdx(i)} className="aspect-square relative bg-gray-100 overflow-hidden hover:ring-2 hover:ring-[#DF3131] transition-all cursor-pointer group">
-     <Image src={img} alt={`${album}`} fill sizes="(max-width:640px) 50vw, (max-width:768px) 33vw, 25vw" className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-500" />
+     <Image src={img} alt={`${album}`} fill sizes="(max-width:640px) 50vw, (max-width:768px) 33vw, 25vw" className="w-full h-full object-cover object-top group-hover:scale-[1.02] transition-transform duration-500" />
    </button>
   ))}
   </div>

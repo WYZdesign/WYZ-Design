@@ -145,7 +145,7 @@ function PlanCard({ p, subscribe, loading }: { p: typeof PLANS[0]; subscribe: (n
     <GyroTilt intensity={5} enableOnDesktop>
     <div
       className="relative cursor-pointer"
-      style={{ perspective: "1200px", minHeight: `${360 + MAX_FEATURE_COUNT * 30}px` }}
+      style={{ perspective: "2200px", minHeight: `${360 + MAX_FEATURE_COUNT * 30}px` }}
       tabIndex={0}
       onFocus={() => { justFocusedRef.current = true; setFlipped(true); }}
       onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node)) setFlipped(false); }}

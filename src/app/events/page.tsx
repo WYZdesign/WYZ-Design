@@ -26,7 +26,7 @@ const [heroVideo, setHeroVideo] = useState<string | null>(null);
 
   useEffect(() => {
     setShuffled([...ALL_EVENT_IMAGES].sort(() => Math.random() - 0.5));
-    // Random recap on every load; clips are pre-cut to start at the 5s mark.
+    // Random recap on every load; onLoadedMetadata above seeks each clip to the 7s mark.
     setHeroVideo(DIY_HERO_CLIPS[Math.floor(Math.random() * DIY_HERO_CLIPS.length)]);
   }, []);
 
@@ -113,6 +113,14 @@ const [heroVideo, setHeroVideo] = useState<string | null>(null);
     applies at the md breakpoint via a plain CSS class instead of a second
     element. */}
 <div className="absolute inset-0 z-0">
+      {/* 2026-12-09 (Claude): the opaque bg-black fallback below used to
+          share the same z-0 stacking level as this video but came AFTER it
+          in the DOM, so it painted on top and fully hid the video every
+          time -- the video was actually loading and playing the whole
+          time (confirmed live: readyState 4, not paused, currentTime
+          advancing), it just could never be seen. Giving the video its own
+          higher z-index (and bumping the dark tint above that) fixes the
+          stacking without changing the fallback/tint behavior. */}
       {heroVideo && (
       <video
        key={heroVideo}
@@ -123,12 +131,13 @@ const [heroVideo, setHeroVideo] = useState<string | null>(null);
        playsInline
        preload="auto"
        style={{ opacity: heroReady ? 1 : 0, transition: "opacity 0.7s ease-in" }}
-       className="absolute inset-0 w-full h-full object-cover md:[filter:saturate(1.2)_contrast(1.1)]"
+       className="absolute inset-0 w-full h-full object-cover md:[filter:saturate(1.2)_contrast(1.1)] z-[1]"
+       onLoadedMetadata={(e) => { e.currentTarget.currentTime = 7; }}
        onCanPlay={(e) => { void e.currentTarget.play().catch(() => {}); setHeroReady(true); }}
       />
       )}
       <div className="absolute inset-0 bg-black z-0" />
-      <div className="absolute inset-0 bg-black/75 z-[1]" />
+      <div className="absolute inset-0 bg-black/75 z-[2]" />
      </div>
 {/* Text overlay */}
 <div className="absolute inset-0 z-10 flex flex-col items-center justify-center px-6 sm:px-10 lg:px-16 text-center">
@@ -190,7 +199,10 @@ const [heroVideo, setHeroVideo] = useState<string | null>(null);
  <ScrollReveal animation="fadeUp" delay={0.1}>
  <div className="mt-12 mb-6 max-w-[130rem] mx-auto px-6 lg:px-12">
  <div className="text-center mb-4">
-  <h2 className="text-[1.5rem] sm:text-[1.75rem] md:text-[2rem] lg:text-[2.5rem] font-heading font-black text-[#333] dark:text-[#e0e0e0] tracking-[0.08em] mb-4">DIY SHOWS</h2>
+  <h2 className="text-[1.5rem] sm:text-[1.75rem] md:text-[2rem] lg:text-[2.5rem] font-heading font-black text-[#333] dark:text-[#e0e0e0] tracking-[0.08em] mb-2">DIY SHOWS</h2>
+  <Link href="/events/diy-shows" className="inline-block text-[11px] sm:text-[12px] font-bold tracking-[0.15em] uppercase text-[#DF3131] hover:underline mb-2">
+   View All DIY Shows &rarr;
+  </Link>
  </div>
  </div>
  <VideoCarousel items={shuffledDiYShows} onPlay={(v) => setModalVideo(v)} />
@@ -200,7 +212,10 @@ const [heroVideo, setHeroVideo] = useState<string | null>(null);
   <ScrollReveal animation="fadeUp" delay={0.1}>
   <div className="mb-12 max-w-[130rem] mx-auto px-6 lg:px-12">
   <div className="text-center mb-4">
-   <h2 className="text-[1.5rem] sm:text-[1.75rem] md:text-[2rem] lg:text-[2.5rem] font-heading font-black text-[#333] dark:text-[#e0e0e0] tracking-[0.08em] mb-4">CLIENT EVENTS</h2>
+   <h2 className="text-[1.5rem] sm:text-[1.75rem] md:text-[2rem] lg:text-[2.5rem] font-heading font-black text-[#333] dark:text-[#e0e0e0] tracking-[0.08em] mb-2">CLIENT EVENTS</h2>
+   <Link href="/events/client-events" className="inline-block text-[11px] sm:text-[12px] font-bold tracking-[0.15em] uppercase text-[#DF3131] hover:underline mb-2">
+    View All Client Events &rarr;
+   </Link>
   </div>
   </div>
   <VideoCarousel items={shuffledClientEvents} onPlay={(v) => setModalVideo(v)} />
@@ -211,7 +226,10 @@ const [heroVideo, setHeroVideo] = useState<string | null>(null);
   <ScrollReveal animation="fadeUp" delay={0.1}>
   <div className="mb-12 max-w-[130rem] mx-auto px-6 lg:px-12">
   <div className="text-center mb-4">
-   <h2 className="text-[1.5rem] sm:text-[1.75rem] md:text-[2rem] lg:text-[2.5rem] font-heading font-black text-[#333] dark:text-[#e0e0e0] tracking-[0.08em] mb-4">PHOTO MIXERS</h2>
+   <h2 className="text-[1.5rem] sm:text-[1.75rem] md:text-[2rem] lg:text-[2.5rem] font-heading font-black text-[#333] dark:text-[#e0e0e0] tracking-[0.08em] mb-2">PHOTO MIXERS</h2>
+   <Link href="/events/photo-mixers" className="inline-block text-[11px] sm:text-[12px] font-bold tracking-[0.15em] uppercase text-[#DF3131] hover:underline mb-2">
+    View All Photo Mixers &rarr;
+   </Link>
   </div>
   </div>
   <VideoCarousel items={shuffledMixers} onPlay={(v) => setModalVideo(v)} />

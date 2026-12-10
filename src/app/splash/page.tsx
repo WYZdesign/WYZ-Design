@@ -3,6 +3,7 @@
 import { RandomSplash } from "@/components/SplashVariants";
 import { useRouter } from "next/navigation";
 import { useSplashScrollLock } from "@/hooks/useSplashScrollLock";
+import SplashCursorDot from "@/components/splash/SplashCursorDot";
 
 export default function SplashPage() {
   const router = useRouter();
@@ -14,6 +15,7 @@ export default function SplashPage() {
   return (
     <div className="fixed inset-0 z-[9999]" style={{ backgroundColor: "#111" }}>
       <RandomSplash onEnter={handleEnter} />
+      <SplashCursorDot />
     </div>
   );
 }

@@ -141,7 +141,7 @@ export default function PartnershipsPage() {
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {TIERS.map((tier) => (
-              <div key={tier.name} className="border border-[#E2E2E2] dark:border-[#444] rounded-2xl p-8 hover:shadow-xl transition-all duration-300 relative overflow-hidden">
+              <div key={tier.name} className="border border-[#E2E2E2] dark:border-[#444] rounded-2xl p-8 hover:shadow-xl transition-all duration-300 relative overflow-hidden text-center">
                 <h3 className="font-heading font-bold text-[18px] tracking-[0.06em] text-[#333] dark:text-white uppercase mb-3">{tier.name}</h3>
                 <p className="text-[#DF3131] font-heading font-bold text-[14px] tracking-[0.1em] mb-2">{tier.price}</p>
                 <p className="text-[15px] text-[#666] dark:text-white/60 mb-6">{tier.desc}</p>

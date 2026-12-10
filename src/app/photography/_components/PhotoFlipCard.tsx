@@ -12,7 +12,7 @@ export default function PhotoFlipCard({ s }: { s: { name: string; price: string;
   return (
     <div
       className="group relative cursor-pointer min-h-[368px] sm:min-h-[575px] lg:min-h-[718px]"
-      style={{ perspective: "1200px" }}
+      style={{ perspective: "2200px", transformStyle: "preserve-3d", WebkitTransformStyle: "preserve-3d" } as React.CSSProperties}
       tabIndex={0}
       onFocus={() => { justFocusedRef.current = true; setFlipped(true); }}
       onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node)) setFlipped(false); }}
@@ -27,7 +27,7 @@ export default function PhotoFlipCard({ s }: { s: { name: string; price: string;
   <div className="absolute inset-0 transition-all duration-700 ease-in-out" style={{ backfaceVisibility: "hidden", WebkitBackfaceVisibility: "hidden", transform: flipped ? "rotateY(-180deg)" : "rotateY(0deg)" }}>
   <div className="bg-white dark:bg-[#252528] overflow-hidden border border-[#E2E2E2] dark:border-[#444] hover:border-[#DF3131] transition-all duration-300 shadow-sm hover:shadow-xl hover:shadow-[#DF3131]/10 hover:-translate-y-1 h-full">
    <div className="absolute inset-0 overflow-hidden">
-  <Image src={s.img} alt={s.name} fill sizes="(max-width:640px) 50vw, (max-width:768px) 33vw, 25vw" className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-700" />
+  <Image src={s.img} alt={s.name} fill sizes="(max-width:640px) 50vw, (max-width:768px) 33vw, 25vw" className="w-full h-full object-cover object-top group-hover:scale-[1.02] transition-transform duration-700" />
   <div className="absolute inset-0 bg-black/80" />
   <div className="absolute inset-0 flex items-center justify-center z-10">
   <h3 className="font-heading font-black text-white text-[24px] sm:text-[28px] tracking-[0.06em] text-center drop-shadow-lg px-4 uppercase">{s.name}</h3>
@@ -42,7 +42,7 @@ export default function PhotoFlipCard({ s }: { s: { name: string; price: string;
   >
    <div className="w-full h-full bg-[#DF3131] text-white p-5 sm:p-6 flex flex-col items-center justify-center gap-4 overflow-y-auto relative">
    <div className="absolute inset-0 opacity-10">
-     <Image src={s.img} alt={s.name} fill sizes="100vw" className="w-full h-full object-cover" />
+     <Image src={s.img} alt={s.name} fill sizes="100vw" className="w-full h-full object-cover object-top" />
     </div>
     <div className="relative z-10 text-center flex flex-col items-center justify-center w-full">
    <span className="text-[11px] font-bold tracking-[0.2em] uppercase text-white mb-2 block">{s.cat}</span>

@@ -15,7 +15,7 @@ export default function FlipCardInline({ title, subtitle, img, backTitle, backCo
   useEffect(() => { canHover.current = window.matchMedia("(hover: hover)").matches; }, []);
 
   return (
-    <div className="group relative cursor-pointer" style={{ perspective: "1200px", minHeight: "min(500px, 80vh)" }}
+    <div className="group relative cursor-pointer" style={{ perspective: "2200px", minHeight: "min(500px, 80vh)" }}
       tabIndex={0}
       onFocus={() => { justFocusedRef.current = true; setFlipped(true); }}
       onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node)) setFlipped(false); }}
