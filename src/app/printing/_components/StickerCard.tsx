@@ -21,7 +21,7 @@ export default function StickerCard({ sticker }: { sticker: typeof STICKER_TYPES
  useEffect(() => { canHover.current = window.matchMedia("(hover: hover)").matches; }, []);
 
   return (
-  <div className="group relative cursor-pointer" style={{ perspective: "2200px", minHeight: "min(608px, 67vh)" }}
+  <div className="group relative cursor-pointer" style={{ perspective: "2200px", minHeight: "min(650px, 72vh)" }}
   tabIndex={0}
   onFocus={() => { justFocusedRef.current = true; setFlipped(true); }}
   onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node)) setFlipped(false); }}

@@ -79,7 +79,7 @@ onClick={() => {
   setFlipped(f => !f);
 }}
 >
-  <div className="relative w-full" style={{ minHeight: "clamp(400px, 56vw, 480px)", transformStyle: "preserve-3d", WebkitTransformStyle: "preserve-3d" } as React.CSSProperties}>
+  <div className="relative w-full" style={{ minHeight: "clamp(460px, 58vw, 540px)", transformStyle: "preserve-3d", WebkitTransformStyle: "preserve-3d" } as React.CSSProperties}>
  {/* Front - full image + 60% overlay + title.
      2026-10-10 (Claude, full-site audit, board K5): this wrapper had no
      transform-style:preserve-3d at all, so the front/back faces' opposing
@@ -115,7 +115,7 @@ onClick={() => {
    <div className="relative z-10 text-center flex flex-col items-center justify-center w-full">
  <span className="text-[11px] font-bold tracking-[0.2em] uppercase text-white mb-2 block">{service.cat}</span>
  <h3 className="font-heading font-black text-white text-[clamp(1.35rem,6.2vw,2.5rem)] sm:text-[clamp(1.5rem,6.5vw,2.75rem)] md:text-[clamp(2rem,7vw,3.25rem)] tracking-[0.03em] mb-3">{service.name}</h3>
- <p className="text-white text-[15px] leading-relaxed mb-5 max-w-xs line-clamp-4">{service.desc}</p>
+ <p className="text-white text-[15px] leading-relaxed mb-5 max-w-xs">{service.desc}</p>
  <div className="flex flex-col items-center justify-center gap-0">
  <span className="text-[46px] sm:text-[52px] font-black leading-none">{service.price}</span>
  <span className="text-white text-[15px] mt-1">· {service.dur}</span>

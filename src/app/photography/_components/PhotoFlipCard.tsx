@@ -11,7 +11,7 @@ export default function PhotoFlipCard({ s }: { s: { name: string; price: string;
 
   return (
     <div
-      className="group relative cursor-pointer min-h-[368px] sm:min-h-[575px] lg:min-h-[718px]"
+      className="group relative cursor-pointer min-h-[430px] sm:min-h-[590px] lg:min-h-[730px]"
       style={{ perspective: "2200px", transformStyle: "preserve-3d", WebkitTransformStyle: "preserve-3d" } as React.CSSProperties}
       tabIndex={0}
       onFocus={() => { justFocusedRef.current = true; setFlipped(true); }}
@@ -47,7 +47,7 @@ export default function PhotoFlipCard({ s }: { s: { name: string; price: string;
     <div className="relative z-10 text-center flex flex-col items-center justify-center w-full">
    <span className="text-[11px] font-bold tracking-[0.2em] uppercase text-white mb-2 block">{s.cat}</span>
    <h3 className="font-heading font-black text-white text-[25.3px] sm:text-[27.6px] tracking-[0.03em] mb-3 uppercase">{s.name}</h3>
-   <p className="text-white text-[14px] sm:text-[15px] leading-relaxed mb-5 line-clamp-3 max-w-xs">{s.desc}</p>
+   <p className="text-white text-[14px] sm:text-[15px] leading-relaxed mb-5 max-w-xs">{s.desc}</p>
    <div className="flex flex-col items-center justify-center gap-0 mb-5">
    <span className="text-[42px] sm:text-[48px] font-black leading-none">{s.price}</span>
    <span className="text-white text-[14px] mt-1">{s.dur}</span>

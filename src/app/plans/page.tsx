@@ -171,7 +171,7 @@ function PlanCard({ p, subscribe, loading }: { p: typeof PLANS[0]; subscribe: (n
         className="absolute inset-0 transition-all duration-700 ease-in-out"
         style={{ backfaceVisibility: "hidden", WebkitBackfaceVisibility: "hidden", transform: flipped ? "rotateY(0deg)" : "rotateY(180deg)" }}
       >
-        <div className={`w-full h-full bg-[#DF3131] text-white p-6 flex flex-col items-center justify-center gap-4 overflow-hidden relative ${
+        <div className={`w-full h-full bg-[#DF3131] text-white p-6 flex flex-col items-center justify-center gap-4 overflow-y-auto relative ${
           p.popular ? "border-[4px] border-[#DF3131]" : ""
         }`}>
           <div className="relative z-10 text-center">
