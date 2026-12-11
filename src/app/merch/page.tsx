@@ -95,7 +95,12 @@ export default function MerchPage() {
             </div>
           </div>
         </section>
-                {products.length > 0 && <BundleSets products={products} />}
+                {/* 2026-12-10 (Claude): "Complete the Fit" turned off per direct
+                    instruction -- auto-generated bundle combos kept looking
+                    redundant against the current, still-limited catalog.
+                    BundleSets itself is untouched; just restore this line once
+                    there's enough diverse merch for the combos to feel distinct. */}
+                {false && products.length > 0 && <BundleSets products={products} />}
 
         {/* Lookbook: archive strip, swipeable, hover zoom */}
         <section className="py-14 bg-[#0A0A0A] overflow-hidden">

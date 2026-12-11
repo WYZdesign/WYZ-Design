@@ -42,10 +42,12 @@ export default function StickerCard({ sticker }: { sticker: typeof STICKER_TYPES
       iOS Safari needs alongside the unprefixed properties -- without them
       the back face can still bleed through on some mobile Safari versions. */}
   <div className="absolute inset-0" style={{ backfaceVisibility: "hidden", WebkitBackfaceVisibility: "hidden" } as React.CSSProperties}>
-  <div className="overflow-hidden bg-white dark:bg-[#252528] border border-[#E2E2E2] dark:border-[#444] hover:border-[#DF3131] transition-all duration-500 hover:shadow-2xl hover:shadow-[#DF3131]/10 hover:-translate-y-1 h-full">
+  <div className="overflow-hidden bg-white dark:bg-[#252528] border border-[#E2E2E2] dark:border-[#444] hover:border-[#DF3131] transition-all duration-500 hover:shadow-2xl hover:shadow-[#DF3131]/10 h-full">
   <div className="aspect-[4/3] overflow-hidden relative">
    <Image src={sticker.img} alt={sticker.name} fill sizes="(max-width:640px) 50vw, (max-width:768px) 33vw, 25vw" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.02]" />
-  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
+  {/* 2026-12-10 (Claude): title strip base bumped 70->85% opaque so white text
+      always clears the image regardless of its brightness/content. */}
+  <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent" />
   <div className="absolute bottom-0 left-0 right-0 p-5">
   <h3 className="font-heading font-black text-white text-[22px] tracking-[0.05em] mb-3">{sticker.name}</h3>
   </div>

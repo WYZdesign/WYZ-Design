@@ -106,9 +106,12 @@ export default function Issue001Page() {
             {tocItems.map((item, i) => {
               const Icon = item.Icon;
               return (
-                <div key={i} className="bg-white dark:bg-[#252528] border border-[#E2E2E2] dark:border-[#333] rounded-2xl p-6 hover:border-[#DF3131]/30 hover:-translate-y-1 transition-all flex flex-col items-center text-center">
-                  <div className="w-12 h-12 rounded-full bg-[#6E6E6E]/10 flex items-center justify-center mb-4">
-                    <Icon className="w-6 h-6 text-[#6E6E6E]" />
+                <div key={i} className="group bg-white dark:bg-[#252528] border border-[#E2E2E2] dark:border-[#333] rounded-2xl p-6 hover:border-[#DF3131]/30 hover:-translate-y-1 transition-all flex flex-col items-center text-center">
+                  {/* 2026-12-10 (Claude): icon badge now inverts on card hover
+                      (solid red box, white icon) instead of staying static
+                      gray while the card border/lift reacted. */}
+                  <div className="w-12 h-12 rounded-full bg-[#6E6E6E]/10 flex items-center justify-center mb-4 group-hover:bg-[#DF3131] transition-all duration-300">
+                    <Icon className="w-6 h-6 text-[#6E6E6E] group-hover:text-white transition-colors duration-300" />
                   </div>
                   <h3 className="font-heading font-bold text-[#333] dark:text-[#e0e0e0] text-[1.1rem] tracking-[0.03em] mb-2">{item.title}</h3>
                   <p className="text-[#666] dark:text-[#aaa] text-[14px] leading-relaxed">{item.desc}</p>

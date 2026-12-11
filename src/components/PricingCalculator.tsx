@@ -143,8 +143,15 @@ export default function PricingCalculator() {
           <h3 className="font-heading font-black text-[18px] tracking-[0.04em] text-[#333] dark:text-[#e0e0e0] mb-4">What are you trying to do?</h3>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-3">
             {GOALS.map((g) => (
+              // 2026-12-10 (Claude): globals.css forces white-space:nowrap
+              // !important on every button[class*="px-"][class*="py-"] unless
+              // it opts out with whitespace-normal (a sitewide rule meant to
+              // keep single-line pill CTAs from wrapping). These goal buttons
+              // were missing that opt-out, so on narrow screens their 2-line
+              // label/hint text rendered on one forced line and bled straight
+              // into the next grid cell -- the "obvious bleed" Torreé flagged.
               <button key={g.label} type="button" onClick={() => pickGoal(g.picks)}
-                className="px-3 py-4 border-2 border-[#E2E2E2] dark:border-[#444] hover:border-[#DF3131] hover:-translate-y-0.5 transition-all text-center">
+                className="whitespace-normal px-3 py-4 border-2 border-[#E2E2E2] dark:border-[#444] hover:border-[#DF3131] hover:-translate-y-0.5 transition-all text-center">
                 <span className="block font-heading font-bold text-[14px] text-[#333] dark:text-[#e0e0e0]">{g.label}</span>
                 <span className="block text-[12px] text-[#666] dark:text-[#aaa] mt-1">{g.hint}</span>
               </button>

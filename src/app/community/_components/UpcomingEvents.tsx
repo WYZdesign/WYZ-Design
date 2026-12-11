@@ -13,10 +13,14 @@ export default function UpcomingEvents() {
           {UPCOMING_EVENTS.map((ev) => (
             <div
               key={ev.title}
-              className="flex items-start gap-4 p-5 bg-white dark:bg-[#252528] border border-[#E2E2E2] dark:border-[#333] hover:border-[#DF3131] transition-all min-h-[44px]"
+              className="group flex items-start gap-4 p-5 bg-white dark:bg-[#252528] border border-[#E2E2E2] dark:border-[#333] hover:border-[#DF3131] transition-all min-h-[44px]"
             >
-              <div className="w-10 h-10 rounded-full bg-[#DF3131]/10 flex items-center justify-center shrink-0 mt-0.5">
-                <FiCalendar className="w-4 h-4 text-[#DF3131]" />
+              {/* 2026-12-10 (Claude): icon badge now inverts on card hover
+                  (solid red box, white icon) instead of sitting static while
+                  only the border reacted -- matches the house hover-invert
+                  pattern used on the other icon badges sitewide. */}
+              <div className="w-10 h-10 rounded-full bg-[#DF3131]/10 flex items-center justify-center shrink-0 mt-0.5 group-hover:bg-[#DF3131] transition-all duration-300">
+                <FiCalendar className="w-4 h-4 text-[#DF3131] group-hover:text-white transition-colors duration-300" />
               </div>
               <div className="min-w-0">
                 <div className="flex items-center gap-3 mb-1 flex-wrap">

@@ -327,42 +327,45 @@ export default function Navbar() {
               className="absolute top-4 right-4 z-30 w-7 h-7 flex items-center justify-center text-[#333] dark:text-[#e0e0e0] active:scale-95 transition-transform">
               <HiX className="w-full h-full" />
             </button>
-            {/* Profile / Account / Login - pinned to top of side menu, collapsible
-                (2026-12-09, Claude) so the search bar below can be brought up to the
-                top of the drawer without a rebuild -- a tap on the chevron handle
-                collapses this whole panel via a CSS grid-row transition (no JS height
-                measuring needed), and tapping it again brings the panel back. */}
+            {/* Profile / Account / Login.
+                2026-12-10 (Claude): split into an always-visible header
+                (profile row when signed in, or a plain wide Login button
+                when signed out -- per direct instruction, a guest gets the
+                login button instead of a "Guest" placeholder row) and a
+                separate collapsible panel below it for the lower-priority
+                controls (theme, rewards, cart). Previously the whole block
+                -- profile included -- collapsed together, so hiding the
+                panel also hid who you were signed in as.
+                2026-12-09, Claude: the collapse itself is a tap on the
+                chevron handle below, via a CSS grid-row transition (no JS
+                height measuring needed); tapping it again brings it back. */}
+            <div className="pl-6 pr-16 pt-3 pb-1">
+              {session?.user ? (
+                <div className="flex items-center gap-3 mb-3">
+                  <div className="w-12 h-12 rounded-full overflow-hidden border-2 border-[#DF3131] flex items-center justify-center bg-[#DF3131]/10 shrink-0">
+                    {session.user.image ? (
+                      <Image src={session.user.image} alt={session.user.name || "Account"} width={48} height={48} className="w-full h-full object-cover" />
+                    ) : (
+                      <span className="w-full h-full rounded-full bg-[#DF3131] text-white flex items-center justify-center font-heading font-bold text-[18px]">
+                        {session.user.name?.[0]?.toUpperCase() || "U"}
+                      </span>
+                    )}
+                  </div>
+                  <div className="min-w-0">
+                    <p className="text-[15px] font-semibold text-[#333] dark:text-[#e0e0e0] truncate">{session.user.name || "Account"}</p>
+                    <p className="text-[12px] text-[#666] truncate">{session.user.email}</p>
+                  </div>
+                </div>
+              ) : (
+                <a href="/account/my-account" onClick={() => setMobileOpen(false)}
+                  className="flex items-center justify-center w-full mb-3 px-4 py-3 text-[14px] font-semibold tracking-[0.12em] rounded-lg bg-[#DF3131] text-white active:scale-[0.98] transition-all min-h-[44px]">
+                  <span className="font-heading font-bold tracking-[0.12em] uppercase">Login</span>
+                </a>
+              )}
+            </div>
              <div className={`grid transition-[grid-template-rows] duration-300 ease-in-out ${acctPanelOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}>
              <div className="overflow-hidden">
-             <div className="pl-6 pr-16 pt-3 pb-4">
-{session?.user ? (
-                 <div className="flex items-center gap-3 mb-3">
-                   <div className="w-12 h-12 rounded-full overflow-hidden border-2 border-[#DF3131] flex items-center justify-center bg-[#DF3131]/10 shrink-0">
-                     {session.user.image ? (
-                       <Image src={session.user.image} alt={session.user.name || "Account"} width={48} height={48} className="w-full h-full object-cover" />
-                     ) : (
-                       <span className="w-full h-full rounded-full bg-[#DF3131] text-white flex items-center justify-center font-heading font-bold text-[18px]">
-                         {session.user.name?.[0]?.toUpperCase() || "U"}
-                       </span>
-                     )}
-                   </div>
-                   <div className="min-w-0">
-                     <p className="text-[15px] font-semibold text-[#333] dark:text-[#e0e0e0] truncate">{session.user.name || "Account"}</p>
-                     <p className="text-[12px] text-[#666] truncate">{session.user.email}</p>
-                   </div>
-                 </div>
-                ) : (
-                 <div className="flex items-center gap-3 mb-3">
-                   <div className="w-12 h-12 rounded-full border-2 border-dashed border-[#E2E2E2] dark:border-[#333] flex items-center justify-center bg-[#f5f5f5] dark:bg-[#252528] shrink-0">
-                     <FiUser className="w-5 h-5 text-[#999]" />
-                   </div>
-                   <div className="min-w-0">
-                     <p className="text-[15px] font-semibold text-[#333] dark:text-[#e0e0e0]">Guest</p>
-                     <p className="text-[12px] text-[#666]">Sign in to track orders & rewards</p>
-                   </div>
-                 </div>
-                )}
-
+             <div className="pl-6 pr-16 pb-4">
                 {/* Theme Switcher */}
                 <div className="mb-3">
                   <ThemeSwitcher />
@@ -388,25 +391,18 @@ export default function Navbar() {
                  </button>
                </div>
 
-               <div className="flex items-center gap-3">
-                 {session?.user ? (
-                   <>
-                     <Link href="/account/my-account" onClick={() => setMobileOpen(false)}
-                       className="flex-1 text-center py-2.5 px-4 text-[13px] font-semibold border-[1.5px] border-[#DF3131] text-[#DF3131] hover:bg-[#DF3131] hover:text-white rounded-full transition-all">
-                       My Account
-                     </Link>
-                     <button onClick={() => { signOut(); setMobileOpen(false); }}
-                       className="flex-1 text-center py-2.5 px-4 text-[13px] font-semibold border-[1.5px] border-[#333] dark:border-[#e0e0e0] text-[#333] dark:text-[#e0e0e0] hover:bg-[#333] dark:hover:bg-[#e0e0e0] hover:text-white dark:hover:text-[#1C1C1E] rounded-full transition-all">
-                       Sign Out
-                     </button>
-                   </>
-                 ) : (
-                   <a href="/account/my-account" onClick={() => setMobileOpen(false)}
-                     className="flex items-center justify-center w-full px-4 py-2.5 text-[13px] font-semibold tracking-[0.12em] rounded-lg bg-[#DF3131] text-white active:scale-[0.98] transition-all min-h-[40px]">
-                     <span className="font-heading font-bold tracking-[0.12em] uppercase">Login</span>
-                   </a>
-                 )}
-               </div>
+               {session?.user && (
+                 <div className="flex items-center gap-3">
+                   <Link href="/account/my-account" onClick={() => setMobileOpen(false)}
+                     className="flex-1 text-center py-2.5 px-4 text-[13px] font-semibold border-[1.5px] border-[#DF3131] text-[#DF3131] hover:bg-[#DF3131] hover:text-white rounded-full transition-all">
+                     My Account
+                   </Link>
+                   <button onClick={() => { signOut(); setMobileOpen(false); }}
+                     className="flex-1 text-center py-2.5 px-4 text-[13px] font-semibold border-[1.5px] border-[#333] dark:border-[#e0e0e0] text-[#333] dark:text-[#e0e0e0] hover:bg-[#333] dark:hover:bg-[#e0e0e0] hover:text-white dark:hover:text-[#1C1C1E] rounded-full transition-all">
+                     Sign Out
+                   </button>
+                 </div>
+               )}
              </div>
              </div>
              </div>

@@ -164,11 +164,17 @@ export default function PrintingPage() {
     orderClass="px-6 py-3 bg-[#DF3131] text-white text-[13px] font-bold tracking-[0.08em] hover:bg-white hover:text-[#DF3131] transition-all"
   />
 
-  {/* Buttons */}
+  {/* Buttons.
+      2026-12-10 (Claude): was showing paper_1.jpg -- a generic paper swatch,
+      not buttons at all. No dedicated pin-back-button product photo exists
+      anywhere in the repo (searched public/images for button/pin/badge --
+      only unrelated logo files turned up), so per direct instruction this
+      now reuses the Vinyl Stickers card's image as a stand-in until a real
+      buttons photo is sourced and dropped in -- flagged for WYZMIND below. */}
   <FlipCardInline
     title="BUTTONS"
     subtitle="Custom pin-back buttons for any occasion."
-    img="/images/printing/paper_1.jpg"
+    img="/images/printing/die_cut.jpg"
     backTitle="BUTTON PRICING"
     backContent={
       <div className="grid grid-cols-2 gap-3 max-w-sm mx-auto">

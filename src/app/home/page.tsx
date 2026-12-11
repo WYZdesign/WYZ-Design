@@ -332,10 +332,16 @@ export default function HomePage() {
   </div>
   <div className="absolute inset-0 bg-black/20 z-[1]" />
   <div className="relative z-10 flex flex-col items-center justify-center h-full text-center shine-sweep glow-border">
-<h2 className="text-[0.78rem] sm:text-[1.25rem] md:text-[2.5rem] lg:text-[3rem] font-heading font-black text-white tracking-[0.15em] uppercase whitespace-nowrap mb-3 max-w-[calc(100vw-3rem)] mx-auto" style={{ textShadow: "0 2px 12px rgba(0,0,0,0.5)" }}>
+{/* 2026-12-10 (Claude): title/subtitle were fixed breakpoint sizes that
+      bottomed out at 0.78rem / 9px on small phones -- barely readable --
+      because they also needed whitespace-nowrap to avoid wrapping. Switched
+      both to vw-based clamp() so they scale continuously with the viewport
+      (always legible, never tiny) while still guaranteed to fit one line at
+      any width, so whitespace-nowrap stays safe to keep. */}
+  <h2 className="text-[clamp(1.4rem,8vw,3rem)] font-heading font-black text-white tracking-[0.1em] sm:tracking-[0.15em] uppercase whitespace-nowrap mb-3 max-w-[calc(100vw-3rem)] mx-auto" style={{ textShadow: "0 2px 12px rgba(0,0,0,0.5)" }}>
   DIGITAL <span className="text-[#DF3131]">PRINTING</span>
   </h2>
-  <p className="text-white/80 tracking-[0.12em] sm:tracking-[0.3em] text-[9px] sm:text-sm uppercase mb-3 whitespace-nowrap">Flyers | Stickers | Posters | Prints</p>
+  <p className="text-white/80 tracking-[0.1em] sm:tracking-[0.3em] text-[clamp(0.7rem,3.2vw,0.95rem)] uppercase mb-3 whitespace-nowrap">Flyers | Stickers | Posters | Prints</p>
   <Link href="/printing" className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-white text-[#111] border-2 border-white text-[14px] font-bold tracking-[0.12em] hover:bg-[#DF3131] hover:text-white hover:border-[#DF3131] transition-all whitespace-nowrap mt-4">
   CUSTOM PRINTING <GlArrowRight aria-hidden="true" className="shrink-0" />
   </Link>

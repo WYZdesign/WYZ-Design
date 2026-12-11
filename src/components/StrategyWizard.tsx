@@ -165,7 +165,11 @@ export default function StrategyWizard() {
             Answer 4 quick questions and get a personalized service recommendation with exact pricing and the best plan for your needs.
           </p>
         </div>
-        <button onClick={() => { reset(); setOpen(true); }} className="shrink-0 px-6 py-3 bg-[#DF3131] text-white text-[15px] font-bold tracking-[0.08em] hover:bg-[#B82020] transition-colors sm:self-center">
+        {/* 2026-12-10 (Claude): full width on mobile (was shrink-to-content,
+          left-aligned, looked like a stray pill button) -- the container's
+          own p-6 still gives it side padding; reverts to auto-width,
+          self-centered once the row goes side-by-side at sm+. */}
+        <button onClick={() => { reset(); setOpen(true); }} className="w-full sm:w-auto shrink-0 px-6 py-3 bg-[#DF3131] text-white text-[15px] font-bold tracking-[0.08em] hover:bg-[#B82020] transition-colors sm:self-center">
           Start Wizard
         </button>
       </div>

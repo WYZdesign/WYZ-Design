@@ -26,7 +26,7 @@ const [heroVideo, setHeroVideo] = useState<string | null>(null);
 
   useEffect(() => {
     setShuffled([...ALL_EVENT_IMAGES].sort(() => Math.random() - 0.5));
-    // Random recap on every load; onLoadedMetadata above seeks each clip to the 7s mark.
+    // Random recap on every load; plays from 0 (see the hero <video>'s comment below).
     setHeroVideo(DIY_HERO_CLIPS[Math.floor(Math.random() * DIY_HERO_CLIPS.length)]);
   }, []);
 
@@ -132,7 +132,11 @@ const [heroVideo, setHeroVideo] = useState<string | null>(null);
        preload="auto"
        style={{ opacity: heroReady ? 1 : 0, transition: "opacity 0.7s ease-in" }}
        className="absolute inset-0 w-full h-full object-cover md:[filter:saturate(1.2)_contrast(1.1)] z-[1]"
-       onLoadedMetadata={(e) => { e.currentTarget.currentTime = 7; }}
+       /* 2026-12-10 (Claude): used to force-seek to the 7s mark on every
+          load (onLoadedMetadata). On mobile this made the hero visibly
+          jump/skip right as it appeared instead of just starting -- per
+          direct instruction, the video now plays from 0 like any other
+          autoplaying background video. */
        onCanPlay={(e) => { void e.currentTarget.play().catch(() => {}); setHeroReady(true); }}
       />
       )}

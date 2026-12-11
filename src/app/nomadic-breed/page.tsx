@@ -49,8 +49,11 @@ export default function NomadicBreedPage({ asSection = false }: { asSection?: bo
         className="group block h-full"
       >
         <div className="h-full min-h-[260px] flex flex-col items-center justify-center text-center bg-white dark:bg-[#252528] p-8 hover:bg-[#DF3131]/[0.04] dark:hover:bg-[#DF3131]/10 transition-colors">
-          <div className="w-14 h-14 rounded-full bg-[#6E6E6E]/10 flex items-center justify-center mb-5 group-hover:bg-[#DF3131]/10 transition-colors">
-            <Icon className="w-7 h-7 text-[#6E6E6E] group-hover:text-[#DF3131] transition-colors" />
+          {/* 2026-12-10 (Claude): was tinting gray->red/10 with the icon just
+              changing text color -- upgraded to the real invert (solid red
+              box, white icon) used on every other icon badge sitewide. */}
+          <div className="w-14 h-14 rounded-full bg-[#6E6E6E]/10 flex items-center justify-center mb-5 group-hover:bg-[#DF3131] transition-all duration-300">
+            <Icon className="w-7 h-7 text-[#6E6E6E] group-hover:text-white transition-colors duration-300" />
           </div>
           <h3 className="font-heading font-bold text-[#333] dark:text-[#e0e0e0] text-[1.1rem] tracking-[0.03em] mb-3">{s.title}</h3>
           <p className="text-[#666] dark:text-[#666] text-[14px] leading-relaxed">{s.desc}</p>

@@ -34,8 +34,11 @@ export default function FlipCardInline({ title, subtitle, img, backTitle, backCo
         {img ? (
         <div className="relative w-full h-full overflow-hidden border border-[#E2E2E2] dark:border-[#444] hover:border-[#DF3131] transition-all hover:shadow-xl hover:shadow-[#DF3131]/10">
           <Image src={img} alt={title} fill sizes="(max-width:768px) 100vw, 33vw" className="object-cover" />
-          {/* Light scrim (was solid black/80, which hid the photo entirely): image stays visible, title still clears AA via the shadow. */}
-          <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/35 to-black/60" />
+          {/* 2026-12-10 (Claude): bumped to a flat 80%-opaque scrim (was a
+              gradient dipping to 35% in the middle) per direct instruction
+              that every image-front flip card keep its white text readable
+              over the photo no matter how bright/busy the image is. */}
+          <div className="absolute inset-0 bg-black/80" />
           <div className="absolute inset-0 flex flex-col items-center justify-center z-10 px-6 text-center">
             <h2 className="text-[1.5rem] sm:text-[1.75rem] md:text-[2rem] lg:text-[2.5rem] font-heading font-black tracking-[0.15em] uppercase text-white drop-shadow-lg">{title}</h2>
             <p className="text-white/80 text-[15px] tracking-[0.1em] uppercase mt-3">{subtitle}</p>

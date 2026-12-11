@@ -142,7 +142,7 @@ function PlanCard({ p, subscribe, loading }: { p: typeof PLANS[0]; subscribe: (n
   useEffect(() => { canHover.current = window.matchMedia("(hover: hover)").matches; }, []);
 
   return (
-    <GyroTilt intensity={5} enableOnDesktop>
+    <GyroTilt intensity={5} enableOnDesktop disabled={flipped}>
     <div
       className="relative cursor-pointer"
       style={{ perspective: "2200px", minHeight: `${360 + MAX_FEATURE_COUNT * 30}px` }}

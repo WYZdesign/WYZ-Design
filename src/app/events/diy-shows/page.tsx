@@ -85,7 +85,7 @@ export default function DIYShowsPage() {
          preload="auto"
          style={{ opacity: heroReady ? 1 : 0, transition: "opacity 0.7s ease-in" }}
          className="absolute inset-0 w-full h-full object-cover md:[filter:saturate(1.2)_contrast(1.1)] z-[1]"
-         onLoadedMetadata={(e) => { e.currentTarget.currentTime = 7; }}
+         /* 2026-12-10: removed a forced seek to 7s on load (task #92 asked this hero start at 0 immediately, not jump ahead) — same fix as the main /events hero. */
          onCanPlay={(e) => { void e.currentTarget.play().catch(() => {}); setHeroReady(true); }}
         />
         )}
