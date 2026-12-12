@@ -350,6 +350,9 @@ return (
    <Link href="/model-archive" className="inline-block px-8 py-4 border-2 border-[#333] text-[#333] text-[12px] font-bold tracking-[0.12em] text-center hover:bg-[#333] hover:text-white transition-all hover:scale-[1.02]">
   ARCHIVE
   </Link>
+   <Link href="/photography/archive" className="inline-block px-8 py-4 border-2 border-[#333] text-[#333] text-[12px] font-bold tracking-[0.12em] text-center hover:bg-[#333] hover:text-white transition-all hover:scale-[1.02]">
+  BY DATE
+  </Link>
  <button
    onClick={() => setShowModelForm(!showModelForm)}
    className={`inline-block px-8 py-4 text-[12px] font-bold tracking-[0.12em] text-center transition-all border-2 ${

@@ -84,6 +84,7 @@ const MINIO_FOLDER: Record<string, string> = {
   "EBONY": "EBONY",
   "EDEN": "EDEN",
   "FARREN": "FARREN",
+  "FARREN BODYPAINT": "FARREN_BODYPAINT",
   "FLUFFY": "FLUFFY",
   "GREYSON": "GREYSON",
   "HANNAH": "HANNAH",
@@ -111,8 +112,11 @@ const MINIO_FOLDER: Record<string, string> = {
   "MITRI": "MITRI",
   "MONICA": "MONICA",
   "NAKIA": "NAKIA",
+  "NICO + DRACO": "NICO_+_DRACO",
+  "NIISHA + PATRICK": "NIISHA_+_PATRICK",
   "NIK": "NIK",
   "NIYAH": "NIYAH",
+  "ODU": "ODU",
   "ODUPE": "PEYTON",
   "PAYTON": "PEYTON",
   "PRADIA": "PRADIA",
@@ -126,6 +130,7 @@ const MINIO_FOLDER: Record<string, string> = {
   "SYDNEY": "SYDNEY",
   "SYE": "SYETA",
   "TATE": "TATE",
+  "TE'JUAN": "TEJUAN",
   "TEJUAN": "TEJUAN",
   "TED + SYLVIA": "TED_+_SYLVIA",
   "TEREZA": "TEREZA",
@@ -262,27 +267,33 @@ export async function GET(req: NextRequest) {
 
   // 1. Check if it's a model album
   const headshotId = HEADSHOTS[album];
-  const minioFolder = MINIO_FOLDER[album];
+  const minioFolder = MINIO_FOLDER[album] || album.toUpperCase().replace(/\s+/g, "_").replace(/\./g, "");
   const curated = (MODEL_GALLERIES as Record<string, string[]>)[album] || [];
   // A curated Supabase gallery alone makes it a model album. Previously the
   // fallback lived inside a `minioFolder` check, so any model without a MinIO
   // mapping (e.g. TORREE) returned 0 images despite having a gallery.
-  const isModel = !!headshotId || !!minioFolder || curated.length > 0;
+  const isModel = !!headshotId || !!MINIO_FOLDER[album] || curated.length > 0;
+  let minioFiles: string[] = [];
 
-  if (isModel) {
+  if (isModel || mode !== "cover") {
     if (headshotId) {
       const headshot = safeCloudinaryUrl(headshotId, 400, 500);
       if (headshot) images.push(headshot);
     }
     if (mode !== "cover") {
-      const minioFiles = minioFolder ? await listMinioS3(`models/${minioFolder}/`, limit) : [];
+      minioFiles = await listMinioS3(`models/${minioFolder}/`, limit);
+      if (minioFiles.length === 0 && minioFolder !== album) {
+        minioFiles = await listMinioS3(`models/${album}/`, limit);
+      }
       images.push(...minioFiles);
       // Curated per-model galleries uploaded to Supabase Storage.
       if (minioFiles.length === 0) {
         images.push(...curated.slice(0, limit));
       }
     }
-    return NextResponse.json({ album, images, count: images.length, isModel: true });
+    if (isModel || minioFiles.length > 0) {
+      return NextResponse.json({ album, images, count: images.length, isModel: isModel || minioFiles.length > 0 });
+    }
   }
 
   // 2. Check if it's a photography category
