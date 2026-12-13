@@ -79,8 +79,13 @@ export async function POST(req: NextRequest) {
     // Server-derived identity only. Client-sent userId is ignored so a
     // forged body cannot write a muse tier to someone else's account.
     // Email is the app-wide identity key (loyalty, zeal, profiles).
-    const authSession = await auth();
-    const serverUserId = authSession?.user?.email?.toLowerCase() || undefined;
+    let serverUserId: string | undefined;
+    try {
+      const authSession = await auth();
+      serverUserId = authSession?.user?.email?.toLowerCase() || undefined;
+    } catch {
+      serverUserId = undefined;
+    }
 
     // Referral attribution: optional code captured from ?ref= share links
     let referralCode: string | undefined;
