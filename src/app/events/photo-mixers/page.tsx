@@ -60,7 +60,13 @@ export default function PhotoMixersPage() {
 
   {/* HERO */}
   <ScrollReveal animation="fadeIn" duration={1.2}>
-   <section className="relative -mt-20 lg:-mt-24 pt-20 lg:pt-24 min-h-[60vh] sm:min-h-[70vh] lg:min-h-screen overflow-hidden hero-banner hero-glow hero-particles">
+   {/* pt-28 (vs the usual pt-20): this hero's heading is short enough that
+       flex-centering inside min-h-[60vh] left it floating close to the top
+       of the section, and the fixed header's real height (~85px, via the
+       global safe-area-inset-top min-height bump) clipped into it -- confirmed
+       live, h1 top sat at 67px against an 85px-tall header. Bumping the base
+       top padding gives the centered content enough of a floor to clear it. */}
+   <section className="relative -mt-20 lg:-mt-24 pt-28 lg:pt-24 min-h-[60vh] sm:min-h-[70vh] lg:min-h-screen overflow-hidden hero-banner hero-glow hero-particles">
       <div className="absolute inset-0 z-0 bg-black" />
       <div className="absolute inset-0 bg-black/75 z-[1]" />
       <div className="absolute inset-0 z-10 flex flex-col items-center justify-center px-6 sm:px-10 lg:px-16 text-center">
