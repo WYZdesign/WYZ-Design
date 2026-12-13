@@ -50,3 +50,25 @@ closing CTA section all clean at narrow-mobile, no clipping found.
 No further issues found in this pass across all 4 sites at narrow-mobile
 (320px). wyzdesign.com remains the only site with a confirmed-and-fixed bug
 this session (hero/header overlap, see above).
+
+**Deep inner-page / flow sweep (320-390px), 2026-12-13, continued:**
+- thenewerra: /book, /contact, /store, /members — all clean, forms render
+  full-width with no overlap, photos top-anchored correctly.
+  FLAG (not a code bug): the "Book a session" CTA on /book links out to
+  Acuity Scheduling (app.acuityscheduling.com/schedule/c6105758), which
+  currently shows "Online scheduling is not currently available." This is
+  an Acuity account-side setting, not something in this repo — Torreé
+  should check that account/calendar.
+- vermontavenuerecords.com: /book (full booking form), /login (sign-in +
+  password) — both clean. Password field has a brief hydration delay
+  before appearing, cosmetic only, resolves correctly.
+- mstracys.com: /menu (full drop card, category tabs, product cards),
+  /fund (progress thermometer, cost breakdown grid) — all clean. Re-
+  confirmed the floating portal-switch pill transiently passes over menu/
+  fund content while scrolling but never permanently traps text (verified
+  by scrolling past each occluded spot — content underneath is always
+  fully intact, not actually clipped).
+
+No new layout bugs found in this deeper pass. The one open item across all
+4 sites remains the Acuity scheduling flag above (external service config,
+outside the codebase).
