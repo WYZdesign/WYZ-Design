@@ -72,3 +72,29 @@ this session (hero/header overlap, see above).
 No new layout bugs found in this deeper pass. The one open item across all
 4 sites remains the Acuity scheduling flag above (external service config,
 outside the codebase).
+
+**MAJOR FIX, 2026-12-13 — thenewerra /visuals page was permanently blank:**
+Root cause: the page's top-level wrapper div (10,000+px tall — heading +
+full photo gallery) carried `data-scroll-reveal="up"`, whose vanilla-JS
+IntersectionObserver (components/scroll-animations.tsx) uses
+`threshold: 0.1` — 10% of the TARGET's own area must be visible to fire.
+10% of a 10,000+px-tall element is over 1000px, more than any real
+viewport can ever show at once, so `isIntersecting` could never become
+true, `.is-visible` was never added, and the whole page stayed frozen at
+its initial `opacity:0` state forever — on every device, not just mobile.
+This had nothing to do with viewport width; it would have looked blank on
+desktop too, just not been in a /visuals-specific narrow-mobile check
+until I dug into why a "blank page" kept reproducing during this pass.
+
+Audited every other use of `data-scroll-reveal` sitewide (store, members,
+contact, about, book, collective, home chapters) — all of those scope the
+attribute to a single intro section only (reasonably sized), so none of
+them hit this. /visuals was the only page applying it to a whole-page
+wrapper.
+
+Fix: removed the attribute from that one wrapper in
+components/visuals-client.tsx (the heading and gallery tiles already have
+their own correctly-scoped Reveal/motion.div entrance animations, so
+nothing is lost). Verified tsc clean, pushed to master (48426af),
+live-verified on thenewerra.vercel.app/visuals: heading, filter pills, and
+full photo gallery all render and animate in correctly now.
