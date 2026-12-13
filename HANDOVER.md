@@ -34,3 +34,19 @@ buffer, was -5.6px overlap). Screenshot confirms clean rendering, no overlap.
 Also swept thenewerra.vercel.app at 320x690 (previously only checked at
 390x844/1440x900): hero, chapter sections 01-02+, service-offer cards,
 closing CTA section all clean at narrow-mobile, no clipping found.
+
+**Continued audit (320x690 narrow-mobile sweep), 2026-12-13:**
+- thenewerra.vercel.app: home page + chapter sections + service cards +
+  closing CTA — all clean, no clipping.
+- mstracys.com: home, /story, /tray — all clean. Font-load flash on /tray's
+  big outline wordmark is transient (settles correctly), not a bug. The
+  fixed bottom portal-switch pill transiently overlaps content while
+  scrolling (expected for a floating nav) but never permanently traps any
+  text at rest (checked true document bottom) — not a bug.
+- vermontavenuerecords.com: /about, /services, /media — all clean, no
+  clipping on italic descenders or headings, gallery grid wraps correctly
+  at 320px.
+
+No further issues found in this pass across all 4 sites at narrow-mobile
+(320px). wyzdesign.com remains the only site with a confirmed-and-fixed bug
+this session (hero/header overlap, see above).
