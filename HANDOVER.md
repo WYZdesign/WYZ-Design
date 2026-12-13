@@ -140,3 +140,31 @@ No other reveal-animation bugs found. This closes out the proactive safety sweep
 that followed the thenewerra /visuals fix.
 
 Commit: (see below)
+
+## mstracys.com remaining-pages audit, 2026-12-13
+
+Covered the pages left over from the earlier pass: /gallery, /drops, /dip,
+/tray/book, /tray/press, /tray/resume, /tray/card, and /account (login +
+logged-in dashboard, using the site's own demo guest login). All narrow-mobile
+(375px).
+
+**Found and fixed**: on /gallery, the fixed Tracy's/Tray Harley portal-switch
+pill (position:fixed, bottom:18px, ~54px tall) was sitting almost fully on top
+of the "Follow @tray.harley" button at rest on page load -- not a scroll
+artifact, a static collision. Root cause: `main`'s mobile padding-bottom was
+64px (60px on Tray pages), short of the ~72px the pill actually needs for
+clearance. /gallery is a short page whose last section happens to land right
+in that gap; any other page that short would hit the same thing. Fixed in the
+tracys repo (`app/globals.css`, both the `main` rule and the `.tray-world
+main` rule) by bumping the buffer to 92px. Committed `75f1ea9`, pushed to
+`origin main`.
+
+Everything else checked clean: /drops (card, buttons, full footer all clear of
+the pill), /dip (form, submit button, footer link), /tray/book (booking form
+through to submit), /tray/press (bio, credits, press assets, download links),
+/tray/resume (stats, credits, skills), /tray/card (share one-sheet, no portal
+pill on this route by design), /account/login and the logged-in /account
+dashboard (wallet credit, details, order history, sign out -- all render and
+work correctly).
+
+No other bugs found this pass.
