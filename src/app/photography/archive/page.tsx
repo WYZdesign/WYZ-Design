@@ -60,6 +60,14 @@ export default function PhotographyArchivePage() {
   }, [active]);
 
   useEffect(() => {
+    if (!active || images.length < 2) return;
+    const next = new window.Image();
+    next.src = images[(idx + 1) % images.length];
+    const prev = new window.Image();
+    prev.src = images[(idx - 1 + images.length) % images.length];
+  }, [active, images, idx]);
+
+  useEffect(() => {
     if (!active) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setActive(null);
@@ -156,8 +164,9 @@ export default function PhotographyArchivePage() {
             {!loading && images.length > 0 && (
               <>
                 <button onClick={() => setIdx((i) => (i - 1 + images.length) % images.length)} className="absolute left-3 md:left-6 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full border border-white/20 text-white flex items-center justify-center hover:bg-white/10" aria-label="Previous image"><FiChevronLeft /></button>
-                <div className="relative w-full max-w-6xl h-full">
-                  <Image src={images[idx]} alt={`${fmtDate(active.date)} photo ${idx + 1}`} fill className="object-contain" unoptimized />
+                <div className="relative w-full max-w-6xl h-full flex items-center justify-center">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={images[idx]} alt={`${fmtDate(active.date)} photo ${idx + 1}`} className="max-h-full max-w-full w-auto h-auto object-contain" decoding="async" loading="eager" fetchPriority="high" />
                 </div>
                 <button onClick={() => setIdx((i) => (i + 1) % images.length)} className="absolute right-3 md:right-6 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full border border-white/20 text-white flex items-center justify-center hover:bg-white/10" aria-label="Next image"><FiChevronRight /></button>
                 <div className="absolute bottom-4 left-1/2 -translate-x-1/2 text-white/70 text-sm">{idx + 1} / {images.length}</div>
