@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { rateLimit } from "@/lib/rate-limit";
 import { v2 as cloudinary } from "cloudinary";
 import MODEL_GALLERIES from "@/lib/data/model-galleries.json";
+import MINIO_GALLERIES from "@/lib/data/minio-galleries.json";
 
 cloudinary.config({
   cloud_name: process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME || "",
@@ -286,9 +287,18 @@ export async function GET(req: NextRequest) {
       if (headshot) images.push(headshot);
     }
     if (mode !== "cover") {
-      minioFiles = await listMinioS3(`models/${minioFolder}/`, limit);
-      if (minioFiles.length === 0 && minioFolder !== album) {
-        minioFiles = await listMinioS3(`models/${album}/`, limit);
+      // Static manifest first: Vercel serverless fetch to the tunneled asset
+      // host gets a Cloudflare bot challenge (403), while browsers load the
+      // same URLs directly. Manifest is generated from the MinIO disk tree.
+      const staticModels = MINIO_GALLERIES.models as Record<string, string[]>;
+      const staticFiles = (staticModels[minioFolder] || staticModels[album] || []).slice(0, limit);
+      if (staticFiles.length > 0) {
+        minioFiles = staticFiles;
+      } else {
+        minioFiles = await listMinioS3(`models/${minioFolder}/`, limit);
+        if (minioFiles.length === 0 && minioFolder !== album) {
+          minioFiles = await listMinioS3(`models/${album}/`, limit);
+        }
       }
       images.push(...minioFiles);
       // Curated per-model galleries uploaded to Supabase Storage.
@@ -315,6 +325,11 @@ export async function GET(req: NextRequest) {
   }
 
   // 3. Generic MinIO fallback (dated/archive albums, event folders)
+  const staticEvents = MINIO_GALLERIES.events as Record<string, string[]>;
+  const staticGeneric = (staticEvents[album.toLowerCase()] || []).slice(0, mode === "cover" ? 1 : limit);
+  if (staticGeneric.length > 0) {
+    return NextResponse.json({ album, images: staticGeneric, count: staticGeneric.length });
+  }
   if (mode !== "cover") {
     const generic = await listMinioS3(`events/${album.toLowerCase()}/`, limit);
     if (generic.length > 0) {
