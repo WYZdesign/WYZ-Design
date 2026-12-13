@@ -168,3 +168,54 @@ dashboard (wallet credit, details, order history, sign out -- all render and
 work correctly).
 
 No other bugs found this pass.
+
+## wyzdesign.com remaining-pages audit, 2026-12-13 (part 2)
+
+Found and fixed two more real bugs:
+
+1. **/faq "FREQUENTLY ASKED" heading split mid-word** ("FREQUENT" / "LY ASKED").
+   Root cause: globals.css has two separate unlayered (non-@layer) rules that
+   set text-wrap on all headings -- `h1,h2,h3,h4,h5,h6 { text-wrap: balance }`
+   and `h1 { text-wrap: wrap; ... }`. Being unlayered, both outrank ANY
+   Tailwind utility class regardless of specificity, including
+   `whitespace-nowrap` -- so headings that opt out of wrapping were silently
+   not actually doing so. Confirmed live: computed white-space was "normal"
+   despite the class being present and correctly compiled. TextReveal renders
+   text letter-by-letter as individual inline-block spans, so with wrapping
+   silently re-enabled, the browser's line-breaking found it acceptable to
+   split a break between two letter-spans mid-word. Fixed both rules with
+   `:not(.whitespace-nowrap)` exclusions. Took two commits to find both
+   sources (587e2df missed the second rule; 8e5aea5 caught it). This also
+   protects every other heading sitewide that relies on whitespace-nowrap:
+   Footer's "STAY IN THE LOOP", PricingCalculator's own "FREQUENTLY ASKED",
+   CookieBanner, designs page, loyalty page, home hero, contact page,
+   splash-showcase -- none of these were guaranteed one line before this.
+   Live-verified post-deploy: computed white-space now "nowrap", heading
+   renders on one line.
+
+2. **/events/photo-mixers hero heading clipped under the fixed header**
+   ("FD PHOTO" cut off). Same root cause as the earlier WYZ Design home-page
+   hero fix (nav real height ~85px via the safe-area-inset-top CSS rule) but
+   on a different page: this hero's shorter two-line heading, centered in a
+   min-h-[60vh] box with pt-20, left it floating close enough to the top that
+   the header ate into it (h1 top measured 67px against the header's 85px
+   bottom edge). The sibling event pages (main hub, diy-shows, client-events)
+   use the same hero pattern but weren't affected -- their own heading/
+   content height combinations already cleared the header, confirmed by live
+   measurement before touching anything, so only photo-mixers needed the fix.
+   Bumped its base top padding pt-20 -> pt-28. Live-verified post-deploy: h1
+   top now 144.9px, comfortably clear of the 85px header.
+
+Checked and clean otherwise: Muse waitlist landing page (muse.wyzdesign.com/
+muse/landing) end to end, /events hub + all three "view all" sub-pages
+(diy-shows, client-events, photo-mixers) content and footers.
+
+This closes out task #113 (wyzdesign.com remaining-pages audit).
+
+## Major new backlog from Torreé, 2026-12-13
+
+Torreé sent a large consolidated list of fixes and new features across all
+four sites in one message. Logging the full list here as the source of
+truth; working through it as tracked tasks (#115 onward) rather than in one
+pass given the size. See the task list for the itemized breakdown; this
+entry is just the pointer so a fresh WYZMIND/OpenCode session can find it.
