@@ -31,7 +31,14 @@ export default function ImageReveal({
       { threshold: 0.15, rootMargin: "0px 0px -50px 0px" }
     );
     obs.observe(el);
-    return () => obs.disconnect();
+    // Defensive fallback: threshold 0.15 needs 15% of this element's own
+    // height on screen at once, which a future tall/full-page wrapper could
+    // never satisfy (the exact bug found and fixed on thenewerra's /visuals
+    // page -- a 10,000px+ wrapper stuck at opacity:0 forever). This wasn't
+    // hit by the current (small carousel-strip) usage, but nothing here
+    // guarded against it either, so force it visible after 1.2s regardless.
+    const t = setTimeout(() => setInView(true), 1200);
+    return () => { obs.disconnect(); clearTimeout(t); };
   }, []);
 
   const clipPaths: Record<string, { hidden: string; visible: string }> = {

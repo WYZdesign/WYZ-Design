@@ -98,3 +98,45 @@ their own correctly-scoped Reveal/motion.div entrance animations, so
 nothing is lost). Verified tsc clean, pushed to master (48426af),
 live-verified on thenewerra.vercel.app/visuals: heading, filter pills, and
 full photo gallery all render and animate in correctly now.
+
+## Reveal-animation safety audit, 2026-12-13 (all 4 sites)
+
+After finding and fixing thenewerra's /visuals permanent-blank-page bug (whole-page
+10,000px+ wrapper carrying a scroll-reveal attribute whose IntersectionObserver
+threshold could never be satisfied), audited every reveal/entrance-animation system
+across wyzdesign.com, thenewerra, mstracys.com, and vermontavenuerecords.com for the
+same bug class: an area-based IntersectionObserver `threshold` with no fallback,
+applied to an element tall enough that the required percentage of its own height can
+never be on screen at once.
+
+Results:
+- **vermont-avenue-site** (`RevealInit.tsx`/`Reveal.tsx`): safe by design. Does a
+  synchronous position check at mount (`rect.top < innerHeight*0.96 && rect.bottom > 0`)
+  and reveals immediately via rAF for anything already near the top of the page,
+  before ever touching the observer. Only genuinely below-the-fold elements get
+  observed.
+- **tracys** (`scroll-animations.tsx`): safe by design. Uses framer-motion's
+  `useInView` with the default `amount:"some"` (any pixel overlap counts), not an
+  area threshold, so it can't get stuck the way a raw area-based observer can.
+- **wyz-design**: four separate reveal components, all using a raw area-based
+  `threshold` (0.05-0.15) the way thenewerra's buggy code did. Checked each:
+  - `ScrollAnimator.tsx` -- already safe. Has its own 2s per-element `setTimeout`
+    fallback that force-reveals anything the observer never fires for.
+  - `ScrollReveal.tsx` -- already safe. Has its own 800ms `setTimeout` fallback
+    (`setVisible(true)` regardless of observer state).
+  - `TextReveal.tsx` -- already safe. Does a synchronous position check at mount
+    (same idea as vermont's `RevealInit`) and skips the observer entirely for
+    anything already in/near view.
+  - `ImageReveal.tsx` -- **the one gap found**. Pure `IntersectionObserver`,
+    `threshold: 0.15`, no fallback and no position pre-check at all. Its only
+    current usage (`src/app/home/page.tsx` line 187, wrapping the image-gallery-strip
+    carousel section) is a small element, not currently broken -- but nothing in the
+    component itself would have caught a future usage on something tall. Added the
+    same defensive-timeout pattern used elsewhere: force `inView = true` after 1.2s
+    if the observer hasn't fired by then. No other usages of this component exist
+    sitewide (confirmed via grep), so this is a pure hardening, not a user-visible fix.
+
+No other reveal-animation bugs found. This closes out the proactive safety sweep
+that followed the thenewerra /visuals fix.
+
+Commit: (see below)
