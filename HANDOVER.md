@@ -27,3 +27,10 @@ measurement (nav bottom vs eyebrow top) at 320x690 to confirm positive
 clearance, then continue the deeper inner-page / narrow-mobile audit sweep
 across thenewerra, mstracys.com, vermont-avenue-records.com and wyzdesign.com
 per Torreé's "go" instruction.
+
+**Live-verified 2026-12-13:** re-measured on production (wyzdesign.com) at
+320x690 after deploy — nav bottom 85px, eyebrow top now 116px (31px clear
+buffer, was -5.6px overlap). Screenshot confirms clean rendering, no overlap.
+Also swept thenewerra.vercel.app at 320x690 (previously only checked at
+390x844/1440x900): hero, chapter sections 01-02+, service-offer cards,
+closing CTA section all clean at narrow-mobile, no clipping found.
