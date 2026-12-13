@@ -112,7 +112,11 @@ export default function HomePage() {
      {/* 80% + 30% black overlay (or overall opacity increase) between video and text */}
        <div className="absolute inset-0 bg-black/65 z-[1]" />
      {/* Text content on top */}
-    <div className="relative z-10 w-full max-w-2xl mx-auto flex flex-col items-center justify-center text-center px-6 sm:px-10 lg:px-16 py-8 sm:py-12 overflow-hidden"
+    {/* pt-14 (vs sm:pt-12/lg equivalents) clears the fixed header's real rendered
+        height (~85px incl. safe-area min-height bump) at narrow-mobile widths --
+        confirmed via live measurement the eyebrow text's top edge sat ~5-6px
+        under the header before this; bumped with margin to spare. */}
+    <div className="relative z-10 w-full max-w-2xl mx-auto flex flex-col items-center justify-center text-center px-6 sm:px-10 lg:px-16 pt-14 pb-8 sm:py-12 overflow-hidden"
     style={{ opacity: heroVis ? 1 : 0, transform: heroVis ? "none" : "translateY(24px)", transition: "all 0.8s ease-out" }}>
      <GyroTilt intensity={8} enableOnDesktop>
      <p className="text-white/70 text-[11px] sm:text-[13px] font-heading font-bold tracking-[0.1em] uppercase text-center mb-6 sm:mb-8 max-w-full">

@@ -1,0 +1,29 @@
+# HANDOVER
+
+## 2026-12-13 — narrow-mobile header/hero overlap fix
+
+**Fixed:** On the home hero, at narrow-mobile widths (verified at 320px), the fixed
+header's real rendered height (~85px, due to the global `@supports (padding:
+env(safe-area-inset-top))` rule bumping `nav.fixed` to `min-height: 5rem` plus a
+few extra px) was taller than the hero content wrapper's effective top offset,
+so the top ~5-6px of the "WILD VISION. ZEALOUS EXECUTION." eyebrow text sat
+under the header with no visible gap.
+
+Confirmed via live `getBoundingClientRect()` measurement on wyzdesign.com at
+320x690: nav bottom = 85px, eyebrow top = 79.4px (overlap ~5.6px).
+
+**Fix:** `src/app/home/page.tsx` — bumped the hero content wrapper's base
+(narrow-mobile) top padding from `py-8` to `pt-14 pb-8` (keeps `sm:py-12` /
+`lg:` sizing untouched), giving a clean buffer below the header instead of a
+razor-thin/negative one. Verified `npx tsc --noEmit` clean.
+
+Build/commit flow note for this session: `node_modules` had to be installed
+with `--ignore-scripts` (native build of `better-sqlite3` fails in this
+sandbox — no network access to nodejs.org for prebuilt headers) purely to run
+`tsc --noEmit`; no functional dependency on that package was touched.
+
+Next: re-verify live after deploy by re-running the same `getBoundingClientRect`
+measurement (nav bottom vs eyebrow top) at 320x690 to confirm positive
+clearance, then continue the deeper inner-page / narrow-mobile audit sweep
+across thenewerra, mstracys.com, vermont-avenue-records.com and wyzdesign.com
+per Torreé's "go" instruction.
