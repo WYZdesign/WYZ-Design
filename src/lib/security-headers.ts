@@ -28,7 +28,7 @@ export const CSP_POLICY = `
 default-src 'self';
 script-src 'self' 'unsafe-inline' 'unsafe-eval' https://js.stripe.com https://www.googletagmanager.com https://www.clarity.ms https://analytics.tiktok.com https://connect.facebook.net https://va.vercel-scripts.com https://challenges.stripe.com;
 style-src 'self' 'unsafe-inline';
-img-src 'self' data: blob: https://images.stripe.com https://i.imgur.com https://*.stripe.com https://*.facebook.com https://*.google-analytics.com https://*.googletagmanager.com https://ccznkpcmpadgftqhwvdx.supabase.co https://res.cloudinary.com https://lh3.googleusercontent.com https://*.googleusercontent.com https://images.unsplash.com https://*.printful.com;
+img-src 'self' data: blob: https://images.stripe.com https://i.imgur.com https://*.stripe.com https://*.facebook.com https://*.google-analytics.com https://*.googletagmanager.com https://ccznkpcmpadgftqhwvdx.supabase.co https://minio.wyzmind.tech https://res.cloudinary.com https://lh3.googleusercontent.com https://*.googleusercontent.com https://images.unsplash.com https://*.printful.com;
 font-src 'self' data:;
 connect-src 'self' https://api.stripe.com https://www.google-analytics.com https://analytics.tiktok.com https://www.clarity.ms https://connect.facebook.net https://va.vercel-scripts.com https://api.printful.com https://api.supabase.co https://*.supabase.co wss://*.supabase.co https://api.openai.com https://api.anthropic.com https://api.ollama.com http://127.0.0.1:11434 http://localhost:11434 https://api.resend.com https://o11y.sentry.io https://app.cal.com;
 media-src 'self' https://*.supabase.co blob:;
