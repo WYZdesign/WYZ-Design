@@ -129,7 +129,7 @@ const [heroVideo, setHeroVideo] = useState<string | null>(null);
        muted
        loop
        playsInline
-       preload="auto"
+       preload="metadata"
        style={{ opacity: heroReady ? 1 : 0, transition: "opacity 0.7s ease-in" }}
        className="absolute inset-0 w-full h-full object-cover md:[filter:saturate(1.2)_contrast(1.1)] z-[1]"
        /* 2026-12-10 (Claude): used to force-seek to the 7s mark on every

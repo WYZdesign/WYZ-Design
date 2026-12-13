@@ -108,18 +108,8 @@ export function VideoCarousel({ items, onPlay }: { items: { title: string; video
 
   const CAROUSEL_H = "h-[232px] sm:h-[338px] md:h-[423px]";
 
-  // Preload videos for instant playback
-  useEffect(() => {
-    items.forEach((item) => {
-      const link = document.createElement("link");
-      link.rel = "preload";
-      link.as = "video";
-      link.href = item.video;
-      link.type = "video/mp4";
-      document.head.appendChild(link);
-      return () => document.head.removeChild(link);
-    });
-  }, [items]);
+  // Videos use metadata preload on the <video> tags themselves.
+  // Avoid eager preloading every carousel video; it slows initial page load.
 
   useEffect(() => {
    const sec = secRef.current;
@@ -217,7 +207,7 @@ export function VideoCarousel({ items, onPlay }: { items: { title: string; video
    src={v.video}
    poster={videoThumb(v.video)}
     muted
-    preload="metadata"
+    preload="none"
     data-video-id={v.title}
     className="h-full w-auto max-w-[80vw] object-contain group-hover:scale-[1.02] transition-transform duration-500"
    ref={(el) => { if (el) { el.volume = 0.3; } }}
