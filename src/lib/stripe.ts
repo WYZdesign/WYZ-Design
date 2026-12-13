@@ -56,7 +56,7 @@ export async function createCheckoutSession(plan: string, email?: string, userId
     );
   }
 
-  const idKey = generateIdempotencyKey("sub", userId || email || "guest");
+  const idKey = generateIdempotencyKey("sub", `${plan}:${userId || email || "guest"}`);
 
   const session = await stripe.checkout.sessions.create({
     mode: "subscription",
@@ -78,7 +78,7 @@ export async function createCheckoutSession(plan: string, email?: string, userId
 
 export async function createGiftCardCheckout(amount: number, email?: string, referralCode?: string, recipientEmail?: string) {
   const stripe = getStripe();
-  const idKey = generateIdempotencyKey("gift", email || "guest");
+  const idKey = generateIdempotencyKey("gift", `${amount}:${email || "guest"}`);
   const session = await stripe.checkout.sessions.create({
     mode: "payment",
     customer_email: email,
@@ -112,7 +112,7 @@ async function createAmountCoupon(appliedCents: number, name: string): Promise<s
 
 export async function createServiceCheckout(serviceName: string, servicePrice: number, email?: string, referralCode?: string, giftCard?: { id: number; appliedCents: number; ref: string }) {
   const stripe = getStripe();
-  const idKey = generateIdempotencyKey("svc", email || "guest");
+  const idKey = generateIdempotencyKey("svc", `${serviceName}:${email || "guest"}`);
   const discounts = giftCard && giftCard.appliedCents > 0
     ? [{ coupon: await createAmountCoupon(giftCard.appliedCents, "Gift card") }]
     : undefined;
