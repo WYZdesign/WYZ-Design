@@ -308,7 +308,20 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ album, images, count: images.length });
   }
 
-  // 3. Fallback
+  // 3. Generic MinIO fallback (dated/archive albums, event folders)
+  if (mode !== "cover") {
+    const generic = await listMinioS3(`events/${album.toLowerCase()}/`, limit);
+    if (generic.length > 0) {
+      return NextResponse.json({ album, images: generic, count: generic.length });
+    }
+  } else {
+    const generic = await listMinioS3(`events/${album.toLowerCase()}/`, 1);
+    if (generic.length > 0) {
+      return NextResponse.json({ album, images: generic, count: generic.length });
+    }
+  }
+
+  // 4. Fallback
   return NextResponse.json({ album, images: [], count: 0 });
 }
 
