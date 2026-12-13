@@ -262,6 +262,11 @@ export async function GET(req: NextRequest) {
     if (!rl.ok) return NextResponse.json({ error: "Too many requests" }, { status: 429, headers: { "Retry-After": "60" } });
   }
   const album = (req.nextUrl.searchParams.get("album") || "").trim();
+  // Owner-excluded albums (2026-12-12): never served from any source.
+  const EXCLUDED_ALBUMS = new Set(["MAKAYLA", "MAKAYLA SHOOT", "JAKALA", "LAUSHERN", "KATARA", "KAT", "NIISHA + PATRICK", "NIISHA_+_PATRICK", "NIISHA+PATRICK"]);
+  if (EXCLUDED_ALBUMS.has(album.toUpperCase()) || EXCLUDED_ALBUMS.has(album.toUpperCase().replace(/\s+/g, "_"))) {
+    return NextResponse.json({ album, images: [], count: 0, isModel: true });
+  }
   const mode = req.nextUrl.searchParams.get("mode") || "full";
   const limit = Math.min(parseInt(req.nextUrl.searchParams.get("limit") || "30"), 200);
 
