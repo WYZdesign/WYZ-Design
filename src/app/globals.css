@@ -1847,7 +1847,20 @@ p:last-child, .p:last-child { margin-bottom: 0; }
 }
 
 /* ── Text balance for headings ── */
-h1, h2, h3, h4, h5, h6, .text-balance {
+/* :not(.whitespace-nowrap) matters here: this rule is plain CSS, not inside
+   a Tailwind @layer, so it outranks any @layer'd utility class regardless
+   of specificity or source order -- including whitespace-nowrap. Without
+   the exclusion, a heading that opts out of wrapping (e.g. FAQ's
+   "FREQUENTLY ASKED", rendered letter-by-letter by TextReveal) still gets
+   balance's line-breaking algorithm, which can and did insert a break
+   between two of those letter-spans mid-word ("FREQUENT" / "LY ASKED"). */
+h1:not(.whitespace-nowrap),
+h2:not(.whitespace-nowrap),
+h3:not(.whitespace-nowrap),
+h4:not(.whitespace-nowrap),
+h5:not(.whitespace-nowrap),
+h6:not(.whitespace-nowrap),
+.text-balance {
   text-wrap: balance;
 }
 
