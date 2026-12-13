@@ -29,12 +29,14 @@ function safeCloudinaryUrl(publicId: string, w?: number, h?: number): string | n
 }
 
 // ── S3-compatible HTTP listing via Cloudflare Tunnel ──
+let MINIO_DEBUG: Record<string, unknown> = {};
 async function listMinioS3(prefix: string, max = 30): Promise<string[]> {
   try {
     const url = `${MINIO_PUBLIC}?prefix=${encodeURIComponent(prefix)}&max-keys=${max}`;
     const res = await fetch(url, { next: { revalidate: 60 } } as any);
-    if (!res.ok) return [];
     const xml = await res.text();
+    MINIO_DEBUG = { prefix, status: res.status, head: xml.slice(0, 300) };
+    if (!res.ok) return [];
     const keys: string[] = [];
     const keyRegex = /<Key>([^<]+)<\/Key>/g;
     let match;
@@ -44,7 +46,10 @@ async function listMinioS3(prefix: string, max = 30): Promise<string[]> {
       keys.push(`${MINIO_PUBLIC}/${key}`);
     }
     return keys;
-  } catch { return []; }
+  } catch (e) {
+    MINIO_DEBUG = { prefix, error: String((e as Error)?.message ?? e) };
+    return [];
+  }
 }
 
 // ── Display name → MinIO folder (complete map) ──
@@ -292,7 +297,8 @@ export async function GET(req: NextRequest) {
       }
     }
     if (isModel || minioFiles.length > 0) {
-      return NextResponse.json({ album, images, count: images.length, isModel: isModel || minioFiles.length > 0 });
+      const dbg = req.nextUrl.searchParams.get("debug") === "1" ? { minioHost: (() => { try { return new URL(MINIO_PUBLIC).host; } catch { return "(unset)"; } })(), last: MINIO_DEBUG } : undefined;
+      return NextResponse.json({ album, images, count: images.length, isModel: isModel || minioFiles.length > 0, ...(dbg ? { debug: dbg } : {}) });
     }
   }
 
