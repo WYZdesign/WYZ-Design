@@ -132,10 +132,12 @@ export const PHOTO_MIXERS_RAW: { title: string; video: string }[] = [
   { title: "FD Mixer (April '26)", video: "/videos/photo-mixers/fd-mixer-recap-april-26.mp4" },
   { title: "FD Mixer (May '26)", video: "/videos/photo-mixers/fd-mixer-recap-may-26.mp4" },
   { title: "FD Mixer (June '26)", video: "/videos/photo-mixers/fd-mixer-recap-june-26.mp4" },
+  { title: "FD Mixer (July)", video: "/videos/photo-mixers/fd-mixer-recap-july.mp4" },
   { title: "FD Mixer (August)", video: "/videos/photo-mixers/fd-mixer-recap-august.mp4" },
   { title: "FD Mixer (September)", video: "/videos/photo-mixers/fd-mixer-recap-september.mp4" },
   { title: "FD Halloween Mixer", video: "/videos/photo-mixers/fd-mixer-recap-halloween.mp4" },
   { title: "FD Mixer (October)", video: "/videos/photo-mixers/fd-mixer-recap-october.mp4" },
   { title: "FD Mixer (November)", video: "/videos/photo-mixers/fd-mixer-recap-november.mp4" },
   { title: "FD Mixer (December)", video: "/videos/photo-mixers/fd-mixer-recap-december.mp4" },
+  { title: "FD Cosplay Mixer", video: "/videos/photo-mixers/fd-mixer-recap-cosplay.mp4" },
 ];

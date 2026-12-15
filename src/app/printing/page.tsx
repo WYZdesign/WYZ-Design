@@ -120,7 +120,7 @@ export default function PrintingPage() {
   <FlipCardInline
     title="VINYL STICKERS"
     subtitle="Prices based on size, calculated by average inches."
-    img="/images/printing/die_cut.jpg"
+    img="/images/printing/vinyl-stickers.jpg"
     backTitle="VINYL STICKER PRICING"
     backContent={
       <div className="grid grid-cols-2 gap-3 max-w-sm mx-auto">

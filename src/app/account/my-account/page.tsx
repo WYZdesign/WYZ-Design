@@ -10,6 +10,7 @@ import {
   FiCamera, FiMessageCircle, FiCreditCard, FiHeart, FiStar, FiHelpCircle, FiDroplet,
 } from "@/components/icons/wyz-icons";
 import { ThemeSwitcher } from "@/components/ThemeSwitcher";
+import FirstLoginTour from "@/components/FirstLoginTour";
 import { themeColor } from "@/lib/theme-colors";
 
 interface ZealSummary {
@@ -178,6 +179,7 @@ export default function MyAccountPage() {
 
   return (
     <main className="min-h-screen bg-white dark:bg-[#1C1C1E] px-6 pt-32 pb-16">
+      <FirstLoginTour />
       <div className="max-w-3xl mx-auto">
         <p className="text-[12px] font-bold tracking-[0.25em] uppercase text-[#DF3131] mb-2">Welcome back</p>
         <h1 className="text-[2rem] sm:text-[2.75rem] font-heading font-black text-[#333] dark:text-[#e0e0e0] tracking-[0.06em] uppercase mb-10" style={{ lineHeight: 0.9 }}>

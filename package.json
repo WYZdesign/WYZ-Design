@@ -23,7 +23,6 @@
     "@vercel/analytics": "^2.0.1",
     "@vercel/speed-insights": "^2.0.0",
     "better-sqlite3": "^13.0.3",
-    "cheerio": "^1.2.0",
     "cloudinary": "^2.10.0",
     "framer-motion": "^12.43.0",
     "ioredis": "^5.11.1",

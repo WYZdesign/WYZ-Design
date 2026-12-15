@@ -131,7 +131,7 @@ export default function SplashGallery() {
  <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(240px,1fr))", gap: 18 }}>
  {VARIANTS.map((v, i) => (
  <button key={i} className="wyz-card" style={{ background: v.bg }} onClick={() => setOpen(i)}>
- <div style={{ position: "absolute", inset: 0, background: v.bg === OW ? "radial-gradient(circle at 50% 45%,rgba(223,49,49,.12),transparent 60%)" : "radial-gradient(circle at 50% 45%,rgba(223,49,49,.22),transparent 60%)" }} />
+ <div style={{ position: "absolute", inset: 0, background: v.bg === OW ? "radial-gradient(circle at 50% 45%,rgba(var(--wyz-primary-rgb),.12),transparent 60%)" : "radial-gradient(circle at 50% 45%,rgba(var(--wyz-primary-rgb),.22),transparent 60%)" }} />
  <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, padding: 16, textAlign: "left", background: "linear-gradient(to top,rgba(0,0,0,.85),transparent)" }}>
  <div style={{ fontFamily: "'Montserrat',sans-serif", fontWeight: 700, color: "#fff", letterSpacing: ".05em", textTransform: "uppercase", fontSize: 16 }}>{v.name}</div>
  <div style={{ color: "#bbb", fontSize: 12.5, marginTop: 3 }}>{v.desc}</div>
