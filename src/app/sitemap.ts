@@ -4,7 +4,6 @@ import { getSiteUrl } from "@/lib/site-url";
 import { listStoreProducts } from "@/lib/printful";
 import { EVENT_GALLERIES, EVENT_KEYS } from "@/lib/data/event-galleries";
 import { DESIGN_CATEGORY_KEYS } from "@/lib/data/design-galleries";
-import MODEL_GALLERIES from "@/lib/data/model-galleries.json";
 
 const BASE = getSiteUrl();
 
@@ -37,7 +36,6 @@ const PUBLIC_ROUTES: Array<{ path: string; priority?: number; changeFrequency?: 
  { path: "/community", priority: 0.5, changeFrequency: "weekly" },
   { path: "/loyalty", priority: 0.5, changeFrequency: "monthly" },
   { path: "/model-archive", priority: 0.6, changeFrequency: "monthly" },
-  { path: "/model-archive/gallery", priority: 0.6, changeFrequency: "monthly" },
   { path: "/services/photoshoot", priority: 0.6, changeFrequency: "monthly" },
   { path: "/services/photo-retouching", priority: 0.6, changeFrequency: "monthly" },
   { path: "/services/event-photography", priority: 0.6, changeFrequency: "monthly" },
@@ -79,9 +77,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     merchProducts = [];
   }
 
-  const modelSlug = (s: string) =>
-    s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
-
   const designPages: MetadataRoute.Sitemap = DESIGN_CATEGORY_KEYS.map((k) => ({
     url: `${BASE}/designs/gallery/${k}`,
     lastModified: now,
@@ -94,12 +89,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     changeFrequency: "monthly" as const,
     priority: 0.5,
   }));
-  const modelPages: MetadataRoute.Sitemap = Object.keys(MODEL_GALLERIES).map((name) => ({
-    url: `${BASE}/model-archive/gallery/${modelSlug(name)}`,
-    lastModified: now,
-    changeFrequency: "monthly" as const,
-    priority: 0.4,
-  }));
-
-  return [...routes, ...posts, ...merchProducts, ...designPages, ...eventPages, ...modelPages];
+  return [...routes, ...posts, ...merchProducts, ...designPages, ...eventPages];
 }

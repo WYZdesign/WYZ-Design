@@ -1,6 +1,7 @@
 "use client";
 import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
+import SplashCursorDot from "@/components/splash/SplashCursorDot";
 const SPLASHES = [
  { src: "/images/splash-gallery/splash_1.jpg", title: "Abstract Flow" },
  { src: "/images/splash-gallery/splash_2.jpg", title: "Neon Nights" },
@@ -89,6 +90,7 @@ export default function SplashShowcasePage() {
 
  return (
  <main className="pb-16 bg-white dark:bg-[#111]">
+  <SplashCursorDot />
  <div className="max-w-[115rem] mx-auto px-4 lg:px-12">
  <div className="text-center mb-8 md:mb-12">
  <h1 className="text-[2.25rem] sm:text-[2rem] md:text-[2.5rem] lg:text-[3rem] font-heading font-black tracking-[0.08em] whitespace-nowrap mb-6 sm:mb-8">

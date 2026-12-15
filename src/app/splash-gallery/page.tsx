@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import SplashGallery, { VARIANT_COUNT } from "@/components/SplashVariants";
+import SplashCursorDot from "@/components/splash/SplashCursorDot";
 
 export const metadata: Metadata = {
   title: "Splash Gallery",
@@ -7,5 +8,10 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <SplashGallery />;
+  return (
+    <>
+      <SplashCursorDot />
+      <SplashGallery />
+    </>
+  );
 }

@@ -24,7 +24,7 @@ import { StarIcon } from "@/components/icons";
 
 function Carousel({ images, direction = "left", onOpen }: { images: string[]; direction?: "left" | "right"; scrollRef?: React.RefObject<HTMLDivElement | null>; onOpen?: (src: string) => void }) {
   // Shared carousel: uniform height, natural width, preloaded before it shows, seamless loop.
-  return <SmoothCarousel items={images} direction={direction} speed={0.55} onItemClick={onOpen} />;
+  return <SmoothCarousel items={images} direction={direction} speed={0.6325} onItemClick={onOpen} />;
 }
 
 export default function DesignsPage() {
@@ -273,7 +273,7 @@ export default function DesignsPage() {
     <div className="aspect-square relative dark:bg-[#252528] overflow-hidden mb-2 rounded-md">
       <Image src={p.image} alt={p.name} fill sizes="17vw" loading="eager" className="w-full h-full object-contain group-hover:scale-[1.02] transition-transform duration-500" />
       <div className="absolute inset-x-0 bottom-0 flex justify-center pb-2 pt-8 bg-gradient-to-t from-black/60 to-transparent transition-opacity duration-300 opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 [@media(hover:none)]:opacity-100">
-        <span className="bg-white text-[#333] text-[11px] font-bold tracking-[0.1em] uppercase px-5 py-2">Quick View</span>
+        <span className="bg-[#DF3131] text-white text-[11px] font-bold tracking-[0.1em] uppercase px-5 py-2">Quick View</span>
       </div>
    </div>
    <p className="text-[12px] font-bold text-[#333] dark:text-[#e0e0e0] truncate tracking-wide mb-2">{p.name}</p>
@@ -343,7 +343,7 @@ export default function DesignsPage() {
     </div>
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
       {CASE_STUDIES.map((c) => (
-        <Link key={c.slug} href={`/designs/${c.slug}`}
+        <Link key={c.slug} href={c.url ?? `/designs/${c.slug}`} {...(c.url ? { target: "_blank", rel: "noopener noreferrer" } : {})}
           className="group relative overflow-hidden rounded-xl border border-[#E2E2E2] dark:border-[#444] p-7 min-h-[190px] flex flex-col justify-between transition-all duration-500 hover:-translate-y-1.5 hover:shadow-2xl"
           style={{ background: `linear-gradient(135deg, ${c.accent}14, transparent 60%)` }}>
           <span className="pointer-events-none absolute -right-12 -top-12 w-44 h-44 rounded-full opacity-20 transition-all duration-700 group-hover:scale-150 group-hover:opacity-30" style={{ background: `radial-gradient(circle, ${c.accent}, transparent 70%)` }} />
@@ -355,7 +355,7 @@ export default function DesignsPage() {
           <div className="relative z-10 flex items-end justify-between mt-6">
             <span className="font-heading font-black text-[1.15rem] xl:text-[1.35rem] leading-none text-[color:var(--ci)] dark:text-[color:var(--ca)]" style={{ "--ci": (c as { ink?: string }).ink || c.accent, "--ca": c.accent } as React.CSSProperties}>{c.stat}</span>
             <span className="inline-flex items-center gap-2 text-[12px] font-bold tracking-[0.12em] uppercase text-[#333] dark:text-white transition-all">
-              Read <FiArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
+              {c.url ? "Visit" : "Read"} <FiArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
             </span>
           </div>
           <span className="absolute bottom-0 left-0 h-1 w-0 group-hover:w-full transition-all duration-500" style={{ background: c.accent }} />

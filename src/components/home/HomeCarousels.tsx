@@ -75,7 +75,7 @@ function preload(item: CarouselItem, capMs: number): Promise<void> {
   });
 }
 
-export function SmoothCarousel({ items, className = "", speed = 0.5, direction = "left", shuffleOnMount = false, onItemClick }: { items: CarouselItem[]; className?: string; speed?: number; direction?: "left" | "right"; shuffleOnMount?: boolean; onItemClick?: (src: string) => void }) {
+export function SmoothCarousel({ items, className = "", speed = 0.575, direction = "left", shuffleOnMount = false, onItemClick }: { items: CarouselItem[]; className?: string; speed?: number; direction?: "left" | "right"; shuffleOnMount?: boolean; onItemClick?: (src: string) => void }) {
   const trackRef = useRef<HTMLDivElement>(null);
   const offsetRef = useRef(0);
   const paused = useRef(false);
@@ -88,9 +88,9 @@ export function SmoothCarousel({ items, className = "", speed = 0.5, direction =
 
   useEffect(() => { dirRef.current = direction === "right" ? -1 : 1; }, [direction]);
 
-  // Pick the final list (optionally reshuffled within each type), then wait for
-  // ALL of it to be loaded before anything is shown or scrolled, so tiles never
-  // pop in or leave gaps mid-scroll.
+  // Tiles render immediately (strip is never blank while loading); scrolling
+  // and the fade-in wait for preload (capped) so the strip is full at first
+  // paint and never jumps. Broken tiles hide themselves onError.
   useEffect(() => {
     let cancelled = false;
     const base = Array.from(new Map(items.map((item) => [getSrc(item), item])).values());
@@ -98,7 +98,7 @@ export function SmoothCarousel({ items, className = "", speed = 0.5, direction =
     // reshuffle can repeat sources when a type has fewer items than slots; that is fine for the loop.
     setList(finalList);
     setReady(false);
-    Promise.all(finalList.map((it) => preload(it, 12000))).then(() => { if (!cancelled) setReady(true); });
+    Promise.all(finalList.map((it) => preload(it, 3500))).then(() => { if (!cancelled) setReady(true); });
     return () => { cancelled = true; };
   }, [items, shuffleOnMount]);
 
@@ -183,7 +183,7 @@ export function SmoothCarousel({ items, className = "", speed = 0.5, direction =
         style={{ opacity: ready ? 1 : 0 }}
         aria-hidden="true"
       >
-        {ready && doubled.map((item, i) => {
+        {doubled.map((item, i) => {
           const src = getSrc(item);
           return (
             <div key={i} className="group flex-none h-full relative overflow-hidden rounded-sm" onClick={onItemClick && !isVideo(item) ? () => onItemClick(src) : undefined}>
@@ -195,8 +195,9 @@ export function SmoothCarousel({ items, className = "", speed = 0.5, direction =
                   loop
                   autoPlay
                   playsInline
-                  preload="auto"
+                  preload="metadata"
                   tabIndex={-1}
+                  onError={(e) => { e.currentTarget.parentElement?.style.setProperty("display", "none"); }}
                 />
               ) : (
                 // eslint-disable-next-line @next/next/no-img-element
@@ -205,6 +206,7 @@ export function SmoothCarousel({ items, className = "", speed = 0.5, direction =
                   alt={getAlt(item)}
                   className="h-full w-auto max-w-none block transition-transform duration-300 group-hover:scale-[1.035]"
                   draggable={false}
+                  onError={(e) => { e.currentTarget.parentElement?.style.setProperty("display", "none"); }}
                 />
               )}
             </div>
@@ -215,7 +217,7 @@ export function SmoothCarousel({ items, className = "", speed = 0.5, direction =
   );
 }
 
-export function LogoCarousel({ items, speed = 0.5 }: { items: { name: string; img: string }[]; speed?: number }) {
+export function LogoCarousel({ items, speed = 0.575 }: { items: { name: string; img: string }[]; speed?: number }) {
  const trackRef = useRef<HTMLDivElement>(null);
  const offsetRef = useRef(0);
  const paused = useRef(false);

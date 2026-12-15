@@ -176,6 +176,8 @@ const nextConfig: NextConfig = {
       { source: "/nomadic-breed", destination: "/about", permanent: true },
       { source: "/dying-breed-crew", destination: "/about", permanent: true },
       { source: "/my-profile", destination: "/account/my-account", permanent: true },
+      { source: "/model-archive/gallery", destination: "/model-archive", permanent: true },
+      { source: "/model-archive/gallery/:model", destination: "/model-archive", permanent: true },
     ];
   },
 

@@ -355,7 +355,7 @@ return (
   </Link>
  <button
    onClick={() => setShowModelForm(!showModelForm)}
-   className={`inline-block px-8 py-4 text-[12px] font-bold tracking-[0.12em] text-center transition-all border-2 ${
+   className={`hidden lg:inline-block px-8 py-4 text-[12px] font-bold tracking-[0.12em] text-center transition-all border-2 ${
   showModelForm 
   ? "bg-[#333] text-white border-[#333]" 
   : "bg-[#DF3131] text-white border-[#DF3131] hover:bg-[#B82020]"
@@ -440,7 +440,19 @@ return (
  </div>
  )}
 
-  {/* Navigation Dots */}
+  {/* Mobile only: Become a Model under the slideshow (desktop keeps it in the left button row). */}
+  {!showModelForm && (
+  <div className="lg:hidden mt-8 text-center">
+    <button
+      onClick={() => setShowModelForm(true)}
+      className="inline-block px-8 py-4 text-[12px] font-bold tracking-[0.12em] text-center transition-all border-2 bg-[#DF3131] text-white border-[#DF3131] hover:bg-[#B82020] hover:scale-[1.02] hover:shadow-lg"
+    >
+      BECOME A MODEL
+    </button>
+  </div>
+  )}
+
+   {/* Navigation Dots */}
 
   {!showModelForm && (
 
@@ -533,7 +545,7 @@ return (
        and 3 columns divide 6 evenly (3 rows / 2 rows), so the 4-column step
        is dropped and the grid now stays even at every breakpoint from
        mobile through desktop. */}
-  <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2">
+  <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5 lg:gap-6">
   {ALBUMS.map((a, i) => {
     const isNsfw = NSFW_CATEGORIES.some(c => c.toLowerCase() === a.toLowerCase());
     const handleClick = (e: React.MouseEvent) => {
@@ -557,7 +569,7 @@ return (
         }`} />
       <div className="absolute inset-0 z-10 bg-black/30" />
 <div className="absolute inset-0 flex items-center justify-center z-20 pointer-events-none px-4 text-center">
-       <p className="text-white text-[17px] sm:text-[21px] md:text-[26px] lg:text-[33px] font-heading font-black tracking-[0.08em] uppercase dark:drop-shadow-none drop-shadow-lg transition-all duration-500 group-hover:opacity-0 absolute">{a}</p>
+       <p className="text-white text-[clamp(0.85rem,4.2vw,2rem)] leading-[1.05] font-heading font-black tracking-[0.08em] uppercase dark:drop-shadow-none drop-shadow-lg transition-all duration-500 group-hover:opacity-0 absolute" style={{ overflowWrap: "anywhere" }}>{a}</p>
        <p className="text-white/90 text-[12px] sm:text-[13px] md:text-[14px] leading-snug drop-shadow-lg opacity-0 group-hover:opacity-100 transition-all duration-500">{ALBUM_DESC[a]}</p>
       </div>
 {isNsfw && !nsfwSession.ageVerified && (
@@ -618,7 +630,7 @@ return (
  <section className="section-gap bg-white dark:bg-[#111]">
  <div className="max-w-[130rem] mx-auto px-6 lg:px-12">
  <h2 className="text-[2.25rem] sm:text-[2rem] md:text-[2.5rem] lg:text-[3rem] xl:text-[3.5rem] font-heading font-black text-[#333] tracking-[0.1em] text-center mb-8">BOOK TODAY</h2>
- <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+ <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
  {[
  { name: "PHOTOSHOOT", price: "$100", dur: "1 HR", cat: "Photography", desc: "Capture authentic moments with sleek, professional photography.", bookLink: "/booking-calendar/photoshoot", img: "/images/photography/photoshoot_camera.jpg" },
  { name: "PHOTO RETOUCHING", price: "$50", dur: "2 HR", cat: "Photography", desc: "Basic to advanced professional photo retouching.", bookLink: "/booking", img: "/images/photography/retouching_camera.jpg" },

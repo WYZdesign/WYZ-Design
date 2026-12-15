@@ -1,6 +1,8 @@
 export const CASE_STUDIES = [
-  { slug: "artfinix", name: "Artfinix Foundation", tag: "Nonprofit", blurb: "Brand system, talent-show campaign, and merch for a youth arts foundation.", stat: "Youth Arts", accent: "#e94560" },
-  { slug: "kid-bode", name: "Kid Bode", tag: "Music", blurb: "Artist identity and campaign strategy for a rising musician.", stat: "Artist Brand", accent: "#D4A017", ink: "#8A6200" },
-  { slug: "dawneeahs-glow", name: "Dawneeah's Glow", tag: "Skincare", blurb: "Brand identity, product photography, and a Shopify build for a skincare founder.", stat: "$180K in 90 days", accent: "#b39dfb" },
-  { slug: "gft-foods", name: "GFT Foods", tag: "Food & Beverage", blurb: "Complete rebrand, packaging design, and e-commerce for a food brand.", stat: "Full Rebrand", accent: "#6fcf6f" },
+  { slug: "mstracys", name: "Ms Tracy's", tag: "Restaurant + Ordering", blurb: "Soul-food restaurant site with live drop ordering, wallet credit, catering, and an owner admin panel.", stat: "Live Ordering", accent: "#C9A227", url: "https://mstracys.com" },
+  { slug: "vermont-avenue-records", name: "Vermont Avenue Records", tag: "Record Label", blurb: "Label home base: releases, roster, live bands and DJs, and booking.", stat: "Live Site", accent: "#8C6A1D", url: "https://vermontavenuerecords.com" },
+  { slug: "thenewerra", name: "The New Erra", tag: "Artist", blurb: "Artist site for Erra: music, visuals, and booking in one place.", stat: "Live Site", accent: "#7C3AED", url: "https://thenewerra.vercel.app" },
+  { slug: "broadwaycutz", name: "Broadway Cutz", tag: "Barbershop", blurb: "Barbershop site with services and booking.", stat: "Live Site", accent: "#B82020", url: "https://broadwaycutz.vercel.app" },
+  { slug: "ricky", name: "Ricky", tag: "Artist / Film", blurb: "Artist and film portfolio site.", stat: "Live Site", accent: "#2563EB", url: "https://ricky-site-eta.vercel.app" },
+  { slug: "dantes-inferno", name: "Dante's Inferno", tag: "Band", blurb: "Band site for Dante's Inferno: music, shows, and visuals.", stat: "Live Site", accent: "#DC2626", url: "https://dantes-inferno-site.vercel.app" },
 ];

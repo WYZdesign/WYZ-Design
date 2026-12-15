@@ -44,9 +44,9 @@ export function AutoScrollRow({ images, label, speed, onImageClick, isNsfw, canR
   return (
     <div className="mb-10">
       <div className="flex items-center gap-3 mb-4 px-2">
-        <span className="text-[13px] text-white/50 font-heading font-bold tracking-[0.15em] uppercase mb-2">{label}</span>
+        <span className="text-[13px] text-[#666] dark:text-white/50 font-heading font-bold tracking-[0.15em] uppercase mb-2">{label}</span>
         <div className="flex-1 h-px bg-white/10" />
-        <span className="text-[12px] text-white/25 font-mono">{images.length} photos</span>
+        <span className="text-[12px] text-[#999] dark:text-white/25 font-mono">{images.length} photos</span>
       </div>
       <div className="overflow-hidden cursor-grab px-2">
         <div ref={trackRef} className="flex gap-3 will-change-transform">

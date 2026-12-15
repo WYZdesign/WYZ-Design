@@ -15,7 +15,7 @@ import { VideoMuteProvider, VideoCarousel, VideoModal } from "@/components/event
 import YouTubeSection from "./_components/YouTubeSection";
 import { ALL_EVENT_IMAGES, CLIENT_EVENTS_RAW, DIY_SHOWS_RAW, DIY_HERO_CLIPS, PHOTO_MIXERS_RAW } from "@/lib/data/events";
 
-const ITEMS_PER_PAGE = 24;
+const ITEMS_PER_PAGE = 12;
 
 export default function EventsPage() {
   const [visibleCount, setVisibleCount] = useState(ITEMS_PER_PAGE);
@@ -164,7 +164,7 @@ const [heroVideo, setHeroVideo] = useState<string | null>(null);
    BOOK NOW
     </Link>
    <Link href="/events/gallery" className="px-6 sm:px-10 py-3 sm:py-4 bg-transparent text-white border-2 border-white/60 text-[12px] sm:text-[15px] font-bold tracking-[0.12em] text-center hover:bg-white hover:text-[#111] transition-all">
-   PHOTO GALLERIES
+   EVENT GALLERY
     </Link>
    </div>
     </div>

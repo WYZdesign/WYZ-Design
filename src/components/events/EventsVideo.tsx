@@ -135,7 +135,7 @@ export function VideoCarousel({ items, onPlay }: { items: { title: string; video
   let raf: number;
   const tick = () => {
   if (!paused.current && el) {
-  offsetRef.current -= 0.5;
+  offsetRef.current -= 0.575;
    const full = el.scrollWidth;
    if (full > 0 && Math.abs(offsetRef.current) >= full) offsetRef.current += full;
   el.style.transform = `translateX(${offsetRef.current}px)`;

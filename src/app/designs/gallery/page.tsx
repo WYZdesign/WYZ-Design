@@ -12,11 +12,11 @@ export const metadata: Metadata = {
 
 export default function DesignGalleryIndex() {
   return (
-    <div className="min-h-screen bg-[#0A0A0A] pt-24 pb-24 px-6">
-      <h1 className="font-heading font-black text-white text-center text-[2rem] sm:text-[2.6rem] tracking-[0.1em] uppercase mb-3">
+    <div className="min-h-screen bg-white dark:bg-[#111] pt-24 pb-24 px-6">
+      <h1 className="font-heading font-black text-[#333] dark:text-white text-center text-[2rem] sm:text-[2.6rem] tracking-[0.1em] uppercase mb-3">
         Design Gallery
       </h1>
-      <p className="text-white/50 text-center mb-10 max-w-xl mx-auto">
+      <p className="text-[#666] dark:text-white/50 text-center mb-10 max-w-xl mx-auto">
         The carousels on the Designs page are the highlights. Here you can browse every piece, filtered by category and type.
       </p>
 
@@ -28,16 +28,16 @@ export default function DesignGalleryIndex() {
             <Link
               key={k}
               href={`/designs/gallery/${k}`}
-              className="group border border-white/10 hover:border-[#DF3131] rounded-lg overflow-hidden bg-white/[0.03] transition-colors"
+              className="group border border-[#E2E2E2] dark:border-white/10 hover:border-[#DF3131] rounded-lg overflow-hidden bg-[#F5F5F3] dark:bg-white/[0.03] transition-colors text-center"
             >
-              <div className="relative aspect-[4/3] bg-black">
+              <div className="relative aspect-[4/3] bg-[#F5F5F3] dark:bg-black">
                 <Image src={staticSrc(cover)} alt={d.label} fill unoptimized className="object-contain p-4" />
               </div>
               <div className="p-4">
-                <h2 className="text-white font-heading font-bold uppercase tracking-[0.1em] group-hover:text-[#DF3131] transition-colors">
+                <h2 className="text-[#333] dark:text-white font-heading font-bold uppercase tracking-[0.1em] group-hover:text-[#DF3131] transition-colors">
                   {d.label}
                 </h2>
-                <p className="text-white/55 text-sm mt-1">{d.items.length} pieces</p>
+                <p className="text-[#666] dark:text-white/55 text-sm mt-1">{d.items.length} pieces</p>
               </div>
             </Link>
           );
@@ -45,7 +45,7 @@ export default function DesignGalleryIndex() {
       </div>
 
       <div className="text-center mt-10">
-        <Link href="/designs" className="text-white/55 hover:text-[#DF3131] text-sm transition-colors">
+        <Link href="/designs" className="text-[#666] dark:text-white/55 hover:text-[#DF3131] text-sm transition-colors">
           Back to Designs
         </Link>
       </div>

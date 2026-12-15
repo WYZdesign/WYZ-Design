@@ -71,21 +71,21 @@ export default function CategoryPage() {
   }, [slideshowIndex]);
 
  return (
-  <div className="min-h-screen bg-[#0A0A0A] pb-20">
+  <div className="min-h-screen bg-white dark:bg-[#111] pb-20">
  <div className="pt-24">
  <h1><MarqueeTitle text={meta.label.toUpperCase()} /></h1>
- <p className="text-white/50 text-[16px] text-center max-w-xl mx-auto mb-8 px-6">{meta.desc} {allImages.length > 0 && ` - ${allImages.length} images across ${albums.length} albums`}</p>
+ <p className="text-[#666] dark:text-white/50 text-[16px] text-center max-w-xl mx-auto mb-8 px-6">{meta.desc} {allImages.length > 0 && ` - ${allImages.length} images across ${albums.length} albums`}</p>
 
   <div className="max-w-[140rem] mx-auto">
   <div className="px-6">
-  <Link href="/photography" className="inline-flex items-center gap-2 text-white/40 hover:text-[#DF3131] text-[13px] mb-4 transition-colors">
+  <Link href="/photography" className="inline-flex items-center gap-2 text-[#666] dark:text-white/40 hover:text-[#DF3131] text-[13px] mb-4 transition-colors">
   <FiChevronLeft /> Back to Photography
   </Link>
   </div>
 
   {albums.length === 0 ? (
   <div className="text-center py-20">
-  <p className="text-white/30">No images found for this category.</p>
+  <p className="text-[#999] dark:text-white/30">No images found for this category.</p>
   <Link href="/photography" className="text-[#DF3131] text-[14px] mt-4 inline-block hover:underline">Browse all categories</Link>
   </div>
   ) : (
@@ -95,7 +95,7 @@ export default function CategoryPage() {
   key={i}
   images={album.images}
   label={album.name}
-  speed={0.33 + (i % 3) * 0.165}
+  speed={0.3795 + (i % 3) * 0.18975}
   onImageClick={openSlideshow}
   isNsfw={isGated}
   canReveal={nsfwSession.ageVerified}

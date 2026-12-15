@@ -71,17 +71,17 @@ export default function GalleryView({
   const active = idx !== null ? items[idx] : null;
 
   return (
-    <div className="min-h-screen bg-[#0A0A0A] pb-28">
+    <div className="min-h-screen bg-white dark:bg-[#111] pb-28">
       <div className="pt-28">
         <h1><MarqueeTitle text={label.toUpperCase()} /></h1>
-        <p className="text-white/50 text-[16px] text-center max-w-2xl mx-auto mb-8 px-6">
+        <p className="text-[#666] dark:text-white/50 text-[16px] text-center max-w-2xl mx-auto mb-8 px-6">
           {desc ? `${desc} - ` : ""}{items.length} pieces
         </p>
 
         <div className="px-6 sm:px-10 lg:px-16 max-w-[120rem] mx-auto">
           <Link
             href={backHref}
-            className="inline-flex items-center gap-2 text-white/55 hover:text-[#DF3131] text-[13px] mb-8 transition-colors"
+            className="inline-flex items-center gap-2 text-[#666] dark:text-white/55 hover:text-[#DF3131] text-[13px] mb-8 transition-colors"
           >
             <FiChevronLeft /> {backLabel}
           </Link>
@@ -90,7 +90,7 @@ export default function GalleryView({
             <div className="flex flex-wrap items-center justify-center gap-3 mb-12">
               <button
                 onClick={() => setSub("All")}
-                className={`px-5 py-2.5 rounded-full text-[12px] font-bold tracking-[0.08em] uppercase transition-colors ${sub === "All" ? "bg-[#DF3131] text-white" : "bg-white/5 text-white/60 hover:text-white"}`}
+                className={`px-5 py-2.5 rounded-full text-[12px] font-bold tracking-[0.08em] uppercase transition-colors ${sub === "All" ? "bg-[#DF3131] text-white" : "bg-black/[0.04] text-[#666] hover:text-[#333] dark:bg-white/5 dark:text-white/60 dark:hover:text-white hover:text-white"}`}
               >
                 All <span className="opacity-60">{source.length}</span>
               </button>
@@ -98,7 +98,7 @@ export default function GalleryView({
                 <button
                   key={name}
                   onClick={() => setSub(name)}
-                  className={`px-5 py-2.5 rounded-full text-[12px] font-bold tracking-[0.08em] uppercase transition-colors ${sub === name ? "bg-[#DF3131] text-white" : "bg-white/5 text-white/60 hover:text-white"}`}
+                  className={`px-5 py-2.5 rounded-full text-[12px] font-bold tracking-[0.08em] uppercase transition-colors ${sub === name ? "bg-[#DF3131] text-white" : "bg-black/[0.04] text-[#666] hover:text-[#333] dark:bg-white/5 dark:text-white/60 dark:hover:text-white hover:text-white"}`}
                 >
                   {name} <span className="opacity-60">{count}</span>
                 </button>
@@ -108,14 +108,14 @@ export default function GalleryView({
         </div>
 
         {items.length === 0 ? (
-          <p className="text-center text-white/30 py-24">Nothing in this filter yet.</p>
+          <p className="text-center text-[#999] dark:text-white/30 py-24">Nothing in this filter yet.</p>
         ) : (
           <div className="columns-1 xs:columns-2 sm:columns-2 md:columns-3 lg:columns-4 gap-5 sm:gap-6 lg:gap-8 px-6 sm:px-10 lg:px-16 max-w-[120rem] mx-auto">
             {items.map((it) => (
               <button
                 key={it.src}
                 onClick={() => open(it.src)}
-                className="group mb-5 sm:mb-6 lg:mb-8 block w-full break-inside-avoid overflow-hidden rounded-xl bg-white/[0.03] border border-white/10 hover:border-[#DF3131] transition-colors text-left"
+                className="group mb-5 sm:mb-6 lg:mb-8 block w-full break-inside-avoid overflow-hidden rounded-xl bg-[#F5F5F3] dark:bg-white/[0.03] border border-[#E2E2E2] dark:border-white/10 hover:border-[#DF3131] transition-colors text-center"
               >
                 <Image
                   src={staticSrc(it.src)}
@@ -126,8 +126,8 @@ export default function GalleryView({
                   loading="lazy"
                   className="w-full h-auto object-contain"
                 />
-                <span className="flex items-center justify-between gap-3 px-4 py-3">
-                  <span className="text-white/70 text-[12px] truncate">{it.title}</span>
+                <span className="flex items-center justify-center gap-3 px-4 py-3">
+                  <span className="text-[#555] dark:text-white/70 text-[12px] truncate">{it.title}</span>
                 </span>
               </button>
             ))}
@@ -140,7 +140,7 @@ export default function GalleryView({
               <Link
                 key={s.href}
                 href={s.href}
-                className="px-6 py-3 border border-white/15 text-white/70 hover:text-white hover:border-[#DF3131] text-[12px] font-bold tracking-[0.1em] uppercase transition-colors"
+                className="px-6 py-3 border border-[#E2E2E2] dark:border-white/15 text-[#666] dark:text-white/70 hover:text-[#333] dark:hover:text-white hover:border-[#DF3131] text-[12px] font-bold tracking-[0.1em] uppercase transition-colors"
               >
                 {s.label}
               </Link>

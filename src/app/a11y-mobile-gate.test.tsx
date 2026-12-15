@@ -360,10 +360,11 @@ describe("event and model galleries", () => {
   it("routes and entry links exist", () => {
     expect(fs.existsSync(srcPath("app", "events", "gallery", "page.tsx"))).toBe(true);
     expect(fs.existsSync(srcPath("app", "events", "gallery", "[event]", "page.tsx"))).toBe(true);
-    expect(fs.existsSync(srcPath("app", "model-archive", "gallery", "page.tsx"))).toBe(true);
-    expect(fs.existsSync(srcPath("app", "model-archive", "gallery", "[model]", "page.tsx"))).toBe(true);
+    // Galleries index merged into the model archive page (2026-12-12): the
+    // separate /model-archive/gallery route is gone, old links redirect.
+    expect(fs.existsSync(srcPath("app", "model-archive", "gallery", "page.tsx"))).toBe(false);
     expect(read("app", "events", "page.tsx")).toContain("/events/gallery");
-    expect(read("app", "model-archive", "page.tsx")).toContain("/model-archive/gallery");
+    expect(read("app", "model-archive", "page.tsx")).not.toContain("/model-archive/gallery");
   });
 });
 

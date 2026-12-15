@@ -73,7 +73,7 @@ return (
   );
 }
 
-export function AutoScrollRow({ items, speed = 0.7, className = "" }: { items: string[]; speed?: number; className?: string }) {
+export function AutoScrollRow({ items, speed = 0.805, className = "" }: { items: string[]; speed?: number; className?: string }) {
   // Shared engine: uniform height, natural width, fully preloaded before it shows, seamless loop.
   return <SmoothCarousel items={items} speed={speed} className={className} />;
 }

@@ -109,12 +109,6 @@ export default function ModelArchivePage() {
  >
  VIEW MODELS
  </button>
- <Link
- href="/model-archive/gallery"
- className="px-8 py-4 text-[14px] font-bold tracking-[0.12em] transition-all border-2 bg-transparent text-[#333] dark:text-white border-[#E2E2E2] dark:border-white/30 hover:border-[#DF3131] hover:text-[#DF3131]"
- >
- GALLERIES
- </Link>
  <button
  onClick={() => { setShowApply(true); closeAlbum(); }}
  className={`px-8 py-4 text-[14px] font-bold tracking-[0.12em] transition-all border-2 ${
@@ -131,7 +125,7 @@ export default function ModelArchivePage() {
  {!showApply && !selectedModel && (
  <>
  <input type="text" placeholder="Search models..." aria-label="Search models" value={search} onChange={e => setSearch(e.target.value)}
- className="w-full max-w-md px-5 py-3 bg-[#F5F5F3] dark:bg-white/10 border border-[#E2E2E2] dark:border-white/20 rounded-full text-[#333] dark:text-white placeholder-[#757575] dark:placeholder-white/40 text-sm outline-none focus:border-[#DF3131] transition-colors mb-8" />
+ className="block mx-auto w-full max-w-md px-5 py-3 bg-[#F5F5F3] dark:bg-white/10 border border-[#E2E2E2] dark:border-white/20 rounded-full text-center text-[#333] dark:text-white placeholder-[#757575] dark:placeholder-white/40 text-sm outline-none focus:border-[#DF3131] transition-colors mb-8" />
  <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3 sm:gap-4">
   {filtered.map((m, i) => (
   <ImageHoverReveal key={i}>
@@ -139,7 +133,7 @@ export default function ModelArchivePage() {
   className="group relative aspect-[3/4] overflow-hidden rounded-lg cursor-pointer">
      <Image src={m.img} alt={m.name} fill sizes="(max-width:640px) 50vw, (max-width:768px) 33vw, (max-width:1024px) 25vw, (max-width:1280px) 20vw, 16.66vw" className="w-full h-full object-cover object-top group-hover:scale-[1.02] transition-transform duration-500" />
   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent sm:opacity-0 sm:group-hover:opacity-100 opacity-100 transition-opacity" />
-  <div className="absolute bottom-0 left-0 right-0 p-3 sm:translate-y-full sm:group-hover:translate-y-0 translate-y-0 transition-transform">
+  <div className="absolute bottom-0 left-0 right-0 p-3 text-center sm:translate-y-full sm:group-hover:translate-y-0 translate-y-0 transition-transform">
   <p className="text-white text-xs font-bold tracking-[0.15em] mb-2">{m.name}</p>
   </div>
   </div>

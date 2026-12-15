@@ -186,7 +186,7 @@ export default function HomePage() {
 <ScrollReveal animation="fadeIn" duration={1}>
    <ImageReveal direction="up">
    <section className="py-2 w-full relative overflow-hidden">
-   <SmoothCarousel items={MIXED_CAROUSEL_1} speed={0.55} direction="right" shuffleOnMount />
+   <SmoothCarousel items={MIXED_CAROUSEL_1} speed={0.6325} direction="right" shuffleOnMount />
    </section>
    </ImageReveal>
    </ScrollReveal>
@@ -208,7 +208,7 @@ export default function HomePage() {
   </div>
 {/* Full-width carousel - full bleed stretching to both sides */}
     <div className="relative z-10 my-16 sm:my-24 w-full overflow-hidden">
-       <SmoothCarousel items={MIXED_CAROUSEL_2} speed={0.55} shuffleOnMount />
+       <SmoothCarousel items={MIXED_CAROUSEL_2} speed={0.6325} shuffleOnMount />
     </div>
   <div className="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
   {/* Animated tab switcher. data-chat-avoid (2026-10-10, Claude): this pair
@@ -233,7 +233,7 @@ export default function HomePage() {
  </button>
  </div>
 
- <div className="min-h-[400px] sm:min-h-[500px] lg:min-h-[600px]">
+ <div className="transition-[min-height] duration-500 ease-in-out" style={{ minHeight: spTab === "plans" ? "220px" : undefined }}>
   {/* ── SERVICES TAB ── */}
   {spTab === "services" && (
 <div className="max-w-6xl mx-auto animate-fadeIn">
@@ -335,7 +335,7 @@ export default function HomePage() {
    <Image src="/images/printing/wix_0164.jpg" alt="Digital Printing" fill sizes="100vw" className="w-full h-full object-cover opacity-60" priority />
   </div>
   <div className="absolute inset-0 bg-black/20 z-[1]" />
-  <div className="relative z-10 flex flex-col items-center justify-center h-full text-center shine-sweep glow-border">
+  <div className="relative z-10 flex flex-col items-center justify-center h-full text-center shine-sweep">
 {/* 2026-12-10 (Claude): title/subtitle were fixed breakpoint sizes that
       bottomed out at 0.78rem / 9px on small phones -- barely readable --
       because they also needed whitespace-nowrap to avoid wrapping. Switched
@@ -359,7 +359,7 @@ export default function HomePage() {
    <div className="max-w-6xl mx-auto px-6 text-center mb-4">
    <h2 className="text-[1.5rem] sm:text-[1.75rem] md:text-[2rem] lg:text-[2.5rem] font-heading font-black text-[#333] dark:text-white tracking-[0.1em] uppercase mb-4">Clients</h2>
   </div>
-  <LogoCarousel items={clientLogos} speed={0.5} />
+  <LogoCarousel items={clientLogos} speed={0.575} />
   </section>
   </ScrollReveal>
 
@@ -444,7 +444,7 @@ export default function HomePage() {
 {/* DESIGN SHOWCASE CAROUSEL ═══ */}
   <ScrollReveal animation="fadeIn" duration={1}>
   <section className="py-6">
-  <SmoothCarousel items={MIXED_CAROUSEL_3} speed={0.55} shuffleOnMount />
+  <SmoothCarousel items={MIXED_CAROUSEL_3} speed={0.6325} shuffleOnMount />
    </section>
    </ScrollReveal>
 
