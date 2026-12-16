@@ -170,7 +170,7 @@ export default function AdminDashboard() {
             <Link href="/home" className="text-[12px] text-white/50 hover:text-white transition-colors whitespace-nowrap"><GlArrowLeft aria-hidden="true" /> <span className="hidden sm:inline">Site</span></Link>
           </div>
         </header>
-        <div key={tab} className="admin-tab-enter p-4 sm:p-8 max-w-full">
+        <div key={tab} className="admin-tab-enter px-5 py-6 sm:p-8 max-w-full">
           {tab === "profile" ? <ProfileTab session={session} update={update} signOut={signOut} /> :
            tab === "bugs" ? <BugReportTab session={session} /> :
            loading ? <Loader /> : data?.forbidden ? <NotAuthorized /> : (

@@ -367,15 +367,15 @@ return (
 {/* Model Count Stats */}
   <div className="flex flex-wrap gap-x-5 sm:gap-x-8 gap-y-3 justify-center">
   <div className="text-center">
-  <p className="text-[2.5rem] font-heading font-black text-[#DF3131]">117+</p>
+  <p className="text-[2.5rem] font-heading font-black text-[#DF3131]">85+</p>
   <p className="text-[14px] text-[#666] tracking-[0.1em] uppercase">Models</p>
   </div>
   <div className="text-center">
-  <p className="text-[2.5rem] font-heading font-black text-[#DF3131]">12</p>
+  <p className="text-[2.5rem] font-heading font-black text-[#DF3131]">300+</p>
   <p className="text-[14px] text-[#666] tracking-[0.1em] uppercase">Albums</p>
   </div>
   <div className="text-center">
-  <p className="text-[2.5rem] font-heading font-black text-[#DF3131]">750+</p>
+  <p className="text-[2.5rem] font-heading font-black text-[#DF3131]">11,000+</p>
   <p className="text-[14px] text-[#666] tracking-[0.1em] uppercase">Photos</p>
   </div>
   </div>

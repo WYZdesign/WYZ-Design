@@ -19,6 +19,7 @@ export default function PhotoshootCalendar() {
   const [notes, setNotes] = useState("");
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const [paying, setPaying] = useState(false);
 
   const today = new Date();
   const [viewMonth, setViewMonth] = useState(today.getMonth());
@@ -89,6 +90,29 @@ export default function PhotoshootCalendar() {
       setSubmitted(true);
     } catch (e) { logger.warn("photoshoot-page", `Form submit failed: ${e}`); toast.error("Booking failed. Please try again."); }
     finally { setSubmitting(false); }
+  };
+
+  // Pay in-form: server validates the Photoshoot price ($100) via /api/checkout.
+  const handlePay = async () => {
+    if (!email || paying) return;
+    setPaying(true);
+    try {
+      const res = await fetch("/api/checkout", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ type: "service", serviceName: "Photoshoot", servicePrice: 100, email }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.url) {
+        logger.warn("photoshoot-page", `Checkout failed: ${data.error || res.status}`);
+        toast.error(data.error || "Payment could not start. Please try again.");
+        return;
+      }
+      window.location.href = data.url;
+    } catch (e) {
+      logger.warn("photoshoot-page", `Checkout failed: ${e}`);
+      toast.error("Payment could not start. Please try again.");
+    } finally { setPaying(false); }
   };
 
   if (submitted) {
@@ -224,6 +248,13 @@ export default function PhotoshootCalendar() {
                     className="w-full bg-[#DF3131] text-white py-3 font-heading font-bold tracking-[0.15em] uppercase hover:bg-[#B82020] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     Confirm Booking
+                  </button>
+                  <button
+                    onClick={handlePay}
+                    disabled={!email || paying}
+                    className="w-full border-2 border-[#DF3131] text-[#DF3131] py-3 font-heading font-bold tracking-[0.15em] uppercase hover:bg-[#DF3131] hover:text-white transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                  >
+                    {paying ? "Starting payment..." : "Or pay $100 now to lock it in"}
                   </button>
                   {selectedDate && selectedTime && (
                     <p className="text-center text-sm text-[#666665] dark:text-white/60">
