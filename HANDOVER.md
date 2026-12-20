@@ -346,3 +346,23 @@ production after deploy still needed: confirm logo strip fades in fully
 (never blank) on both desktop and a narrow-phone viewport, confirm the
 4-category order renders correctly, and watch a full loop cycle on all 3
 mixed carousels + the logo strip for any residual trailing gap.
+
+## 2026-12-19 (same session, follow-up): logo carousel was rendering at full native size
+
+After the fix above deployed, live-checked the logo strip again and found a
+second, previously-hidden bug the first fix exposed: logos now loaded fine,
+but rendered at their full native pixel dimensions (one was a 400x400 PNG
+showing 400px tall) instead of the intended small `h-10 sm:h-12` thumbnail.
+`getComputedStyle` confirmed `height: 400px` on an image classed
+`h-10 sm:h-12 ...` -- the same documented cascade-layers bug already noted
+and patched for `img.h-full` a bit further up this file (Tailwind's
+preflight `img{height:auto}` wins over the height utility for a raw `<img>`
+in this build). It was invisible before because the logos never painted at
+all (previous bug). Fixed the same documented way: gave the logo `<img>` a
+dedicated `wyz-client-logo` class and added a plain (unlayered) override
+rule in `globals.css` right after the existing `img.h-full` one, forcing
+the real height/max-width with `!important`. Verified via
+`getComputedStyle` that this is a targeted, class-keyed fix rather than a
+fragile attribute-substring selector.
+
+Files touched (in addition to the ones above): `src/app/globals.css`.

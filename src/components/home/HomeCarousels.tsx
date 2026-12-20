@@ -410,7 +410,7 @@ export function LogoCarousel({ items, speed = 0.575 }: { items: { name: string; 
       src={staticSrc(logo.img)}
       alt={logo.name}
       draggable={false}
-      className="h-10 sm:h-12 max-w-[110px] sm:max-w-[150px] w-auto object-contain grayscale hover:grayscale-0 dark:invert dark:hover:invert-0 transition-all duration-300"
+      className="wyz-client-logo h-10 sm:h-12 max-w-[110px] sm:max-w-[150px] w-auto object-contain grayscale hover:grayscale-0 dark:invert dark:hover:invert-0 transition-all duration-300"
       onError={(e) => { e.currentTarget.style.display = "none"; }}
     />
  </div>

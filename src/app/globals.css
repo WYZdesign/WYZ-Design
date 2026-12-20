@@ -1520,6 +1520,31 @@ img.h-full {
   height: 100% !important;
 }
 
+/* 2026-12-19 (Claude): same cascade-layers issue as img.h-full right above.
+   The home page client-logo strip (LogoCarousel in HomeCarousels.tsx) moved
+   from next/image to a plain eager <img> (next/image's default
+   loading="lazy" plus no ready-gating meant the whole strip stayed
+   invisible -- naturalWidth 0, never painted -- until scrolled right up to
+   it, which read as a permanent gap). Without this override Tailwind's
+   h-10/sm:h-12 height utilities lose to preflight's img{height:auto} in
+   this build, same as h-full did, so the logos rendered at full native
+   pixel size instead of the small thumbnail height the design calls for.
+   Keyed to a dedicated class instead of an attribute-substring selector so
+   it isn't fragile to the bracket syntax in the Tailwind arbitrary-value
+   classes alongside it. */
+img.wyz-client-logo {
+  height: 2.5rem !important;
+  width: auto !important;
+  max-width: 110px !important;
+  object-fit: contain !important;
+}
+@media (min-width: 640px) {
+  img.wyz-client-logo {
+    height: 3rem !important;
+    max-width: 150px !important;
+  }
+}
+
 /* ═══════════════════════════════════════════════════════════
    MICRO-INTERACTIONS — Hover Glow, Spring Curves, Glassmorphism
    ═══════════════════════════════════════════════════════════ */
