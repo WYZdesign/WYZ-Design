@@ -13,6 +13,17 @@ const CARDS = [
   { amount: 250, label: "VIP", desc: "Full creative package, design, photo, or web." },
 ];
 
+// Mirrors CREDIT_PACKS in src/lib/stripe.ts -- keep both in sync. These are
+// prepaid bonus packs (pay less than the credit you get) for clients who want
+// to load up credit for ongoing work, the same way FD Photo Studio sells
+// credit packages. Plain gift cards below stay 1:1 for one-off gifting.
+const CREDIT_PACKS = [
+  { pay: 100, credited: 110, label: "Starter Credits", desc: "Load up for your next shoot or design round." },
+  { pay: 250, credited: 290, label: "Creator Credits", desc: "Best for recurring content and brand work." },
+  { pay: 500, credited: 600, label: "Studio Credits", desc: "For ongoing clients running multiple projects." },
+  { pay: 1000, credited: 1250, label: "Agency Credits", desc: "Our best rate. For teams and high-volume clients." },
+];
+
 interface Purchased {
   last4: string;
   amount: number;
@@ -55,22 +66,22 @@ export default function GiftCardPage() {
     return () => { cancelled = true; };
   }, []);
 
-  async function buyGiftCard(amount: number) {
+  async function buyGiftCard(amount: number, kind: "giftcard" | "credits" = "giftcard") {
     setLoading(true);
     try {
       const res = await fetch("/api/checkout", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          type: "giftcard",
+          type: kind,
           amount,
           email: email || undefined,
-          recipientEmail: recipientEmail || undefined,
+          recipientEmail: kind === "giftcard" ? (recipientEmail || undefined) : undefined,
         }),
       });
       const data = await res.json().catch((): { url?: string; error?: string } => ({}));
       if (res.ok && data.url) {
-        trackMetaEvent("InitiateCheckout", { value: amount, content_type: "gift_card" });
+        trackMetaEvent("InitiateCheckout", { value: amount, content_type: kind === "credits" ? "credit_pack" : "gift_card" });
         window.location.href = data.url;
       } else {
         toast.error(data.error || "Checkout failed. Please try again.");
@@ -131,6 +142,27 @@ export default function GiftCardPage() {
           </div>
         </div>
 
+        <div className="mb-16">
+          <h2 className="text-[1.5rem] sm:text-[1.75rem] md:text-[2rem] lg:text-[2.5rem] font-heading font-bold tracking-[0.15em] uppercase text-[#333] dark:text-[#e0e0e0] text-center mb-2">Credit Packs</h2>
+          <p className="text-sm text-[#666666] dark:text-[#b0b0b0] text-center mb-8 max-w-lg mx-auto">Load up on credit for ongoing work and get a bonus on top. Spend it like cash on any service, shoot, design, or merch order.</p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {CREDIT_PACKS.map((pack) => (
+              <div key={pack.label} className="border border-gray-200 dark:border-[#333] p-6 text-center hover:border-[#DF3131] transition-colors group bg-white dark:bg-[#252528] relative">
+                <span className="absolute top-3 right-3 bg-[#DF3131]/10 text-[#DF3131] text-[10px] font-heading font-bold tracking-[0.08em] uppercase px-2 py-1">
+                  +${pack.credited - pack.pay} bonus
+                </span>
+                <p className="text-sm font-heading font-bold tracking-[0.15em] uppercase text-[#333] dark:text-[#e0e0e0] mt-2 mb-3">{pack.label}</p>
+                <p className="text-3xl font-bold text-[#DF3131] mb-1">${pack.credited}</p>
+                <p className="text-xs text-[#999] dark:text-[#888] mb-3">in credit for ${pack.pay}</p>
+                <p className="text-sm text-[#666666] dark:text-[#b0b0b0] mb-4">{pack.desc}</p>
+                <button onClick={() => buyGiftCard(pack.pay, "credits")} disabled={loading} className="bg-[#333] text-white px-6 py-3 min-h-[44px] w-full font-heading font-bold tracking-[0.15em] uppercase text-sm group-hover:bg-[#DF3131] transition-colors disabled:opacity-50">
+                  {loading ? "Loading..." : "Buy Now"}
+                </button>
+              </div>
+            ))}
+          </div>
+        </div>
+
         <div className="max-w-md mx-auto mb-16 space-y-4">
           <div>
             <label htmlFor="gift-card-email" className="block text-sm font-heading font-bold tracking-[0.1em] uppercase text-[#333] dark:text-[#e0e0e0] mb-1 text-center">Your Email (receipt + code)</label>
@@ -142,6 +174,8 @@ export default function GiftCardPage() {
           </div>
         </div>
 
+        <h2 className="text-[1.5rem] sm:text-[1.75rem] md:text-[2rem] lg:text-[2.5rem] font-heading font-bold tracking-[0.15em] uppercase text-[#333] dark:text-[#e0e0e0] text-center mb-2">Gift Cards</h2>
+        <p className="text-sm text-[#666666] dark:text-[#b0b0b0] text-center mb-8 max-w-lg mx-auto">A straightforward, 1:1 gift for someone else, or for you. No bonus, no minimums.</p>
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 mb-16">
           {CARDS.map((card) => (
             <div key={card.label} className="border border-gray-200 dark:border-[#333] p-6 text-center hover:border-[#DF3131] transition-colors group bg-white dark:bg-[#252528]">

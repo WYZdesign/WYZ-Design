@@ -76,23 +76,57 @@ export async function createCheckoutSession(plan: string, email?: string, userId
   return session;
 }
 
-export async function createGiftCardCheckout(amount: number, email?: string, referralCode?: string, recipientEmail?: string) {
+/**
+ * Prepaid credit packs: pay `pay`, the webhook credits `credited` to a gift-card
+ * style balance usable on any service/merch checkout. This is WYZ Design's
+ * equivalent of FD Photo Studio's buyable credit packages, bought in fixed
+ * server-validated amounts so a client-sent bonus can never be forged -- the
+ * checkout route only ever looks up `credited` by this exact `pay` key.
+ */
+export const CREDIT_PACKS: Record<number, { credited: number; label: string }> = {
+  100: { credited: 110, label: "Starter Credits" },
+  250: { credited: 290, label: "Creator Credits" },
+  500: { credited: 600, label: "Studio Credits" },
+  1000: { credited: 1250, label: "Agency Credits" },
+};
+
+/**
+ * @param amount what the buyer pays, in whole dollars
+ * @param creditedAmount what gets credited to their balance (defaults to amount
+ *   for a plain 1:1 gift card; higher for a bonus credit pack)
+ * @param productName overrides the Stripe line-item/receipt name
+ */
+export async function createGiftCardCheckout(
+  amount: number,
+  email?: string,
+  referralCode?: string,
+  recipientEmail?: string,
+  creditedAmount?: number,
+  productName?: string
+) {
   const stripe = getStripe();
-  const idKey = generateIdempotencyKey("gift", `${amount}:${email || "guest"}`);
+  const credited = creditedAmount ?? amount;
+  const idKey = generateIdempotencyKey("gift", `${amount}:${credited}:${email || "guest"}`);
+  const isBonus = credited !== amount;
   const session = await stripe.checkout.sessions.create({
     mode: "payment",
     customer_email: email,
     line_items: [{
       price_data: {
         currency: "usd",
-        product_data: { name: "WYZ Design Gift Card", description: "Redeemable for any WYZ Design service or merch. Valid 24 months." },
+        product_data: {
+          name: productName || "WYZ Design Gift Card",
+          description: isBonus
+            ? `$${credited} in WYZ Design credit, redeemable for any service or merch. Valid 24 months.`
+            : "Redeemable for any WYZ Design service or merch. Valid 24 months.",
+        },
         unit_amount: amount * 100,
       },
       quantity: 1,
     }],
     success_url: `${getSiteUrl()}/loyalty?success=true&session_id={CHECKOUT_SESSION_ID}#gift-card`,
     cancel_url: `${getSiteUrl()}/loyalty#gift-card`,
-    metadata: { type: "giftcard", amount: String(amount), ...(recipientEmail ? { recipientEmail } : {}), ...(referralCode ? { referralCode } : {}) },
+    metadata: { type: "giftcard", amount: String(credited), paid: String(amount), ...(recipientEmail ? { recipientEmail } : {}), ...(referralCode ? { referralCode } : {}) },
     client_reference_id: email || undefined,
   }, { idempotencyKey: idKey });
   return session;

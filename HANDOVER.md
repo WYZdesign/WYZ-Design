@@ -219,3 +219,60 @@ four sites in one message. Logging the full list here as the source of
 truth; working through it as tracked tasks (#115 onward) rather than in one
 pass given the size. See the task list for the itemized breakdown; this
 entry is just the pointer so a fresh WYZMIND/OpenCode session can find it.
+
+## 2026-12-19 — billing portal, admin form-submission filtering, credit packs
+
+Torreé asked for three things on wyzdesign.com: (1) a client billing portal
+if one doesn't exist, (2) better admin filtering + an actual way to see form
+submissions, plus whatever else is missing from the admin panel, (3) a
+purchasable-credits system like FD Photo Studio's, framed to advertise and
+sell, with the whole site "ready to make money and handle clients fr."
+
+**1. Billing portal (new):** `src/app/api/billing-portal/route.ts` -- POST,
+auth required, looks the signed-in user's email up directly on Stripe via
+`stripe.customers.list({email})` (no new DB table needed -- Stripe indexes
+customers by email) and opens a real Stripe Billing Portal session. Wired a
+"Billing portal" button into `src/app/account/my-account/page.tsx` next to
+Sign out. This covers anyone who has ever completed a Stripe checkout with
+that email: subscriptions, gift cards, credit packs, merch.
+
+**2. Admin form submissions (improved, not net-new -- it already listed and
+type-filtered submissions):** `src/components/admin/AdminManageTabs.tsx`
+`FormsTab` now has a search box (matches any field or form type), a
+date-range filter (from/to), a "clear filters" action, a result count, and a
+real detail view -- click "View" on a row to expand every field as
+key/value pairs instead of a 120-char truncated JSON blob. The one-line
+preview column now pulls name/email/service/message instead of raw JSON.
+
+Still open from "whatever else is missing in admin panel" (not done this
+pass, flagged for the next session): CSV export of a *filtered* submission
+set (today's CSV export is all-or-nothing per the Export links in
+AdminSystemTabs), a dedicated client/lead status tracker (new vs
+contacted vs booked), and surfacing Stripe payment status per submission
+where a submission has a matching checkout session.
+
+**3. Credit packs (new):** Reuses the existing gift-card infrastructure
+end to end (same `gift_cards` table, same balance redemption at checkout,
+same webhook) rather than building a parallel system. `src/lib/stripe.ts`
+adds `CREDIT_PACKS` (server-validated pay -> credited map: $100->$110,
+$250->$290, $500->$600, $1000->$1250) and `createGiftCardCheckout` now
+takes an optional `creditedAmount`/`productName` so the Stripe line item
+charges `amount` while the webhook credits `creditedAmount` to the card
+balance (metadata carries both `amount` = credited and `paid` = charged).
+`src/app/api/checkout/route.ts` adds `type: "credits"`, validated only
+against the fixed `CREDIT_PACKS` keys so a client can never forge a bonus.
+`src/app/gift-card/page.tsx` (rendered inside `/loyalty`) now has a
+"Credit Packs" section above the plain "Gift Cards" grid, each card showing
+the bonus amount and using the same buy flow.
+
+Verified `npx tsc --noEmit` and `eslint` clean on every touched file.
+
+**Still queued from the 2026-12-13 mega-backlog** (tasks #115-127): all
+thenewerra, vermont, and mstracys items, plus the rest of the wyzdesign.com
+list (splash cursor-follow dot, carousel randomization/order/speed, pricing
+section height animation, photography page mobile/gallery fixes, Model
+Archive/Galleries merge, design gallery filters + dedupe, case-study Vercel
+swap, events page copy + pagination, printing flip-card images, services
+icon hover-invert, by-the-numbers accuracy -- needs real figures from
+Torreé). Full revenue-readiness pass (#127) comes after admin/credits work
+settles.

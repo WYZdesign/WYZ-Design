@@ -63,6 +63,24 @@ export default function MyAccountPage() {
   const [editMode, setEditMode] = useState(false);
   const [form, setForm] = useState({ name: "", bio: "", phone: "", website: "", instagram: "", facebook: "", avatarUrl: "" });
   const [saving, setSaving] = useState(false);
+  const [billingLoading, setBillingLoading] = useState(false);
+
+  async function openBillingPortal() {
+    setBillingLoading(true);
+    try {
+      const res = await fetch("/api/billing-portal", { method: "POST" });
+      const data = await res.json();
+      if (!res.ok || !data.url) {
+        toast.error(data.error || "Could not open billing portal.");
+        return;
+      }
+      window.location.href = data.url;
+    } catch {
+      toast.error("Could not open billing portal.");
+    } finally {
+      setBillingLoading(false);
+    }
+  }
 
   useEffect(() => {
     if (status !== "authenticated") return;
@@ -380,6 +398,13 @@ export default function MyAccountPage() {
           <Link href="/contact" className="px-6 py-3 border-2 border-[#333] dark:border-white text-[#333] dark:text-white font-heading font-bold tracking-[0.1em] uppercase text-[13px] hover:bg-[#DF3131] hover:border-[#DF3131] hover:text-white transition-all">
             Contact the team
           </Link>
+          <button
+            onClick={openBillingPortal}
+            disabled={billingLoading}
+            className="px-6 py-3 border border-[#E2E2E2] dark:border-[#444] text-[#333] dark:text-white/70 font-heading font-bold tracking-[0.1em] uppercase text-[13px] hover:border-[#DF3131] hover:text-[#DF3131] transition-all flex items-center gap-2 disabled:opacity-50"
+          >
+            <FiCreditCard className="w-4 h-4" /> {billingLoading ? "Opening..." : "Billing portal"}
+          </button>
           <button
             onClick={() => signOut({ callbackUrl: "/" })}
             className="ml-auto px-6 py-3 border border-[#E2E2E2] dark:border-[#444] text-[#666] dark:text-white/60 font-heading font-bold tracking-[0.1em] uppercase text-[13px] hover:border-[#DF3131] hover:text-[#DF3131] transition-all flex items-center gap-2"

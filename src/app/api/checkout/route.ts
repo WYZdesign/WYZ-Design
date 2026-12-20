@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { createCheckoutSession, createGiftCardCheckout, createServiceCheckout, createMerchCheckout, isValidPlan, getMissingPriceIds } from "@/lib/stripe";
+import { createCheckoutSession, createGiftCardCheckout, createServiceCheckout, createMerchCheckout, isValidPlan, getMissingPriceIds, CREDIT_PACKS } from "@/lib/stripe";
 import { auth } from "@/app/api/auth/[...nextauth]/route";
 import { validateCsrf } from "@/lib/csrf";
 import { rateLimit } from "@/lib/rate-limit";
@@ -116,6 +116,15 @@ export async function POST(req: NextRequest) {
         return NextResponse.json({ error: "Gift card amount must be $5-$500" }, { status: 400 });
       }
       const session = await createGiftCardCheckout(amount, email, referralCode, typeof recipientEmail === "string" ? recipientEmail.slice(0, 160) : undefined);
+      return NextResponse.json({ url: session.url });
+    }
+
+    if (type === "credits") {
+      const pack = typeof amount === "number" ? CREDIT_PACKS[amount] : undefined;
+      if (!pack) {
+        return NextResponse.json({ error: `Invalid credit pack. Choose one of: $${Object.keys(CREDIT_PACKS).join(", $")}` }, { status: 400 });
+      }
+      const session = await createGiftCardCheckout(amount, email, referralCode, undefined, pack.credited, `WYZ Design ${pack.label}`);
       return NextResponse.json({ url: session.url });
     }
 
