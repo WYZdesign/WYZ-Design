@@ -27,19 +27,41 @@ keeps it (line ~114), where it does real work.
   earlier (each firing twice per page load on `/services`): not yet
   root-caused, still open, see below.
 
+**Update same day:** confirmed the CSP fix deployed (fetched the live
+response headers directly — `Content-Security-Policy-Report-Only` no longer
+contains `upgrade-insecure-requests`, `Content-Security-Policy` still does)
+and swept console errors on every main nav page: `/`, `/services`, `/events`,
+`/merch`, `/about`, `/contact`, `/designs`, `/blog`, `/booking`, `/community`,
+`/faq`, `/featured-artist`, `/loyalty`, `/model-archive`, `/photography`,
+`/printing`, `/wyzmind`. All clean, no fresh console errors on any of them.
+Task #145 (console-error sweep) is done.
+
+**Fixed (task #146, site-wide `priority` grep):** found and fixed two more
+instances of the same below-the-fold-`priority` bug as the home page fix
+above:
+- `src/app/events/page.tsx` — the "Concert Crowd" background image in the
+  second ("2. Sign-Up") section, below the hero video and the marquee, was
+  wrongly marked `priority`. Removed.
+- `src/app/about/page.tsx` — Torreé's bio photo in the third content
+  section, well below the hero video, was wrongly marked `priority`.
+  Removed.
+
+Checked every other `priority` usage site-wide (`merch/[id]`, `services`,
+`blog`, `blog/[slug]`, `loyalty` (false positive, just the word "priority"
+in copy text), `events/photo-mixers` (a lightbox image, only rendered on
+click, so `priority` there is correct), `home`, `featured-artist`): all are
+genuinely above-the-fold hero images or conditionally-rendered images, left
+unchanged.
+
 **Still open:**
 - `/api/auth/session` and `/api/analytics` firing twice per page load —
   worth a closer look, but not confirmed as a real duplicate-call bug yet
   (next-auth's `SessionProvider` revalidating on mount is one normal
   explanation; haven't ruled it out vs. an actual double-fire).
-- Console-error sweep has only covered `/`, `/services`, `/events`, `/merch`
-  so far; remaining main pages not yet checked (about, contact, designs,
-  blog, booking, community, faq, featured-artist, loyalty, model-archive,
-  photography, printing, wyzmind, nomadic-breed).
-- Site-wide grep for other perf/bug patterns (other misplaced `priority`
-  flags, other eager-preload patterns) not yet started.
 - Broader broken-link check beyond nav (footer, in-content links) not yet
-  started.
+  started (task #148, nav links themselves already confirmed clean).
+- Did not touch Nomadic Breed magazine or any site other than wyzdesign.com
+  per standing instructions.
 
 ## 2026-12-13 — narrow-mobile header/hero overlap fix
 

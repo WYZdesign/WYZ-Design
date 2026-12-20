@@ -173,7 +173,10 @@ export default function AboutPage() {
             <div className="flex flex-col items-center gap-12 text-center">
               <div className="w-full max-w-md">
                 <div className="relative aspect-[3/4] max-w-sm mx-auto overflow-hidden">
-                    <Image src="/images/torre-marcel.jpg" alt="Torreé Marcel, Founder of WYZ Design" fill sizes="(max-width: 640px) 90vw, 384px" className="w-full h-full object-cover" priority />
+                    {/* 2026-12-20 (Claude): was `priority` -- this is the
+                        third section on the page, well below the hero
+                        video, so it's not the LCP element. */}
+                    <Image src="/images/torre-marcel.jpg" alt="Torreé Marcel, Founder of WYZ Design" fill sizes="(max-width: 640px) 90vw, 384px" className="w-full h-full object-cover" />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#DF3131]/10 via-transparent to-transparent" />
                 </div>
               </div>
