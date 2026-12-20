@@ -698,3 +698,36 @@ album, run it through the existing `export_dated_albums.py`-style pipeline
 (resize, push to MinIO), and set that album's `cover` field in
 `dated-albums.json` to the resulting `minio.wyzmind.tech` URL. This is a
 WYZMIND/local-pipeline job, not something I can complete from the cloud side.
+
+---
+
+## 2026-12-20 — Consolidated nsfw.ts/nsfw-constants.ts duplication, added category name-consistency check
+
+Two follow-ups from the Boudoir bug, both flagged earlier this session as
+"worth doing eventually" -- did them now since they're small, safe, and
+close off the exact failure mode that caused that bug:
+
+1. **`src/lib/nsfw.ts` no longer duplicates `NSFW_CATEGORIES` /
+   `NSFW_CONFIDENCE_THRESHOLD` / `isNsfwCategory`.** It now re-exports them
+   from `src/lib/nsfw-constants.ts` (which has no server-only deps), so
+   there's a single source of truth instead of two copies that can drift
+   apart -- which is exactly how "Intimate" survived in one file after being
+   renamed to "Boudoir" in the other. `nsfw.ts` keeps only the Redis-backed
+   server utilities that genuinely need to stay server-only. The three API
+   routes importing from `@/lib/nsfw` (`api/nsfw/scan`, `api/nsfw/admin`,
+   `api/nsfw/verify`) are unaffected -- they're all server-only already.
+
+2. **Added `scripts/check-category-consistency.mjs`** (`npm run
+   check:categories`). Treats `CATEGORY_META` in
+   `src/lib/data/photography-category.ts` as the source of truth (it's
+   auto-generated straight from the real album data) and diffs it against
+   `ALBUMS` in `photography.ts` and `NSFW_CATEGORIES` in `nsfw-constants.ts`.
+   Fails with a clear message if either list has a stale name not in the real
+   category data, or (for `ALBUMS`) is missing a real category. Currently
+   passes clean (13/13 match). This won't catch everything, but it would have
+   caught the Intimate/Boudoir split instantly instead of needing a live
+   browser sweep to find it.
+
+`npx tsc --noEmit` clean. `npx eslint` clean on both touched files (the new
+script is outside eslint's app-code include patterns, as expected for a
+standalone CLI script).
