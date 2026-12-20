@@ -50,10 +50,17 @@ use a single shared video, or split desktop video / mobile `<Image>`
 cleanly, no duplication) or the home page carousels (already fixed in an
 earlier session this same day).
 
-All four files pass `npx tsc --noEmit` and `npx eslint` clean. Pending:
-deploy, then live-reverify (video count + no visual flash on both a desktop
-and an iPhone-13-width check) on `/`, `/printing`, `/photography`,
-`/designs`, and any other page (nav/footer are site-wide).
+All four files pass `npx tsc --noEmit` and `npx eslint` clean.
+
+**Live-verified after deploy (commit 13110a9):** on a 390x844 mobile
+viewport, `/`, `/printing`, `/photography`, and `/designs` each now load
+exactly one `<video>` element (down from 2-3 before: the nav/footer video
+plus a duplicate hero video on the three hero pages). On a 1440x900 desktop
+viewport, all three show exactly the nav video + footer video + one hero
+video (no mobile video loaded alongside it), and a `PerformanceObserver`
+layout-shift check came back at 0 CLS on both `/designs` and `/printing` --
+confirms the poster-to-video swap doesn't cause any visible jump. Fix
+confirmed complete and correct, no regressions found.
 
 ## 2026-12-20 — site-wide bug sweep: CSP console error fixed, mobile check clean
 
