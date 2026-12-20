@@ -15,13 +15,14 @@ export function Constellation({ onEnter }: VProps) {
  const { ref, mouse, onMove, onLeave } = useStage(); const cv = useRef<HTMLCanvasElement>(null);
  useEffect(() => {
  const c = cv.current!, x = c.getContext("2d")!; let { W, H } = fit(c), raf = 0;
+ const prgb = getComputedStyle(document.documentElement).getPropertyValue("--wyz-primary-rgb").trim() || "223, 49, 49";
  const N = 70, ps = Array.from({ length: N }, () => ({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .5, vy: (Math.random() - .5) * .5, r: Math.random() * 2 + 1, g: Math.random() > .6 }));
  const t = () => {
  x.clearRect(0, 0, W, H); const m = mouse.current;
  for (const a of ps) { a.x += a.vx; a.y += a.vy; if (a.x < 0 || a.x > W) a.vx *= -1; if (a.y < 0 || a.y > H) a.vy *= -1; const nr = m.on && Math.hypot(a.x - m.x, a.y - m.y) < 150; x.beginPath(); x.arc(a.x, a.y, nr ? a.r * 2 : a.r, 0, 7); x.fillStyle = a.g ? G : R; x.globalAlpha = nr ? .95 : .4; x.fill(); }
  x.globalAlpha = 1;
  for (let i = 0; i < N; i++) for (let j = i + 1; j < N; j++) { const a = ps[i], b = ps[j], d = Math.hypot(a.x - b.x, a.y - b.y); if (d < 92) { x.beginPath(); x.moveTo(a.x, a.y); x.lineTo(b.x, b.y); x.strokeStyle = `rgba(212,147,65,${(1 - d / 92) * .22})`; x.lineWidth = .6; x.stroke(); } }
- if (m.on) for (const a of ps) { const d = Math.hypot(a.x - m.x, a.y - m.y); if (d < 150) { x.beginPath(); x.moveTo(a.x, a.y); x.lineTo(m.x, m.y); x.strokeStyle = `rgba(223,49,49,${(1 - d / 150) * .5})`; x.lineWidth = .7; x.stroke(); } }
+ if (m.on) for (const a of ps) { const d = Math.hypot(a.x - m.x, a.y - m.y); if (d < 150) { x.beginPath(); x.moveTo(a.x, a.y); x.lineTo(m.x, m.y); x.strokeStyle = `rgba(${prgb},${(1 - d / 150) * .5})`; x.lineWidth = .7; x.stroke(); } }
  raf = requestAnimationFrame(t);
  };
  t(); const r = () => { const z = fit(c); W = z.W; H = z.H; }; addEventListener("resize", r);
@@ -111,7 +112,7 @@ export function Smoke({ onEnter }: VProps) {
 export function Ripple({ onEnter }: VProps) {
  const ref = useRef<HTMLDivElement>(null); const pointer = usePointerField(ref);
  const last = useRef(0), lastPos = useRef({ x: -999, y: -999 });
- const spawn = (px: number, py: number, op: number) => { const d = document.createElement("div"); d.style.cssText = `position:absolute;left:${px}px;top:${py}px;width:18px;height:18px;border-radius:50%;border:2px solid rgba(223,49,49,${op});pointer-events:none;animation:wyzRipple 1.6s ease-out forwards`; ref.current!.appendChild(d); d.addEventListener("animationend", () => d.remove()); };
+ const spawn = (px: number, py: number, op: number) => { const d = document.createElement("div"); d.style.cssText = `position:absolute;left:${px}px;top:${py}px;width:18px;height:18px;border-radius:50%;border:2px solid rgba(var(--wyz-primary-rgb),${op});pointer-events:none;animation:wyzRipple 1.6s ease-out forwards`; ref.current!.appendChild(d); d.addEventListener("animationend", () => d.remove()); };
  useEffect(() => {
   let raf = 0;
   const t = () => {
@@ -132,7 +133,7 @@ export function Ripple({ onEnter }: VProps) {
 export function Spotlight({ onEnter }: VProps) {
  const { ref, mouse, onMove, onLeave } = useStage(); const li = useRef<HTMLDivElement>(null);
  // eslint-disable-next-line react-hooks/exhaustive-deps -- intentional: effect keyed to the deps shown; adding the flagged value would re-run it unnecessarily
- useEffect(() => { const el = ref.current!; const p = { x: el.clientWidth / 2, y: el.clientHeight / 2 }; let raf = 0; const t = () => { const m = mouse.current; if (m.on) { p.x += (m.x - p.x) * .12; p.y += (m.y - p.y) * .12; } if (li.current) li.current.style.background = `radial-gradient(420px circle at ${p.x}px ${p.y}px, rgba(223,49,49,.3), rgba(212,147,65,.16) 42%, transparent 70%)`; raf = requestAnimationFrame(t); }; t(); return () => cancelAnimationFrame(raf); }, [mouse]);
+ useEffect(() => { const el = ref.current!; const p = { x: el.clientWidth / 2, y: el.clientHeight / 2 }; let raf = 0; const t = () => { const m = mouse.current; if (m.on) { p.x += (m.x - p.x) * .12; p.y += (m.y - p.y) * .12; } if (li.current) li.current.style.background = `radial-gradient(420px circle at ${p.x}px ${p.y}px, rgba(var(--wyz-primary-rgb),.3), rgba(212,147,65,.16) 42%, transparent 70%)`; raf = requestAnimationFrame(t); }; t(); return () => cancelAnimationFrame(raf); }, [mouse]);
  return <div ref={ref} onMouseMove={onMove} onMouseLeave={onLeave} style={stageBox(DK)}><div ref={li} style={{ position: "absolute", inset: 0 }} /><Brand onEnter={onEnter} /></div>;
 }
 
@@ -190,7 +191,7 @@ export function Duotone({ onEnter }: VProps) {
  useEffect(() => { const el = ref.current!; const p = { x: el.clientWidth / 2, y: el.clientHeight / 2 }; let raf = 0; const t = () => { const m = mouse.current; if (m.on) { p.x += (m.x - p.x) * .1; p.y += (m.y - p.y) * .1; } if (li.current) li.current.style.background = `radial-gradient(360px circle at ${p.x}px ${p.y}px, rgba(255,255,255,.32), transparent 70%)`; raf = requestAnimationFrame(t); }; t(); return () => cancelAnimationFrame(raf); }, [mouse]);
  return <div ref={ref} onMouseMove={onMove} onMouseLeave={onLeave} style={stageBox("#1a1410")}>
  <div style={{ position: "absolute", inset: 0, background: "linear-gradient(135deg,#3a2a18,#1a1410 60%)", mixBlendMode: "luminosity", opacity: .5 }} />
- <div style={{ position: "absolute", inset: 0, background: "linear-gradient(120deg,rgba(223,49,49,.35),rgba(212,147,65,.3))", mixBlendMode: "color" }} />
+ <div style={{ position: "absolute", inset: 0, background: "linear-gradient(120deg,rgba(var(--wyz-primary-rgb),.35),rgba(212,147,65,.3))", mixBlendMode: "color" }} />
  <div ref={li} style={{ position: "absolute", inset: 0, mixBlendMode: "overlay" }} /><Brand onEnter={onEnter} /></div>;
 }
 
@@ -240,7 +241,7 @@ export function MeshDrift({ onEnter }: VProps) {
   raf = requestAnimationFrame(t);
   return () => cancelAnimationFrame(raf);
  }, [pointer]);
- return <div ref={ref} style={stageBox(OW)}><div ref={mesh} style={{ position: "absolute", inset: "-12%", transition: "transform .1s linear", filter: "blur(34px)", animation: "wyzPulse 8s ease-in-out infinite", background: "radial-gradient(circle at 25% 30%,rgba(223,49,49,.42),transparent 40%),radial-gradient(circle at 75% 35%,rgba(212,147,65,.42),transparent 40%),radial-gradient(circle at 50% 82%,rgba(249,173,77,.36),transparent 45%)" }} /><Brand theme="light" onEnter={onEnter} /></div>;
+ return <div ref={ref} style={stageBox(OW)}><div ref={mesh} style={{ position: "absolute", inset: "-12%", transition: "transform .1s linear", filter: "blur(34px)", animation: "wyzPulse 8s ease-in-out infinite", background: "radial-gradient(circle at 25% 30%,rgba(var(--wyz-primary-rgb),.42),transparent 40%),radial-gradient(circle at 75% 35%,rgba(212,147,65,.42),transparent 40%),radial-gradient(circle at 50% 82%,rgba(249,173,77,.36),transparent 45%)" }} /><Brand theme="light" onEnter={onEnter} /></div>;
 }
 
 export function Vortex({ onEnter }: VProps) {
@@ -452,7 +453,7 @@ export function TiltLevel({ onEnter }: VProps) {
   return () => cancelAnimationFrame(raf);
  }, [p]);
  return <div ref={ref} style={stageBox("#0e0c0b")}>
-  <div ref={fill} style={{ position: "absolute", inset: "-20%", transition: "transform .12s linear", background: `radial-gradient(circle at ${R} 30%, rgba(223,49,49,.22), transparent 42%), radial-gradient(circle at ${G} 70%, rgba(212,147,65,.2), transparent 46%)`, filter: "blur(30px)" }} />
+  <div ref={fill} style={{ position: "absolute", inset: "-20%", transition: "transform .12s linear", background: `radial-gradient(circle at ${R} 30%, rgba(var(--wyz-primary-rgb),.22), transparent 42%), radial-gradient(circle at ${G} 70%, rgba(212,147,65,.2), transparent 46%)`, filter: "blur(30px)" }} />
   <div ref={horizon} style={{ position: "absolute", left: "-12%", right: "-12%", top: "50%", height: 2, background: `linear-gradient(90deg, transparent, ${R}, ${G}, transparent)`, transition: "transform .1s linear" }} />
   <div ref={bead} style={{ position: "absolute", width: 18, height: 18, marginLeft: -9, marginTop: -9, borderRadius: "50%", background: OW, boxShadow: `0 0 22px ${G}, 0 0 6px ${OW}`, transition: "left .12s linear, top .12s linear" }} />
   <div style={center}><Brand onEnter={onEnter} /></div>
@@ -484,7 +485,7 @@ export function TiltSheen({ onEnter }: VProps) {
   return () => cancelAnimationFrame(raf);
  }, [p]);
  return <div ref={ref} style={stageBox("#0e0c0b")}>
-  <div ref={glow} style={{ position: "absolute", inset: 0, transition: "transform .12s linear", background: "radial-gradient(circle at 50% 46%, rgba(223,49,49,.16), transparent 60%)", pointerEvents: "none" }} />
+  <div ref={glow} style={{ position: "absolute", inset: 0, transition: "transform .12s linear", background: "radial-gradient(circle at 50% 46%, rgba(var(--wyz-primary-rgb),.16), transparent 60%)", pointerEvents: "none" }} />
   <div style={center}><Brand onEnter={onEnter} /></div>
   <div ref={sheen} style={{ position: "absolute", inset: 0, mixBlendMode: "overlay", pointerEvents: "none", background: "linear-gradient(105deg, transparent 44%, rgba(255,255,255,.45) 50%, rgba(212,147,65,.7) 53%, transparent 62%)" }} />
  </div>;
