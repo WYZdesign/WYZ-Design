@@ -8,20 +8,45 @@ export const CLIENT_EVENTS_RAW = [
  { title: "Lyric Video (Martell)", video: "/videos/client-events/Lyric Video (Martell).mp4" },
 ];
 
+// 2026-12-20 (Claude): the flyer gallery on /events/diy-shows used to derive
+// each tile's image by naively swapping the video's own filename
+// (".mp4" -> ".jpg", "/videos/diy-shows/" -> "/images/event-flyers/"),
+// assuming a flyer file existed under the exact same name as the video.
+// For 7 of these 12 shows that file doesn't exist (the real flyer files in
+// public/images/event-flyers use inconsistent naming -- extra words, a
+// "flyer" suffix, different casing), so those 7 tiles were 404ing on every
+// page load and rendering as a blank gap (the onError handler in
+// diy-shows/page.tsx just hides the broken <img>, it doesn't replace it).
+// Added an explicit `flyer` override here for every show, so nothing
+// relies on filename-matching luck going forward: cross-referenced each
+// title against the actual folder listing to find its real flyer.
 export const DIY_SHOWS_RAW = [
-  { title: "Action Sack Vol. 5", video: "/videos/diy-shows/Action Sack Vol. 5.mp4" },
-  { title: "Action Sack Vol. 6", video: "/videos/diy-shows/Action Sack Vol. 6.mp4" },
-  { title: "C.O. Reloaded Vol. 3 recap", video: "/videos/diy-shows/C.O. Reloaded Vol. 3 recap.mp4" },
+  // No flyer file in public/images/event-flyers matches "Action Sack Vol. 5"
+  // under any name (only vol. 2, 3, 6, 7, and an unnumbered "pt. 4" exist) --
+  // genuinely missing, not just misnamed. Flagged for Torree; page.tsx shows
+  // a plain placeholder tile for this until a flyer is provided.
+  { title: "Action Sack Vol. 5", video: "/videos/diy-shows/Action Sack Vol. 5.mp4", flyer: null },
+  { title: "Action Sack Vol. 6", video: "/videos/diy-shows/Action Sack Vol. 6.mp4", flyer: "/images/event-flyers/Action Sack Vol 6 event banner (names).jpg" },
+  { title: "C.O. Reloaded Vol. 3 recap", video: "/videos/diy-shows/C.O. Reloaded Vol. 3 recap.mp4", flyer: "/images/event-flyers/C.O. Reloaded Vol. 3 flyer.jpg" },
 
-  { title: "Creative Cloud Vol. 1", video: "/videos/diy-shows/Creative Cloud Vol. 1.mp4" },
-  { title: "Creative Cloud Vol. 2", video: "/videos/diy-shows/Creative Cloud Vol. 2.mp4" },
-  { title: "Frequinox Vol. 1", video: "/videos/diy-shows/Frequinox Vol. 1.mp4" },
-  { title: "Frequinox Vol. 3", video: "/videos/diy-shows/Frequinox Vol. 3.mp4" },
+  // Two un-numbered candidates exist ("Creative Cloud Event Flyer.jpg" and
+  // "Creative Cloud Flyer.jpg") and neither is labeled "Vol. 1" -- can't
+  // tell which one (if either) is meant for this show. Flagged for Torree.
+  { title: "Creative Cloud Vol. 1", video: "/videos/diy-shows/Creative Cloud Vol. 1.mp4", flyer: null },
+  { title: "Creative Cloud Vol. 2", video: "/videos/diy-shows/Creative Cloud Vol. 2.mp4", flyer: "/images/event-flyers/Creative Cloud Vol. 2 Flyer.jpg" },
+  // Only candidate is "Frequinox Reloaded Vol. 1 flyer (square).jpg" -- the
+  // added word "Reloaded" could mean this is actually a different/rebranded
+  // event, not this one. Flagged for Torree rather than guessed.
+  { title: "Frequinox Vol. 1", video: "/videos/diy-shows/Frequinox Vol. 1.mp4", flyer: null },
+  { title: "Frequinox Vol. 3", video: "/videos/diy-shows/Frequinox Vol. 3.mp4", flyer: "/images/event-flyers/Frequinox Flyer vol. 3 flyer.jpg" },
   { title: "Local Love Vol. 2", video: "/videos/diy-shows/Local Love Vol. 2.mp4" },
   { title: "Local Love Vol. 3", video: "/videos/diy-shows/Local Love Vol. 3.mp4" },
-  { title: "Local Love Vol. 4", video: "/videos/diy-shows/Local Love Vol. 4.mp4" },
+  // File exists as "Local Love vol. 4.jpg" (lowercase "vol.") -- the naive
+  // derivation is case-sensitive and the server filesystem is too, so this
+  // 404'd despite the file being right there.
+  { title: "Local Love Vol. 4", video: "/videos/diy-shows/Local Love Vol. 4.mp4", flyer: "/images/event-flyers/Local Love vol. 4.jpg" },
   { title: "Local Love Vol. 5", video: "/videos/diy-shows/Local Love Vol. 5.mp4" },
-  { title: "Secret Stash Vol. 1", video: "/videos/diy-shows/Secret Stash Vol. 1.mp4" },
+  { title: "Secret Stash Vol. 1", video: "/videos/diy-shows/Secret Stash Vol. 1.mp4", flyer: "/images/event-flyers/Secret Stash (Event).jpg" },
 ];
 
 export const ALL_EVENT_IMAGES = [

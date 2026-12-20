@@ -143,14 +143,29 @@ export default function DIYShowsPage() {
   </div>
   <div className="max-w-[130rem] mx-auto px-6 lg:px-12">
   <div className="columns-2 sm:columns-3 md:columns-4 lg:columns-5 gap-2">
-  {DIY_SHOWS_RAW.map((e) => (
-  <div key={e.title} className="group cursor-pointer relative overflow-hidden bg-[#f5f5f5] dark:bg-[#252528] mb-2 break-inside-avoid">
-  <Image src={e.video.replace(".mp4", ".jpg").replace("/videos/diy-shows/", "/images/event-flyers/")} alt={e.title} width={400} height={300} className="w-full h-full object-cover group-hover:scale-95 transition-transform duration-500" loading="lazy"
-  onError={(ev) => { (ev.target as HTMLImageElement).style.display = 'none'; }} />
+  {DIY_SHOWS_RAW.map((e) => {
+  // 2026-12-20 (Claude): `flyer` is an explicit per-show override (see
+  // events.ts) -- undefined means "use the derived path" (the common case,
+  // where the flyer really is named after the video), null means "no real
+  // flyer file was found for this one, show a placeholder instead of a
+  // broken/blank image."
+  const derivedFlyer = e.video.replace(".mp4", ".jpg").replace("/videos/diy-shows/", "/images/event-flyers/");
+  const flyerSrc = "flyer" in e ? e.flyer : derivedFlyer;
+  return (
+  <div key={e.title} className="group cursor-pointer relative overflow-hidden bg-[#f5f5f5] dark:bg-[#252528] mb-2 break-inside-avoid aspect-[4/3]">
+  {flyerSrc ? (
+    <Image src={flyerSrc} alt={e.title} width={400} height={300} className="w-full h-full object-cover group-hover:scale-95 transition-transform duration-500" loading="lazy"
+    onError={(ev) => { (ev.target as HTMLImageElement).style.display = 'none'; }} />
+  ) : (
+    <div className="w-full h-full flex items-center justify-center text-center px-3">
+      <span className="text-[11px] tracking-[0.15em] uppercase text-[#999] dark:text-[#777] font-semibold">{e.title}</span>
+    </div>
+  )}
   <div className="absolute inset-0 bg-black/50 pointer-events-none" />
   <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" style={{ background: "radial-gradient(circle at 50% 42%, rgba(255,255,255,0.28), rgba(0,0,0,0) 62%)" }} />
   </div>
-  ))}
+  );
+  })}
   </div>
   </div>
   </ScrollReveal>

@@ -1,5 +1,51 @@
 # HANDOVER
 
+## 2026-12-20 (part 4) — fixed 7 broken flyer images on /events/diy-shows,
+## and explains the "unreproducible 404" flagged earlier today
+
+Live-reverifying the preload fix (part 3) on `/events/diy-shows` turned up
+9 fresh 404s from `/_next/image?url=%2Fimages%2Fevent-flyers%2F...` -- this
+is almost certainly the exact same 404 this session's earlier console sweep
+saw on `/services` and `/events` and couldn't reproduce fresh or explain
+(logged as "inconclusive, deprioritized" in an earlier entry). It's real,
+and reproducible every time on this specific page.
+
+**Root cause:** `src/app/events/diy-shows/page.tsx`'s flyer gallery derived
+each tile's image path by swapping the video's own filename
+(`.mp4`→`.jpg`, `/videos/diy-shows/`→`/images/event-flyers/`), assuming a
+flyer file exists under the exact same name as its video. For 7 of the 12
+DIY shows that assumption is wrong -- the real flyer files in
+`public/images/event-flyers` use inconsistent naming (extra words, a
+"flyer" suffix, different casing) -- so those 7 tiles 404'd on every load.
+The existing `onError` handler just hid the broken `<img>` (`display:
+none`), so those 7 tiles were rendering as blank gaps in the gallery grid,
+not just a console error.
+
+**Fix:** added an explicit, per-show `flyer` override field to
+`DIY_SHOWS_RAW` in `src/lib/data/events.ts`, so nothing relies on
+filename-matching luck going forward. Cross-referenced each of the 7
+against the real folder listing:
+- Fixed with high confidence (clear single match, just a naming/casing
+  difference): Action Sack Vol. 6, C.O. Reloaded Vol. 3 recap, Creative
+  Cloud Vol. 2, Frequinox Vol. 3, Secret Stash Vol. 1, and Local Love Vol.
+  4 (a pure case-sensitivity bug -- the real file is "vol. 4" lowercase,
+  and the server filesystem is case-sensitive unlike whatever this was
+  last tested on locally).
+- Left as an honest placeholder tile (plain text, no broken image) for 3
+  where the match is genuinely unclear, flagged here for Torree to confirm
+  rather than guessed: **Action Sack Vol. 5** (no candidate file exists
+  under any name), **Creative Cloud Vol. 1** (two untitled candidate
+  flyers, neither says "Vol. 1"), **Frequinox Vol. 1** (only candidate is
+  named "Frequinox *Reloaded* Vol. 1" -- could be a different/rebranded
+  event, not this one).
+
+`src/app/events/diy-shows/page.tsx`'s render logic now checks for the
+`flyer` override first (undefined = use the derived path, null = show the
+placeholder), and the gallery tile wrapper got an explicit `aspect-[4/3]`
+so a placeholder tile reserves the same space a flyer would (no layout
+shift either way). Both files pass `npx tsc --noEmit` and `npx eslint`
+clean (pre-existing, unrelated warnings only).
+
 ## 2026-12-20 (part 3) — removed a dead, warning-spamming video preload
 
 Continuing the "optimize further" pass: a full (not just `onlyErrors`)
