@@ -53,15 +53,44 @@ click, so `priority` there is correct), `home`, `featured-artist`): all are
 genuinely above-the-fold hero images or conditionally-rendered images, left
 unchanged.
 
-**Still open:**
-- `/api/auth/session` and `/api/analytics` firing twice per page load —
-  worth a closer look, but not confirmed as a real duplicate-call bug yet
-  (next-auth's `SessionProvider` revalidating on mount is one normal
-  explanation; haven't ruled it out vs. an actual double-fire).
-- Broader broken-link check beyond nav (footer, in-content links) not yet
-  started (task #148, nav links themselves already confirmed clean).
-- Did not touch Nomadic Breed magazine or any site other than wyzdesign.com
-  per standing instructions.
+**Checked, no bug found (task #148, footer + in-content links beyond nav):**
+- Footer links (`src/components/Footer.tsx`): all static routes exist
+  (including `/brands`, confirmed 200 live), and the hash anchors
+  (`/services#plans`, `/services#web-design`, `/loyalty#gift-card`,
+  `/loyalty#referral`) looked like dead anchors from a static grep (no
+  literal `id="plans"` etc. in the page source), but confirmed live via
+  `document.getElementById()` that all four ids exist at runtime (set by a
+  client component, not visible to a static grep). Not a bug.
+- All literal and template-string internal `href`s site-wide, cross-checked
+  against the actual `src/app` route tree: every dynamic segment
+  (`/designs/gallery/[category]`, `/photography/[category]`,
+  `/events/gallery/[event]`, `/merch/[id]`, `/blog/[slug]`) has a real
+  backing page and valid data keys. Nothing broken.
+- Did not check Nomadic Breed's own internal links (e.g. its `/author/...`
+  links) or touch that magazine or any site other than wyzdesign.com, per
+  standing instructions.
+
+**Investigated and closed: `/api/analytics` "firing twice."** Not a bug.
+There are three independent, legitimate callers that all POST to this one
+endpoint: `AnalyticsTracker.tsx`'s `trackEvent()` (event-driven, consent
+gated), its own pageview tracker (fires once per page, 1s after mount,
+consent gated), and `web-vitals-tracker.ts`'s `sendMetric()` (fires once per
+web-vitals metric -- FCP, LCP, CLS, TTFB, INP -- as each becomes available,
+so up to 5 times a page). Seeing 2+ POSTs per load is expected, not a
+duplicate of the same event.
+
+**Fixed while investigating:** `web-vitals-tracker.ts`'s `sendMetric()` was
+sending performance data regardless of the user's cookie choice -- every
+other tracker on the site (GTM, Facebook Pixel, Clarity, TikTok Pixel,
+Vercel Analytics/SpeedInsights, and this file's own sibling pageview
+tracker) is gated behind `wyz_cookie_consent`, this one wasn't. Exported
+`hasAnalyticsConsent()` from `AnalyticsTracker.tsx` and gated `sendMetric()`
+on it, instead of duplicating the consent-check logic in a second file.
+
+**`/api/auth/session` firing twice per page load:** still unconfirmed as a
+real bug vs. next-auth's normal session-revalidation behavior. Lower
+priority than the analytics finding above since it's a lightweight GET with
+no privacy implication either way; not chased further this session.
 
 ## 2026-12-13 — narrow-mobile header/hero overlap fix
 

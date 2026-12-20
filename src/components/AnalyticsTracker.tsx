@@ -5,7 +5,9 @@ import { usePathname } from "next/navigation";
 
 const CONSENT_KEY = "wyz_cookie_consent";
 
-function hasAnalyticsConsent(): boolean {
+// Exported so other client-side trackers (e.g. web-vitals-tracker.ts) can
+// share this one check instead of duplicating the consent-key logic.
+export function hasAnalyticsConsent(): boolean {
   if (typeof window === "undefined") return false;
   try {
     const raw = localStorage.getItem(CONSENT_KEY);

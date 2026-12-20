@@ -5,6 +5,7 @@
  */
 
 import { useEffect } from "react";
+import { hasAnalyticsConsent } from "@/components/AnalyticsTracker";
 // 2026-10-27 (Claude): removed an unused `import { logEvent } from
 // "./analytics"` that was failing lint (no-unused-vars) -- logEvent is a
 // server-only helper (calls the server Redis client directly), so it was
@@ -14,6 +15,12 @@ import { useEffect } from "react";
 
 function sendMetric(metric: string, value: number) {
   if (typeof window === "undefined") return;
+  // 2026-12-20 (Claude): this used to POST regardless of the user's cookie
+  // choice. Every other tracker on the site (GTM, Facebook Pixel, Clarity,
+  // TikTok Pixel, Vercel Analytics/SpeedInsights, and this file's own
+  // sibling pageview tracker in AnalyticsTracker.tsx) is gated behind
+  // `wyz_cookie_consent`, so web-vitals reporting should be too.
+  if (!hasAnalyticsConsent()) return;
   try {
     void fetch("/api/analytics", {
       method: "POST",
