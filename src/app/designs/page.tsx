@@ -13,7 +13,7 @@ import EnhancedMarquee from "@/components/EnhancedMarquee";
 import ScrollParallaxCard from "@/components/ScrollParallaxCard";
 import ImageHoverReveal from "@/components/ImageHoverReveal";
 import TextSplit from "@/components/TextSplit";
-import { shuffleArray } from "@/lib/utils";
+import { shuffleArray, useIsDesktopViewport } from "@/lib/utils";
 import { usePrintfulCatalog } from "@/hooks/usePrintfulCatalog";
 import SimpleLightbox from "./_components/SimpleLightbox";
 import AccordionServiceCard from "./_components/AccordionServiceCard";
@@ -28,6 +28,12 @@ function Carousel({ images, direction = "left", onOpen }: { images: string[]; di
 }
 
 export default function DesignsPage() {
+  // 2026-12-20 (Claude): same fix as /printing and /photography -- the hero
+  // below mounted a desktop video (ParallaxVideo) AND a mobile video of the
+  // same file at once; `hidden md:flex` / `md:hidden` only hid one
+  // visually, both still downloaded and played. Only mount the real
+  // <video> for whichever side matches the actual viewport.
+  const isDesktop = useIsDesktopViewport(768);
  const [conceptText, setConceptText] = useState("");
  const [conceptLoading, setConceptLoading] = useState(false);
  const [conceptResponse, setConceptResponse] = useState("");
@@ -97,11 +103,17 @@ export default function DesignsPage() {
     <section className="relative -mt-20 lg:-mt-24 pt-20 lg:pt-24 min-h-screen overflow-hidden bg-black flex items-center hero-banner">
   {/* Mobile: full video background */}
   <div className="md:hidden absolute inset-0 z-0">
-    <video
-     src="/videos/hero-banners/designs.mp4"
-     autoPlay muted loop playsInline
-     className="absolute inset-0 w-full h-full object-cover"
-     />
+    {isDesktop === false ? (
+      <video
+       src="/videos/hero-banners/designs.mp4"
+       poster="/images/hero-designs.jpg"
+       autoPlay muted loop playsInline
+       className="absolute inset-0 w-full h-full object-cover"
+       />
+    ) : (
+      // Shown until isDesktop is confirmed false -- see note above.
+      <Image src="/images/hero-designs.jpg" alt="" fill sizes="100vw" className="object-cover" />
+    )}
     <div className="absolute inset-0 bg-black/65 z-[1]" />
   </div>
   {/* Desktop: split layout */}
@@ -119,7 +131,12 @@ export default function DesignsPage() {
      </div>
   {/* Right half: video - no overlay */}
     <div className="w-full md:w-1/2 relative overflow-hidden">
-       <ParallaxVideo src="/videos/hero-banners/designs.mp4" speed={0.25} />
+       {isDesktop === true ? (
+         <ParallaxVideo src="/videos/hero-banners/designs.mp4" speed={0.25} poster="/images/hero-designs.jpg" />
+       ) : (
+         // Shown until isDesktop is confirmed true -- see note above.
+         <Image src="/images/hero-designs.jpg" alt="" fill sizes="50vw" className="object-cover" />
+       )}
     </div>
   </div>
   {/* Mobile text overlay */}

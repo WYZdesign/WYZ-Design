@@ -15,9 +15,15 @@ import { useCart } from "@/lib/cart";
 import { ThemeSwitcher } from "@/components/ThemeSwitcher";
 import { NAV_LINKS, MORE_GROUPS, MORE_LINKS, ALL_PAGES } from "./navbar/nav-data";
 import ThemeToggle from "./navbar/ThemeToggle";
+import { useIsDesktopViewport } from "@/lib/utils";
 
 export default function Navbar() {
   const pathname = usePathname();
+  // 2026-12-20 (Claude): the background video below is `hidden lg:block`
+  // -- CSS-hidden on mobile, but a hidden <video autoPlay> still downloads
+  // and plays. Gate the element itself so it doesn't mount (and doesn't
+  // fetch) below the lg breakpoint, since it's purely decorative there.
+  const isDesktop = useIsDesktopViewport();
   const { data: session } = useSession();
   const { earn, points } = useZeal();
  const { count: cartCount, setOpen: setCartOpen } = useCart();
@@ -102,7 +108,9 @@ export default function Navbar() {
     <>
       <nav aria-label="Main navigation" className={`fixed top-0 left-0 right-0 z-50 transition-all duration-700 ${visible ? "opacity-100" : "opacity-0 -translate-y-2 pointer-events-none"}`}>
         <div className="absolute inset-0 overflow-hidden wyz-red-gradient">
-          <video src="/videos/wyz-nav-bg-new.mp4" className="hidden lg:block absolute inset-0 w-full h-full object-cover" style={{ objectPosition: "center top" }} autoPlay muted loop playsInline preload="none" />
+          {isDesktop && (
+            <video src="/videos/wyz-nav-bg-new.mp4" className="absolute inset-0 w-full h-full object-cover" style={{ objectPosition: "center top" }} autoPlay muted loop playsInline preload="none" />
+          )}
         </div>
         <div className="relative z-10 mx-auto w-full px-4">
           <div className="flex items-center justify-between gap-4 lg:gap-8 h-16 lg:h-20">

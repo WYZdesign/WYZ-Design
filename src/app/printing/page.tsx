@@ -5,8 +5,10 @@ import HeroDots from "@/components/HeroDots";
 import { useState } from "react";
 import toast from "react-hot-toast";
 import Link from "next/link";
+import Image from "next/image";
 import ScrollReveal from "@/components/ScrollReveal";
 import ParallaxVideo from "@/components/ParallaxVideo";
+import { useIsDesktopViewport } from "@/lib/utils";
 
 import EnhancedMarquee from "@/components/EnhancedMarquee";
 import SuccessBurst from "@/components/SuccessBurst";
@@ -20,6 +22,17 @@ export default function PrintingPage() {
  const { earn } = useZeal();
   const [quoteSubmitted, setQuoteSubmitted] = useState(false);
   const [quoteSubmitting, setQuoteSubmitting] = useState(false);
+  // 2026-12-20 (Claude): the hero below used to render a desktop video
+  // (ParallaxVideo) AND a separate mobile video of the same file at the
+  // same time -- `hidden lg:grid` / `lg:hidden` only controls which one is
+  // *visible*, not which one downloads, so both autoplayed and buffered on
+  // every load regardless of screen size (confirmed live: both readyState
+  // 4, both playing). printing.mp4 is ~2.4MB, so that's ~2.4MB of wasted
+  // transfer on every single page load. Only mount the real <video> for
+  // whichever side actually matches the current viewport; the other side
+  // shows the same poster image it would show anyway as the video is
+  // starting up, so there's no layout flash, just one less duplicate video.
+  const isDesktop = useIsDesktopViewport(1024);
 
  return (
  <>
@@ -35,8 +48,15 @@ export default function PrintingPage() {
       which was leaving a large gap before the marquee below. */}
   <div className="hidden lg:grid lg:grid-cols-2 absolute inset-0">
 <div className="relative h-full">
-     <ParallaxVideo src="/videos/hero-banners/printing.mp4" speed={0.3} opacity={0.8} overlayOpacity={0} playbackRate={0.7} 
-         poster="/images/hero-printing.jpg" />
+     {isDesktop === true ? (
+       <ParallaxVideo src="/videos/hero-banners/printing.mp4" speed={0.3} opacity={0.8} overlayOpacity={0} playbackRate={0.7}
+           poster="/images/hero-printing.jpg" />
+     ) : (
+       // Shown while isDesktop is still null (not yet determined -- SSR and
+       // the first client render) as well as when it's confirmed false, so
+       // this side never mounts a real <video> until it's actually desktop.
+       <Image src="/images/hero-printing.jpg" alt="" fill sizes="50vw" className="object-cover" style={{ opacity: 0.8 }} />
+     )}
      {/* Wall of posters overlay - subtle poster wall texture */}
      <div className="absolute inset-0 [background-image:linear-gradient(135deg,rgba(255,255,255,0.03)_0%,transparent_50%),linear-gradient(45deg,rgba(255,255,255,0.02)_0%,transparent_50%),linear-gradient(225deg,rgba(255,255,255,0.04)_0%,transparent_50%)] [background-size:200px_200px] [background-position:0_0,100px_100px,200px_0] [mask-image:linear-gradient(to_bottom,rgba(0,0,0,1)_70%,transparent)]" />
     </div>
@@ -55,7 +75,14 @@ export default function PrintingPage() {
   {/* Mobile: merged hero */}
   <div className="lg:hidden absolute inset-0 flex flex-col items-center justify-center text-center">
    <div className="absolute inset-0 z-0">
-    <video src="/videos/hero-banners/printing.mp4" poster="/images/hero-printing.jpg" autoPlay muted loop playsInline preload="metadata" className="absolute inset-0 w-full h-full object-cover" />
+    {isDesktop === false ? (
+      <video src="/videos/hero-banners/printing.mp4" poster="/images/hero-printing.jpg" autoPlay muted loop playsInline preload="metadata" className="absolute inset-0 w-full h-full object-cover" />
+    ) : (
+      // Shown while isDesktop is still null (not yet determined) as well as
+      // when it's confirmed true, so this side never mounts a real <video>
+      // on an actual desktop visitor, not even for the first frame.
+      <Image src="/images/hero-printing.jpg" alt="" fill sizes="100vw" className="object-cover" />
+    )}
     <div className="absolute inset-0 bg-black/65 z-[1]" />
    </div>
     <div className="relative z-10 max-w-lg mx-auto px-6 sm:px-10 py-16 sm:py-20 pt-32 lg:pt-40 flex flex-col items-center justify-center h-full">

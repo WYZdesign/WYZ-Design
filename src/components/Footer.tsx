@@ -8,6 +8,7 @@ import toast from "react-hot-toast";
 import { FaTiktok } from "react-icons/fa6";
 import { trackMetaEvent } from "@/components/AnalyticsProvider";
 import { useZeal } from "@/components/ZealProvider";
+import { useIsDesktopViewport } from "@/lib/utils";
 
 const SITEMAP = {
   Services: [
@@ -54,6 +55,11 @@ export default function Footer() {
   const [subscribed, setSubscribed] = useState(false);
   const [subscribing, setSubscribing] = useState(false);
   const { earn } = useZeal();
+  // 2026-12-20 (Claude): same fix as Navbar.tsx -- `hidden lg:block` only
+  // hides the video visually, it still downloads and plays behind the
+  // poster on mobile. Gate the element itself so it doesn't mount below
+  // the lg breakpoint.
+  const isDesktop = useIsDesktopViewport();
   const h = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!email) return;
@@ -79,7 +85,9 @@ export default function Footer() {
   const videoBg = (
     <>
       <div className="absolute inset-0 wyz-red-gradient dark:wyz-red-gradient-light" />
-      <video src="/videos/wyz-nav-bg-new.mp4" poster="/images/hero-footer.jpg" className="hidden lg:block absolute inset-0 w-full h-full object-cover" style={{ objectPosition: "left top", transform: "scale(1.18)" }} autoPlay muted loop playsInline preload="none" />
+      {isDesktop && (
+        <video src="/videos/wyz-nav-bg-new.mp4" poster="/images/hero-footer.jpg" className="absolute inset-0 w-full h-full object-cover" style={{ objectPosition: "left top", transform: "scale(1.18)" }} autoPlay muted loop playsInline preload="none" />
+      )}
       <div className="absolute inset-0 bg-black/15 dark:bg-black/15" />
       <div className="absolute inset-0" style={{ background: "linear-gradient(to right, rgba(0,0,0,0) 40%, rgba(0,0,0,0.6) 70%, rgba(0,0,0,0.98) 100%)" }} />
     </>

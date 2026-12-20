@@ -1,5 +1,60 @@
 # HANDOVER
 
+## 2026-12-20 (part 2) — eliminated hidden duplicate hero/nav/footer video downloads
+
+User asked to "optimize further and ensure everything is absolutely perfect."
+Went looking for the same class of bug as the earlier home-page carousel fix
+(a `<video autoPlay>` inside a CSS `hidden`/`display:none` ancestor still
+downloads and plays -- CSS visibility does not stop a mounted video element
+from fetching) anywhere else on the site. Found it in four more places, all
+confirmed live via DOM inspection (readyState 4, not paused, despite
+`display: none`) before fixing:
+
+**Site-wide, every page (Navbar + Footer):** `src/components/Navbar.tsx` and
+`src/components/Footer.tsx` each render a decorative background video
+(`/videos/wyz-nav-bg-new.mp4`, ~605KB) marked `hidden lg:block`. On mobile
+this was fully downloading and autoplaying behind a `display:none` on
+*every single page of the site* for *every mobile visitor*, for zero visual
+benefit (mobile users never saw either video, even before the fix). Fixed
+by adding a new `useIsDesktopViewport()` hook in `src/lib/utils.tsx` (plain
+`matchMedia`, shared so Navbar/Footer/future callers don't duplicate the
+logic) and not mounting the `<video>` at all unless it actually measures as
+desktop width.
+
+**Hero sections with separate desktop/mobile video elements:** `/printing`,
+`/photography`, and `/designs` each render a desktop hero video
+(`ParallaxVideo` or a raw `<video>`) AND a *separate* mobile hero video of
+the *same file*, swapped visually via `hidden md:grid`/`md:hidden` (or
+`lg:` equivalents) -- the same bug as the one already fixed on `/events` in
+an earlier session, just not yet applied here. Both copies were downloading
+and playing simultaneously regardless of viewport:
+- `/printing` -- `printing.mp4` is **~2.4MB**, so this was ~2.4MB of pure
+  waste on every single page load.
+- `/designs` -- `designs.mp4` is ~937KB.
+- `/photography` -- `photography.mp4` is ~513KB.
+
+Fixed the same way: only mount the real `<video>`/`ParallaxVideo` on the
+side that `useIsDesktopViewport()` confirms is actually showing. The other
+side (and the state before the viewport is known, i.e. SSR and the first
+client paint) renders the hero's own static poster image instead, so there
+is no layout shift and no flash of the wrong hero arrangement -- just the
+video "starting up" very slightly later than before, which is normal for
+an autoplaying video regardless. This is why the hook returns `boolean |
+null` rather than a plain boolean: `null` means "not determined yet" and
+is treated the same as "wrong side" by both branches, so a real desktop
+visitor is never shown the mobile video (or vice versa) even for one frame
+before hydration settles.
+
+Did not find this pattern on `/services` or `/about`'s hero (those already
+use a single shared video, or split desktop video / mobile `<Image>`
+cleanly, no duplication) or the home page carousels (already fixed in an
+earlier session this same day).
+
+All four files pass `npx tsc --noEmit` and `npx eslint` clean. Pending:
+deploy, then live-reverify (video count + no visual flash on both a desktop
+and an iPhone-13-width check) on `/`, `/printing`, `/photography`,
+`/designs`, and any other page (nav/footer are site-wide).
+
 ## 2026-12-20 — site-wide bug sweep: CSP console error fixed, mobile check clean
 
 Continuing the post-perf-fix bug sweep across the site (console errors, nav

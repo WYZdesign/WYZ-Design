@@ -13,7 +13,7 @@ import EnhancedMarquee from "@/components/EnhancedMarquee";
 import ScrollParallaxCard from "@/components/ScrollParallaxCard";
 import ImageHoverReveal from "@/components/ImageHoverReveal";
 import TextSplit from "@/components/TextSplit";
-import { shuffleArray } from "@/lib/utils";
+import { shuffleArray, useIsDesktopViewport } from "@/lib/utils";
 import { NSFW_CATEGORIES } from "@/lib/nsfw-constants";
 import { useNsfwSession } from "@/hooks/useNsfwSession";
 import AgeGateModal from "@/components/AgeGateModal";
@@ -27,6 +27,12 @@ import { themeColor } from "@/lib/theme-colors";
  const [activeAlbum, setActiveAlbum] = useState<string | null>(null);
   const [showModelForm, setShowModelForm] = useState(false);
   const heroRef = useRef<HTMLDivElement>(null);
+  // 2026-12-20 (Claude): same fix as /printing -- the hero below mounted a
+  // desktop video AND a mobile video of the same file at once; `hidden
+  // md:grid` / `md:hidden` only hid one visually, both still downloaded and
+  // played (confirmed live). Only mount the real <video> for whichever
+  // side matches the actual viewport.
+  const isDesktop = useIsDesktopViewport(768);
   const nsfwSession = useNsfwSession();
   const [nsfwTarget, setNsfwTarget] = useState<string | null>(null);
 
@@ -276,25 +282,35 @@ return (
     {/* Right half: video */}
     <div className="relative h-full overflow-hidden">
     <div className="absolute inset-0 z-0">
-    <video
-     src="/videos/hero-banners/photography.mp4"
-     autoPlay muted loop playsInline
-     className="absolute inset-0 w-full h-full object-cover"
-     style={{ filter: "saturate(1.2) contrast(1.1)" }}
-     />
+    {isDesktop === true ? (
+      <video
+       src="/videos/hero-banners/photography.mp4"
+       autoPlay muted loop playsInline
+       className="absolute inset-0 w-full h-full object-cover"
+       style={{ filter: "saturate(1.2) contrast(1.1)" }}
+       />
+    ) : (
+      // Shown until isDesktop is confirmed true -- see note above.
+      <Image src="/images/hero-photography.jpg" alt="" fill sizes="50vw" className="object-cover" style={{ filter: "saturate(1.2) contrast(1.1)" }} />
+    )}
     <div className="absolute inset-0 bg-black/20 z-[1]" />
     </div>
     </div>
     </div>
     {/* Mobile merged */}
     <div className="md:hidden absolute inset-0 z-0">
-     <video
-      src="/videos/hero-banners/photography.mp4"
-      poster="/images/hero-photography.jpg"
-      autoPlay muted loop playsInline preload="metadata"
-      className="absolute inset-0 w-full h-full object-cover"
-      style={{ filter: "saturate(1.2) contrast(1.1)" }}
-      />
+     {isDesktop === false ? (
+       <video
+        src="/videos/hero-banners/photography.mp4"
+        poster="/images/hero-photography.jpg"
+        autoPlay muted loop playsInline preload="metadata"
+        className="absolute inset-0 w-full h-full object-cover"
+        style={{ filter: "saturate(1.2) contrast(1.1)" }}
+        />
+     ) : (
+       // Shown until isDesktop is confirmed false -- see note above.
+       <Image src="/images/hero-photography.jpg" alt="" fill sizes="100vw" className="object-cover" style={{ filter: "saturate(1.2) contrast(1.1)" }} />
+     )}
      <div className="absolute inset-0 bg-black/65 z-[1]" />
     </div>
     <div className="md:hidden absolute inset-0 z-10 flex items-center justify-center">
