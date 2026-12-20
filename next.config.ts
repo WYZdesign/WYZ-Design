@@ -127,7 +127,13 @@ const nextConfig: NextConfig = {
             "form-action 'self'",
             "media-src 'self' https://*.supabase.co https://minio.wyzmind.tech blob:",
             "object-src 'none'",
-            "upgrade-insecure-requests",
+            // 2026-12-20 (Claude): "upgrade-insecure-requests" is a no-op in a
+            // Report-Only policy by spec (it can't actually upgrade/block
+            // anything in report-only mode, only the enforcing policy above
+            // can) -- Chrome logs "the directive is ignored" to the console
+            // on every single page load because of it. Dropped from this
+            // Report-Only policy only; the enforcing CSP above keeps it,
+            // where it does real work.
             "report-to csp-endpoint",
           ].join("; ") },
           { key: "Report-To", value: JSON.stringify({ group: "csp-endpoint", max_age: 86400, endpoints: [{ url: "/api/csp-report" }] }) },

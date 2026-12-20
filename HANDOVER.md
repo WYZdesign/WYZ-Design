@@ -1,5 +1,46 @@
 # HANDOVER
 
+## 2026-12-20 — site-wide bug sweep: CSP console error fixed, mobile check clean
+
+Continuing the post-perf-fix bug sweep across the site (console errors, nav
+links, mobile viewport).
+
+**Fixed:** `next.config.ts` — the `Content-Security-Policy-Report-Only` header
+included `"upgrade-insecure-requests"`, which is a documented no-op in a
+report-only policy (it can't upgrade or block anything there, only an
+enforcing policy can). Chrome was logging "the directive is ignored" to the
+console on every single page load site-wide because of it. Removed it from
+the Report-Only header only. The enforcing `Content-Security-Policy` header
+keeps it (line ~114), where it does real work.
+
+**Checked, no bug found:**
+- Nav links (`src/components/navbar/nav-data.ts`): all 28 hrefs resolve, `/gallery`
+  correctly redirects to `/photography` via `next.config.ts` rewrites. Clean.
+- Mobile viewport clipping (iPhone 13, 390x844) on `/services` and `/merch`
+  hero sections: an automated overflow scan flagged both as having content
+  taller than their `overflow-hidden` containers. Traced both down to
+  full-bleed background `<video>`/`<img>` layers sized via `object-cover`
+  intentionally overflowing their box so they crop to fill it (standard
+  pattern, not a bug) — the actual heading/paragraph/button text in both
+  cases sits fully inside its box with room to spare. No clipping.
+- Duplicate `/api/auth/session` and `/api/analytics` network calls noted
+  earlier (each firing twice per page load on `/services`): not yet
+  root-caused, still open, see below.
+
+**Still open:**
+- `/api/auth/session` and `/api/analytics` firing twice per page load —
+  worth a closer look, but not confirmed as a real duplicate-call bug yet
+  (next-auth's `SessionProvider` revalidating on mount is one normal
+  explanation; haven't ruled it out vs. an actual double-fire).
+- Console-error sweep has only covered `/`, `/services`, `/events`, `/merch`
+  so far; remaining main pages not yet checked (about, contact, designs,
+  blog, booking, community, faq, featured-artist, loyalty, model-archive,
+  photography, printing, wyzmind, nomadic-breed).
+- Site-wide grep for other perf/bug patterns (other misplaced `priority`
+  flags, other eager-preload patterns) not yet started.
+- Broader broken-link check beyond nav (footer, in-content links) not yet
+  started.
+
 ## 2026-12-13 — narrow-mobile header/hero overlap fix
 
 **Fixed:** On the home hero, at narrow-mobile widths (verified at 320px), the fixed
