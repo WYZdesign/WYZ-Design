@@ -7,7 +7,16 @@
  */
 
 /** Categories that are gated at the album level (always blurred + age-gated). */
-export const NSFW_CATEGORIES = ["Intimate", "Bodypaint"];
+// 2026-12-19 (Claude): was ["Intimate", "Bodypaint"] -- "Intimate" is a
+// stale name. The real category (in CATEGORY_ALBUMS/CATEGORY_META, see
+// src/lib/data/photography-category.ts) is "Boudoir", and nothing in that
+// data ever used "Intimate", so this comparison always failed and the
+// entire Boudoir category was rendering completely ungated: no age
+// verification, no NSFW blur, no eager-load fix on its rows. This name is
+// also why the main /photography page's "Intimate" tile linked to an
+// empty category page while the real, populated Boudoir page sat
+// unlinked -- see src/lib/data/photography.ts for that half of the fix.
+export const NSFW_CATEGORIES = ["Boudoir", "Bodypaint"];
 
 /** Threshold for classifying an image as NSFW (Porn + Sexy combined confidence). */
 export const NSFW_CONFIDENCE_THRESHOLD = 0.65;

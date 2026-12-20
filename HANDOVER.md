@@ -505,3 +505,99 @@ an album correctly filed under Events but given a date/name that doesn't
 match what's actually in it) -- that needs a human glance at the album
 name vs. its first photo, which wasn't done here given the volume (307
 albums).
+
+## 2026-12-19 (same session): found and fixed the real "wrong gallery" bug -- 6 categories were unreachable/broken on the main photography page
+
+Torreé's follow-up: "i just dont want studio photos in bodypaint or anything
+dumb and all sub pages for galleries should be properly formatted and there
+should be cover images for all albums and galleries that need one too."
+
+The per-image category-vs-folder check from earlier (0 mismatches across
+5,877 images) was real but too narrow -- it couldn't catch a whole
+*category* being unreachable or misrouted, only a photo filed in the wrong
+one. Went back and checked the actual navigation path from the main
+`/photography` page and found two real, confirmed, serious bugs:
+
+**1. The "Intimate" tile linked to an empty gallery; the real Boudoir
+gallery was unlinked from site navigation.** `src/lib/data/photography.ts`'s
+`ALBUMS` list (used only by the main `/photography` landing page's tile
+grid) still had a category called `"Intimate"`. The real category, with 14
+real albums, is `"Boudoir"` (`src/lib/data/photography-category.ts`). These
+names never matched, so clicking the "Intimate" tile took you to
+`/photography/Intimate` -- a page with zero albums, confirmed live
+(screenshotted it: age gate shows, but `CATEGORY_ALBUMS` has no `"Intimate"`
+key so the page behind the gate has nothing in it). Meanwhile
+`/photography/Boudoir`, which actually has the 14 real albums, was never
+linked from anywhere on the site -- reachable only by typing the URL.
+Renamed `"Intimate"` to `"Boudoir"` everywhere in `photography.ts` (the
+album list, description, and cover image, which already pointed at
+`Boudoir.jpg` -- only the key was wrong).
+
+**2. 5 whole categories (158 albums) had no tile on the main photography
+page at all: Portraits, Concerts, Street, Editorial, Commercial.** These
+exist and work fine at their direct URLs
+(`/photography/Portraits` etc, confirmed via the category-vs-folder check
+earlier), but `ALBUMS` only ever listed 8 of the 13 real categories, so
+there was never a way to discover them by browsing from `/photography` --
+a dead end hiding more than a third of the site's categories. Added all 5
+to `ALBUMS`/`ALBUM_DESC` (descriptions copied from `CATEGORY_META` for
+consistency) and gave each a real cover image pulled straight from that
+category's own first album on Supabase (already whitelisted for next/image
+in `next.config`) rather than uploading new local assets -- a real,
+verified, correctly-categorized photo, not a placeholder.
+
+**3. Root cause of bug #1 traced one layer deeper and fixed there too:**
+`src/lib/nsfw-constants.ts`'s `NSFW_CATEGORIES` was also `["Intimate",
+"Bodypaint"]` -- the same stale name. Its own file comment says "Boudoir/
+lingerie are also gated", but the actual array never said "Boudoir", so the
+age-gate check (`isGated = GATED_CATEGORIES.some(g => g.toLowerCase() ===
+category.toLowerCase())` in `[category]/page.tsx`) silently always failed
+for the real Boudoir category. The entire Boudoir gallery -- 14 albums of
+intimate/boudoir content -- was rendering with **no age verification and
+no NSFW blur at all**, the opposite of the Bodypaint page's behavior one
+category over. Fixed by changing the constant to `["Boudoir", "Bodypaint"]`.
+This also means Boudoir now gets the eager-load + model-dedup fix from
+earlier in this session automatically, since it shares the same gated code
+path as Bodypaint.
+
+`npx tsc --noEmit` and `eslint` clean on both touched files
+(`src/lib/nsfw-constants.ts`, `src/lib/data/photography.ts`).
+
+**Separate, smaller finding, not fixed (needs WYZMIND, not this repo):**
+`src/lib/data/dated-albums.json` (powers `/photography/archive`, a
+different, older "by date" archive separate from the 13 named categories)
+has 301 albums; 12 have no `cover` field. The archive page already
+degrades gracefully for a missing cover (a styled gradient placeholder
+showing the day number, not a broken box), so this isn't visually broken,
+but several of these are real, sizable albums that deserve a real
+thumbnail instead of a placeholder:
+
+- dated-2026-10-13-2026-10-13 (2026-10-13) -- 546 stills
+- dated-2025-10-25-2025-10-25 (2025-10-25) -- 453 stills
+- dated-2025-10-19-2025-10-19 (2025-10-19) -- 97 stills
+- dated-2025-06-18-2025-06-18 (2025-06-18) -- 177 stills
+- dated-2024-03-27-2024-03-27 (2024-03-27) -- 2,058 stills
+- dated-2024-03-26-2024-03-26 (2024-03-26) -- 2,834 stills
+- dated-2021-06-15-2021-06-15 (2021-06-15) -- 317 stills
+- dated-2021-06-10-2021-06-10 (2021-06-10) -- 257 stills
+- dated-2021-06-06-2021-06-06 (2021-06-06) -- 193 stills
+- dated-2026-10-14-2026-10-14 (2026-10-14) -- 0 stills, 3 videos
+- dated-2024-11-22-2024-11-22 (2024-11-22) -- 3 stills
+- dated-2025-08-03-icloud-2025-08-03 (2025-08-03) -- 1 still
+
+This file's covers point at `minio.wyzmind.tech`, Torreé's own local
+object storage -- not reachable from this cloud session, so I can't pick a
+real photo from each of these albums to use as a cover myself. WYZMIND, with
+local access to that storage, should be able to pull the first (or best)
+still from each of these 12 slugs and set its `cover` field the same way
+the other 289 albums already have one.
+
+**Visual category-content spot check (the "no studio photos in bodypaint"
+ask):** live-checked the Bodypaint, Boudoir, and several other category
+pages after the fixes above -- no out-of-place content spotted by eye.
+Given the volume (307 albums / 5,877 photos total), a full photo-by-photo
+visual pass of every single image wasn't done; the per-image
+folder-path-vs-category check earlier in this session (0 mismatches) is
+the structural guarantee that covers all 5,877 images exactly, since the
+folder path is independent, ground-truth data, not something the display
+code could get wrong on its own.
