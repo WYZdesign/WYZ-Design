@@ -1,5 +1,35 @@
 # HANDOVER
 
+## 2026-12-20 (part 3) — removed a dead, warning-spamming video preload
+
+Continuing the "optimize further" pass: a full (not just `onlyErrors`)
+console read on the home page turned up `<link rel=preload> uses an
+unsupported \`as\` value`. Traced it to `src/app/events/page.tsx` and
+`src/app/events/diy-shows/page.tsx`, both of which build a
+`<link rel="preload" as="video">` tag by hand on every hero-video change,
+intending to warm the cache for instant playback.
+
+Checked it against the spec history: `as="video"` was proposed for
+`<link rel=preload>` but Chrome and Safari both explicitly never
+implemented it (https://bugs.chromium.org/p/chromium/issues/detail?id=977033)
+-- it's not a bug in our code, the browsers just don't support that
+destination value, so the preload silently does nothing in either browser
+while logging the warning on every single page load on both pages.
+Confirmed `heroReady` (used for the hero's fade-in) comes from the actual
+`<video>` element's own `onCanPlay` handler, not from this dead preload
+effect, so removing it has no effect on behavior -- the video's own
+`preload="metadata"` attribute already starts it loading as soon as it
+mounts. Removed the effect from both files.
+
+Also checked the raw `<img>` usage site-wide (cart/order thumbnails,
+archive page, splash logo) and `next/image fill` usages missing `sizes` --
+nothing worth changing: the raw `<img>` spots are small, already
+lazy-loaded where appropriate, and the two `fill`-without-`sizes` spots are
+both `unoptimized`, where `sizes` has no effect anyway.
+
+Both files pass `npx tsc --noEmit` and `npx eslint` clean (only pre-existing,
+unrelated warnings remain).
+
 ## 2026-12-20 (part 2) — eliminated hidden duplicate hero/nav/footer video downloads
 
 User asked to "optimize further and ensure everything is absolutely perfect."

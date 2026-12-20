@@ -30,17 +30,14 @@ const [heroVideo, setHeroVideo] = useState<string | null>(null);
     setHeroVideo(DIY_HERO_CLIPS[Math.floor(Math.random() * DIY_HERO_CLIPS.length)]);
   }, []);
 
-  // Preload hero video for instant playback
-  useEffect(() => {
-    if (!heroVideo) return;
-    const link = document.createElement("link");
-    link.rel = "preload";
-    link.as = "video";
-    link.href = heroVideo;
-    link.type = "video/mp4";
-    document.head.appendChild(link);
-    return () => { document.head.removeChild(link); };
-  }, [heroVideo]);
+  // 2026-12-20 (Claude): removed a `<link rel="preload" as="video">` effect
+  // that used to live here -- as="video" was proposed in the Fetch spec but
+  // Chrome and Safari both explicitly never implemented it (see
+  // https://bugs.chromium.org/p/chromium/issues/detail?id=977033), so this
+  // was doing nothing but logging "unsupported `as` value" to the console
+  // on every page load. The hero <video> element's own `preload="metadata"`
+  // below already starts loading as soon as it mounts; heroReady (used for
+  // the fade-in above) comes from its onCanPlay handler, not from this.
  const visibleEvents = shuffled.slice(0, visibleCount);
  const hasMore = visibleCount < shuffled.length;
 
