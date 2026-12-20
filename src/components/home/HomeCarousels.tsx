@@ -4,7 +4,6 @@
 // (oversized-file split, board S9 follow-up). No behavior change.
 
 import { useRef, useEffect, useCallback, useState } from "react";
-import Image from "next/image";
 import { staticSrc } from "@/lib/static-src";
 
 const CAROUSEL_H = "h-[232px] sm:h-[338px] md:h-[423px]";
@@ -31,8 +30,10 @@ function getAlt(item: CarouselItem): string {
   return item.alt || "";
 }
 
+const VIDEO_TYPES = new Set(["video", "diy-video", "logo-intro"]);
+
 function isVideo(item: CarouselItem): boolean {
-  return typeof item !== "string" && item.type === "video";
+  return typeof item !== "string" && !!item.type && VIDEO_TYPES.has(item.type);
 }
 
 /** Keep the type order (photo, design, video, ...) but randomize which item lands in each slot. */
@@ -51,25 +52,41 @@ function reshuffleWithinType(items: CarouselItem[]): CarouselItem[] {
   });
 }
 
-/** Resolve once the media is fully usable (decoded image / playable video), or after a cap so a bad file never blocks the strip. */
-function preload(item: CarouselItem, capMs: number): Promise<void> {
+/**
+ * Resolve true once the media is fully usable (decoded image / playable
+ * video), resolve true after a cap so a merely-slow file never blocks the
+ * strip, or resolve false on a real load error. 2026-12-19 (Claude): this
+ * used to resolve the same way (void, always "done") whether the file loaded
+ * or failed, so a genuinely broken/missing asset still got mounted in the
+ * real list, immediately failed its own onError, and had its parent set to
+ * display:none *after* layout -- a permanent hole in the track exactly where
+ * that tile should be. Now callers can filter real failures out of the list
+ * before it's ever rendered, so a broken file produces no tile and no gap at
+ * all instead of a collapsed one.
+ */
+function preload(item: CarouselItem, capMs: number): Promise<boolean> {
   return new Promise((resolve) => {
-    const done = () => resolve();
-    const timer = setTimeout(done, capMs);
-    const finish = () => { clearTimeout(timer); done(); };
+    let settled = false;
+    const finish = (ok: boolean) => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      resolve(ok);
+    };
+    const timer = setTimeout(() => finish(true), capMs);
     if (isVideo(item)) {
       const v = document.createElement("video");
       v.preload = "auto";
       v.muted = true;
-      v.oncanplaythrough = finish;
-      v.onloadeddata = finish;
-      v.onerror = finish;
+      v.oncanplaythrough = () => finish(true);
+      v.onloadeddata = () => finish(true);
+      v.onerror = () => finish(false);
       v.src = getSrc(item);
       v.load();
     } else {
       const img = new window.Image();
-      img.onload = () => { (img.decode ? img.decode().catch(() => {}) : Promise.resolve()).then(finish); };
-      img.onerror = finish;
+      img.onload = () => { (img.decode ? img.decode().catch(() => {}) : Promise.resolve()).then(() => finish(true)); };
+      img.onerror = () => finish(false);
       img.src = getSrc(item);
     }
   });
@@ -85,6 +102,16 @@ export function SmoothCarousel({ items, className = "", speed = 0.575, direction
   const dirRef = useRef(direction === "right" ? -1 : 1);
   const [list, setList] = useState<CarouselItem[]>(() => Array.from(new Map(items.map((item) => [getSrc(item), item])).values()));
   const [ready, setReady] = useState(false);
+  // 2026-12-19 (Claude): used to be a hardcoded "doubled" (2x) list. On a
+  // short list (or a very wide desktop window) 2 copies can be narrower than
+  // the visible viewport, so the loop wraps before a full screen's worth of
+  // track has scrolled past -- the tail end of the strip runs out of tiles
+  // and shows empty track for a beat before the wrap catches up. That reads
+  // exactly like "the carousel has gaps." Instead, measure the real rendered
+  // width of one copy against the container and repeat the list as many
+  // times as needed so there's always at least 2 full viewports of track,
+  // regardless of list length or screen width.
+  const [copies, setCopies] = useState(2);
 
   useEffect(() => { dirRef.current = direction === "right" ? -1 : 1; }, [direction]);
 
@@ -98,9 +125,43 @@ export function SmoothCarousel({ items, className = "", speed = 0.575, direction
     // reshuffle can repeat sources when a type has fewer items than slots; that is fine for the loop.
     setList(finalList);
     setReady(false);
-    Promise.all(finalList.map((it) => preload(it, 3500))).then(() => { if (!cancelled) setReady(true); });
+    setCopies(2);
+    Promise.all(finalList.map((it) => preload(it, 3500))).then((oks) => {
+      if (cancelled) return;
+      // Drop confirmed-broken tiles before the list is ever shown, so a dead
+      // file never shows up as a gap. Fall back to the full list in the
+      // (extremely unlikely) case every single tile failed, so the strip
+      // isn't left completely empty.
+      const survivors = finalList.filter((_, idx) => oks[idx]);
+      setList(survivors.length > 0 ? survivors : finalList);
+      setReady(true);
+    });
     return () => { cancelled = true; };
   }, [items, shuffleOnMount]);
+
+  // Once the (at least 2x) list is laid out and ready, check whether one
+  // copy of it is actually wide enough to cover the visible container twice
+  // over (the minimum needed for the translateX wrap to always have a full
+  // screen of track ahead of and behind the visible window). If not, bump
+  // the copy count and let the DOM re-render with more repeats -- this runs
+  // again on resize so rotating a phone or widening a browser window can't
+  // reintroduce a gap either.
+  useEffect(() => {
+    if (!ready) return;
+    const section = sectionRef.current;
+    const track = trackRef.current;
+    if (!section || !track) return;
+    const measure = () => {
+      const containerWidth = section.clientWidth;
+      const oneCopyWidth = track.scrollWidth / copies;
+      if (containerWidth <= 0 || oneCopyWidth <= 0) return;
+      const needed = Math.max(2, Math.ceil((containerWidth * 2) / oneCopyWidth));
+      if (needed > copies) setCopies(needed);
+    };
+    measure();
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
+  }, [ready, copies, list]);
 
   useEffect(() => {
     const sec = sectionRef.current;
@@ -138,18 +199,20 @@ export function SmoothCarousel({ items, className = "", speed = 0.575, direction
     const tick = () => {
       if (!paused.current && el) {
         offsetRef.current -= speed * dirRef.current;
-        // The track holds the list twice plus one trailing gap, so exactly half
-        // of scrollWidth is one full period. Wrap both directions seamlessly.
-        const half = el.scrollWidth / 2;
-        if (offsetRef.current <= -half) offsetRef.current += half;
-        else if (offsetRef.current >= half) offsetRef.current -= half;
+        // The track holds `copies` repeats of the list plus one trailing gap,
+        // so scrollWidth / copies is exactly one period. Wrap both directions
+        // seamlessly regardless of how many copies were needed to cover the
+        // viewport.
+        const period = el.scrollWidth / copies;
+        if (offsetRef.current <= -period) offsetRef.current += period;
+        else if (offsetRef.current >= period) offsetRef.current -= period;
         el.style.transform = `translateX(${offsetRef.current}px)`;
       }
       raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [speed, ready, list]);
+  }, [speed, ready, list, copies]);
 
   const handleClick = () => {
     paused.current = true;
@@ -173,7 +236,8 @@ export function SmoothCarousel({ items, className = "", speed = 0.575, direction
     clickTimer.current = setTimeout(() => { paused.current = false; }, 3000);
   };
 
-  const doubled = [...list, ...list];
+  const repeated: CarouselItem[] = [];
+  for (let c = 0; c < copies; c++) repeated.push(...list);
 
   return (
     <div ref={sectionRef} aria-hidden="true" className={`overflow-hidden ${CAROUSEL_H} ${className}`} onClick={handleClick} onTouchStart={handleTouchStart} onTouchEnd={handleTouchEnd}>
@@ -183,7 +247,7 @@ export function SmoothCarousel({ items, className = "", speed = 0.575, direction
         style={{ opacity: ready ? 1 : 0 }}
         aria-hidden="true"
       >
-        {doubled.map((item, i) => {
+        {repeated.map((item, i) => {
           const src = getSrc(item);
           return (
             <div key={i} className="group flex-none h-full relative overflow-hidden rounded-sm" onClick={onItemClick && !isVideo(item) ? () => onItemClick(src) : undefined}>
@@ -224,6 +288,35 @@ export function LogoCarousel({ items, speed = 0.575 }: { items: { name: string; 
  const sectionRef = useRef<HTMLDivElement>(null);
  const clickTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
  const touchStartX = useRef<number | null>(null);
+ // 2026-12-19 (Claude): this strip used to render with next/image's default
+ // `loading="lazy"`, no `priority`, and no ready-gating at all -- live check
+ // on production showed every single logo tile stuck at naturalWidth 0 /
+ // complete:false until the section was scrolled close enough to trigger the
+ // browser's own lazy-load threshold. On an always-auto-scrolling marquee
+ // that reads as the whole strip going blank (a huge gap) the moment anyone
+ // lands near it, then logos popping in one by one while it's already
+ // moving. Switched to the same pattern SmoothCarousel already uses: plain
+ // eager <img> tags, preloaded and decoded up front, hidden (opacity 0)
+ // until every logo is ready, then faded in all at once -- so the strip is
+ // either fully there or not shown yet, never half-populated.
+ const [ready, setReady] = useState(false);
+ const [copies, setCopies] = useState(3);
+
+ const uniqueLogos = Array.from(new Map(items.map((l) => [l.img, l])).values());
+
+ useEffect(() => {
+ let cancelled = false;
+ setReady(false);
+ Promise.all(uniqueLogos.map((logo) => new Promise<void>((resolve) => {
+ const img = new window.Image();
+ const timer = setTimeout(() => resolve(), 3500);
+ img.onload = () => { clearTimeout(timer); resolve(); };
+ img.onerror = () => { clearTimeout(timer); resolve(); };
+ img.src = staticSrc(logo.img);
+ }))).then(() => { if (!cancelled) setReady(true); });
+ return () => { cancelled = true; };
+ // eslint-disable-next-line react-hooks/exhaustive-deps
+ }, [items]);
 
  useEffect(() => {
  const sec = sectionRef.current;
@@ -234,21 +327,42 @@ export function LogoCarousel({ items, speed = 0.575 }: { items: { name: string; 
  }, []);
 
  useEffect(() => {
+ if (ready) paused.current = false;
+ }, [ready]);
+
+ useEffect(() => {
+ if (!ready) return;
+ const section = sectionRef.current;
+ const track = trackRef.current;
+ if (!section || !track) return;
+ const measure = () => {
+ const containerWidth = section.clientWidth;
+ const oneCopyWidth = track.scrollWidth / copies;
+ if (containerWidth <= 0 || oneCopyWidth <= 0) return;
+ const needed = Math.max(3, Math.ceil((containerWidth * 2) / oneCopyWidth));
+ if (needed > copies) setCopies(needed);
+ };
+ measure();
+ window.addEventListener("resize", measure);
+ return () => window.removeEventListener("resize", measure);
+ }, [ready, copies, uniqueLogos.length]);
+
+ useEffect(() => {
  const el = trackRef.current;
- if (!el) return;
+ if (!el || !ready) return;
  let raf: number;
  const tick = () => {
  if (!paused.current && el) {
  offsetRef.current += speed;
- const half = el.scrollWidth / 2;
- if (offsetRef.current >= half) offsetRef.current -= half;
+ const period = el.scrollWidth / copies;
+ if (offsetRef.current >= period) offsetRef.current -= period;
  el.style.transform = `translateX(${-offsetRef.current}px)`;
  }
  raf = requestAnimationFrame(tick);
  };
  raf = requestAnimationFrame(tick);
  return () => cancelAnimationFrame(raf);
- }, [speed]);
+ }, [speed, ready, copies]);
 
  const handleClick = () => {
  paused.current = true;
@@ -272,20 +386,33 @@ export function LogoCarousel({ items, speed = 0.575 }: { items: { name: string; 
  clickTimer.current = setTimeout(() => { paused.current = false; }, 3000);
  };
 
- const uniqueLogos = Array.from(new Map(items.map((l) => [l.img, l])).values());
- const tripled = [...uniqueLogos, ...uniqueLogos, ...uniqueLogos];
+ const repeated: { name: string; img: string }[] = [];
+ for (let c = 0; c < copies; c++) repeated.push(...uniqueLogos);
 
  return (
  <div ref={sectionRef} className="overflow-hidden" onClick={handleClick} onTouchStart={handleTouchStart} onTouchEnd={handleTouchEnd}>
-  <div ref={trackRef} className="flex gap-8 sm:gap-12 lg:gap-16 items-center py-3 will-change-transform cursor-pointer">
-  {tripled.map((logo, i) => (
+  <div
+    ref={trackRef}
+    className="flex gap-8 sm:gap-12 lg:gap-16 items-center py-3 will-change-transform cursor-pointer transition-opacity duration-500"
+    style={{ opacity: ready ? 1 : 0 }}
+  >
+  {repeated.map((logo, i) => (
   <div key={i} className="flex-none flex items-center justify-center opacity-70 hover:opacity-100 transition-all duration-300 hover:scale-[1.02]">
     {/* 2026-10-30 (Claude): grayscale-by-default, full color on hover -- a
        small, common agency-site touch that makes an otherwise-static logo
        strip feel alive without adding any new motion for folks with
        prefers-reduced-motion (the color transition still respects that,
-       since it's just a filter/opacity tween, not movement). */}
-    <Image src={logo.img} alt={logo.name} width={96} height={96} className="h-10 sm:h-12 max-w-[110px] sm:max-w-[150px] w-auto object-contain grayscale hover:grayscale-0 dark:invert dark:hover:invert-0 transition-all duration-300" />
+       since it's just a filter/opacity tween, not movement).
+       2026-12-19 (Claude): plain eager <img> instead of next/image -- see
+       the ready-gating note above for why. */}
+    {/* eslint-disable-next-line @next/next/no-img-element */}
+    <img
+      src={staticSrc(logo.img)}
+      alt={logo.name}
+      draggable={false}
+      className="h-10 sm:h-12 max-w-[110px] sm:max-w-[150px] w-auto object-contain grayscale hover:grayscale-0 dark:invert dark:hover:invert-0 transition-all duration-300"
+      onError={(e) => { e.currentTarget.style.display = "none"; }}
+    />
  </div>
  ))}
  </div>

@@ -1,12 +1,15 @@
-import { HERO_IMAGES_RAW, DESIGN_SHOWCASE_RAW, MODELS_RAW_RECORDS, CLIENT_LOGOS_RAW } from "./home";
+import { HERO_IMAGES_RAW, DESIGN_SHOWCASE_RAW, MODELS_RAW_RECORDS, CLIENT_LOGOS_RAW, LOGO_INTROS_RAW } from "./home";
+import { DIY_HERO_CLIPS } from "./events";
 
-// Gallery order: photography, design, video, repeating. Which photo / design /
-// video lands in each slot is shuffled (seeded here for SSR, reshuffled on the
-// client by SmoothCarousel's shuffleOnMount), but the pattern never changes.
-// Client logos are NOT part of the gallery carousels (they have their own strip).
-import { LOGO_INTROS_RAW } from "./home";
+// Gallery order: photo (photography) -> diy event recap video -> design ->
+// logo intro, repeating in that exact order on every home-page carousel.
+// Which photo / clip / design / intro lands in each slot of its type is
+// shuffled (seeded here for SSR, reshuffled on the client by SmoothCarousel's
+// shuffleOnMount), but the 4-way pattern itself never changes.
+// Client logos are NOT part of this gallery -- they have their own strip
+// (LogoCarousel), re-exported below for that use.
 
-export type GalleryType = "photography" | "design" | "video";
+export type GalleryType = "photography" | "diy-video" | "design" | "logo-intro";
 
 export interface MixedCarouselItem {
   src: string;
@@ -30,29 +33,32 @@ function seededShuffle<T>(array: T[], seed: number): T[] {
 
 const photoPool = Array.from(new Set([...HERO_IMAGES_RAW, ...MODELS_RAW_RECORDS]));
 const designPool = Array.from(new Set(DESIGN_SHOWCASE_RAW));
-const videoPool = Array.from(new Set(LOGO_INTROS_RAW));
+const diyVideoPool = Array.from(new Set(DIY_HERO_CLIPS));
+const logoIntroPool = Array.from(new Set(LOGO_INTROS_RAW));
 
-// 2026-12-10 (Claude): rounds was 8 -- only 8 photos / 8 designs / 8 videos
-// (24 tiles total) ever appeared in a given carousel, no matter how many
-// hundreds of photos/designs/videos actually exist in the pools below, and
-// that same small slice was it forever (module-level build, not reshuffled
-// per visit beyond swapping which tile sits in which slot). Per direct
-// instruction ("tons of pics... should never... be redundant"), bumped to
-// 20: the videoPool (the smallest of the three, ~21 items) is the ceiling
-// for how far this can go before the `i % pool.length` indexing below would
-// start repeating within a single carousel, so 20 is as much real variety
-// as can be squeezed in without reintroducing duplicates, while keeping the
-// per-carousel preload (SmoothCarousel waits on every tile before showing
-// anything) bounded rather than ballooning toward slow/gappy loading.
-export function buildOrderedGallery(seed: number, rounds = 20): MixedCarouselItem[] {
+// 2026-12-19 (Claude): per direct instruction, the 3-way photo/design/video
+// round-robin became a 4-way photo -> diy-recap-video -> design -> logo-intro
+// cycle (the old "video" category was actually sourced from logo-intro clips,
+// not real DIY recap footage -- diyVideoPool now pulls the real thing from
+// DIY_HERO_CLIPS, the pre-cut 30s/silent/<=1280px hero copies built for
+// exactly this kind of always-on looping strip). rounds stays at 15 (was 20
+// for a 3-way cycle = 60 tiles/carousel; 15 for a 4-way cycle = 60 tiles too,
+// same preload weight) so SmoothCarousel's wait-for-everything-before-reveal
+// doesn't get slower than before. diyVideoPool is the smallest pool (13) so
+// it repeats a couple of times across 15 rounds -- on a long horizontally
+// scrolling strip that's never noticeable, and it's a better trade than
+// starving preload by pulling the round count down to 13.
+export function buildOrderedGallery(seed: number, rounds = 15): MixedCarouselItem[] {
   const photos = seededShuffle(photoPool, seed * 3 + 1);
   const designs = seededShuffle(designPool, seed * 5 + 2);
-  const videos = seededShuffle(videoPool, seed * 7 + 3);
+  const diyVideos = seededShuffle(diyVideoPool, seed * 7 + 3);
+  const logoIntros = seededShuffle(logoIntroPool, seed * 11 + 4);
   const out: MixedCarouselItem[] = [];
   for (let i = 0; i < rounds; i++) {
     out.push({ src: photos[(i + seed * 3) % photos.length], type: "photography" });
+    out.push({ src: diyVideos[i % diyVideos.length], type: "diy-video" });
     out.push({ src: designs[i % designs.length], type: "design" });
-    out.push({ src: videos[i % videos.length], type: "video" });
+    out.push({ src: logoIntros[i % logoIntros.length], type: "logo-intro" });
   }
   return out;
 }

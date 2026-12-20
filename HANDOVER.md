@@ -276,3 +276,73 @@ swap, events page copy + pagination, printing flip-card images, services
 icon hover-invert, by-the-numbers accuracy -- needs real figures from
 Torreé). Full revenue-readiness pass (#127) comes after admin/credits work
 settles.
+
+## 2026-12-19: Home page carousel gaps -- root-caused and fixed
+
+Torreé's top-priority ask this round: the home page carousels "always show
+gaps" / have "missing stuff," and the mixed carousels needed a fixed content
+order (photo -> diy event recap video -> design -> logo intro). Investigated
+live on production (DOM measurements via Chrome devtools, not guesswork)
+before touching code. Found three real, confirmed causes:
+
+**1. Logo strip (`LogoCarousel`) was rendering fully invisible on load.**
+Live check showed all 72 tiles (24 client logos x3) at `naturalWidth: 0`,
+`complete: false`. Root cause: it used `next/image`'s default `loading="lazy"`
+with no `priority` and no ready-gating, on a strip positioned well below the
+fold that also auto-scrolls via `translateX`. The browser's native lazy-load
+threshold never fired until the section was scrolled very close, so the
+entire strip was blank (a big, obvious gap) until then, and logos popped in
+one at a time once it did -- on an already-moving strip. Fixed by switching
+to the same preload-and-fade-in pattern `SmoothCarousel` already uses: plain
+eager `<img>` tags, preloaded off-DOM first, strip kept at `opacity: 0` until
+every logo has loaded (or hit a 3.5s cap), then faded in all at once.
+
+**2. Fixed-duplication-count looping could gap on a short list or wide
+screen.** Both `SmoothCarousel` (hardcoded `doubled = [...list, ...list]`)
+and the old `LogoCarousel` (hardcoded `tripled`) assumed a fixed number of
+repeats was always wide enough to cover the visible viewport twice over (the
+minimum needed for the `translateX` wrap-around to always have a full screen
+of track ahead of and behind the visible window). On a short list or a very
+wide desktop monitor that assumption can fail, and the track runs out before
+the wrap catches up -- a trailing gap. Both components now measure the real
+rendered width of one copy against the container after load and compute how
+many copies are actually needed, growing the repeat count (and re-measuring
+on window resize) until there's always at least 2 full viewports of track,
+regardless of list length or screen width.
+
+**3. A broken/missing file used to leave a permanent hole.** `preload()`
+used to resolve the same way whether a file loaded or errored, so a
+genuinely broken asset still got mounted, failed on its own, and had its
+tile's `display` set to `none` *after* layout -- a hole exactly where that
+tile should be, forever. `preload()` now distinguishes success/cap-timeout
+(both still "good to show") from a real `onerror`, and a confirmed-broken
+tile is filtered out of the list before it's ever rendered, so a dead file
+produces no tile and no gap at all. (Every file in the 4 data pools below was
+actually confirmed present in `public/` on this check, so this is a
+forward-looking hardening, not a fix for a presently-broken asset.)
+
+**Content order, fixed as requested.** `src/lib/data/mixed-carousel.ts`'s
+`buildOrderedGallery` was a 3-way `photo, design, video` round-robin where
+"video" was actually sourced from logo-intro clips (`LOGO_INTROS_RAW`), not
+real DIY recap footage. Rebuilt as a 4-way cycle in the exact order asked
+for: photo (photography) -> diy event recap video -> design (flyers/logos/
+cover art) -> logo intro, repeating. The real DIY-recap pool is
+`DIY_HERO_CLIPS` from `src/lib/data/events.ts` (13 pre-cut, 30s, silent,
+<=1280px hero copies of the real DIY show recap videos -- built earlier for
+the events-page hero, reused here since it's exactly the right shape for an
+always-on looping strip). `rounds` dropped from 20 to 15 so the 4-way cycle
+produces the same ~60 tiles per carousel as the old 3-way cycle at 20 rounds,
+keeping SmoothCarousel's wait-for-everything-before-reveal preload weight
+the same as before (not slower).
+
+Files touched: `src/components/home/HomeCarousels.tsx` (both carousel
+components), `src/lib/data/mixed-carousel.ts` (4-way order + real DIY pool).
+No `src/lib/data/home.ts` changes -- all of HERO_IMAGES_RAW, DESIGN_SHOWCASE_RAW,
+LOGO_INTROS_RAW, MODELS_RAW_RECORDS, CLIENT_LOGOS_RAW paths were confirmed to
+exist in `public/` (counts match: 30, 30, 21, 181, 24).
+
+Verified `npx tsc --noEmit` and `eslint` clean. Live verification on
+production after deploy still needed: confirm logo strip fades in fully
+(never blank) on both desktop and a narrow-phone viewport, confirm the
+4-category order renders correctly, and watch a full loop cycle on all 3
+mixed carousels + the logo strip for any residual trailing gap.
