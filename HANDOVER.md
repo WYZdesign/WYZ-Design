@@ -790,3 +790,29 @@ recap videos (10-21MB each) live under `/events`, not the home page, so they
 were out of scope here.
 
 `npx tsc --noEmit` and `npx eslint` clean on both touched files.
+
+---
+
+## 2026-12-20 — Home page perf, part 2: the real <video> tags were still mounting eagerly
+
+Live-checked the previous fix on production right after it deployed and
+found it was incomplete: the IntersectionObserver gate only delayed the
+*hidden probe* elements used for readiness-checking (`preload()`'s
+`document.createElement("video")`), not the real, visible `<video autoPlay>`
+tags the carousels actually render. Those real tags were still being mounted
+into the DOM immediately for all 3 carousels on page load (just hidden via
+the track's `opacity:0`), and a mounted `<video autoPlay>` tag starts
+fetching on its own the instant it exists, independent of any JS-level
+"ready" gating -- live network inspection on wyzdesign.com confirmed over
+150 real `<video>` elements already sitting at `readyState: 4` (fully loaded)
+shortly after load, well before a user would ever scroll to carousels 2/3.
+
+Fixed by not rendering the tile list at all until `shouldLoad` (the same
+IntersectionObserver flag from part 1) is true, for both `SmoothCarousel` and
+`LogoCarousel`. The outer wrapper keeps its layout space reserved the whole
+time (`CAROUSEL_H` for SmoothCarousel, an explicit `min-h` matching the logo
+size for LogoCarousel), so there's no layout shift once tiles do mount --
+this only changes *when* the real elements get created, not how they look
+once they do.
+
+`npx tsc --noEmit` and `npx eslint` clean.

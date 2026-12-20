@@ -281,7 +281,20 @@ export function SmoothCarousel({ items, className = "", speed = 0.575, direction
         style={{ opacity: ready ? 1 : 0 }}
         aria-hidden="true"
       >
-        {repeated.map((item, i) => {
+        {/* 2026-12-20 (Claude): tiles (including real autoPlay <video> tags)
+            used to render immediately regardless of shouldLoad, just hidden
+            via the track's opacity:0 above. A mounted <video autoPlay> tag
+            starts fetching data on its own the moment it exists in the DOM,
+            no matter how "ready"/opacity gating is handled in JS -- so all 3
+            home-page carousels were still fetching every video tile at once
+            on mount, even though the IntersectionObserver gate above
+            correctly delayed when *preloading* started. Not rendering any
+            tiles at all until shouldLoad flips true means the real <video>
+            tags for an off-screen carousel don't exist yet, so the browser
+            has nothing to autoplay-fetch for it. The outer div above keeps
+            its fixed CAROUSEL_H height regardless, so this causes no layout
+            shift once tiles do mount. */}
+        {shouldLoad && repeated.map((item, i) => {
           const src = getSrc(item);
           return (
             <div key={i} className="group flex-none h-full relative overflow-hidden rounded-sm" onClick={onItemClick && !isVideo(item) ? () => onItemClick(src) : undefined}>
@@ -442,13 +455,16 @@ export function LogoCarousel({ items, speed = 0.575 }: { items: { name: string; 
  for (let c = 0; c < copies; c++) repeated.push(...uniqueLogos);
 
  return (
- <div ref={sectionRef} className="overflow-hidden" onClick={handleClick} onTouchStart={handleTouchStart} onTouchEnd={handleTouchEnd}>
+ // 2026-12-20 (Claude): min-h matches the logos' own h-10/sm:h-12 (plus the
+ // track's py-3) so reserving the space while shouldLoad is still false
+ // (no tiles mounted yet) causes no layout shift once they do mount.
+ <div ref={sectionRef} className="overflow-hidden min-h-[64px] sm:min-h-[72px]" onClick={handleClick} onTouchStart={handleTouchStart} onTouchEnd={handleTouchEnd}>
   <div
     ref={trackRef}
     className="flex gap-8 sm:gap-12 lg:gap-16 items-center py-3 will-change-transform cursor-pointer transition-opacity duration-500"
     style={{ opacity: ready ? 1 : 0 }}
   >
-  {repeated.map((logo, i) => (
+  {shouldLoad && repeated.map((logo, i) => (
   <div key={i} className="flex-none flex items-center justify-center opacity-70 hover:opacity-100 transition-all duration-300 hover:scale-[1.02]">
     {/* 2026-10-30 (Claude): grayscale-by-default, full color on hover -- a
        small, common agency-site touch that makes an otherwise-static logo
