@@ -386,3 +386,76 @@ Verified both carousel fixes live on production after deploy:
   gaps, scrolled through several sections to confirm.
 
 No console errors on either pass. Carousel gap/order task is done.
+
+## 2026-12-19 (same session): audited every other auto-scrolling strip on the site for the same bug family
+
+Torreé didn't believe the carousel fix and asked for anything similar or
+adjacent to be checked across the whole site, not just the home page. Did a
+full sweep (grep for `requestAnimationFrame` + `scrollWidth`/`translateX`
+across every component) rather than just re-checking the home page, and
+found real, separate, confirmed bugs in three more places:
+
+**1. `/photography/[category]` NSFW-gated rows (Intimate, Bodypaint) --
+froze the whole tab.** This is a severe one, not just a visual gap. Loading
+`https://www.wyzdesign.com/photography/Bodypaint` in Chrome produced a
+renderer that stopped responding entirely (confirmed via a hung
+`Runtime.evaluate` call, not a guess). Root cause: `AutoScrollRow` renders
+every album photo 3 times for the loop, and the old `NsfwImage` component
+called `await nsfwjs.load()` (a TensorFlow.js model load) and ran its own
+`model.classify()` independently inside every single instance's `onLoad` --
+3x redundant model loads per photo, times every photo in the album, all
+firing on first paint. Fixed in `src/components/NsfwImage.tsx`: the model
+now loads at most once per page (a module-level memoized promise), and a
+second map dedupes classification per unique src so the 2nd/3rd (tripled)
+copy of a photo awaits the 1st copy's in-flight scan instead of starting
+its own. Also fixed two things this bug had been hiding: the NSFW branch
+used `loading="lazy"` (same gap bug as the home page logo strip, on an
+always-scrolling row), switched to eager; and the component applied its
+caller's sizing className to a `width:auto` wrapper div around a
+hardcoded `width:100%` image -- a circular size dependency inside a
+shrink-to-fit flex item that could collapse to zero width. Sizing now goes
+directly on the `<img>` (a replaced element resolves height:100% +
+width:auto cleanly, no circularity), and switched `object-cover` to
+`object-contain` so NSFW photos render uncropped like every other photo on
+the site instead of being silently crop-cover'd to an indeterminate box.
+
+**2. `AutoScrollRow` in `src/components/PhotographyCategoryRows.tsx`
+(every photography category page) had the same fixed-duplication-count
+risk as the home page carousels.** Was a hardcoded "tripled" (3x). Now
+measures itself and grows the copy count the same way the home page fix
+does (`src/components/home/HomeCarousels.tsx`), so a short album or a wide
+desktop monitor can't reintroduce a trailing gap.
+
+**3. `VideoCarousel` in `src/components/events/EventsVideo.tsx`
+(DIY Shows / Client Events / Photo Mixers event pages) had the same
+fixed-duplication-count risk**, even though it already had its own prior
+fix for a version of this bug (2026-10-10 note in the file, hardcoded to
+3x after an earlier incident). Same dynamic-measure-and-grow fix applied.
+Checked (and ruled out) a second theory here: whether any of the 33 event
+recap videos were missing their poster thumbnail (`videoThumb()` helper) --
+all 33 (12 DIY Shows + 7 Client Events + 14 Photo Mixers) have a matching
+file in `public/images/event-thumbnails/`. Not a bug; confirmed, not
+assumed.
+
+**4. "DBC in the wild" lookbook strip on `/merch`**: `loading="lazy"` on an
+always-auto-scrolling strip (`src/app/merch/page.tsx`) -- same bug as the
+home page logo carousel, just on the merch page. With 24 tiles total and
+most starting off-screen to the right, this showed as a trailing wave of
+blank/pop-in tiles following the scroll animation. Switched to eager (only
+24 lightweight tiles, cheap to load up front). Also gave its fixed 2x
+duplication the same dynamic-measure-and-grow treatment as everywhere else,
+for consistency, though 12 unique images already comfortably covered 2
+viewports at normal widths.
+
+Scoped the sweep to every component that actually auto-scrolls on its own
+(the real "carousel" pattern: `requestAnimationFrame` driving `translateX`
+or `scrollLeft`/`scrollWidth`), not every image on the site -- a static
+grid or a lightbox correctly uses native `loading="lazy"` and isn't part of
+this bug family. `PhotographyModals.tsx`'s own `AutoScrollRow` already
+delegates straight to `SmoothCarousel` (the home page component), so it
+was already covered by the first round of fixes with no separate work
+needed there.
+
+Verified `npx tsc --noEmit` and `eslint` clean on every touched file:
+`src/components/NsfwImage.tsx`, `src/components/PhotographyCategoryRows.tsx`,
+`src/components/events/EventsVideo.tsx`, `src/app/merch/page.tsx`.

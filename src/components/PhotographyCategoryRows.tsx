@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import SafeImage from "@/components/SafeImage";
 import NsfwImage from "@/components/NsfwImage";
 
@@ -15,9 +15,18 @@ type AutoScrollRowProps = {
 
 export function AutoScrollRow({ images, label, speed, onImageClick, isNsfw, canReveal }: AutoScrollRowProps) {
   const trackRef = useRef<HTMLDivElement>(null);
+  const wrapRef = useRef<HTMLDivElement>(null);
   const offsetRef = useRef(0);
   const paused = useRef(false);
   const resumeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  // 2026-12-19 (Claude): was a hardcoded 3x ("tripled"). Same issue as the
+  // home page carousels (see HomeCarousels.tsx) -- a fixed repeat count can
+  // be narrower than the viewport on a short album or a wide desktop
+  // screen, so the loop wraps before a full screen of track has passed and
+  // the tail runs out of photos for a beat. Now it measures itself and
+  // grows the repeat count until there's always at least 2 full viewports
+  // of track, same as the home page fix.
+  const [copies, setCopies] = useState(3);
 
   useEffect(() => {
     const element = trackRef.current;
@@ -26,8 +35,8 @@ export function AutoScrollRow({ images, label, speed, onImageClick, isNsfw, canR
     const animate = () => {
       if (!paused.current) {
         offsetRef.current += speed;
-        const third = element.scrollWidth / 3;
-        if (offsetRef.current >= third) offsetRef.current -= third;
+        const period = element.scrollWidth / copies;
+        if (offsetRef.current >= period) offsetRef.current -= period;
         element.style.transform = `translateX(${-offsetRef.current}px)`;
       }
       frame = requestAnimationFrame(animate);
@@ -37,9 +46,30 @@ export function AutoScrollRow({ images, label, speed, onImageClick, isNsfw, canR
       cancelAnimationFrame(frame);
       if (resumeTimer.current) clearTimeout(resumeTimer.current);
     };
-  }, [images.length, speed]);
+  }, [images.length, speed, copies]);
 
-  const tripledImages = [...images, ...images, ...images];
+  useEffect(() => {
+    setCopies(3);
+  }, [images]);
+
+  useEffect(() => {
+    const wrap = wrapRef.current;
+    const track = trackRef.current;
+    if (!wrap || !track || images.length <= 4) return;
+    const measure = () => {
+      const containerWidth = wrap.clientWidth;
+      const oneCopyWidth = track.scrollWidth / copies;
+      if (containerWidth <= 0 || oneCopyWidth <= 0) return;
+      const needed = Math.max(3, Math.ceil((containerWidth * 2) / oneCopyWidth));
+      if (needed > copies) setCopies(needed);
+    };
+    const t = setTimeout(measure, 400);
+    window.addEventListener("resize", measure);
+    return () => { clearTimeout(t); window.removeEventListener("resize", measure); };
+  }, [copies, images]);
+
+  const repeatedImages: string[] = [];
+  for (let c = 0; c < copies; c++) repeatedImages.push(...images);
 
   return (
     <div className="mb-10">
@@ -48,9 +78,9 @@ export function AutoScrollRow({ images, label, speed, onImageClick, isNsfw, canR
         <div className="flex-1 h-px bg-white/10" />
         <span className="text-[12px] text-[#999] dark:text-white/25 font-mono">{images.length} photos</span>
       </div>
-      <div className="overflow-hidden cursor-grab px-2">
+      <div ref={wrapRef} className="overflow-hidden cursor-grab px-2">
         <div ref={trackRef} className="flex gap-3 will-change-transform">
-          {tripledImages.map((src, index) => (
+          {repeatedImages.map((src, index) => (
             <div
               key={index}
               className="flex-shrink-0 h-[240px] sm:h-[297px] md:h-[338px] lg:h-[381px] overflow-hidden group rounded-sm"
@@ -67,7 +97,12 @@ export function AutoScrollRow({ images, label, speed, onImageClick, isNsfw, canR
               onMouseLeave={() => { paused.current = false; }}
             >
               {isNsfw ? (
-                <NsfwImage src={src} alt={label} className="h-full w-auto" canReveal={canReveal} loading="lazy" />
+                // 2026-12-19 (Claude): was loading="lazy" -- same bug as the
+                // home page logo carousel (see HomeCarousels.tsx): on an
+                // always-auto-scrolling row, a lazily-loaded tile just
+                // never fires until scrolled right up to it, which reads as
+                // a gap/missing photo. Eager, like the non-NSFW branch below.
+                <NsfwImage src={src} alt={label} className="h-full w-auto" canReveal={canReveal} loading="eager" />
               ) : (
                 <SafeImage src={src} alt={label} width={400} className="h-full w-auto object-contain group-hover:scale-[1.02] transition-transform duration-500" loading="eager" />
               )}

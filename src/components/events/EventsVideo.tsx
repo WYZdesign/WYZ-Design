@@ -100,11 +100,20 @@ export function VideoModal({ video, title, onClose }: { video: string; title: st
 
 export function VideoCarousel({ items, onPlay }: { items: { title: string; video: string }[]; onPlay?: (item: { title: string; video: string }) => void }) {
   const trackRef = useRef<HTMLDivElement>(null);
+  const wrapRef = useRef<HTMLDivElement>(null);
   const offsetRef = useRef(0);
   const paused = useRef(false);
   const secRef = useRef<HTMLDivElement>(null);
   const touchStartX = useRef<number | null>(null);
   const { activeVideoId, toggleVideo } = useContext(VideoMuteContext);
+  // 2026-12-19 (Claude): the fixed "tripled" (3x) below was itself a fix for
+  // this same class of bug (see the 2026-10-10 note just below), but a
+  // fixed multiplier has the identical blind spot the home page carousels
+  // had: 3 copies of a short list can still be narrower than 2 full
+  // viewports on a wide enough desktop monitor. Measures itself and grows
+  // the copy count the same way the home page fix does, instead of trusting
+  // a hardcoded number to always be enough.
+  const [copies, setCopies] = useState(3);
 
   const CAROUSEL_H = "h-[232px] sm:h-[338px] md:h-[423px]";
 
@@ -136,15 +145,31 @@ export function VideoCarousel({ items, onPlay }: { items: { title: string; video
   const tick = () => {
   if (!paused.current && el) {
   offsetRef.current -= 0.575;
-   const full = el.scrollWidth;
-   if (full > 0 && Math.abs(offsetRef.current) >= full) offsetRef.current += full;
+   const period = el.scrollWidth / copies;
+   if (period > 0 && Math.abs(offsetRef.current) >= period) offsetRef.current += period;
   el.style.transform = `translateX(${offsetRef.current}px)`;
   }
   raf = requestAnimationFrame(tick);
   };
   raf = requestAnimationFrame(tick);
   return () => cancelAnimationFrame(raf);
-  }, []);
+  }, [copies]);
+
+  useEffect(() => {
+    const wrap = wrapRef.current;
+    const track = trackRef.current;
+    if (!wrap || !track) return;
+    const measure = () => {
+      const containerWidth = wrap.clientWidth;
+      const oneCopyWidth = track.scrollWidth / copies;
+      if (containerWidth <= 0 || oneCopyWidth <= 0) return;
+      const needed = Math.max(3, Math.ceil((containerWidth * 2) / oneCopyWidth));
+      if (needed > copies) setCopies(needed);
+    };
+    const t = setTimeout(measure, 400);
+    window.addEventListener("resize", measure);
+    return () => { clearTimeout(t); window.removeEventListener("resize", measure); };
+  }, [copies, items]);
 
   const scroll = useCallback((dir: number) => {
   offsetRef.current += dir * 340;
@@ -167,11 +192,21 @@ export function VideoCarousel({ items, onPlay }: { items: { title: string; video
   // is actually rendered, so tripling here needs no change to that logic --
   // unlike the merch CSS-keyframe bug, there's no hardcoded percentage to
   // keep in sync with the copy count.
+  const [shuffledBase, setShuffledBase] = useState(items);
   useEffect(() => {
     const d = [...items];
     for (let i = d.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [d[i], d[j]] = [d[j], d[i]]; }
-    setList([...d, ...d, ...d]);
+    setCopies(3);
+    setShuffledBase(d);
   }, [items]);
+
+  // Rebuild the repeated list whenever the shuffle order or copy count
+  // changes (copy count can grow past 3 via the measure effect above).
+  useEffect(() => {
+    const repeated: typeof shuffledBase = [];
+    for (let c = 0; c < copies; c++) repeated.push(...shuffledBase);
+    setList(repeated);
+  }, [shuffledBase, copies]);
 
   return (
   <div ref={secRef} className="relative group/carousel"
@@ -189,7 +224,7 @@ export function VideoCarousel({ items, onPlay }: { items: { title: string; video
   style={{ backdropFilter: "blur(4px)" }}>
   <FiChevronRight className="w-5 h-5" />
   </button>
-  <div className="overflow-hidden pb-4"
+  <div ref={wrapRef} className="overflow-hidden pb-4"
   onTouchStart={(e) => { touchStartX.current = e.touches[0].clientX; paused.current = true; }}
   onTouchEnd={(e) => {
   if (touchStartX.current !== null) {

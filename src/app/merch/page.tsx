@@ -39,7 +39,31 @@ export default function MerchPage() {
   // native scroll-snap feel.
   const dbcTrackRef = useRef<HTMLDivElement>(null);
   const dbcPaused = useRef(false);
-  const dbcDoubled = useMemo(() => [...ARCHIVE_IMAGES, ...ARCHIVE_IMAGES], []);
+  // 2026-12-19 (Claude): was a fixed 2x. Same blind spot as every other
+  // carousel on the site that used to hardcode its copy count -- fine for
+  // typical widths, but not guaranteed to cover 2 full viewports on a very
+  // wide monitor. Grows the same way the home page fix does.
+  const [dbcCopies, setDbcCopies] = useState(2);
+  const dbcDoubled = useMemo(() => {
+    const out: typeof ARCHIVE_IMAGES = [];
+    for (let c = 0; c < dbcCopies; c++) out.push(...ARCHIVE_IMAGES);
+    return out;
+  }, [dbcCopies]);
+
+  useEffect(() => {
+    const el = dbcTrackRef.current;
+    if (!el || ARCHIVE_IMAGES.length === 0) return;
+    const measure = () => {
+      const containerWidth = el.clientWidth;
+      const oneCopyWidth = el.scrollWidth / dbcCopies;
+      if (containerWidth <= 0 || oneCopyWidth <= 0) return;
+      const needed = Math.max(2, Math.ceil((containerWidth * 2) / oneCopyWidth));
+      if (needed > dbcCopies) setDbcCopies(needed);
+    };
+    const t = setTimeout(measure, 400);
+    window.addEventListener("resize", measure);
+    return () => { clearTimeout(t); window.removeEventListener("resize", measure); };
+  }, [dbcCopies]);
 
   useEffect(() => {
     const el = dbcTrackRef.current;
@@ -47,15 +71,15 @@ export default function MerchPage() {
     let raf: number;
     const tick = () => {
       if (!dbcPaused.current) {
-        const half = el.scrollWidth / 2;
+        const period = el.scrollWidth / dbcCopies;
         el.scrollLeft += 0.6;
-        if (el.scrollLeft >= half) el.scrollLeft -= half;
+        if (el.scrollLeft >= period) el.scrollLeft -= period;
       }
       raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, []);
+  }, [dbcCopies]);
 
   return (
     <>
@@ -121,7 +145,16 @@ export default function MerchPage() {
           >
             {dbcDoubled.map((img, i) => (
               <div key={i} className="relative flex-none w-[62vw] sm:w-[300px] aspect-[4/5] overflow-hidden rounded-xl group bg-[#1C1C1E]">
-                <SafeImage src={img} alt={`Dying Breed Crew lookbook ${(i % ARCHIVE_IMAGES.length) + 1}`} width={600} loading="lazy" className="w-full h-full object-contain transition-transform duration-700 group-hover:scale-[1.02]" />
+                {/* 2026-12-19 (Claude): was loading="lazy" -- same bug as the
+                    home page carousels and the photography NSFW rows (see
+                    HomeCarousels.tsx / PhotographyCategoryRows.tsx): this
+                    strip auto-scrolls on its own via scrollLeft, so most of
+                    its 24 tiles start off-screen to the right and a lazy
+                    tile just never loads until the animation happens to
+                    scroll it into the browser's own lazy-load threshold --
+                    visible as a trailing wave of pop-in/blank tiles. Eager,
+                    since it's only 24 lightweight tiles total. */}
+                <SafeImage src={img} alt={`Dying Breed Crew lookbook ${(i % ARCHIVE_IMAGES.length) + 1}`} width={600} loading="eager" className="w-full h-full object-contain transition-transform duration-700 group-hover:scale-[1.02]" />
                 <span className="absolute bottom-3 left-3 px-2 py-1 bg-black/70 text-white text-[10px] font-bold tracking-[0.1em] uppercase opacity-0 group-hover:opacity-100 transition-opacity">DBC Archive</span>
               </div>
             ))}

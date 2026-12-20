@@ -20,6 +20,53 @@ interface NsfwPrediction {
   probability: number;
 }
 
+type ScanResult = { nsfw: boolean; label: string; confidence: number };
+
+// 2026-12-19 (Claude): module-level, shared across every NsfwImage instance
+// on the page. Found by freezing the tab (confirmed via a hung
+// Runtime.evaluate call) on /photography/Bodypaint: AutoScrollRow renders
+// every album image 3 times for the seamless auto-scroll loop, and each of
+// those <NsfwImage> instances used to call `await nsfwjs.load()` and run its
+// own `model.classify()` independently, on its own onLoad. Across even a
+// modestly sized gated album that's 3x redundant TensorFlow.js model loads
+// per photo, times every photo, all firing within the same first paint --
+// enough concurrent model loads to lock up the main thread completely (no
+// screenshot, no script injection, nothing painted -- which reads to a
+// visitor exactly like "the page/carousel is broken", not merely gappy).
+// Fixed two ways: the model itself loads at most once per page
+// (`getModel()` memoizes the promise), and a second map dedupes
+// classification work per unique src so the 2nd and 3rd (tripled) copies of
+// the same photo await the 1st copy's in-flight scan instead of starting
+// their own.
+let modelPromise: Promise<{ classify: (img: HTMLImageElement) => Promise<NsfwPrediction[]> }> | null = null;
+function getModel() {
+  if (!modelPromise) {
+    modelPromise = import("nsfwjs").then((nsfwjs) => nsfwjs.load());
+  }
+  return modelPromise;
+}
+
+const scanPromises = new Map<string, Promise<ScanResult>>();
+function scanOnce(src: string, img: HTMLImageElement): Promise<ScanResult> {
+  const existing = scanPromises.get(src);
+  if (existing) return existing;
+  const promise = (async () => {
+    const model = await getModel();
+    const predictions = await model.classify(img);
+    const nsfwPreds = predictions.filter(
+      (p) => (p.className === "Porn" || p.className === "Sexy") && p.probability > 0.3
+    );
+    const totalNsfwConfidence = nsfwPreds.reduce((sum, p) => sum + p.probability, 0);
+    const topNsfw = nsfwPreds.sort((a, b) => b.probability - a.probability)[0];
+    if (totalNsfwConfidence > 0.65 && topNsfw) {
+      return { nsfw: true, label: topNsfw.className, confidence: totalNsfwConfidence };
+    }
+    return { nsfw: false, label: "Neutral", confidence: 0 };
+  })();
+  scanPromises.set(src, promise);
+  return promise;
+}
+
 /**
  * Image wrapper that runs nsfwjs classification client-side on load,
  * applies blur to NSFW-detected images, shows tap-to-reveal for
@@ -67,8 +114,6 @@ export default function NsfwImage({
     setScanning(true);
 
     try {
-      const nsfwjs = await import("nsfwjs");
-
       if (!img.complete) {
         await new Promise<void>((resolve) => {
           img.onload = () => resolve();
@@ -76,37 +121,20 @@ export default function NsfwImage({
         });
       }
 
-      const model = await nsfwjs.load();
-      const predictions: NsfwPrediction[] = await model.classify(img);
+      const result = await scanOnce(src, img);
 
-      const nsfwPreds = predictions.filter(
-        (p) => (p.className === "Porn" || p.className === "Sexy") && p.probability > 0.3
-      );
-
-      const totalNsfwConfidence = nsfwPreds.reduce((sum, p) => sum + p.probability, 0);
-      const topNsfw = nsfwPreds.sort((a, b) => b.probability - a.probability)[0];
-
-      if (totalNsfwConfidence > 0.65 && topNsfw) {
+      if (result.nsfw) {
         setIsNsfw(true);
-        onNsfwDetected?.(src, topNsfw.className, totalNsfwConfidence);
-        localStorage.setItem(
-          `nsfw:${src}`,
-          JSON.stringify({ label: topNsfw.className, nsfw: true, confidence: totalNsfwConfidence, ts: Date.now() })
-        );
-      } else {
-        localStorage.setItem(
-          `nsfw:${src}`,
-          JSON.stringify({ label: "Neutral", nsfw: false, ts: Date.now() })
-        );
+        onNsfwDetected?.(src, result.label, result.confidence);
       }
+      localStorage.setItem(
+        `nsfw:${src}`,
+        JSON.stringify({ label: result.label, nsfw: result.nsfw, confidence: result.confidence, ts: Date.now() })
+      );
     } catch (e) {
       logger.warn("nsfw-image", `Scan failed for ${src}: ${(e as Error).message}`);
     } finally {
       setScanning(false);
-      try {
-        const tf = await import("@tensorflow/tfjs");
-        tf.disposeVariables();
-      } catch { /* best effort */ }
     }
   }, [src, alwaysBlurred, onNsfwDetected]);
 
@@ -118,7 +146,22 @@ export default function NsfwImage({
   const showBlur = (isNsfw || alwaysBlurred) && !revealed;
 
   return (
-    <div className={`relative overflow-hidden ${className}`}>
+    // 2026-12-19 (Claude): used to put the caller's sizing className (e.g.
+    // "h-full w-auto") on this wrapper div while hardcoding the actual
+    // <img> to "w-full h-full object-cover". A width:auto div whose only
+    // child is a width:100% img is a circular size dependency -- the div's
+    // width depends on the img, the img's width depends on the div -- and
+    // inside a shrink-to-fit flex item (AutoScrollRow's tiles) that's
+    // exactly the kind of indeterminate sizing that can collapse to zero
+    // width, which would look identical to the carousel "gap" bug just
+    // fixed elsewhere, just for NSFW-gated photography rows specifically.
+    // Putting the real sizing classes on the <img> itself (a replaced
+    // element: height:100% + width:auto resolves cleanly and non-
+    // circularly from its own intrinsic aspect ratio) and letting this
+    // wrapper just shrink-to-fit removes the circularity entirely, and
+    // switches from a cropping object-cover to object-contain so NSFW
+    // photos render uncropped like every other photo on the site.
+    <div className="relative inline-block overflow-hidden">
       {/* eslint-disable-next-line @next/next/no-img-element -- needs a raw ref + onLoad gate for the NSFW blur overlay */}
       <img
         ref={imgRef}
@@ -126,7 +169,7 @@ export default function NsfwImage({
         alt={alt}
         loading={loading}
         sizes={sizes}
-        className={`w-full h-full object-cover transition-all duration-500 ${
+        className={`${className} object-contain transition-all duration-500 ${
           showBlur ? "blur-xl scale-110" : ""
         }`}
         onLoad={() => {
