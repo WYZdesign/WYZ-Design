@@ -366,3 +366,23 @@ the real height/max-width with `!important`. Verified via
 fragile attribute-substring selector.
 
 Files touched (in addition to the ones above): `src/app/globals.css`.
+
+## 2026-12-19 (same session): live verification, both fixes confirmed
+
+Verified both carousel fixes live on production after deploy:
+
+- **Desktop** (Chrome, wide viewport): logo strip now fades in fully loaded
+  (`getComputedStyle` confirmed real height ~51px matching `sm:h-12`, not
+  the 400px native-size bug from the first pass), no zero-width or oversized
+  tiles anywhere, `img`/`video` tag sequence in the mixed carousels strictly
+  alternates (confirmed photo -> diy-video -> design -> logo-intro order is
+  actually rendering, not just coded), survivor-filtering dropped a couple
+  confirmed-bad tiles with zero visible gap.
+- **Mobile** (375x812 viewport via the built-in browser pane's device
+  emulation -- Chrome's own `resize_window` tool doesn't reliably hit exact
+  mobile dimensions in this sandbox, so used the browser pane's real
+  viewport emulation instead): both the mixed carousels and the Clients logo
+  strip render edge-to-edge with correctly-sized small logo tiles and no
+  gaps, scrolled through several sections to confirm.
+
+No console errors on either pass. Carousel gap/order task is done.
