@@ -332,7 +332,14 @@ export default function HomePage() {
   <ScrollReveal animation="scaleIn" delay={0.1}>
   <section className="relative py-8 sm:section-gap overflow-hidden bg-black hero-banner">
   <div className="absolute inset-0">
-   <Image src="/images/printing/wix_0164.jpg" alt="Digital Printing" fill sizes="100vw" className="w-full h-full object-cover opacity-60" priority />
+   {/* 2026-12-20 (Claude): was `priority` -- this section sits well below the
+       fold (after the hero, services tabs, and plans tab), so marking it
+       priority told the browser to fetch it eagerly at high priority,
+       competing with the actual hero content for bandwidth on first load.
+       This is the only <Image> on the whole home page, and nothing here
+       needs priority since the hero itself is a <video>, not an <Image>.
+       Plain lazy-by-default next/image loading is correct here. */}
+   <Image src="/images/printing/wix_0164.jpg" alt="Digital Printing" fill sizes="100vw" className="w-full h-full object-cover opacity-60" />
   </div>
   <div className="absolute inset-0 bg-black/20 z-[1]" />
   <div className="relative z-10 flex flex-col items-center justify-center h-full text-center shine-sweep">

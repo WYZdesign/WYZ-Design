@@ -76,7 +76,17 @@ function preload(item: CarouselItem, capMs: number): Promise<boolean> {
     const timer = setTimeout(() => finish(true), capMs);
     if (isVideo(item)) {
       const v = document.createElement("video");
-      v.preload = "auto";
+      // 2026-12-20 (Claude): was preload="auto", which tells the browser to
+      // fetch the *entire* file for every single video tile used just to
+      // probe "does this load okay" -- with 3 home-page carousels x 15
+      // diy-video + 15 logo-intro tiles each, that's up to 90 full video
+      // downloads queued the instant the page mounts, competing for
+      // bandwidth with everything actually visible. "metadata" still fires
+      // onloadeddata/oncanplaythrough in practice for these short pre-cut
+      // clips, and the capMs timeout below already treats "no event yet" as
+      // success, so this doesn't change the gating guarantee -- it just
+      // stops forcing a full-file download during the readiness probe.
+      v.preload = "metadata";
       v.muted = true;
       v.oncanplaythrough = () => finish(true);
       v.onloadeddata = () => finish(true);
@@ -112,13 +122,37 @@ export function SmoothCarousel({ items, className = "", speed = 0.575, direction
   // times as needed so there's always at least 2 full viewports of track,
   // regardless of list length or screen width.
   const [copies, setCopies] = useState(2);
+  // 2026-12-20 (Claude): all 3 of the home page's SmoothCarousel instances
+  // used to start their full preload (below) the instant the page mounted,
+  // whether they were above the fold or 3 screens down. That meant up to 90
+  // video tiles across all 3 carousels fighting for bandwidth at once on
+  // first load. Gate the start of preloading behind an IntersectionObserver
+  // with a large rootMargin, so a carousel starts downloading once it's
+  // getting close (well before the user actually scrolls to it, so it's
+  // still fully ready by the time it's on screen) instead of immediately on
+  // mount regardless of position. A carousel that's already near the top on
+  // load (e.g. the first one) still starts right away -- this only delays
+  // the ones further down the page.
+  const [shouldLoad, setShouldLoad] = useState(false);
 
   useEffect(() => { dirRef.current = direction === "right" ? -1 : 1; }, [direction]);
+
+  useEffect(() => {
+    const sec = sectionRef.current;
+    if (!sec) return;
+    const obs = new IntersectionObserver(
+      ([e]) => { if (e.isIntersecting) { setShouldLoad(true); obs.disconnect(); } },
+      { rootMargin: "800px 0px" }
+    );
+    obs.observe(sec);
+    return () => obs.disconnect();
+  }, []);
 
   // Tiles render immediately (strip is never blank while loading); scrolling
   // and the fade-in wait for preload (capped) so the strip is full at first
   // paint and never jumps. Broken tiles hide themselves onError.
   useEffect(() => {
+    if (!shouldLoad) return;
     let cancelled = false;
     const base = Array.from(new Map(items.map((item) => [getSrc(item), item])).values());
     const finalList = shuffleOnMount ? reshuffleWithinType(base) : base;
@@ -137,7 +171,7 @@ export function SmoothCarousel({ items, className = "", speed = 0.575, direction
       setReady(true);
     });
     return () => { cancelled = true; };
-  }, [items, shuffleOnMount]);
+  }, [items, shuffleOnMount, shouldLoad]);
 
   // Once the (at least 2x) list is laid out and ready, check whether one
   // copy of it is actually wide enough to cover the visible container twice
@@ -301,10 +335,28 @@ export function LogoCarousel({ items, speed = 0.575 }: { items: { name: string; 
  // either fully there or not shown yet, never half-populated.
  const [ready, setReady] = useState(false);
  const [copies, setCopies] = useState(3);
+ // 2026-12-20 (Claude): same fix as SmoothCarousel -- this strip sits far
+ // down the home page but used to start fetching every logo the instant the
+ // page mounted, competing with everything above it. Gate the start behind
+ // an IntersectionObserver with a large rootMargin so it only begins once
+ // it's getting close to view (still well before the user scrolls to it).
+ const [shouldLoad, setShouldLoad] = useState(false);
 
  const uniqueLogos = Array.from(new Map(items.map((l) => [l.img, l])).values());
 
  useEffect(() => {
+ const sec = sectionRef.current;
+ if (!sec) return;
+ const obs = new IntersectionObserver(
+   ([e]) => { if (e.isIntersecting) { setShouldLoad(true); obs.disconnect(); } },
+   { rootMargin: "800px 0px" }
+ );
+ obs.observe(sec);
+ return () => obs.disconnect();
+ }, []);
+
+ useEffect(() => {
+ if (!shouldLoad) return;
  let cancelled = false;
  setReady(false);
  Promise.all(uniqueLogos.map((logo) => new Promise<void>((resolve) => {
@@ -316,7 +368,7 @@ export function LogoCarousel({ items, speed = 0.575 }: { items: { name: string; 
  }))).then(() => { if (!cancelled) setReady(true); });
  return () => { cancelled = true; };
  // eslint-disable-next-line react-hooks/exhaustive-deps
- }, [items]);
+ }, [items, shouldLoad]);
 
  useEffect(() => {
  const sec = sectionRef.current;

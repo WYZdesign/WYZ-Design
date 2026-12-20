@@ -731,3 +731,62 @@ close off the exact failure mode that caused that bug:
 `npx tsc --noEmit` clean. `npx eslint` clean on both touched files (the new
 script is outside eslint's app-code include patterns, as expected for a
 standalone CLI script).
+
+---
+
+## 2026-12-20 — Home page performance pass: stopped ~90 videos from mass-preloading on load
+
+Direct instruction: "wyz design needs optimizations and compression... ensure
+site runs super fast and smooth. especially home page... make sure all media
+and anything that would slow down the pages or load is optimized."
+
+Audited the home page end to end (images, video, fonts, scripts) before
+touching anything. Fonts (`next/font/local`, self-hosted WOFF2, `display:
+swap`, preloaded) and analytics (consent-gated, `next/script`, async) were
+already in good shape -- no changes needed there. Found one real, large
+problem and one smaller one:
+
+**1. All 3 home-page `SmoothCarousel` instances mass-preloaded on mount,
+regardless of scroll position.** Each carousel (`MIXED_CAROUSEL_1/2/3`) has
+60 tiles built from a 4-way photo/diy-video/design/logo-intro cycle --
+roughly half of each carousel's unique tiles are video clips. The existing
+(carefully-built, anti-gap) preload logic ran its full `Promise.all(...)`
+preload pass the instant each carousel mounted -- meaning on a single page
+load, up to ~90 video-tile readiness probes could fire at once, including
+for `MIXED_CAROUSEL_3` sitting 3+ screens down the page, all fighting the
+actual hero content for bandwidth before anything was even visible.
+
+Two changes, both additive, neither touching the existing anti-gap/anti-freeze
+logic (same preload-and-wait pattern, same 3500ms cap, same broken-tile
+filtering):
+
+- The hidden `<video>` element used just to test "does this tile load" was
+  set to `preload="auto"` (full-file fetch) -- changed to `preload="metadata"`.
+  The cap timeout already treats "no load event yet" as success, so this
+  doesn't change timing guarantees, it just stops over-fetching during the
+  probe itself.
+- Added an `IntersectionObserver` (800px rootMargin) gating the *start* of
+  each `SmoothCarousel`'s and `LogoCarousel`'s preload effect, so a carousel
+  only begins downloading once it's getting close to the viewport instead of
+  the instant the page mounts. The first carousel near the top still starts
+  right away; the ones further down (including the client-logo strip, which
+  sits past the pricing/plans section) now wait their turn instead of
+  competing with everything above them.
+
+**2. The home page's only `next/image` usage had a misplaced `priority`
+flag.** The "Digital Printing" banner image sits well below the fold (after
+the hero, services tabs, and pricing tabs) but was marked `priority`, which
+tells the browser to fetch it eagerly at high priority -- directly competing
+with the actual hero video for bandwidth on first load, for a section the
+visitor hasn't scrolled to yet. Removed it; plain lazy-by-default `next/image`
+loading is correct here since nothing on this page needs `priority` (the hero
+itself is a `<video>` via `VideoPlaylist`, not an `<Image>`).
+
+Checked file sizes too: the `DIY_HERO_CLIPS` pool used by the home carousels
+is already well-optimized (13 clips, ~20MB total, already cut to 30s/
+<=1280px/silent per an earlier session) -- the problem was concurrency and
+preload mode, not oversized source files. The much larger FD Photo Studio
+recap videos (10-21MB each) live under `/events`, not the home page, so they
+were out of scope here.
+
+`npx tsc --noEmit` and `npx eslint` clean on both touched files.
