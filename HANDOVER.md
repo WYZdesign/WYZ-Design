@@ -601,3 +601,45 @@ folder-path-vs-category check earlier in this session (0 mismatches) is
 the structural guarantee that covers all 5,877 images exactly, since the
 folder path is independent, ground-truth data, not something the display
 code could get wrong on its own.
+
+## 2026-12-19 (same session): found 2 more stale "Intimate" references, and confirmed a split-brain NSFW config
+
+Kept pulling the same thread live on the deployed site after the ALBUMS fix
+(checking the actual rendered page, not just the data file) and found the
+brand marquee banner on `/photography` still scrolling "INTIMATE" instead
+of "BOUDOIR" -- a second, separate hardcoded category list in
+`src/app/photography/page.tsx` (purely decorative, line ~319) that nobody
+had updated either, and missing the same 5 categories as `ALBUMS`. Fixed
+to match the real 13-category list.
+
+Also found the on-site AI assistant's own knowledge text
+(`src/lib/chat-knowledge.ts`) telling visitors the photography categories
+are "Events, Outdoors, Studio, Boudoir, Bodypaint, Urbex, Products, and
+Conceptual" (missing the same 5) and that "Boudoir, Intimate and Bodypaint"
+are age-gated, as if Intimate were a third, separate category. Fixed to
+list all 13 categories and only the 2 real gated ones.
+
+**Worth flagging, not changed:** there are two separate files both
+defining `NSFW_CATEGORIES`/`isNsfwCategory` -- `src/lib/nsfw.ts` (server
+side, used by the age-verification and admin API routes, backed by Redis)
+and `src/lib/nsfw-constants.ts` (client side, used by the page components).
+`nsfw.ts` already had the correct `["Boudoir", "Bodypaint"]`; only
+`nsfw-constants.ts` had the stale `"Intimate"` fixed earlier this session.
+That split is almost certainly *why* this bug existed at all: whoever
+renamed Boudoir updated the server-side copy and missed the client-side
+one. Didn't merge the two files into one shared source of truth since
+`nsfw.ts` imports server-only Redis code (`getRedis` from `@/lib/wyzmind`)
+that a client component can't pull in -- that'd need an actual refactor
+(shared constants-only file, server logic in its own file), not a drive-by
+fix. Flagging for WYZMIND/a dedicated pass so the same category rename
+can't silently split the two again.
+
+Also checked `PHOTO_COVERS` in `src/app/api/album-images/route.ts` (missing
+the same 5 categories) but confirmed it's dead code for this path: the only
+place that would call it with a category name (`AlbumModal` via
+`activeAlbum` state in `src/app/photography/page.tsx`) never actually has
+`setActiveAlbum` called with a real value anywhere in that file, so the
+modal never opens from the category tiles. Not fixed since it isn't
+reachable, but worth knowing before building anything new on it.
+
+tsc --noEmit and eslint clean on all touched files.

@@ -316,7 +316,12 @@ return (
 {/* ═══ BRAND MARQUEE ═══ */}
   <section className="py-3 sm:py-6">
   <EnhancedMarquee speed="semislow" pauseOnHover gradientFade className="bg-white dark:bg-[#1C1C1E]">
-    {(["EVENTS","OUTDOORS","STUDIO","INTIMATE","BODYPAINT","URBEX","PRODUCTS","CONCEPTUAL"] as const).map((word, i) => {
+    {/* 2026-12-19 (Claude): was missing BOUDOIR (had the stale "INTIMATE"
+        name instead -- see ALBUMS in src/lib/data/photography.ts for the
+        same bug) and 5 whole categories (PORTRAITS, CONCERTS, STREET,
+        EDITORIAL, COMMERCIAL) that this purely decorative marquee just
+        never had. Kept in sync with the real 13-category list now. */}
+    {(["EVENTS","OUTDOORS","STUDIO","BOUDOIR","BODYPAINT","URBEX","PRODUCTS","CONCEPTUAL","PORTRAITS","CONCERTS","STREET","EDITORIAL","COMMERCIAL"] as const).map((word, i) => {
       const M = ["text-[#DF3131]", "text-[#111] dark:text-white", "marquee-outline", "text-[#6E6E6E] dark:text-[#666]"];
       return (
         <span key={i} className="inline-flex items-center">
