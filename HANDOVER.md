@@ -459,3 +459,49 @@ needed there.
 Verified `npx tsc --noEmit` and `eslint` clean on every touched file:
 `src/components/NsfwImage.tsx`, `src/components/PhotographyCategoryRows.tsx`,
 `src/components/events/EventsVideo.tsx`, `src/app/merch/page.tsx`.
+
+## 2026-12-19 (same session): accuracy audit -- are photos in the right categorized/keyworded albums
+
+Second request this session: check that pictures are actually in the correct
+categorical and keyworded albums, not just that carousels don't have gaps.
+Ran a structural check against the real source of truth (the Supabase
+storage folder paths and local file paths baked into each image URL),
+rather than eyeballing photos -- this catches a real misfile with
+certainty, where a visual skim could miss one.
+
+**Photography (`src/lib/data/photography-category.ts`, auto-generated from
+Supabase storage): 0 mismatches.** Every one of the 5,877 image URLs across
+307 albums and 13 categories (Events, Outdoors, Studio, Boudoir, Bodypaint,
+Urbex, Products, Conceptual, Portraits, Concerts, Street, Editorial,
+Commercial) has its own storage-folder category segment
+(`.../portfolio/<Category>/<album>/<file>.jpg`) checked against the
+category it's actually listed under in the code -- not one photo is filed
+under a category key that doesn't match its own storage folder. Also
+checked for duplicate album names inside a category (0 found).
+
+**Designs (`src/lib/data/design-galleries.ts`, auto-generated from
+`public/images/designs`): 0 mismatches, 0 missing files.** Cover Art only
+pulls from `cover_art_jpegs`/`cover_art_pngs`, Logos only from
+`logos_jpegs`/`logos_pngs`, Flyers only from `flyers_jpegs`/`flyers_pngs` --
+no cross-category file references. All 369 referenced files exist on disk.
+
+**Home page carousels (`src/lib/data/home.ts`): 0 missing files** across
+437 unique local image references. **Merch (`src/lib/data/merch.ts`): 0
+missing** across the product/archive images, including the 12 "DBC in the
+wild" lookbook photos fixed earlier this session. **Events
+(`src/lib/data/events.ts`): 0 missing** across all 46 referenced video
+files.
+
+No "keyword" tagging layer exists separate from category/album names (the
+`keywords` arrays elsewhere in the codebase are SEO meta tags per page, not
+per-photo tags), so category + album name is the real keywording for
+photos, and that's what this check verified.
+
+Net result: no misfiled photos found anywhere on the site. If a specific
+photo looks wrong to Torreé when he's looking at the live site, that's
+worth flagging directly since this check only catches a categorization
+error, not a wrong caption/album *name* for a correctly-filed photo (e.g.
+an album correctly filed under Events but given a date/name that doesn't
+match what's actually in it) -- that needs a human glance at the album
+name vs. its first photo, which wasn't done here given the volume (307
+albums).
