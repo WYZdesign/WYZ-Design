@@ -643,3 +643,58 @@ modal never opens from the category tiles. Not fixed since it isn't
 reachable, but worth knowing before building anything new on it.
 
 tsc --noEmit and eslint clean on all touched files.
+
+---
+
+## 2026-12-20 — Dated-albums missing covers: investigated, blocked on raw photos (WYZMIND to finish)
+
+Follow-up to Torreé's "there should be cover images for all albums and galleries
+that need one too." Checked `src/lib/data/dated-albums.json` (powers
+`/photography/archive`, the by-date archive — separate from the 13 named
+categories). 301 albums total, 12 missing a `cover` field (archive page
+degrades gracefully to a placeholder, so not visually broken, but a real
+content gap):
+
+- dated-2026-10-14-2026-10-14
+- dated-2026-10-13-2026-10-13
+- dated-2025-10-25-2025-10-25
+- dated-2025-10-19-2025-10-19
+- dated-2025-08-03-icloud-2025-08-03
+- dated-2025-06-18-2025-06-18
+- dated-2024-11-22-2024-11-22
+- dated-2024-03-27-2024-03-27
+- dated-2024-03-26-2024-03-26
+- dated-2021-06-15-2021-06-15
+- dated-2021-06-10-2021-06-10
+- dated-2021-06-06-2021-06-06
+
+**What I found, read-only, via the device bridge to Torreé's machine (no writes
+made there — `W:\WYZ_Design_Site` and `V:\wyzdesign` are outside my allowed
+write zone per CLAUDE.md's hard rules, and I was not going to touch raw photo
+files anyway without a clear export step):**
+
+- Neither `export_dated_albums.py` nor `export_dated192.py` (both under
+  `W:\WYZ_Command_Center\_assets\wyz-design\`) writes the `cover` field into
+  `dated-albums.json` — they only export WebP images and copy them into the
+  local MinIO disk tree. Some other, not-yet-located step writes `cover` for
+  the other 289 albums (all pointing at `https://minio.wyzmind.tech/...`).
+- All 12 slugs exist in `catalog-albums.json` with real `source_folders`/
+  `carousel[].dir` metadata pointing at Lightroom catalog folders on `W:\` (one
+  pointed at `G:\`, which isn't mounted in this bridge session at all).
+- Checked each of those folders directly via `device_list_dir`. Result:
+  **every one of them contains only unprocessed raw camera files (`.CR3`/
+  `.CR2`)** — no rendered JPEGs/previews. `dated-2026-10-14` specifically has
+  zero stills at all, only `.MP4` video files (matches its `stills: 0` count in
+  the JSON — it may just never get a photo cover, or could use a video-frame
+  thumbnail if that's ever wanted).
+- I can't turn a raw camera file into a usable cover from here — that needs
+  Lightroom to render a preview/export first (which is presumably what the
+  missing step in WYZMIND's pipeline does for the other 289 albums), not
+  something a script can do by just reading the folder.
+
+**What's needed to finish this:** for each of the 11 slugs that do have
+stills (all but 2026-10-14), export one Lightroom-rendered JPEG/WebP per
+album, run it through the existing `export_dated_albums.py`-style pipeline
+(resize, push to MinIO), and set that album's `cover` field in
+`dated-albums.json` to the resulting `minio.wyzmind.tech` URL. This is a
+WYZMIND/local-pipeline job, not something I can complete from the cloud side.
