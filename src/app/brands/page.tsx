@@ -78,7 +78,7 @@ export default function BrandsPage() {
         <div className="text-center p-8 bg-[#F5F5F3] dark:bg-[#252528] rounded-2xl">
           <p className="text-[#333] dark:text-[#e0e0e0] font-heading font-bold text-[1.15rem] mb-1">Built by Torreé Marcel</p>
           <p className="text-[#666] dark:text-[#666] text-[14px]">
-            Founder and Creative Director of WYZ Design and its family of brands.{" "}
+            Creative Director of WYZ Design and its family of brands.{" "}
             <Link href="/about" className="text-[#DF3131] hover:underline font-semibold">Read the full story</Link>
           </p>
         </div>
@@ -86,3 +86,4 @@ export default function BrandsPage() {
     </main>
   );
 }
+

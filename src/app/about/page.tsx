@@ -156,7 +156,7 @@ export default function AboutPage() {
                   We believe every artist, brand, and creative deserves access to professional-grade design, photography, and creative strategy, no gatekeeping, no pretension, and no paying for work that looks like it came from a template.
               </p>
               <p className="text-[#666] dark:text-white/70 text-[16px] sm:text-[17px] leading-relaxed mb-6">
-                  WYZ Design started in Chicago's DIY art and music scene, making flyers for friends, shooting shows in basements, and learning every part of the creative process by doing it. Founder <span className="text-[#DF3131] font-bold">Torreé Marcel</span> built this from the ground up: 90+ events, 45+ clients, 10,000+ photos, and a creative standard that doesn't drop based on who's paying.
+                  WYZ Design started in Chicago's DIY art and music scene, making flyers for friends, shooting shows in basements, and learning every part of the creative process by doing it. <span className="text-[#DF3131] font-bold">Torreé Marcel</span> built this from the ground up: 90+ events, 45+ clients, 200k+ photos, and a creative standard that doesn't drop based on who's paying.
               </p>
               <p className="text-[#666] dark:text-white/70 text-[16px] sm:text-[17px] leading-relaxed">
                   Now based in Los Angeles, we help artists, brands, studios, and anyone with a creative vision turn scattered ideas into work that looks and feels like them. We don't outsource or pass you around. We do the work ourselves, start to finish.
@@ -176,12 +176,12 @@ export default function AboutPage() {
                     {/* 2026-12-20 (Claude): was `priority` -- this is the
                         third section on the page, well below the hero
                         video, so it's not the LCP element. */}
-                    <Image src="/images/torre-marcel.jpg" alt="Torreé Marcel, Founder of WYZ Design" fill sizes="(max-width: 640px) 90vw, 384px" className="w-full h-full object-cover" />
+                    <Image src="/images/torre-marcel.jpg" alt="Torreé Marcel, creative director of WYZ Design" fill sizes="(max-width: 640px) 90vw, 384px" className="w-full h-full object-cover" />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#DF3131]/10 via-transparent to-transparent" />
                 </div>
               </div>
               <div className="w-full">
-<span className="text-[#C00000] text-[11px] sm:text-[13px] font-heading font-bold tracking-[0.25em] uppercase block mb-2">The Founder</span>
+<span className="text-[#C00000] text-[11px] sm:text-[13px] font-heading font-bold tracking-[0.25em] uppercase block mb-2">The Creative Director</span>
                  <h2 className="text-[2.3rem] sm:text-[2.875rem] lg:text-[3.68rem] font-heading font-black text-[#333] dark:text-white tracking-[0.06em] uppercase mb-4" style={{ lineHeight: 0.9 }}>
                    TORREÉ <span className="text-[#DF3131]">MARCEL</span>
                  </h2>
@@ -269,8 +269,8 @@ export default function AboutPage() {
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 text-center">
               <AnimatedCounter end={90} suffix="+" label="Events Produced" className="text-[2.5rem] sm:text-[3rem] font-heading font-black text-[#DF3131] mb-1" labelClassName="text-[#666] dark:text-white/60 text-[13px] font-heading font-bold tracking-[0.1em] uppercase mb-2" />
               <AnimatedCounter end={45} suffix="+" label="Clients Served" className="text-[2.5rem] sm:text-[3rem] font-heading font-black text-[#DF3131] mb-1" labelClassName="text-[#666] dark:text-white/60 text-[13px] font-heading font-bold tracking-[0.1em] uppercase mb-2" />
-              <AnimatedCounter end={10000} suffix="+" label="Photos Delivered" className="text-[2.5rem] sm:text-[3rem] font-heading font-black text-[#DF3131] mb-1" labelClassName="text-[#666] dark:text-white/60 text-[13px] font-heading font-bold tracking-[0.1em] uppercase mb-2" />
-              <AnimatedCounter end={4} suffix="+" label="Years Running" className="text-[2.5rem] sm:text-[3rem] font-heading font-black text-[#DF3131] mb-1" labelClassName="text-[#666] dark:text-white/60 text-[13px] font-heading font-bold tracking-[0.1em] uppercase mb-2" />
+              <AnimatedCounter end={200} suffix="k+" label="Photos Delivered" className="text-[2.5rem] sm:text-[3rem] font-heading font-black text-[#DF3131] mb-1" labelClassName="text-[#666] dark:text-white/60 text-[13px] font-heading font-bold tracking-[0.1em] uppercase mb-2" />
+              <AnimatedCounter end={13} suffix="+" label="Years Running" className="text-[2.5rem] sm:text-[3rem] font-heading font-black text-[#DF3131] mb-1" labelClassName="text-[#666] dark:text-white/60 text-[13px] font-heading font-bold tracking-[0.1em] uppercase mb-2" />
             </div>
             <p className="text-center text-[#666] dark:text-white/50 text-[13px] mt-8">WYZ Design LLC, Nomadic Breed and Dying Breed Crew were all founded together in January 2022 in Chicago. Founded by Torreé Marcel.</p>
           </div>

@@ -100,7 +100,7 @@ function getArticleBySlug(slug: string): Article | null {
       readTime: "12 min read",
       author: {
         name: "Torreé Marcel",
-        bio: "Founder and Creative Director of WYZ Design. Built from Chicago's DIY scene. Photographer, designer, and chronicler of the underground.",
+        bio: "Creative Director of WYZ Design. Built from Chicago's DIY scene. Photographer, designer, and chronicler of the underground.",
         avatar: "/images/authors/torre-marcel.jpg",
         role: "Editor-in-Chief",
       },

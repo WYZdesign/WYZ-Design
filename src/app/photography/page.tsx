@@ -21,10 +21,15 @@ import { AlbumModal, AutoScrollRow } from "@/components/photography/PhotographyM
 
 import PhotoFlipCard from "./_components/PhotoFlipCard";
 import { ALBUM_COVERS_STATIC, ALBUM_DESC, ALBUMS } from "@/lib/data/photography";
+import { LogoCarousel } from "@/components/home/HomeCarousels";
+import { CLIENT_LOGOS_RAW } from "@/lib/data/home";
+import { VideoCarousel, VideoModal } from "@/components/events/EventsVideo";
+import { PHOTO_MIXERS_RAW } from "@/lib/data/events";
 import { themeColor } from "@/lib/theme-colors";
 
  export default function PhotographyPage() {
  const [activeAlbum, setActiveAlbum] = useState<string | null>(null);
+ const [modalVideo, setModalVideo] = useState<{ video: string; title: string } | null>(null);
   const [showModelForm, setShowModelForm] = useState(false);
   const heroRef = useRef<HTMLDivElement>(null);
   // 2026-12-20 (Claude): same fix as /printing -- the hero below mounted a
@@ -364,7 +369,7 @@ return (
    <TextSplit stagger={0.03} direction="up">MODEL</TextSplit><br /><TextSplit stagger={0.03} direction="up">ARCHIVE</TextSplit>
    </h2>
    <p className="text-[16px] lg:text-[18px] text-[#666] dark:text-white/60 max-w-md leading-relaxed mb-8 mx-auto">
-   Our model archive has 85+ models and client albums to browse. Explore our diverse range of talent, from inexperienced to professional.
+   Our model archive has 90+ models and client albums to browse. Explore our diverse range of talent, from inexperienced to professional.
   </p>
           <div className="wz-hscroll mb-8 justify-start sm:justify-center">
 
@@ -388,7 +393,7 @@ return (
 {/* Model Count Stats */}
   <div className="flex flex-wrap gap-x-5 sm:gap-x-8 gap-y-3 justify-center">
   <div className="text-center">
-  <p className="text-[2.5rem] font-heading font-black text-[#DF3131]">85+</p>
+  <p className="text-[2.5rem] font-heading font-black text-[#DF3131]">90+</p>
   <p className="text-[14px] text-[#666] tracking-[0.1em] uppercase">Models</p>
   </div>
   <div className="text-center">
@@ -396,7 +401,7 @@ return (
   <p className="text-[14px] text-[#666] tracking-[0.1em] uppercase">Albums</p>
   </div>
   <div className="text-center">
-  <p className="text-[2.5rem] font-heading font-black text-[#DF3131]">11,000+</p>
+  <p className="text-[2.5rem] font-heading font-black text-[#DF3131]">200k+</p>
   <p className="text-[14px] text-[#666] tracking-[0.1em] uppercase">Photos</p>
   </div>
   </div>
@@ -646,6 +651,27 @@ return (
   <AutoScrollRow items={CAROUSEL_IMAGES_2} />
  </section>
 
+ {/* VIDEO RECAPS — outreach says photo/video; surface the recaps here */}
+ <ScrollReveal animation="fadeUp" delay={0.05}>
+ <section className="py-12 lg:py-16 bg-[#F5F5F3] dark:bg-[#252528]">
+  <div className="max-w-[130rem] mx-auto px-6 lg:px-12 text-center mb-6">
+   <h2 className="text-[1.75rem] sm:text-[2.25rem] lg:text-[2.75rem] font-heading font-black text-[#333] dark:text-[#e0e0e0] tracking-[0.08em] uppercase mb-2">VIDEO</h2>
+   <p className="text-[15px] text-[#666] dark:text-white/60">Event recaps and mixer highlights. Same-day photo, edits for video.</p>
+  </div>
+  <VideoCarousel items={PHOTO_MIXERS_RAW} onPlay={(v) => setModalVideo(v)} />
+ </section>
+ </ScrollReveal>
+
+ {/* CLIENT LOGOS */}
+ <ScrollReveal animation="fadeUp" delay={0.05}>
+ <section className="py-10 bg-white dark:bg-[#111]">
+  <div className="max-w-6xl mx-auto px-6 text-center mb-4">
+   <h2 className="text-[1.5rem] sm:text-[1.75rem] md:text-[2rem] lg:text-[2.5rem] font-heading font-black text-[#333] dark:text-white tracking-[0.1em] uppercase mb-4">Clients</h2>
+  </div>
+  <LogoCarousel items={CLIENT_LOGOS_RAW} speed={0.575} />
+ </section>
+ </ScrollReveal>
+
  {/* BOOK TODAY */}
   <ScrollReveal animation="fadeUp" delay={0.1}>
  <section className="section-gap bg-white dark:bg-[#111]">
@@ -670,6 +696,7 @@ return (
  </section>
 
   {activeAlbum && <AlbumModal album={activeAlbum} onClose={() => setActiveAlbum(null)} />}
+  {modalVideo && <VideoModal video={modalVideo.video} title={modalVideo.title} onClose={() => setModalVideo(null)} />}
   <ServiceForm
     services={["Photoshoot", "Event Photography", "Product Photography", "Headshots", "Photo Retouching", "Behind the Scenes"]}
     formType="photoshoot-booking"

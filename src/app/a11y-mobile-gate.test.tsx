@@ -201,18 +201,20 @@ describe("page section order", () => {
 });
 
 describe("splash entry", () => {
-  it("enters only via the Enter Site button, never a full-screen tap", () => {
-    // 2026-10-29 (Claude): "/" was split into a server-component page.tsx
-    // (so it can export its own metadata) that just renders the client-only
-    // <HomeEntry /> -- the splash/enter markup this test locks now lives
-    // there instead of in app/page.tsx. Updated to read the file that
-    // actually contains it; the invariant itself (enter only via the
-    // button, never a full-screen tap) is unchanged.
+  it("auto-advancing loader on /: no click-to-enter gate, tap or key skips", () => {
+    // 2026-12-21: the old click-through "Enter Site" splash was replaced by
+    // six auto-timed loading screens (LoadingScreens.tsx). Entry no longer
+    // waits on input; the loader resolves on its own around 2.6s, and a
+    // tap/click or any key skips straight through.
     const root = read("components", "HomeEntry.tsx");
-    expect(root, "full-screen tap must not enter").not.toMatch(/onClick=\{handleEnter\}/);
-    expect(root).toMatch(/<RandomSplash onEnter=\{handleEnter\} \/>/);
-    const brand = read("components", "splash", "SplashBrand.tsx");
-    expect(brand, "Enter Site button must call onEnter").toMatch(/<button[^>]*onClick=\{onEnter\}/);
+    expect(root).toMatch(/<RandomLoader onDone=\{finish\} \/>/);
+    expect(root).toMatch(/const skip = \(\) => finish\(\)/);
+    expect(root).toMatch(/window\.addEventListener\("keydown", skip\)/);
+    expect(fs.existsSync(srcPath("components", "splash", "LoadingScreens.tsx"))).toBe(true);
+    const loaders = read("components", "splash", "LoadingScreens.tsx");
+    expect(loaders).toMatch(/export function RandomLoader/);
+    expect(loaders).toMatch(/useAutoDone/);
+    expect(loaders).not.toMatch(/Enter Site/);
   });
 });
 

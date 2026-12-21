@@ -119,7 +119,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
         <div className="mt-14 p-8 bg-[#F5F5F3] dark:bg-[#252528] rounded-xl text-center">
           <p className="text-[#333] dark:text-[#e0e0e0] font-heading font-bold text-[1.1rem] mb-2">Written by {BLOG_AUTHOR.name}</p>
-          <p className="text-[#666] dark:text-[#666] text-[14px] mb-5">Founder of WYZ Design. Photography, design, and the business of making things that look good.</p>
+          <p className="text-[#666] dark:text-[#666] text-[14px] mb-5">Leads WYZ Design. Photography, design, and the business of making things that look good.</p>
           <Link href="/contact" className="inline-block px-8 py-3 bg-[#DF3131] text-white text-[13px] font-bold tracking-[0.1em] uppercase rounded-full hover:bg-[#B82020] transition-colors">
             Work With Us
           </Link>
@@ -128,3 +128,4 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
     </main>
   );
 }
+

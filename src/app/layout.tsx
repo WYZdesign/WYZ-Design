@@ -216,8 +216,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
               name: "Torreé Marcel",
               url: "https://www.wyzdesign.com/about",
               image: "https://www.wyzdesign.com/images/torre-marcel.jpg",
-              jobTitle: "Founder & Creative Director",
-              description: "Chicago-born creative director, photographer, designer, and entrepreneur. Founder of WYZ Design, a full-service creative studio.",
+              jobTitle: "Creative Director & Photographer",
+              description: "Chicago-born creative director, photographer, designer, and entrepreneur. Creative director of WYZ Design, a full-service creative studio.",
               worksFor: { "@id": "https://www.wyzdesign.com/#organization" },
               knowsAbout: ["Photography", "Graphic Design", "Web Design", "Branding", "Event Production", "Creative Direction"],
               homeLocation: { "@type": "Place", name: "Los Angeles, CA" },
@@ -373,3 +373,4 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     </html>
   );
 }
+
