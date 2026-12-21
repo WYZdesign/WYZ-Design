@@ -53,6 +53,14 @@ const LOADER_CSS = `
 @keyframes wyzLdReveal { 0%{opacity:0;transform:translateY(16px) scale(.96)} 100%{opacity:1;transform:none} }
 @keyframes wyzLdGridFade { 0%,68%{opacity:1} 100%{opacity:0} }
 @keyframes wyzLdCurtainGlint { 0%,60%{opacity:.25} 100%{opacity:0} }
+@keyframes wyzLdRays { 0%{opacity:0;transform:scale(.55) rotate(0deg)} 35%{opacity:.9} 70%{opacity:.6} 100%{opacity:0;transform:scale(1.18) rotate(46deg)} }
+@keyframes wyzLdFlicker { 0%,10%,14%,22%,26%,100%{opacity:1} 12%,24%{opacity:.3} 40%{opacity:.7} 65%{opacity:1} }
+@keyframes wyzLdFillIn { 0%{opacity:0} 100%{opacity:1} }
+@keyframes wyzLdMarqueeL { to { transform: translateX(-50%) } }
+@keyframes wyzLdMarqueeR { from { transform: translateX(-50%) } to { transform: translateX(0) } }
+@keyframes wyzLdRowsOut { 0%,58%{opacity:1} 100%{opacity:0} }
+@keyframes wyzLdWave { 0%{transform:scaleY(.14)} 40%{transform:scaleY(1)} 70%{transform:scaleY(.48)} 100%{transform:scaleY(.14)} }
+@keyframes wyzLdWaveOut { 0%,62%{opacity:1} 100%{opacity:0} }
 
 .wyzld-scene{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#0c0a09;color:#fff;isolation:isolate}
 .wyzld-scene::before{content:"";position:absolute;inset:-22%;z-index:0;background:
@@ -110,6 +118,27 @@ const LOADER_CSS = `
 .wyzld-count sup{font-size:.32em;vertical-align:top;margin-left:.06em;-webkit-text-fill-color:${GL}}
 .wyzld-beam{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(112deg,transparent 30%,rgba(249,173,77,.12) 44%,rgba(255,255,255,.06) 50%,rgba(249,173,77,.12) 56%,transparent 70%);background-size:260% 100%;background-position:120% 0;background-repeat:no-repeat;animation:wyzLdSweep 3.2s ease-in-out .1s both;mix-blend-mode:screen}
 .wyzld-sub{font-family:'Montserrat',system-ui,sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.26em;font-size:clamp(8px,1.2vw,10.5px);color:rgba(255,255,255,.45);margin-top:clamp(10px,1.8vh,16px);white-space:nowrap}
+
+/* 7. Spotlight */
+.wyzld-rays{position:absolute;left:50%;top:50%;width:190vmax;height:190vmax;margin-left:-95vmax;margin-top:-95vmax;z-index:0;pointer-events:none;background:repeating-conic-gradient(from 0deg, rgba(249,173,77,.17) 0deg 2deg, transparent 2deg 12deg);-webkit-mask-image:radial-gradient(circle, #000 0%, rgba(0,0,0,.55) 28%, transparent 60%);mask-image:radial-gradient(circle, #000 0%, rgba(0,0,0,.55) 28%, transparent 60%);animation:wyzLdRays 2.6s cubic-bezier(.2,.7,.3,1) both}
+
+/* 8. Neon sign */
+.wyzld-neonbox{position:relative;display:inline-flex;align-items:center;justify-content:center;height:clamp(40px,11.5vw,80px);width:100%}
+.wyzld-neon{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-family:'Montserrat',system-ui,sans-serif;font-weight:900;text-transform:uppercase;letter-spacing:.08em;font-size:clamp(24px,6.4vw,56px);line-height:1;white-space:nowrap}
+.wyzld-neon-outline{color:transparent;-webkit-text-stroke:1.5px rgba(249,173,77,.92);filter:drop-shadow(0 0 10px rgba(249,173,77,.5));animation:wyzLdFlicker 1.45s linear .1s both}
+.wyzld-neon-fill{background:linear-gradient(100deg,${OW} 10%,${GL} 48%,${G} 70%,${R} 108%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 22px rgba(201,162,39,.5));animation:wyzLdFillIn .45s ease 1.35s both}
+
+/* 9. Marquee rows */
+.wyzld-mrows{position:absolute;inset:0;z-index:0;display:flex;flex-direction:column;justify-content:center;gap:clamp(10px,2.4vh,26px);pointer-events:none;animation:wyzLdRowsOut 2.6s ease both;overflow:hidden}
+.wyzld-mrow{display:flex;white-space:nowrap;width:max-content;will-change:transform}
+.wyzld-mrow-a{animation:wyzLdMarqueeL 16s linear infinite}
+.wyzld-mrow-b{animation:wyzLdMarqueeR 18s linear infinite}
+.wyzld-mrow span{font-family:'Montserrat',system-ui,sans-serif;font-weight:900;text-transform:uppercase;letter-spacing:.12em;font-size:clamp(18px,4.6vw,46px);line-height:1.1;color:rgba(255,255,255,.085);padding:0 clamp(10px,2vw,20px)}
+.wyzld-mrow span.hi{color:rgba(201,162,39,.22)}
+
+/* 10. Waveform */
+.wyzld-wave{position:absolute;left:0;right:0;top:14%;bottom:14%;z-index:0;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(14px,5vw,64px);pointer-events:none;animation:wyzLdWaveOut 2.6s ease both;-webkit-mask-image:radial-gradient(ellipse 34% 58% at 50% 50%, transparent 0%, transparent 34%, #000 72%);mask-image:radial-gradient(ellipse 34% 58% at 50% 50%, transparent 0%, transparent 34%, #000 72%)}
+.wyzld-wbar{width:clamp(4px,.5vw,7px);height:100%;border-radius:99px;background:linear-gradient(180deg,${GL},${G} 45%,${R});transform-origin:center;opacity:.8;animation:wyzLdWave 1.1s ease-in-out infinite}
 `;
 
 /* deterministic sparkles (percent coords, delay, size) so SSR === client */
@@ -346,6 +375,98 @@ function GridReveal({ onDone }: LoaderProps) {
   );
 }
 
+/* ---------- 7. Spotlight: gold rays fan out behind the mark and sweep away ---------- */
+function SpotlightReveal({ onDone }: LoaderProps) {
+  useAutoDone(onDone);
+  return (
+    <Scene backdrop={<div className="wyzld-rays" aria-hidden="true" />}>
+      <div className="wyzld-crown-glow" style={{ display: "flex", justifyContent: "center", marginBottom: "clamp(12px,2.4vh,18px)" }}>
+        <CrownLogo size={74} />
+      </div>
+      <div className="wyzld-logo-text" style={{ animationDelay: ".45s" }}>
+        <Wordmark color={OW} />
+        <div className="wyzld-tag">PHOTO + DESIGN / LOS ANGELES</div>
+      </div>
+    </Scene>
+  );
+}
+
+/* ---------- 8. Neon sign: the outline flickers on, then the gradient fill ignites ---------- */
+function NeonSign({ onDone }: LoaderProps) {
+  useAutoDone(onDone);
+  return (
+    <Scene>
+      <div style={{ display: "flex", justifyContent: "center", marginBottom: "clamp(10px,2vh,16px)" }}>
+        <CrownLogo size={56} />
+      </div>
+      <div className="wyzld-neonbox" aria-label="WYZ Design">
+        <div className="wyzld-neon wyzld-neon-outline" aria-hidden="true">WYZ DESIGN</div>
+        <div className="wyzld-neon wyzld-neon-fill" aria-hidden="true">WYZ DESIGN</div>
+      </div>
+      <div className="wyzld-tag">PHOTO + DESIGN / LOS ANGELES</div>
+    </Scene>
+  );
+}
+
+/* ---------- 9. Marquee rows: two rows of service words slide past, then give way to the mark ---------- */
+const MARQUEE_WORDS = ["PHOTO", "DESIGN", "VIDEO", "PRINT", "EVENTS", "LOS ANGELES", "WYZ DESIGN"];
+function MarqueeRows({ onDone }: LoaderProps) {
+  useAutoDone(onDone);
+  const row = (offset: number) => (
+    <>
+      {[0, 1].map((rep) =>
+        MARQUEE_WORDS.map((w, i) => (
+          <span key={`${rep}-${i}`} className={(i + offset) % 3 === 0 ? "hi" : ""}>{w}</span>
+        ))
+      )}
+    </>
+  );
+  return (
+    <Scene
+      backdrop={
+        <div className="wyzld-mrows" aria-hidden="true">
+          <div className="wyzld-mrow wyzld-mrow-a">{row(0)}</div>
+          <div className="wyzld-mrow wyzld-mrow-b">{row(1)}</div>
+        </div>
+      }
+    >
+      <div className="wyzld-gridword" style={{ animationDelay: ".55s" }}>
+        <Wordmark color={OW} />
+        <div className="wyzld-tag">PHOTO + DESIGN / LOS ANGELES</div>
+      </div>
+    </Scene>
+  );
+}
+
+/* ---------- 10. Sound wave: a gold-to-red waveform pulses outward and clears to the mark ---------- */
+const WAVE_BARS = 34;
+function Waveform({ onDone }: LoaderProps) {
+  useAutoDone(onDone);
+  return (
+    <Scene
+      backdrop={
+        <div className="wyzld-wave" aria-hidden="true">
+          {Array.from({ length: WAVE_BARS }).map((_, i) => {
+            const d = Math.abs(i - (WAVE_BARS - 1) / 2);
+            return (
+              <div
+                key={i}
+                className="wyzld-wbar"
+                style={{ animationDelay: `${Math.round(d * 42 + (i % 3) * 70)}ms`, height: `${38 + ((i * 37) % 60)}%` }}
+              />
+            );
+          })}
+        </div>
+      }
+    >
+      <div className="wyzld-gridword" style={{ animationDelay: ".35s" }}>
+        <Wordmark color={OW} />
+        <div className="wyzld-tag">PHOTO + DESIGN / LOS ANGELES</div>
+      </div>
+    </Scene>
+  );
+}
+
 /* ============ REGISTRY + RANDOM + GALLERY ============ */
 const LOADERS: { name: string; desc: string; Comp: (p: LoaderProps) => React.JSX.Element; bg: string }[] = [
   { name: "Photo odometer", desc: "A gold ring fills while 200,000+ photos delivered rolls up", Comp: CounterReveal, bg: "#0c0a09" },
@@ -354,6 +475,10 @@ const LOADERS: { name: string; desc: string; Comp: (p: LoaderProps) => React.JSX
   { name: "Curtain reveal", desc: "Gold-edged panels pull apart off the mark", Comp: CurtainReveal, bg: "#0c0a09" },
   { name: "Progress bar", desc: "A gold-to-red bar and percentage fill under the wordmark", Comp: ProgressBar, bg: "#0c0a09" },
   { name: "Grid reveal", desc: "A brand-toned mosaic waves in and clears to the mark", Comp: GridReveal, bg: "#0c0a09" },
+  { name: "Spotlight", desc: "Gold rays fan out behind the mark and sweep away", Comp: SpotlightReveal, bg: "#0c0a09" },
+  { name: "Neon sign", desc: "The outline flickers on, then the gradient fill ignites", Comp: NeonSign, bg: "#0c0a09" },
+  { name: "Marquee rows", desc: "Service words slide past, then give way to the mark", Comp: MarqueeRows, bg: "#0c0a09" },
+  { name: "Sound wave", desc: "A gold-to-red waveform pulses outward and clears to the mark", Comp: Waveform, bg: "#0c0a09" },
 ];
 
 export const LOADER_COUNT = LOADERS.length;
