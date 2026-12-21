@@ -10,8 +10,12 @@ import { getVariantInfo } from "@/lib/printful";
 import { bundleDiscountCents } from "@/lib/bundles";
 import { sanitizeCartLine, cartSubtotalCents, shippingCentsFor, SHIPPING_OPTIONS, MAX_CART_LINES, MAX_LINE_QUANTITY, type CartLine } from "@/lib/merch";
 import { hashGiftCardCode } from "@/lib/gift-cards";
+import { getActivePromo } from "@/lib/promo-codes";
 import { randomUUID } from "crypto";
 
+// These are the approved standing prices per PRICING_CANON_DECISION.md.
+// A promo code (src/lib/promo-codes.ts) can temporarily discount one of
+// these for checkout; it never changes what's listed here.
 const SERVICE_PRICES: Record<string, number> = {
   "Photoshoot": 100,
   "Event Photography": 200,
@@ -74,7 +78,7 @@ export async function POST(req: NextRequest) {
     if (!ok) {
       return errorResponse("Too many requests. Please try again shortly.", 429, { code: "RATE_LIMITED" });
     }
-    const { type, plan, amount, email, serviceName, servicePrice, ref, items, shipping, giftCardCode, recipientEmail } = await req.json();
+    const { type, plan, amount, email, serviceName, servicePrice, ref, items, shipping, giftCardCode, recipientEmail, promoCode } = await req.json();
 
     // Server-derived identity only. Client-sent userId is ignored so a
     // forged body cannot write a muse tier to someone else's account.
@@ -130,10 +134,17 @@ export async function POST(req: NextRequest) {
 
     if (type === "service") {
       if (!serviceName || !servicePrice) return NextResponse.json({ error: "Service name and price required" }, { status: 400 });
-      const expectedPrice = SERVICE_PRICES[serviceName];
-      if (expectedPrice === undefined) {
+      const standingPrice = SERVICE_PRICES[serviceName];
+      if (standingPrice === undefined) {
         return NextResponse.json({ error: "Unknown service" }, { status: 400 });
       }
+      // A promo code only ever lowers the standing price for the one
+      // service it's configured for, and only while it hasn't expired --
+      // getActivePromo already checks the expiry date. Anything else
+      // (wrong service, unknown/expired code) just falls through to the
+      // normal standing-price check below, same as if no code were sent.
+      const promo = getActivePromo(promoCode);
+      const expectedPrice = promo && promo.service === serviceName ? promo.price : standingPrice;
       if (servicePrice !== expectedPrice) {
         return NextResponse.json({ error: "Invalid service price" }, { status: 400 });
       }

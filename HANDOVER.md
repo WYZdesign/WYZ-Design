@@ -1,5 +1,70 @@
 # HANDOVER
 
+## 2026-12-21 (part 4) -- made the $50 first-shoot offer real, as a promo code (not a standing price)
+
+Torree's call on the open question from part 3 below: don't add "$50"
+as its own permanent line item on /booking (that would've meant
+amending the approved PRICING_CANON_DECISION.md, and it'd sit next to
+the real $100/hr price looking like a second, competing price). Instead
+make it a promo code, so it reads as a limited-time discount on the
+existing Photoshoot service, not a parallel price list. Also asked
+whether the existing credit-pack system (CREDIT_PACKS in
+src/lib/stripe.ts) was touched by this -- it wasn't. That's a separate,
+already-live feature (prepaid credit packs with a bonus, the gift-card
+equivalent of FD Photo Studio's) and this work didn't need to go near
+it.
+
+**Built:**
+- `src/lib/promo-codes.ts` -- new file, one config object (`PROMO_CODES`)
+  mapping a code to the one existing service it discounts, a flat
+  price, a label, and an expiry date. `getActivePromo(code)` looks a
+  code up and returns null once it's expired. Currently holds one
+  entry: `FIRSTSHOOT50` -> Photoshoot, $50, expires 2027-06-30.
+- `src/app/api/checkout/route.ts` -- accepts an optional `promoCode` in
+  the request body. When it's present, valid, not expired, and matches
+  the service being booked, the server-side expected price becomes the
+  promo price instead of the standing SERVICE_PRICES figure; otherwise
+  checkout validates against the standing price exactly as before. The
+  standing SERVICE_PRICES map itself is untouched -- Photoshoot is
+  still $100/hr, Photo Retouching is still "from $15" per canon.
+- `src/app/booking/page.tsx` -- added a "Promo code" field next to the
+  existing gift-card field (deliberately separate -- a promo discounts
+  one service, a gift card is a balance to spend, mixing them would
+  confuse a lead reading an outreach message). `/booking?promo=CODE`
+  deep-links in with the code pre-filled and the matching service
+  pre-selected, so an outreach message can link straight to the $50
+  offer without the lead having to find either field themselves. Shows
+  a green "applied" confirmation (worded "limited-time, new clients
+  only" per Torree's ask that this not look like a standing price), a
+  message when a valid code doesn't match the selected service, and a
+  quiet note when a code is unknown/expired.
+
+**Tested:** `npx tsc --noEmit` and `npx eslint` both clean. Ran the
+real dev server and hit `/api/checkout` directly (with a dummy Stripe
+key so requests reach the real validation logic instead of 503ing on
+"Stripe not configured") to confirm the server -- not just the UI --
+rejects every bad combination: wrong service with the code, no code at
+$50, an unknown/fake code at $50. All four correctly return "Invalid
+service price"; the one valid combination (Photoshoot, $50,
+FIRSTSHOOT50) passes validation and only fails downstream at the real
+Stripe API call, which is expected with a dummy key. Also drove the
+actual `/booking?promo=FIRSTSHOOT50` page with Playwright at the
+390x844 mobile viewport and confirmed the deep-link preselect, the
+applied-confirmation text, and the Pay Now button price all update
+live.
+
+**To retire this offer later:** delete (or let expire) its entry in
+`src/lib/promo-codes.ts`. Nothing else needs touching -- the booking
+page and checkout route both already treat "no active promo" as the
+normal path.
+
+**Still open, not done here (from the part-3 ideas list, Torree's call
+whenever he wants it):** a homepage tile surfacing the $50 offer to
+site visitors (currently it's link-only, by design, so it doesn't
+dilute the standing price on the page itself); the About page's
+"creative growth studio" subhead vs. the audit's single-lane
+recommendation; outcome-based service packaging.
+
 ## 2026-12-21 (part 3) -- outreach-strategy session: cross-reference and open items (no code changes)
 
 This entry comes from a separate, non-coding session working with Torree

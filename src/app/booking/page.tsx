@@ -1,23 +1,64 @@
 "use client";
 
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect, useMemo, Suspense } from "react";
+import { useSearchParams } from "next/navigation";
 import { logger } from "@/lib/logger";
 import Link from "next/link";
 import { FiCheck } from "@/components/icons/wyz-icons";
 import toast from "react-hot-toast";
 import ConfettiBurst from "@/components/ConfettiBurst";
 import { SERVICES, PRICING_MAP, SERVICE_PRICES } from "./_components/booking-data";
+import { getActivePromo } from "@/lib/promo-codes";
 import CalBooking from "./_components/CalBooking";
 
+// useSearchParams needs a Suspense boundary around whatever reads it, or
+// the build warns and the route opts out of static rendering further
+// than it needs to. The default export below is just that boundary;
+// BookingForm is the real page.
 export default function BookingPage() {
+  return (
+    <Suspense fallback={null}>
+      <BookingForm />
+    </Suspense>
+  );
+}
+
+function BookingForm() {
   const calLink = "torree-harris-ddqqep";
+  const searchParams = useSearchParams();
   const [submitted, setSubmitted] = useState(false);
   const [celebrate, setCelebrate] = useState(false);
   const [selectedService, setSelectedService] = useState("");
   const [loading, setLoading] = useState(false);
   const [formMsg, setFormMsg] = useState("");
   const [giftCode, setGiftCode] = useState("");
+  // 2026-12-21 (Claude): separate from the gift-card field on purpose --
+  // this is a discount on ONE service (src/lib/promo-codes.ts), not a
+  // balance to spend, and mixing the two fields would make it unclear
+  // which one a lead is supposed to use for a code from an outreach
+  // message.
+  const [promoCode, setPromoCode] = useState("");
   const formRef = useRef<HTMLFormElement>(null);
+
+  // wyzdesign.com/booking?promo=FIRSTSHOOT50 lands with the code already
+  // filled in and the service it applies to already selected, so a lead
+  // who got the "$50 first shoot" pitch doesn't have to find either
+  // themselves. The code only ever discounts the one service it's
+  // configured for (never invents a new one), and only until it expires.
+  useEffect(() => {
+    const promoParam = searchParams.get("promo");
+    if (!promoParam) return;
+    const promo = getActivePromo(promoParam);
+    if (promo) {
+      setPromoCode(promoParam.trim().toUpperCase());
+      setSelectedService(promo.service);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- only ever needs to run once, off the URL present on first load
+  }, []);
+
+  const activePromo = useMemo(() => getActivePromo(promoCode), [promoCode]);
+  const promoApplies = activePromo !== null && activePromo.service === selectedService;
+  const effectivePrice = promoApplies ? activePromo!.price : SERVICE_PRICES[selectedService];
 
   function notify(msg: string) {
     setFormMsg(msg);
@@ -32,6 +73,7 @@ export default function BookingPage() {
     const fd = new FormData(form);
     const data = Object.fromEntries(fd.entries());
     data.service = selectedService;
+    if (promoApplies) data.promoCode = activePromo!.label;
 
     // Capture UTM parameters for attribution
     const params = new URLSearchParams(window.location.search);
@@ -71,14 +113,14 @@ export default function BookingPage() {
   }
 
   async function payNow() {
-    const price = SERVICE_PRICES[selectedService];
+    const price = effectivePrice;
     if (!price) { notify("This service has custom pricing. Submit a request and we'll send you a quote."); return; }
     setLoading(true);
     try {
       const res = await fetch("/api/checkout", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ type: "service", serviceName: selectedService, servicePrice: price, giftCardCode: giftCode || undefined }),
+        body: JSON.stringify({ type: "service", serviceName: selectedService, servicePrice: price, giftCardCode: giftCode || undefined, promoCode: promoApplies ? promoCode : undefined }),
       });
       const data = await res.json();
       if (data.url) {
@@ -196,18 +238,33 @@ export default function BookingPage() {
               <button type="submit" disabled={loading} aria-label="Submit booking request" className="flex-1 py-3.5 bg-[#DF3131] text-white font-heading font-bold text-sm tracking-[0.1em] uppercase hover:bg-[#B82020] transition-all disabled:opacity-50">
                 {loading ? "Loading..." : "Submit Request"}
               </button>
-              {selectedService && SERVICE_PRICES[selectedService] && (
+              {selectedService && effectivePrice && (
                 <button type="button" onClick={payNow} disabled={loading} aria-label={`Pay now for ${selectedService}`} className="flex-1 py-3.5 bg-[#333] text-white font-heading font-bold text-sm tracking-[0.1em] uppercase hover:bg-[#DF3131] transition-all disabled:opacity-50">
-                  {loading ? "Loading..." : `Pay Now - $${SERVICE_PRICES[selectedService]}`}
+                  {loading ? "Loading..." : `Pay Now - $${effectivePrice}`}
                 </button>
               )}
             </div>
 
             {selectedService && SERVICE_PRICES[selectedService] && (
-              <div className="mt-4">
-                <label htmlFor="booking-gift" className="block text-[12px] font-bold uppercase tracking-[0.1em] text-[#333] dark:text-[#ddd] mb-1">Gift card (optional)</label>
-                <input id="booking-gift" value={giftCode} onChange={(e) => setGiftCode(e.target.value)} placeholder="WYZ-XXXX-XXXX-XXXX-XXXX" className="w-full border border-[#ccc] dark:border-[#444] px-3 py-2.5 text-[13px] dark:bg-[#252528] dark:text-white focus:border-[#DF3131] focus:outline-none" />
-                <p className="text-[11px] text-[#777] dark:text-[#999] mt-1">Any balance is applied on the Stripe checkout page.</p>
+              <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label htmlFor="booking-gift" className="block text-[12px] font-bold uppercase tracking-[0.1em] text-[#333] dark:text-[#ddd] mb-1">Gift card (optional)</label>
+                  <input id="booking-gift" value={giftCode} onChange={(e) => setGiftCode(e.target.value)} placeholder="WYZ-XXXX-XXXX-XXXX-XXXX" className="w-full border border-[#ccc] dark:border-[#444] px-3 py-2.5 text-[13px] dark:bg-[#252528] dark:text-white focus:border-[#DF3131] focus:outline-none" />
+                  <p className="text-[11px] text-[#777] dark:text-[#999] mt-1">Any balance is applied on the Stripe checkout page.</p>
+                </div>
+                <div>
+                  <label htmlFor="booking-promo" className="block text-[12px] font-bold uppercase tracking-[0.1em] text-[#333] dark:text-[#ddd] mb-1">Promo code (optional)</label>
+                  <input id="booking-promo" value={promoCode} onChange={(e) => setPromoCode(e.target.value.toUpperCase())} placeholder="CODE" className="w-full border border-[#ccc] dark:border-[#444] px-3 py-2.5 text-[13px] dark:bg-[#252528] dark:text-white focus:border-[#DF3131] focus:outline-none" />
+                  {activePromo && promoApplies && (
+                    <p className="text-[11px] text-[#2e7d32] dark:text-[#6fcf73] mt-1">{activePromo.label} applied &mdash; ${activePromo.price} for {selectedService}. Limited-time, new clients only.</p>
+                  )}
+                  {activePromo && !promoApplies && (
+                    <p className="text-[11px] text-[#DF3131] mt-1">That code is for {activePromo.service}. Select it above to use it.</p>
+                  )}
+                  {!activePromo && promoCode && (
+                    <p className="text-[11px] text-[#777] dark:text-[#999] mt-1">That code isn&apos;t valid or has expired.</p>
+                  )}
+                </div>
               </div>
             )}
 
