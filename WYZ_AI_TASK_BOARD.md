@@ -28,6 +28,7 @@ Use this board for shared work. Claim an area before editing it. A task is compl
 ## Handoff Index
 
 - 2026-10-02: Codex completed initial business, repository, live-site, and Muses-workflow context discovery. See `HANDOVER.md` for the current session record.
+- 2026-12-21: outreach-strategy session (non-code) cross-referenced the cold-outreach audit fixes in `HANDOVER.md`, resolved the pricing-mismatch question (FD Studio vs. WYZ Design lanes, see `HANDOVER.md` 2026-12-21 part 3), and left 3 new open items plus one content-refresh item as board rows 60-63 at the end of this file.
 
 ### WYZMiND additions (2026-10-02)
 
@@ -218,3 +219,16 @@ Working tree clean. No agent-owned work remains.
 - **Visual pass by WYZMiND:** 1440x900 + 390x844 headless shots covering home, designs (Danny feature), services, events (video row + YouTube spotlight), desktop More menu, mobile nav open, mobile footer. Console noise limited to the two pre-existing items (CSP report-only warning, `_next/image` 400 on filenames with spaces/apostrophes).
 - **Gate:** tsc 0, lint 0, tests **69**, build 0. Commit `1579bd1` - **DEPLOY IS LIVE**.
 - Open for the owner only: iPhone motion-permission prompt + tilt-test of the splash variants (iOS withholds `DeviceOrientationEvent` until a gesture; cannot be verified headlessly).
+
+### Outreach-strategy audit cross-reference (2026-12-21, outreach-side session, non-code)
+
+A separate, non-coding session working with Torree directly on outreach strategy cross-referenced the 2026-12-21 cold-outreach conversion audit (`HANDOVER.md`, commit e9daae4) and left these as new rows, continuing the numbering above:
+
+| # | Task | Owner | Status | Evidence or dependency |
+|---:|---|---|---|---|
+| 60 | Refresh Products gallery content (new shoot) | Torree Marcel | needs content | Weakest/most dated gallery per outreach-side audit: 126 images / 8 albums, newest Dec 2023, flagship image is a hoodie on a hanger with plastic ivy in the background. Not a code task -- needs a scheduled shoot. See `20261221-0923-claude-to-torree-site-pricing-audit.md` on the W: drive, WYZ_Command_Center root. |
+| 61 | Check Events/Concerts album display order vs. actual dates (LA vs. Chicago content) | Unclaimed | open | Outreach-side audit flagged the visible gallery skewing toward 2021-2023 Chicago content against an LA-studio pitch. Before treating as a content gap, verify whether recent LA event coverage exists in `src/lib/data/events.ts` and simply isn't surfacing near the top -- if so, the same reorder pattern used for the Boudoir/Bodypaint fix (commit e9daae4) may apply here too. |
+| 62 | Confirm photography/events galleries surface a real video work sample, not only decorative video | Unclaimed | open | Outreach pitches promise "highlight reels" as a deliverable; the site already has video throughout (hero/background). Needs confirming a finished video reel is shown as an actual portfolio piece in the relevant gallery, not just ambient/background video, since that's specifically what's being sold in outreach. |
+| 63 | Design-portfolio content curation (explicit album art, cannabis-product imagery) | Torree Marcel | open, owner call | Flagged in the 2026-12-21 cold-outreach audit (commit e9daae4) as a curation call, not a code fix. Outreach-side addition: matters most for the untouched high-value B2B segments (law firms, real estate, corporate, nonprofits) who'd land on this same grid from a cold email's portfolio link -- same mismatch shape as Boudoir/Bodypaint. Default option if Torree wants one without a full curation pass: reorder those pieces to the end of the grid, same non-destructive pattern already used for Boudoir/Bodypaint. |
+
+Full detail and context in `HANDOVER.md`, 2026-12-21 (part 3). The fuller strategy docs (client segmentation map, platform outreach playbook, search/lead-gen playbook, message templates) live on the W: drive at the WYZ_Command_Center root, not in this repo.

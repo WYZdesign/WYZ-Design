@@ -1,5 +1,82 @@
 # HANDOVER
 
+## 2026-12-21 (part 3) -- outreach-strategy session: cross-reference and open items (no code changes)
+
+This entry comes from a separate, non-coding session working with Torree
+directly on outreach strategy, client segmentation, and messaging -- not
+the same session that made the "cold-outreach conversion audit" code
+fixes in the entry just below. Writing this so both sides of the work
+stay on the same page, per Torree's ask.
+
+**Confirms, from the outreach side, that the fixes below (splash
+auto-advance, stats reconciliation, Boudoir/Bodypaint reorder, weak
+photo removal) match exactly what an independent outreach-side audit
+found.** Good sign both audits converged on the same real issues.
+
+**Resolves one of the two items the code-side audit flagged as "needs
+Torree's own call, not a code fix":**
+- The $50-first-shoot vs. $100/hr pricing mismatch is resolved on the
+  business side, not the site. $50 is FD Photo Studio's own separate
+  individual-shoot lane (a distinct brand and link from WYZ Design), not
+  a WYZ Design price. WYZ Design's site price ($100/hr, per
+  `PRICING_CANON_DECISION.md`) is correct and should not change. The
+  actual fix was on outreach templates and links (FD Studio and WYZ
+  Design now use separate sends and separate links, never blended in
+  one email) -- no site code change needed here.
+- The design-portfolio content-curation call (explicit album art,
+  cannabis-product imagery sitting in the general design grid) is still
+  open, still Torree's call, same as flagged below. From the outreach
+  side: this matters most because WYZ Design's untouched high-value
+  outreach targets (law firms, real estate, corporate clients,
+  nonprofits) would land on this same grid from a portfolio link in a
+  cold email -- the same B2B-mismatch shape as the Boudoir/Bodypaint
+  placement already reordered. If Torree wants a default instead of
+  waiting on a full curation pass, reordering those specific pieces to
+  the end of the grid (same non-destructive pattern used for
+  Boudoir/Bodypaint) is the lowest-risk option.
+
+**New items from the outreach-side audit, not yet in any code
+handover:**
+
+1. **Products category is the weakest and most dated gallery** (126
+   images across 8 albums, newest from Dec 2023; the flagship/lead
+   image is a hoodie on a hanger with plastic ivy in the background).
+   This is a content gap (needs a fresh shoot), not a code bug --
+   flagging so whoever schedules Torree's shoot calendar knows this is
+   the priority refresh, and so no one spends code time trying to fix
+   it as a bug.
+2. **Events/Concerts gallery skews heavily toward 2021-2023 Chicago
+   content** (masked pandemic parties, a church-basement teen band, a
+   2021 Halloween block party), which reads as a geography mismatch
+   against "LA photo studio" positioning for a cold lead checking the
+   portfolio. If recent LA event coverage exists in
+   `src/lib/data/events.ts`'s `ALBUMS`/`DIY_SHOWS_RAW` and isn't
+   surfacing near the top, the same reorder-don't-remove pattern used
+   for Boudoir/Bodypaint could apply here too -- worth a quick check of
+   actual album dates vs. display order before assuming a content gap
+   like Products.
+3. **Worth double-checking, not asserting as a bug:** outreach emails
+   (e.g. "I cover full event docs + highlight reels") promise video as a
+   deliverable, and the site clearly has video throughout (hero/
+   background videos, event page video rows) -- but it's worth
+   confirming the photography/events galleries actually surface a
+   finished video reel as a work sample a lead can watch, not just
+   decorative background video, since that's specifically what's being
+   pitched.
+
+**Where the fuller strategy docs live:** Torree's W: drive,
+`WYZ_Command_Center` root (not this repo) has the full client
+segmentation map, the platform-by-platform outreach playbook, the
+search/lead-gen playbook, and ready-to-send message templates, all
+dated 2026-12-21. Anyone picking up the Products/Events content gap or
+the design-portfolio curation call can pull real target-segment
+language from those files rather than guessing at who the new photos or
+copy are for.
+
+No files changed in this repo by this entry besides this one and a
+matching set of rows in `WYZ_AI_TASK_BOARD.md`.
+
+
 ## 2026-12-21 (part 2) — replaced the click-through splash with 6 auto-timed loading screens
 
 The old "/" splash (SplashVariants.tsx, still used for the archived
