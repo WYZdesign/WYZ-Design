@@ -152,11 +152,15 @@ export default function HomePage() {
 
 {/* ═══ TRUST SIGNALS ═══ */}
   <section aria-label="WYZ Design track record" data-chat-avoid className="bg-[#111] border-b border-[#333] py-6 sm:py-8">
+    {/* 2026-12-21 (Claude): photo count here was 10,000+ while the photography
+        page's own stat block said 11,000+ for the same catalog -- a lead
+        comparing the two pages would notice they don't agree. Matched to the
+        photography page's number since that's the dedicated source for it. */}
     <ul className="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-2 sm:grid-cols-4 gap-6 sm:gap-4 text-center list-none">
       {[
         { stat: "90+", label: "Events Produced" },
         { stat: "45+", label: "Clients Served" },
-        { stat: "10,000+", label: "Photos Delivered" },
+        { stat: "11,000+", label: "Photos Delivered" },
         { stat: "13+", label: "Years Running" },
       ].map((t) => (
         <li key={t.label} className="flex flex-col items-center">

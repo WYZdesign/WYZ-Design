@@ -10,7 +10,15 @@
 // direct URL. Fixed: renamed Intimate -> Boudoir, and added the 5 missing
 // categories with real cover photos pulled from their own first album (see
 // ALBUM_COVERS_STATIC below) rather than new local assets.
-export const ALBUMS = ["Events", "Studio", "Products", "Outdoors", "Urbex", "Conceptual", "Boudoir", "Bodypaint", "Portraits", "Concerts", "Street", "Editorial", "Commercial"];
+// 2026-12-21 (Claude): Boudoir and Bodypaint (both 18+, already blur-gated
+// below until age verification) used to sit in positions 7-8, right in the
+// middle of the grid next to Events/Studio/Products/Outdoors. For outreach
+// to venues, cafes and small businesses, that's the first thing a lead sees
+// after clicking the portfolio link -- a mismatch for a B2B pitch. Moved
+// both to the end of the list instead of removing them; the grid renders in
+// this array's order, so they're still fully present and reachable, just
+// last instead of front and center.
+export const ALBUMS = ["Events", "Studio", "Products", "Outdoors", "Urbex", "Conceptual", "Portraits", "Concerts", "Street", "Editorial", "Commercial", "Boudoir", "Bodypaint"];
 export const ALBUM_DESC: Record<string, string> = {
   Events: "Live event coverage, concerts, showcases, and private functions.",
   Outdoors: "Natural light sessions in urban and rural environments.",

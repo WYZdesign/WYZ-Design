@@ -364,7 +364,7 @@ return (
    <TextSplit stagger={0.03} direction="up">MODEL</TextSplit><br /><TextSplit stagger={0.03} direction="up">ARCHIVE</TextSplit>
    </h2>
    <p className="text-[16px] lg:text-[18px] text-[#666] dark:text-white/60 max-w-md leading-relaxed mb-8 mx-auto">
-   Our model archive has 90+ models and client albums to browse. Explore our diverse range of talent, from inexperienced to professional.
+   Our model archive has 85+ models and client albums to browse. Explore our diverse range of talent, from inexperienced to professional.
   </p>
           <div className="wz-hscroll mb-8 justify-start sm:justify-center">
 

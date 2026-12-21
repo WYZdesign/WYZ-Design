@@ -1,5 +1,59 @@
 # HANDOVER
 
+## 2026-12-21 — acted on a cold-outreach conversion audit (site-side fixes only)
+
+A site audit (first-time-visitor walkthrough, done to figure out why cold
+outreach emails were underperforming) flagged several things undercutting
+every email sent out. Fixed the site-side items; outreach copy/targeting and
+the duplicate-send bug are a separate, non-code thread with Torree directly.
+
+1. **Splash screen was a dead end for cold leads.** `/` showed a black
+   screen with just the logo and an "Enter Site" button, with no time limit
+   -- someone clicking a link mid-scroll on their phone has no signal there's
+   real content behind it and will bounce before clicking through. Fixed in
+   `src/components/HomeEntry.tsx`: it now auto-advances into the real
+   homepage on its own after 3 seconds if nobody clicks. The brand moment
+   still plays for anyone who waits, and manually clicking "Enter Site"
+   still works immediately and cancels the timer.
+2. **One genuinely weak photo in the homepage image strip.**
+   `public/images/models/MARISSA/Blah-268.JPG` (out of focus, low light,
+   motion blur, subject turned away with no face visible -- the filename
+   itself was a reject/test shot name) was still live in `MODELS_RAW_RECORDS`
+   in `src/lib/data/home.ts`, feeding the "Image Gallery Strip" carousel
+   right below the hero on `/`. Removed just that one frame; the other two
+   "Blah" shots from the same set are sharp and were left as-is.
+3. **Stats didn't agree with each other across pages.** Homepage said
+   "10,000+ Photos Delivered"; the photography page's own stat block said
+   "11,000+ Photos" for the same catalog, and its body copy separately said
+   "90+ models" right above a stat block that said "85+ Models." A lead
+   comparing pages would notice the site doesn't add up internally. Matched
+   both to the photography page's own numbers (11,000+ photos, 85+ models)
+   since that page is the dedicated source for them --
+   `src/app/home/page.tsx` and `src/app/photography/page.tsx`.
+4. **Boudoir and Bodypaint (18+) sat in the middle of the main photography
+   grid**, right next to Events/Studio/Products/Outdoors -- the first thing
+   a B2B lead (venue, cafe, small business) sees after the portfolio link,
+   which is a mismatch for that pitch. Both categories are already
+   blur-gated with an 18+ lock until age verification, so this wasn't a
+   gating problem, just a placement one. Reordered `ALBUMS` in
+   `src/lib/data/photography.ts` to put both at the end of the list instead
+   of removing them -- still fully present and reachable, just last instead
+   of front and center.
+
+**Not fixed, needs Torree's own call, not a code fix:**
+- The $50-first-shoot-in-every-email vs. $100/hr-on-the-site pricing
+  mismatch is an outreach-copy/business-pricing decision, not a site bug --
+  the site's price IS the real price as far as I can tell, so this is about
+  which number the outreach templates should quote, not something to change
+  in code unilaterally.
+- A couple of the design-sample graphics (explicit-content album art,
+  cannabis-product imagery) sitting in the general design portfolio has the
+  same B2B-mismatch shape as the Boudoir/Bodypaint placement, but changing
+  what's shown there is a content-curation call, not something to reorder
+  the way the photography grid was.
+
+`npx tsc --noEmit` and `npx eslint` clean on every file touched.
+
 ## 2026-12-20 (part 4) — fixed 7 broken flyer images on /events/diy-shows,
 ## and explains the "unreproducible 404" flagged earlier today
 

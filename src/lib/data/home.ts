@@ -393,7 +393,10 @@ export const MODELS_RAW_RECORDS = [
   "/images/models/MALIKA/luv-198.jpg",
   "/images/models/MALIKA/luv-200.jpg",
   "/images/models/MARISSA/Blah-262.JPG",
-  "/images/models/MARISSA/Blah-268.JPG",
+  // 2026-12-21 (Claude): Blah-268.JPG dropped -- the one genuinely weak
+  // frame flagged in a site audit (out of focus, low light, motion blur,
+  // subject turned away with no face visible) out of the whole gallery.
+  // The other two "Blah" shots from this set are sharp, kept as-is.
   "/images/models/MARISSA/Blah-4.JPG",
   "/images/models/MARSHAWNA/Marshawna-241.JPG",
   "/images/models/MARSHAWNA/Marshawna-242.JPG",

@@ -20,6 +20,26 @@ export default function HomeEntry() {
     return () => document.documentElement.classList.remove("wyz-splash-pending");
   }, []);
 
+  // 2026-12-21 (Claude): a cold lead clicking a link straight into "/" used
+  // to hit a dead end here -- black screen, logo, an "Enter Site" button,
+  // and nothing else, with no time limit on how long it sat there. Someone
+  // mid-scroll on a phone has no reason to know there's a real site behind
+  // it and will bounce before ever clicking through. This auto-advances
+  // into the real homepage on its own after a few seconds, so the brand
+  // moment still plays for anyone who sticks around but nobody is stuck
+  // waiting on a click to see content. Manually clicking "Enter Site" still
+  // works immediately and cancels this timer.
+  useEffect(() => {
+    if (entered) return;
+    const timer = window.setTimeout(() => {
+      setEntered(true);
+      try {
+        sessionStorage.setItem(SEEN_KEY, "1");
+      } catch {}
+    }, 3000);
+    return () => window.clearTimeout(timer);
+  }, [entered]);
+
   useEffect(() => {
     if (entered) document.documentElement.classList.remove("wyz-splash-pending");
   }, [entered]);
