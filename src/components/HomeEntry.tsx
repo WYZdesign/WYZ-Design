@@ -1,43 +1,70 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { RandomSplash } from "@/components/SplashVariants";
+import { useEffect, useRef, useState } from "react";
+import { RandomLoader } from "@/components/splash/LoadingScreens";
 import { useSplashScrollLock } from "@/hooks/useSplashScrollLock";
 import HomePage from "@/app/home/page";
 
 const SEEN_KEY = "wyz-splash-seen";
+// Cross-fade length between the loader finishing and the real homepage
+// showing. Keep this in sync with the transition below.
+const EXIT_MS = 450;
+// Hard ceiling in case a loader's own onDone call never fires for some
+// reason (a thrown error inside it, a stalled requestAnimationFrame
+// loop, etc). Every loader in LoadingScreens.tsx finishes well before
+// this, so in normal operation this timer never gets a chance to fire.
+const FAILSAFE_MS = 4500;
 
 export default function HomeEntry() {
   const [entered, setEntered] = useState(false);
+  const [closing, setClosing] = useState(false);
+  const closingRef = useRef(false);
 
-  // Show the splash once per browser session. Returning to "/" in the same
+  // Show the loader once per browser session. Returning to "/" in the same
   // session skips straight to content; a new session gets the brand moment again.
   useEffect(() => {
     try {
       if (sessionStorage.getItem(SEEN_KEY) === "1") setEntered(true);
     } catch {}
-    // Safety net: never leave the pre-splash black guard on if we unmount.
+    // Safety net: never leave the pre-loader black guard on if we unmount.
     return () => document.documentElement.classList.remove("wyz-splash-pending");
   }, []);
 
-  // 2026-12-21 (Claude): a cold lead clicking a link straight into "/" used
-  // to hit a dead end here -- black screen, logo, an "Enter Site" button,
-  // and nothing else, with no time limit on how long it sat there. Someone
-  // mid-scroll on a phone has no reason to know there's a real site behind
-  // it and will bounce before ever clicking through. This auto-advances
-  // into the real homepage on its own after a few seconds, so the brand
-  // moment still plays for anyone who sticks around but nobody is stuck
-  // waiting on a click to see content. Manually clicking "Enter Site" still
-  // works immediately and cancels this timer.
-  useEffect(() => {
-    if (entered) return;
-    const timer = window.setTimeout(() => {
+  // 2026-12-21 (Claude): finishes the handoff once a loader (or the skip
+  // path below) says it's done. closingRef guards against double-firing --
+  // a loader's own onDone plus a stray key/click in the same tick would
+  // otherwise restart the exit fade from the top.
+  const finish = () => {
+    if (closingRef.current || entered) return;
+    closingRef.current = true;
+    setClosing(true);
+    window.setTimeout(() => {
       setEntered(true);
       try {
         sessionStorage.setItem(SEEN_KEY, "1");
       } catch {}
-    }, 3000);
-    return () => window.clearTimeout(timer);
+      try {
+        window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+      } catch {}
+    }, EXIT_MS);
+  };
+
+  useEffect(() => {
+    if (entered) return;
+    const failsafe = window.setTimeout(finish, FAILSAFE_MS);
+    return () => window.clearTimeout(failsafe);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- finish is stable for the lifetime of one mount
+  }, [entered]);
+
+  // Anyone who doesn't want to wait out the loader can click/tap it or
+  // press any key to skip straight through, same as the old "Enter Site"
+  // button did, just without a literal button cluttering up the animation.
+  useEffect(() => {
+    if (entered) return;
+    const skip = () => finish();
+    window.addEventListener("keydown", skip);
+    return () => window.removeEventListener("keydown", skip);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- finish is stable for the lifetime of one mount
   }, [entered]);
 
   useEffect(() => {
@@ -46,25 +73,24 @@ export default function HomeEntry() {
 
   useSplashScrollLock(!entered);
 
-  const handleEnter = () => {
-    setEntered(true);
-    try {
-      sessionStorage.setItem(SEEN_KEY, "1");
-    } catch {}
-    try {
-      window.scrollTo({ top: 0, left: 0, behavior: "auto" });
-    } catch {}
-  };
-
   return (
     <>
       {!entered && (
         <div
           data-splash-overlay
           className="fixed inset-0 z-[9999]"
-          style={{ backgroundColor: "#111" }}
+          style={{
+            backgroundColor: "#111",
+            opacity: closing ? 0 : 1,
+            transition: `opacity ${EXIT_MS}ms ease`,
+            cursor: "pointer",
+          }}
+          onClick={finish}
+          role="button"
+          tabIndex={0}
+          aria-label="Skip intro"
         >
-          <RandomSplash onEnter={handleEnter} />
+          <RandomLoader onDone={finish} />
         </div>
       )}
       <div

@@ -1,5 +1,80 @@
 # HANDOVER
 
+## 2026-12-21 (part 2) — replaced the click-through splash with 6 auto-timed loading screens
+
+The old "/" splash (SplashVariants.tsx, still used for the archived
+/splash-gallery preview) was an interactive brand moment that waited on a
+click or phone tilt before letting a visitor in. Replaced what plays on
+"/" with six short, self-contained loading screens, researched from
+current awwwards.com loading-screen patterns and built in the site's own
+black/gold/crimson palette and Montserrat type:
+
+1. **Counter reveal** - a percentage ticks up to 100 with a thin gold-to-
+   red fill line.
+2. **Logo draw** - the crown's outline draws itself on in one gold
+   stroke, then the real crown mark flashes in over it.
+3. **Word cycle** - CAPTURE / DESIGN / CRAFT flash by before landing on
+   the WYZ DESIGN wordmark.
+4. **Curtain reveal** - twin dark panels pull apart off the crown and
+   wordmark.
+5. **Progress bar** - a slim gold-to-red bar fills in under the wordmark.
+6. **Grid reveal** - a brand-colored (crimson/gold/near-black) grid
+   staggers in over the wordmark, then clears.
+
+New file: `src/components/splash/LoadingScreens.tsx`. Picking which one
+plays reuses the exact shuffled-bag approach already in
+SplashVariants.tsx (every one plays once, in random order, before any
+repeat, tracked in localStorage under its own `wyz-loader-bag` key so it
+never collides with the old splash's bag). None of the six wait on a
+click or tilt. Each resolves on its own around 2.6s; `HomeEntry.tsx` then
+does a 450ms cross-fade into the real homepage, landing the whole thing
+around 3 seconds, same as the auto-skip timer from part 1 of this
+session but with a real animation instead of a dead black screen with a
+button. Clicking/tapping the loader or pressing any key still skips
+straight through instantly, same as the old "Enter Site" button did,
+just without a literal button cluttering up the animation. Reduced-
+motion visitors skip the whole pool and go straight to the homepage. A
+4.5s failsafe timer covers the case where a loader's own completion
+callback never fires for some reason.
+
+Added `/loading-gallery` (mirrors the existing `/splash-gallery`
+pattern, same noindex layout) so these six can be previewed and clicked
+through individually without waiting through the real homepage's
+sessionStorage gate.
+
+**Bug caught and fixed during testing:** the loaders use the shared
+`Wordmark`/`CrownLogo` components from `SplashBrand.tsx`, but that
+file's own CSS (`.wyz-lockup`, `.wyz-grad` -- the rules that give the
+wordmark its real Montserrat size and gold/crimson gradient fill) was
+never being injected alongside the new loader CSS. Without it "WYZ"
+rendered in the page's default 18px body font and "DESIGN" was squeezed
+down to a few pixels wide by the wordmark's own auto-scaling logic,
+nearly invisible. Fixed by concatenating `SplashBrand`'s `CSS` export
+into the `<style>` tag `RandomLoader` and the gallery both render.
+
+**Second bug caught and fixed during testing:** tested the shuffled-bag
+rotation by reloading the dev server 14 times in a row and fingerprinting
+which loader rendered each time. One of the six (Grid reveal) never
+showed up once in 14 draws. Root cause: dev-mode React Strict Mode
+double-invokes effects on mount to surface side-effect bugs, and
+`RandomLoader`'s pick effect had no guard against that, so `pickLoader()`
+ran twice per real page load and silently burned a second bag entry
+every time, always overwriting the first pick with whatever came next in
+the bag. This only happens in dev (production doesn't double-invoke), so
+it would never have shown up on the live site, but it would have made
+local testing look broken. Fixed with a `useRef` one-shot guard. Verified
+after the fix: 18 reloads produced exactly 3 of each of the 6 loaders, no
+loader skipped, no two most-recent draws within a cycle repeating before
+every other loader had played.
+
+Tested end to end with Playwright against the local dev server (a real
+Chrome, not headless-flagged, since the site's own edge security in
+`src/proxy.ts` blocks the literal "HeadlessChrome" user agent string):
+all six loaders individually, the full "/" flow at the iPhone 13 mobile
+viewport (load through to the real homepage, sessionStorage skip on
+reload), and the click/key-to-skip path. `npx tsc --noEmit` and
+`npx eslint` clean on every file touched.
+
 ## 2026-12-21 — acted on a cold-outreach conversion audit (site-side fixes only)
 
 A site audit (first-time-visitor walkthrough, done to figure out why cold
