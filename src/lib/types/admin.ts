@@ -17,6 +17,7 @@ export interface ChatsData { sessions: ChatSession[] }
 export const NAV_SECTIONS: { label: string; items: { id: string; icon: string; label: string }[] }[] = [
   { label: "DASHBOARD", items: [{ id: "overview", icon: "◉", label: "Overview" }] },
   { label: "MONEY", items: [
+    { id: "projects", icon: "P", label: "Projects" },
     { id: "bookkeeping", icon: "$", label: "Bookkeeping" },
     { id: "income", icon: "▲", label: "Income" },
     { id: "expenses", icon: "▼", label: "Expenses" },
@@ -45,7 +46,7 @@ export const NAV_SECTIONS: { label: string; items: { id: string; icon: string; l
   ]},
 ];
 
-export type TabId = "overview" | "bookkeeping" | "income" | "expenses" | "reports" | "analytics" | "seo" | "traffic" | "forms" | "users" | "newsletter" | "chats" | "nsfw" | "health" | "automations" | "export" | "profile" | "bugs";
+export type TabId = "overview" | "projects" | "bookkeeping" | "income" | "expenses" | "reports" | "analytics" | "seo" | "traffic" | "forms" | "users" | "newsletter" | "chats" | "nsfw" | "health" | "automations" | "export" | "profile" | "bugs";
 
 export interface NsfwAdminData {
   gatedCategories: string[];

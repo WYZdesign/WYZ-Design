@@ -12,6 +12,7 @@ import { NAV_SECTIONS, type TabId } from "@/lib/types/admin";
 import { Loader, PageLoader, AccountAuth, NotAuthorized } from "@/components/admin/AdminShared";
 import { ProfileTab, BugReportTab } from "@/components/admin/AdminProfileTab";
 import { OverviewTab } from "@/components/admin/AdminOverviewTab";
+import { ProjectsTab } from "@/components/admin/AdminProjectsTab";
 import { BookkeepingDashboard, IncomeTab, ExpensesTab, ReportsTab } from "@/components/admin/AdminFinanceTabs";
 import { AnalyticsTab, SeoTab, TrafficTab } from "@/components/admin/AdminGrowthTabs";
 import { FormsTab, UsersTab, NewsletterTab, ChatsTab, NsfwContentTab } from "@/components/admin/AdminManageTabs";
@@ -86,7 +87,7 @@ export default function AdminDashboard() {
   }, []);
 
   const fetchTab = async () => {
-    if (tab === "profile" || tab === "bugs") { setLoading(false); return; }
+    if (tab === "profile" || tab === "bugs" || tab === "projects") { setLoading(false); return; }
     setLoading(true);
     try {
       const email = session?.user?.email ? `&email=${encodeURIComponent(session.user.email)}` : "";
@@ -176,6 +177,7 @@ export default function AdminDashboard() {
            loading ? <Loader /> : data?.forbidden ? <NotAuthorized /> : (
             <>
               {tab === "overview" && <OverviewTab data={data} />}
+              {tab === "projects" && <ProjectsTab />}
               {tab === "bookkeeping" && <BookkeepingDashboard data={data} onRefresh={fetchTab} />}
               {tab === "income" && <IncomeTab data={data} onRefresh={fetchTab} />}
               {tab === "expenses" && <ExpensesTab data={data} onRefresh={fetchTab} />}

@@ -343,7 +343,7 @@ export function TransactionForm({ type, onClose }: { type: "income" | "expense";
             <option value="chime">Chime</option>
             <option value="bluevine">Bluevine</option>
             <option value="ramp">Ramp</option>
-            <option value="zelle">Zelle</option>
+            
             <option value="stripe">Stripe</option>
             <option value="wix">Wix Payments</option>
             <option value="other">Other</option>

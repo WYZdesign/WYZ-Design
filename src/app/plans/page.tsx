@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import toast from "react-hot-toast";
 import Image from "next/image";
+import Link from "next/link";
 import ScrollReveal from "@/components/ScrollReveal";
 import DynamicForm from "@/components/DynamicForm";
 import { trackMetaEvent } from "@/components/AnalyticsProvider";
@@ -248,6 +249,39 @@ export default function PlansPage() {
         </div>
         </ScrollReveal>
 
+
+        {/* Monthly Retainer (ruleset 13c) — 3-month terms, assessed per client */}
+        <ScrollReveal animation="fadeUp" delay={0.1}>
+          <div className="mt-10 border border-[#E2E2E2] dark:border-[#444] bg-white dark:bg-[#252528] p-6 sm:p-8">
+            <div className="text-center mb-4">
+              <span className="text-[11px] font-bold tracking-[0.25em] uppercase text-[#DF3131] block mb-2">RECURRING PARTNERSHIP</span>
+              <h2 className="text-[1.5rem] sm:text-[1.75rem] md:text-[2rem] font-heading font-black tracking-[0.08em] uppercase text-[#333] dark:text-[#e0e0e0]">MONTHLY RETAINER</h2>
+            </div>
+            <p className="text-[#666] dark:text-[#aaa] text-[15px] leading-relaxed text-center max-w-2xl mx-auto mb-4">
+              For businesses, artists, and labels that need ongoing content instead of a one-off shoot: a bundled monthly
+              retainer covering website, video, photo, graphics, and creative strategy — assessed per client.
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-center">
+              <div className="p-4 border border-[#E2E2E2] dark:border-[#444]">
+                <p className="text-[11px] font-bold tracking-[0.2em] uppercase text-[#DF3131] mb-1">3-Month Terms</p>
+                <p className="text-[13px] text-[#666] dark:text-[#aaa]">Flat rate for the term, renewed every 3 months.</p>
+              </div>
+              <div className="p-4 border border-[#E2E2E2] dark:border-[#444]">
+                <p className="text-[11px] font-bold tracking-[0.2em] uppercase text-[#DF3131] mb-1">$200–$500/mo Starter</p>
+                <p className="text-[13px] text-[#666] dark:text-[#aaa]">Individual artists and smaller businesses. Higher for established cashflow businesses.</p>
+              </div>
+              <div className="p-4 border border-[#E2E2E2] dark:border-[#444]">
+                <p className="text-[11px] font-bold tracking-[0.2em] uppercase text-[#DF3131] mb-1">Renewal</p>
+                <p className="text-[13px] text-[#666] dark:text-[#aaa]">After each term we review and either hold or step up ~50% for the next term.</p>
+              </div>
+            </div>
+            <div className="text-center mt-5">
+              <Link href="/booking" className="inline-block bg-[#DF3131] text-white px-6 py-3 font-heading font-bold tracking-[0.12em] uppercase text-[12px] hover:bg-[#B82020] transition-colors">
+                ASK ABOUT A RETAINER
+              </Link>
+            </div>
+          </div>
+        </ScrollReveal>
 
         {/* Auto-renew disclaimer */}
         <p className="mt-8 text-[12px] text-[#666] dark:text-[#aaa] text-center w-4/5 mx-auto leading-relaxed">

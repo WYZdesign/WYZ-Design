@@ -518,7 +518,7 @@ export const FAQ_ITEMS = [
  { q: "What is a Creative Consultation?", a: "A free 30-minute strategy session where we discuss your vision, goals, and recommend the best services and packages for your project." },
  { q: "Can I book a consultation for logo design specifically?", a: "Yes! Our dedicated Logo Consultation is a 2-hour deep-dive session for $50, covering competitor research, mood boards, and initial concept direction." },
  { q: "Do you offer package deals or bundles?", a: "Yes! Our subscription plans (Starter Pack, Business Boost, Pro Plus, Ultimate Suite) bundle multiple services at a significant discount." },
- { q: "What payment methods do you accept?", a: "We accept all major credit cards, PayPal, Venmo, Zelle, and cash. A 50% deposit is required to book most services." },
+ { q: "What payment methods do you accept?", a: "We accept all major credit cards, PayPal, Venmo, CashApp, invoice, and Stripe/card. A 50% deposit is required to book most services." },
  { q: "Can I reschedule or cancel a booking?", a: "Yes. Reschedules are free if made 48 hours in advance. Cancellations within 48 hours of the appointment forfeit the deposit." },
  { q: "Do you work with influencers or content creators?", a: "Absolutely. We offer creator-specific packages including headshot sessions, brand content shoots, and social media asset creation at discounted rates." },
  { q: "How do I get started?", a: "Book a free Creative Consultation through our booking page. We'll discuss your needs, recommend services, and put together a custom plan." },
