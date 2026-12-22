@@ -37,25 +37,33 @@ interface BookingConfirmationWhatsNext {
  * or the API rejects the message, so callers can treat false as "not sent".
  * Exported for Spec 22's delivery-outreach sender.
  */
-export async function sendEmail(to: string, subject: string, html: string): Promise<boolean> {
+export interface SendEmailOptions {
+  attachments?: { filename: string; content: string }[];
+  replyTo?: string;
+}
+
+export async function sendEmail(to: string, subject: string, html: string, options?: SendEmailOptions): Promise<boolean> {
   if (!RESEND_API_KEY) {
     logger.warn("email:send", `RESEND_API_KEY not set, skipping email to ${to}`);
     return false;
   }
 
   try {
+    const payload: Record<string, unknown> = {
+      from: FROM_EMAIL,
+      to: [to],
+      subject,
+      html,
+    };
+    if (options?.attachments?.length) payload.attachments = options.attachments;
+    if (options?.replyTo) payload.reply_to = options.replyTo;
     const res = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
         Authorization: `Bearer ${RESEND_API_KEY}`,
       },
-      body: JSON.stringify({
-        from: FROM_EMAIL,
-        to: [to],
-        subject,
-        html,
-      }),
+      body: JSON.stringify(payload),
     });
 
     if (!res.ok) {
@@ -238,6 +246,98 @@ interface GiftCardEmail {
   code: string;
   amount: number;
   expiresAt: string;
+}
+
+const DOC_LABELS: Record<string, string> = {
+  contract: "contract",
+  model_release: "model release",
+  invoice: "invoice",
+};
+
+/** Sends a client the secure signing link once an admin has approved + sent the document. */
+export async function sendDocumentForSignature(data: {
+  to: string;
+  clientName?: string | null;
+  docTitle: string;
+  docType: string;
+  signUrl: string;
+}): Promise<boolean> {
+  const name = escapeHtml(data.clientName || "there");
+  const title = escapeHtml(data.docTitle);
+  const label = escapeHtml(DOC_LABELS[data.docType] || "document");
+  const url = escapeHtml(data.signUrl);
+  const subject = `Please sign your WYZ Design ${subjectLine(DOC_LABELS[data.docType] || "document")}: ${subjectLine(data.docTitle)}`;
+  const html = `
+<!DOCTYPE html>
+<html>
+<body style="margin:0;padding:0;background:#f5f5f5;font-family:Helvetica,Arial,sans-serif">
+  <div style="max-width:600px;margin:40px auto;background:#fff;border-radius:8px;overflow:hidden">
+    <div style="background:#111;padding:28px 36px;text-align:center">
+      <p style="color:#DF3131;font-size:11px;font-weight:700;letter-spacing:0.3em;text-transform:uppercase;margin:0 0 8px">WYZ Design</p>
+      <h1 style="color:#fff;font-size:22px;font-weight:900;margin:0;letter-spacing:0.05em;text-transform:uppercase">Ready to Sign</h1>
+    </div>
+    <div style="padding:32px 36px">
+      <p style="font-size:15px;color:#333;line-height:1.6;margin:0 0 16px">Hey ${name},</p>
+      <p style="font-size:15px;color:#333;line-height:1.6;margin:0 0 16px">
+        Your ${label} <strong>${title}</strong> is ready. Open the secure link below, review it, and type your full legal name to sign.
+      </p>
+      <p style="text-align:center;margin:24px 0">
+        <a href="${url}" style="display:inline-block;background:#DF3131;color:#fff;text-decoration:none;padding:14px 26px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;font-size:13px">Review and Sign</a>
+      </p>
+      <p style="font-size:12px;color:#777;line-height:1.6;margin:0 0 16px;word-break:break-all">Or paste this link: ${url}</p>
+      <p style="font-size:14px;color:#666;line-height:1.6;margin:0">Questions? Just reply to this email or text (213) 399-9610.</p>
+    </div>
+    <div style="background:#f0f0f0;padding:18px 36px;text-align:center">
+      <p style="font-size:11px;color:#757575;margin:0">WYZ Design LLC, Los Angeles, CA, info@wyzdesign.com</p>
+    </div>
+  </div>
+</body>
+</html>`.trim();
+  return sendEmail(data.to, subject, html, { replyTo: "info@wyzdesign.com" });
+}
+
+/** Sends the signed PDF copy to the client and returns whether Resend accepted it. */
+export async function sendSignedCopy(data: {
+  to: string;
+  clientName?: string | null;
+  docTitle: string;
+  docType: string;
+  pdf: Buffer;
+}): Promise<boolean> {
+  const name = escapeHtml(data.clientName || "there");
+  const title = escapeHtml(data.docTitle);
+  const label = escapeHtml(DOC_LABELS[data.docType] || "document");
+  const html = `
+    <div style="font-family:Helvetica,Arial,sans-serif;max-width:560px;margin:0 auto;color:#333">
+      <h1 style="font-size:20px;letter-spacing:0.05em;text-transform:uppercase">Signed copy: ${title}</h1>
+      <p>Hey ${name},</p>
+      <p>Thanks. Your signed ${label} is attached as a PDF for your records.</p>
+      <p style="color:#777;font-size:13px">WYZ Design LLC &middot; info@wyzdesign.com &middot; (213) 399-9610</p>
+    </div>`;
+  return sendEmail(data.to, `Signed copy: ${subjectLine(data.docTitle)}`, html, {
+    attachments: [{ filename: "wyz-design-signed-document.pdf", content: data.pdf.toString("base64") }],
+    replyTo: "info@wyzdesign.com",
+  });
+}
+
+/** Alerts the admin that a client just signed or submitted payment on a document. */
+export async function sendSignedAdminAlert(data: {
+  to: string;
+  clientName?: string | null;
+  signerName: string;
+  signerEmail: string;
+  docTitle: string;
+  docType: string;
+  projectId?: string | null;
+}): Promise<boolean> {
+  const html = `
+    <div style="font-family:Helvetica,Arial,sans-serif;max-width:560px;margin:0 auto;color:#333">
+      <h1 style="font-size:18px;letter-spacing:0.05em;text-transform:uppercase">Signature received</h1>
+      <p><strong>${escapeHtml(data.docTitle)}</strong> (${escapeHtml(DOC_LABELS[data.docType] || "document")}) was signed by ${escapeHtml(data.signerName)} &lt;${escapeHtml(data.signerEmail)}&gt;.</p>
+      <p>Client: ${escapeHtml(data.clientName || "n/a")}${data.projectId ? ` &middot; Project: ${escapeHtml(data.projectId)}` : ""}</p>
+      <p>View it in the admin: <a href="https://www.wyzdesign.com/admin">wyzdesign.com/admin</a> (Projects tab).</p>
+    </div>`;
+  return sendEmail(data.to, `Signed: ${subjectLine(data.docTitle)}`, html);
 }
 
 /** Sends the gift-card code to the buyer. Called only after Stripe confirms payment. */

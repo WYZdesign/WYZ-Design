@@ -510,7 +510,7 @@ export const FAQ_ITEMS = [
  { q: "How many revisions are included with design work?", a: "Logo design includes 5 revisions. Graphic design packages include 3 revisions. Additional revisions are available at $50 per set of 3." },
  { q: "Can you create a full brand identity for my business?", a: "Absolutely. Our brand identity packages include logo design, color palette, typography selection, brand guidelines, and social media templates." },
  { q: "What video production services do you offer?", a: "We produce music videos, promotional videos, event coverage, drone footage, and social media reels, from concept to final edit." },
- { q: "How much does a music video cost?", a: "Music video production starts at $200 for a basic shoot and edit. Premium packages with special effects, multiple locations, and advanced editing are available at custom rates." },
+ { q: "How much does a music video cost?", a: "Music video production is $500 flat: $250 for the shoot and $250 for the edit. Extra locations, effects, or advanced edits are quoted per project." },
  { q: "Do you offer SEO services?", a: "Yes! We provide SEO audits starting at $50, covering keyword analysis, on-page optimization recommendations, and a competitor breakdown report." },
  { q: "What does a website design package include?", a: "Our $500 website package includes up to 5 custom pages, mobile-responsive design, contact form integration, basic SEO setup, and one round of revisions." },
  { q: "Can I add extra pages to my website later?", a: "Yes. Additional pages are available for $75 each. We also offer ongoing maintenance and update packages." },

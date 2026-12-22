@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { SectionTitle, Empty, Loader } from "@/components/admin/AdminShared";
+import { buildDocumentTemplate, type SignDocType } from "@/lib/signing";
 
 type Project = {
   id: string; client_name: string; client_email?: string | null; client_phone?: string | null;
@@ -15,6 +16,8 @@ type Doc = {
   id: string; project_id?: string | null; doc_type: "contract" | "model_release" | "invoice";
   title: string; body: string; amount_cents?: number | null; due_date?: string | null;
   status: string; approval_note?: string | null; payment_method?: string | null;
+  sign_token?: string | null; signer_name?: string | null; signer_email?: string | null;
+  signed_at?: string | null; emailed_at?: string | null;
   created_at: string; updated_at?: string;
 };
 
@@ -43,6 +46,8 @@ export function ProjectsTab() {
   const [busy, setBusy] = useState(false);
   const [showNew, setShowNew] = useState(false);
   const [newDoc, setNewDoc] = useState({ doc_type: "contract", title: "", amount: "", due: "", body: "" });
+  const [notice, setNotice] = useState<string | null>(null);
+  const [linkCopied, setLinkCopied] = useState<string | null>(null);
   const [form, setForm] = useState({
     client_name: "", client_email: "", client_phone: "", package_type: "one_off",
     scope: "", shoot_date: "", location: "", price: "", source: "", notes: "",
@@ -127,13 +132,44 @@ export function ProjectsTab() {
 
   async function moveDoc(id: string, status: string) {
     setBusy(true);
+    setError(null);
+    setNotice(null);
     const r = await fetch("/api/admin/projects/documents", {
       method: "PATCH", headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ id, status }),
     });
+    const d = await r.json().catch(() => ({}));
     setBusy(false);
-    if (!r.ok) { const d = await r.json(); setError(d.error || "Move failed"); }
+    if (!r.ok) { setError(d.error || "Move failed"); }
+    else if (status === "sent") {
+      if (d.email_sent) setNotice("Emailed the signing link to the client.");
+      else if (d.email_error) setNotice(d.email_error);
+      else if (d.sign_url) setNotice("Marked sent. Copy the signing link below and send it to the client.");
+    }
     await load(selected);
+  }
+
+  function fillTemplate() {
+    if (!sel) return;
+    const tpl = buildDocumentTemplate(newDoc.doc_type as SignDocType, sel);
+    setNewDoc((cur) => ({
+      ...cur,
+      title: cur.title.trim() ? cur.title : tpl.title,
+      body: tpl.body,
+      amount: cur.amount || (sel.agreed_price_cents ? String(sel.agreed_price_cents / 100) : ""),
+    }));
+    setNotice("Template filled from the project. Edit anything you want before adding the draft.");
+  }
+
+  async function copyLink(token: string) {
+    const url = `${window.location.origin}/sign/${token}`;
+    try {
+      await navigator.clipboard.writeText(url);
+      setLinkCopied(token);
+      setTimeout(() => setLinkCopied((cur) => (cur === token ? null : cur)), 2000);
+    } catch {
+      setError(`Copy failed. Here is the link: ${url}`);
+    }
   }
 
   if (projects === null) return <Loader />;
@@ -148,6 +184,7 @@ export function ProjectsTab() {
         </button>
       </div>
       {error && <p className="text-[12px] text-red-400">{error}</p>}
+      {notice && <p className="text-[12px] text-[#6fcf73] border border-[#2e7d32]/40 bg-[#2e7d32]/10 px-3 py-2">{notice}</p>}
 
       {showNew && (
         <form onSubmit={createProject} className="bg-white/5 border border-white/10 p-5 grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -233,11 +270,27 @@ export function ProjectsTab() {
                         <div className="flex flex-wrap gap-2 mt-2">
                           {d.status === "draft" && <button className={btn} onClick={() => moveDoc(d.id, "pending_approval")}>Submit for approval</button>}
                           {d.status === "pending_approval" && <button className={btn} onClick={() => moveDoc(d.id, "approved")}>Approve</button>}
-                          {d.status === "approved" && <button className={btn} onClick={() => moveDoc(d.id, "sent")}>Mark sent</button>}
-                          {(d.status === "sent" || d.status === "approved") && <button className={btn} onClick={() => moveDoc(d.id, "signed")}>Mark signed</button>}
+                          {d.status === "approved" && <button disabled={busy} className={btn} onClick={() => moveDoc(d.id, "sent")}>Send to client</button>}
+                          {(d.status === "sent" || d.status === "approved") && <button className={btn} onClick={() => moveDoc(d.id, "signed")}>Mark signed manually</button>}
                           {(d.status === "sent" || d.status === "signed") && <button className={btn} onClick={() => moveDoc(d.id, "paid")}>Mark paid</button>}
                           {d.status !== "void" && d.status !== "paid" && <button className={btn} onClick={() => moveDoc(d.id, "void")}>Void</button>}
                         </div>
+                        {d.sign_token && (d.status === "sent" || d.status === "signed" || d.status === "paid") && (
+                          <div className="mt-2 flex flex-wrap items-center gap-2 bg-black/20 border border-white/10 px-2.5 py-1.5">
+                            <code className="text-[10px] text-white/60 break-all">/sign/{d.sign_token}</code>
+                            <button className={btn} onClick={() => copyLink(d.sign_token as string)}>
+                              {linkCopied === d.sign_token ? "Copied" : "Copy link"}
+                            </button>
+                          </div>
+                        )}
+                        {d.status === "signed" && (
+                          <p className="text-[11px] text-white/60 mt-2">
+                            Signed{ d.signer_name ? ` by ${d.signer_name}` : "" }{ d.signed_at ? ` on ${new Date(d.signed_at).toLocaleString()}` : "" }.
+                          </p>
+                        )}
+                        {d.emailed_at && (
+                          <p className="text-[10px] text-white/40 mt-1">Link emailed {new Date(d.emailed_at).toLocaleString()}</p>
+                        )}
                       </div>
                     ))}
                   </div>
@@ -252,9 +305,12 @@ export function ProjectsTab() {
                       <input placeholder="Amount ($)" className={inputCls} value={newDoc.amount} onChange={(e) => setNewDoc({ ...newDoc, amount: e.target.value })} />
                       <input type="date" className={inputCls} value={newDoc.due} onChange={(e) => setNewDoc({ ...newDoc, due: e.target.value })} />
                     </div>
-                    <textarea placeholder="Body / terms (optional)" rows={3} className={inputCls} value={newDoc.body} onChange={(e) => setNewDoc({ ...newDoc, body: e.target.value })} />
+                    <textarea placeholder="Body / terms (optional). Use Fill template to start from the project details." rows={7} className={inputCls} value={newDoc.body} onChange={(e) => setNewDoc({ ...newDoc, body: e.target.value })} />
                     <p className="text-[10px] text-white/40">Payment methods on invoices: {PAY_METHODS.join(", ")} (no Zelle). Approval is required before any send.</p>
-                    <button disabled={busy} className="px-4 py-2 bg-[#DF3131] text-white text-[11px] font-bold tracking-[0.1em] uppercase disabled:opacity-50">{busy ? "Saving..." : "Add Document"}</button>
+                    <div className="flex flex-wrap gap-2">
+                      <button type="button" className={btn} onClick={fillTemplate}>Fill template</button>
+                      <button disabled={busy} className="px-4 py-2 bg-[#DF3131] text-white text-[11px] font-bold tracking-[0.1em] uppercase disabled:opacity-50">{busy ? "Saving..." : "Add Document"}</button>
+                    </div>
                   </form>
                 </div>
               </div>

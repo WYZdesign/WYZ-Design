@@ -131,6 +131,10 @@ export default function HomePage() {
          <p className="text-white/70 text-[14px] sm:text-lg leading-relaxed mb-8 sm:mb-10 max-w-xs sm:max-w-sm mx-auto text-center">
        Photography and brand design in Los Angeles. Book a session or a project.
        </p>
+       <p className="text-white/75 text-[12px] sm:text-[13px] mb-6 sm:mb-8 -mt-4 sm:-mt-6 text-center">
+       New clients: first shoot 50% off with code{" "}
+       <Link href="/booking?promo=FIRSTSHOOT50" className="text-[#DF3131] font-bold underline underline-offset-2">FIRSTSHOOT50</Link>
+       </p>
        </GyroTilt>
 <div className="flex flex-wrap gap-3 justify-center w-full px-2">
       <MagneticElement tag="div" strength={0.25}>

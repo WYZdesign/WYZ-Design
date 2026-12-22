@@ -36,7 +36,7 @@ Torreé Marcel is the lead creative: photographer, designer, and web builder who
 ## SERVICES (flat rate; time shown is what the price covers)
 Photography (/services): Photoshoot $100 per 1 hr; Photo Retouching from $15 per photo (2 hr session block); Event Photography $200 (3 hr); Product Photography $120 (2 hr); Headshot Session $100 (1 hr); Behind the Scenes $150 (2 hr).
 Branding Design: Graphic Design $150 (3 hr); Logo Design $100 (3 hr); Brand Identity Package $300 (6 hr, logo, colors, typography, guidelines); Social Media Kit $200 (4 hr); Business Card Design $75 (1 hr); Flyer Design $75 (1 hr).
-Videography: Video Shoot $200 (3 hr); Video Editing $200 (4 hr); Motion Graphics $150 (2 hr); Music Video Production $350 (6 hr); Short Form Content $100 (1 hr); Event Recap Video $250 (4 hr).
+Videography: Video Shoot $200 (3 hr); Video Editing $200 (4 hr); Motion Graphics $150 (2 hr); Music Video Production $500 flat ($250 shoot, $250 edit); Short Form Content $100 (1 hr); Event Recap Video $250 (4 hr).
 Consultation: Creative Consultation free (30 min); Logo Consultation $50 (2 hr); Marketing Consultation $50 (1 hr); Brand Strategy Session $75 (2 hr); Content Planning $50 (1 hr); Launch Strategy Session $75 (2 hr).
 Web Design: Website Design $500 (3 hr); SEO Audit $50 (1 hr); Landing Page $250 (2 hr); E-Commerce Setup $400 (4 hr); Website Redesign $350 (3 hr); Website Maintenance $75 (1 hr).
 Booking: /booking, quick links /booking-calendar/photoshoot, /booking-calendar/event-photography, /booking-calendar/photo-retouching, /booking-calendar/consultation.
@@ -198,7 +198,7 @@ const TOPICS: Topic[] = [
   {
     words: ["video", "videos", "videography", "edit", "editing", "motion", "reel", "reels"],
     answer:
-      "Video on /services: video shoot $200 (3 hr), video editing $200 (4 hr), motion graphics $150, short-form content $100, music video production $350, and event recap video $250. Want to talk through a project?",
+      "Video on /services: video shoot $200 (3 hr), video editing $200 (4 hr), motion graphics $150, short-form content $100, music video production $500 flat ($250 shoot, $250 edit), and event recap video $250. Want to talk through a project?",
   },
   {
     words: ["logo", "logos", "brand", "branding", "identity", "design", "graphic"],

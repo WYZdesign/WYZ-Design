@@ -19,6 +19,18 @@ function newId(prefix: string): string {
   return `${prefix}_${Date.now().toString(36)}${Math.random().toString(36).slice(2, 7)}`;
 }
 
+function migrationHint(err: { code?: string; message?: string } | null | undefined): string | null {
+  const code = err?.code || "";
+  const msg = err?.message || "";
+  if (code === "PGRST205" || code === "42P01" || /Could not find the table|does not exist/i.test(msg)) {
+    return "Database tables are missing. Run supabase/migrations/0003_projects_documents_invoices.sql and 0004_project_documents_signing.sql in Supabase.";
+  }
+  if (code === "PGRST204" || code === "42703" || /Could not find the '.*' column/i.test(msg)) {
+    return "Database column is missing. Run supabase/migrations/0004_project_documents_signing.sql in Supabase.";
+  }
+  return null;
+}
+
 async function guard() {
   const a = await requireAdmin();
   if (!a.ok) return a;
@@ -51,7 +63,7 @@ export async function GET(req: NextRequest) {
       .limit(200);
     if (error) {
       logger.error("admin:projects:list", error.message);
-      return NextResponse.json({ projects: [], error: error.message }, { status: 500 });
+      return NextResponse.json({ projects: [], error: migrationHint(error) || error.message }, { status: 500 });
     }
     return NextResponse.json({ projects: data || [] });
   } catch (e) {
@@ -89,7 +101,7 @@ export async function POST(req: NextRequest) {
     const { data, error } = await supabase.from("projects").insert(row).select("*").single();
     if (error) {
       logger.error("admin:projects:create", error.message);
-      return NextResponse.json({ error: error.message }, { status: 500 });
+      return NextResponse.json({ error: migrationHint(error) || error.message }, { status: 500 });
     }
     return NextResponse.json({ project: data }, { status: 201 });
   } catch (e) {
@@ -118,7 +130,7 @@ export async function PATCH(req: NextRequest) {
     const { data, error } = await supabase.from("projects").update(patch).eq("id", id).select("*").single();
     if (error) {
       logger.error("admin:projects:patch", error.message);
-      return NextResponse.json({ error: error.message }, { status: 500 });
+      return NextResponse.json({ error: migrationHint(error) || error.message }, { status: 500 });
     }
     return NextResponse.json({ project: data });
   } catch (e) {

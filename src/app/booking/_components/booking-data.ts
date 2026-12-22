@@ -48,7 +48,7 @@ export const PRICING_MAP: Record<string, string> = {
   "Video Shoot": "$200/event",
   "Video Editing": "$100+",
   "Motion Graphics": "$150+",
-  "Music Video Production": "$350+",
+  "Music Video Production": "$500 flat",
   "Short Form Content": "$100+",
   "Creative Consultation": "Free",
   "Logo Consultation": "$50",

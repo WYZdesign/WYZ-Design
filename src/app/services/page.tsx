@@ -31,7 +31,7 @@ const ALL_SERVICES_RAW = [
  { cat: "Videography", name: "Video Shoot", price: "$200", dur: "3 HR", desc: "Make an unforgettable impression with our visual storytelling and professional video production.", img: "/images/services/Video Shoot.jpg", bookLink: "/booking" },
  { cat: "Videography", name: "Video Editing", price: "$200", dur: "4 HR", desc: "Premium video editing with the latest software to bring your footage to life.", img: "/images/services/Video Editing.jpg", bookLink: "/booking" },
  { cat: "Videography", name: "Motion Graphics", price: "$150", dur: "2 HR", desc: "Custom animated graphics and motion design for your promotional videos.", img: "/images/services/Video Editing.jpg", bookLink: "/booking" },
- { cat: "Videography", name: "Music Video Production", price: "$350", dur: "6 HR", desc: "Full music video production from concept to final cut.", img: "/images/services/Video Shoot.jpg", bookLink: "/booking" },
+ { cat: "Videography", name: "Music Video Production", price: "$500", dur: "FLAT", desc: "Full music video production from concept to final cut. Flat rate: $250 shoot, $250 edit.", img: "/images/services/Video Shoot.jpg", bookLink: "/booking" },
  { cat: "Videography", name: "Short Form Content", price: "$100", dur: "1 HR", desc: "Reels, TikToks, and shorts edited for maximum engagement.", img: "/images/services/Video Editing.jpg", bookLink: "/booking" },
  // 2026-10-10 (Claude, board K7): added so Videography/Consultation/Web
  // Design each reach 6 items, matching Photography and Branding Design
@@ -213,6 +213,14 @@ return (
           <p className="text-[12px] sm:text-[13px] leading-snug text-[#666] dark:text-white/60">{sub}</p>
         </div>
       ))}
+    </div>
+    <div className="max-w-[130rem] mx-auto px-6 lg:px-12 pb-6 -mt-2 text-center">
+      <p className="text-[12px] sm:text-[13px] text-[#555] dark:text-white/65">
+        New clients: first shoot 50% off with code FIRSTSHOOT50.{" "}
+        <Link href="/booking?promo=FIRSTSHOOT50" className="text-[#DF3131] font-bold underline underline-offset-2">
+          Book your first session
+        </Link>
+      </p>
     </div>
   </section>
 
