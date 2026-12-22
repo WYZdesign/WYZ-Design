@@ -1,5 +1,6 @@
 import { HERO_IMAGES_RAW, DESIGN_SHOWCASE_RAW, MODELS_RAW_RECORDS, CLIENT_LOGOS_RAW, LOGO_INTROS_RAW } from "./home";
 import { DIY_HERO_CLIPS } from "./events";
+import { isNsfwPath } from "@/lib/nsfw-constants";
 
 // Gallery order: photo (photography) -> diy event recap video -> design ->
 // logo intro, repeating in that exact order on every home-page carousel.
@@ -31,8 +32,11 @@ function seededShuffle<T>(array: T[], seed: number): T[] {
   return arr;
 }
 
-const photoPool = Array.from(new Set([...HERO_IMAGES_RAW, ...MODELS_RAW_RECORDS]));
-const designPool = Array.from(new Set(DESIGN_SHOWCASE_RAW));
+// The home carousel is a public, ungated surface: never pull gated NSFW
+// photos (bodypaint / boudoir / nudity) into it. Those stay behind the age
+// gate on /photography and /model-archive.
+const photoPool = Array.from(new Set([...HERO_IMAGES_RAW, ...MODELS_RAW_RECORDS])).filter((src) => !isNsfwPath(src));
+const designPool = Array.from(new Set(DESIGN_SHOWCASE_RAW)).filter((src) => !isNsfwPath(src));
 const diyVideoPool = Array.from(new Set(DIY_HERO_CLIPS));
 const logoIntroPool = Array.from(new Set(LOGO_INTROS_RAW));
 

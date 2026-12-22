@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import GalleryView from "@/components/GalleryView";
+import NsfwGalleryGate from "@/components/NsfwGalleryGate";
 import { EVENT_GALLERIES, EVENT_KEYS } from "@/lib/data/event-galleries";
+import { isNsfwGallery } from "@/lib/nsfw-constants";
 
 function bySlug(slug: string) {
   return EVENT_KEYS.find((k) => EVENT_GALLERIES[k].slug === slug);
@@ -27,19 +29,21 @@ export default async function EventGalleryPage({ params }: { params: Promise<{ e
   const key = bySlug(event);
   if (!key) notFound();
   const g = EVENT_GALLERIES[key];
-  return (
-    <GalleryView
-      label={g.label}
-      desc="Event coverage"
-      items={g.images.map((src, i) => ({
-        src,
-        title: `${g.label} - ${String(i + 1).padStart(2, "0")}`,
-        sub: "Event",
-      }))}
-      backHref="/events/gallery"
-      backLabel="All Event Galleries"
-      showFilters={false}
-      siblings={[{ href: "/events", label: "Back to Events" }]}
-    />
-  );
+  const items = g.images.map((src, i) => ({
+    src,
+    title: `${g.label} - ${String(i + 1).padStart(2, "0")}`,
+    sub: "Event",
+  }));
+  const gated = isNsfwGallery(`${g.label} ${g.slug}`);
+  const galleryProps = {
+    label: g.label,
+    desc: "Event coverage",
+    items,
+    backHref: "/events/gallery",
+    backLabel: "All Event Galleries",
+    showFilters: false,
+    siblings: [{ href: "/events", label: "Back to Events" }],
+  };
+  if (gated) return <NsfwGalleryGate {...galleryProps} />;
+  return <GalleryView {...galleryProps} />;
 }

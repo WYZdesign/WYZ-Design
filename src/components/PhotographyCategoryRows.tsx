@@ -102,7 +102,7 @@ export function AutoScrollRow({ images, label, speed, onImageClick, isNsfw, canR
                 // always-auto-scrolling row, a lazily-loaded tile just
                 // never fires until scrolled right up to it, which reads as
                 // a gap/missing photo. Eager, like the non-NSFW branch below.
-                <NsfwImage src={src} alt={label} className="h-full w-auto" canReveal={canReveal} loading="eager" />
+                <NsfwImage src={src} alt={label} className="h-full w-auto" alwaysBlurred={isNsfw && !canReveal} canReveal={canReveal} loading="eager" />
               ) : (
                 <SafeImage src={src} alt={label} width={400} className="h-full w-auto object-contain group-hover:scale-[1.02] transition-transform duration-500" loading="eager" />
               )}

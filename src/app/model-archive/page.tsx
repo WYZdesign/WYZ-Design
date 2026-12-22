@@ -6,16 +6,18 @@ import toast from "react-hot-toast";
 import { logger } from "@/lib/logger";
 import Image from "next/image";
 import { staticSrc } from "@/lib/static-src";
-import Link from "next/link";
 import MODEL_GALLERIES from "@/lib/data/model-galleries.json";
-import { FiSend, FiX, FiChevronLeft, FiChevronRight } from "@/components/icons/wyz-icons";
+import { FiSend, FiX, FiChevronLeft, FiChevronRight, FiLock } from "@/components/icons/wyz-icons";
 import ImageHoverReveal from "@/components/ImageHoverReveal";
 import { useZeal } from "@/components/ZealProvider";
 import { useModalA11y } from "@/hooks/useModalA11y";
+import { useNsfwSession } from "@/hooks/useNsfwSession";
+import AgeGateModal from "@/components/AgeGateModal";
 import { MODELS } from "./_components/models-data";
 
 export default function ModelArchivePage() {
  const { earn } = useZeal();
+ const nsfwSession = useNsfwSession();
  const [search, setSearch] = useState("");
  const [showApply, setShowApply] = useState(false);
  const [formData, setFormData] = useState({ name: "", email: "", phone: "", experience: "", message: "" });
@@ -121,15 +123,39 @@ export default function ModelArchivePage() {
  </button>
  </div>
 
- {/* Model Grid */}
+ {/* Model Grid — gated: albums include bodypaint / boudoir work, so nothing renders until 18+ verified */}
  {!showApply && !selectedModel && (
+ nsfwSession.loading ? (
+ <div className="flex items-center justify-center py-20">
+ <div className="w-8 h-8 border-2 border-[#E2E2E2] dark:border-white/20 border-t-[#DF3131] rounded-full animate-spin" />
+ </div>
+ ) : !nsfwSession.ageVerified ? (
+ <div className="max-w-xl mx-auto text-center border border-[#E2E2E2] dark:border-white/10 bg-[#F5F5F3] dark:bg-white/5 p-8 sm:p-12">
+ <div className="w-14 h-14 mx-auto mb-4 rounded-full bg-[#DF3131]/10 flex items-center justify-center text-[#DF3131]">
+ <FiLock className="w-6 h-6" />
+ </div>
+ <p className="text-[#DF3131] text-[11px] font-bold tracking-[0.25em] uppercase mb-2">18+ Content</p>
+ <h2 className="font-heading font-black text-[#333] dark:text-white text-[1.4rem] sm:text-[1.75rem] tracking-[0.06em] uppercase mb-3">
+ Age verification required
+ </h2>
+ <p className="text-[14px] text-[#666] dark:text-white/60 leading-relaxed mb-6">
+ This model archive contains mature artistic content, including bodypaint and boudoir work. Verify you are 18 or older to view it.
+ </p>
+ <button
+ onClick={() => nsfwSession.requestVerification()}
+ className="inline-block bg-[#DF3131] text-white px-6 py-3 font-heading font-bold tracking-[0.12em] uppercase text-[12px] hover:bg-[#B82020] transition-colors"
+ >
+ Verify age to view
+ </button>
+ </div>
+ ) : (
  <>
  <input type="text" placeholder="Search models..." aria-label="Search models" value={search} onChange={e => setSearch(e.target.value)}
  className="block mx-auto w-full max-w-md px-5 py-3 bg-[#F5F5F3] dark:bg-white/10 border border-[#E2E2E2] dark:border-white/20 rounded-full text-center text-[#333] dark:text-white placeholder-[#757575] dark:placeholder-white/40 text-sm outline-none focus:border-[#DF3131] transition-colors mb-8" />
  <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3 sm:gap-4">
   {filtered.map((m, i) => (
   <ImageHoverReveal key={i}>
-  <div onClick={() => loadAlbum(m.name)}
+  <div onClick={() => { if (!nsfwSession.ageVerified) { nsfwSession.requestVerification(); return; } void loadAlbum(m.name); }}
   className="group relative aspect-[3/4] overflow-hidden rounded-lg cursor-pointer">
      <Image src={m.img} alt={m.name} fill sizes="(max-width:640px) 50vw, (max-width:768px) 33vw, (max-width:1024px) 25vw, (max-width:1280px) 20vw, 16.66vw" className="w-full h-full object-cover object-top group-hover:scale-[1.02] transition-transform duration-500" />
   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent sm:opacity-0 sm:group-hover:opacity-100 opacity-100 transition-opacity" />
@@ -142,6 +168,7 @@ export default function ModelArchivePage() {
  </div>
  {filtered.length === 0 && <p className="text-center text-[#666] dark:text-white/40 py-20">No models match your search.</p>}
  </>
+ )
  )}
 
  {/* Album View */}
@@ -250,6 +277,13 @@ export default function ModelArchivePage() {
  </div>
  )}
  </div>
+
+  <AgeGateModal
+    open={nsfwSession.showModal}
+    onClose={nsfwSession.closeModal}
+    onVerified={nsfwSession.onVerified}
+    categoryLabel="Model Archive"
+  />
 
   {/* Full-size Image Lightbox */}
   {lightboxIdx !== null && albumImages.length > 0 && (

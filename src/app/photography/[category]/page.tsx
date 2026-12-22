@@ -46,6 +46,10 @@ export default function CategoryPage() {
  }, [category]);
 
  const openSlideshow = (src: string) => {
+ if (isGated && !nsfwSession.ageVerified) {
+ nsfwSession.requestVerification();
+ return;
+ }
  const idx = allImages.indexOf(src);
  setSlideshowIndex(idx >= 0 ? idx : 0);
  };

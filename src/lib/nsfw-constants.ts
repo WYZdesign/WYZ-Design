@@ -27,3 +27,17 @@ export function isNsfwCategory(category: string): boolean {
     (c) => c.toLowerCase() === category.toLowerCase()
   );
 }
+
+/**
+ * Check whether an asset path or gallery name refers to gated NSFW material
+ * (bodypaint / boudoir / nudity). Used to keep those images out of public
+ * ungated surfaces (home carousel) and to gate matching galleries.
+ */
+export function isNsfwPath(src: string): boolean {
+  return /(?:^|[/_.\-\s])(bodypaint|boudoir|nude|nudity|topless|lingerie)(?:[/_.\-\s]|$)/i.test(src);
+}
+
+/** Check whether an event gallery or album label should be age-gated. */
+export function isNsfwGallery(text: string): boolean {
+  return /bodypaint|boudoir|nude|nudity|topless|lingerie/i.test(text);
+}

@@ -187,7 +187,7 @@ export default function NsfwImage({
 
       {showBlur && canReveal && (
         <button
-          onClick={handleReveal}
+          onClick={(e) => { e.stopPropagation(); handleReveal(); }}
           className="absolute inset-0 z-20 flex items-center justify-center bg-black/20 hover:bg-black/30 transition-colors cursor-pointer group"
           aria-label="Tap to reveal content"
         >
