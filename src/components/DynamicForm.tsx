@@ -1,8 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import { trackMetaEvent, trackTikTokEvent } from "@/components/AnalyticsProvider";
+import { captureFirstTouch, getFormAttribution } from "@/lib/attribution";
 
 export type FieldType = "text" | "email" | "tel" | "select" | "textarea" | "date" | "checkbox" | "number" | "file";
 
@@ -50,6 +51,10 @@ export default function DynamicForm({
   const [errorMsg, setErrorMsg] = useState("");
   const [page, setPage] = useState(0);
   const [uploads, setUploads] = useState<Record<string, { status: "idle" | "uploading" | "done" | "error"; name?: string; error?: string }>>({});
+
+  useEffect(() => {
+    captureFirstTouch(window.location.search, window.location.pathname, document.referrer || "");
+  }, []);
 
   const maxPage = paginated ? Math.max(...fields.map(f => f.page ?? 0)) : 0;
   const visibleFields = paginated ? fields.filter(f => (f.page ?? 0) === page) : fields;
@@ -108,10 +113,11 @@ export default function DynamicForm({
     setLoading(true);
     setErrorMsg("");
     try {
+      const attributed = { ...getFormAttribution(), ...form };
       const res = await fetch(endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ formType, data: form }),
+        body: JSON.stringify({ formType, data: attributed }),
       });
       if (!res.ok) {
         let data: { error?: string } = {};

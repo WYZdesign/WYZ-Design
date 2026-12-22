@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
+import { captureFirstTouch, readUtm } from "@/lib/attribution";
 
 const CONSENT_KEY = "wyz_cookie_consent";
 
@@ -58,6 +59,7 @@ export default function AnalyticsTracker() {
     const timer = setTimeout(() => {
       if (sentRef.current) return;
       sentRef.current = true;
+      captureFirstTouch(window.location.search, pathname, document.referrer || "");
       fetch("/api/analytics", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -67,6 +69,7 @@ export default function AnalyticsTracker() {
           session_id: getSid(),
           screen_width: window.innerWidth,
           duration_ms: Date.now() - startRef.current,
+          ...readUtm(window.location.search),
         }),
       }).catch(() => {});
     }, 1000);
