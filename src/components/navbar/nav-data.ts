@@ -41,7 +41,7 @@ export const ALL_PAGES = [
   { title: "Designs", href: "/designs", desc: "Logo design, cover art, flyers, and branding", tags: ["logo", "design", "flyer", "brand", "graphic", "cover art"] },
   { title: "Events", href: "/events", desc: "Event photography and videography", tags: ["event", "party", "concert", "mixer", "live"] },
   { title: "Services", href: "/services", desc: "All creative services offered", tags: ["service", "price", "booking", "consultation"] },
-  { title: "About", href: "/about", desc: "Our mission, founder, and brands", tags: ["about", "mission", "founder", "torree", "story", "brand"] },
+  { title: "About", href: "/about", desc: "Our mission, Torree, and brands", tags: ["about", "mission", "torree", "story", "brand"] },
   { title: "Gear & Equipment", href: "/gear", desc: "Camera, lighting, audio kit and studio access", tags: ["gear", "equipment", "camera", "lens", "lighting", "audio", "kit", "canon", "sigma"] },
   { title: "Plans & Pricing", href: "/services#plans", desc: "Subscription plans and à la carte pricing", tags: ["plan", "price", "subscription", "monthly", "package"] },
   { title: "Merch Store", href: "/merch", desc: "Official WYZ Design merchandise", tags: ["merch", "store", "shop", "buy", "tshirt", "hoodie"] },

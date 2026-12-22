@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "About",
   description: "Founded by Torreé Marcel, WYZ Design is a creative agency built from Chicago's DIY art and music scene. 90+ events produced, 45+ clients served. Now in Los Angeles.",
-  keywords: ["WYZ Design founder", "Torreé Marcel", "creative agency", "Los Angeles"],
+  keywords: ["Torreé Marcel", "WYZ Design photographer", "creative agency", "Los Angeles"],
   alternates: { canonical: "https://www.wyzdesign.com/about" },
   openGraph: {
     title: "About | WYZ Design",
