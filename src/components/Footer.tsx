@@ -155,11 +155,11 @@ export default function Footer() {
                 </div>
                 <span className={`${textPrimary} font-heading font-bold text-xl`}>WYZ <span className="text-white">Design</span></span>
               </Link>
-              <p className={`${textMuted} text-[14px] leading-relaxed mb-5 max-w-sm`}>Creative growth studio for artists, brands, and culture. Built in Chicago. Scaling in Los Angeles. Wild vision. Zealous execution.</p>
+              <p className={`${textMuted} text-[14px] leading-relaxed mb-5 max-w-sm`}>Creative growth studio for artists, brands, and culture. Los Angeles based, Chicago roots. Wild vision. Zealous execution.</p>
               <div className={`mt-5 space-y-1.5 text-[14px] ${textMuted}`}>
                 <p className="flex items-center gap-2"><FiPhone className="w-3.5 h-3.5" /> (213) 399-9610</p>
                 <p className="flex items-center gap-2"><FiMail className="w-3.5 h-3.5" /> info@wyzdesign.com</p>
-                <p className="flex items-center gap-2"><FiMapPin className="w-3.5 h-3.5" /> Chicago, IL + Los Angeles, CA</p>
+                <p className="flex items-center gap-2"><FiMapPin className="w-3.5 h-3.5" /> Los Angeles, CA + remote anywhere</p>
               </div>
             </div>
 

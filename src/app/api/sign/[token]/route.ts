@@ -5,6 +5,7 @@ import {
   isValidSignToken,
   isSignableStatus,
   isCompletedStatus,
+  isSignableDocType,
   parseClientIp,
   validateSignSubmission,
   type SignDocType,
@@ -77,6 +78,9 @@ export async function GET(_req: NextRequest, { params }: { params: Promise<{ tok
       .single();
     if (error || !row) return NextResponse.json({ error: "Document not found" }, { status: 404 });
     const doc = row as DocRow;
+    if (!isSignableDocType(doc.doc_type)) {
+      return NextResponse.json({ error: "Document not found" }, { status: 404 });
+    }
     if (!isSignableStatus(doc.status) && !isCompletedStatus(doc.status)) {
       return NextResponse.json({ error: "This document is not available to sign." }, { status: 404 });
     }
@@ -120,6 +124,9 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ tok
     if (error || !row) return NextResponse.json({ error: "Document not found" }, { status: 404 });
     const doc = row as DocRow;
 
+    if (!isSignableDocType(doc.doc_type)) {
+      return NextResponse.json({ error: "Document not found" }, { status: 404 });
+    }
     if (isCompletedStatus(doc.status)) {
       return NextResponse.json({ error: "This document has already been signed." }, { status: 409 });
     }

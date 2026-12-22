@@ -6,9 +6,16 @@
  * No node-only imports here.
  */
 
-export type SignDocType = "contract" | "model_release" | "invoice";
+import { buildModelRelease, buildEventWaiver, buildAdultContentIntake } from "@/lib/contracts";
 
-export const SIGN_DOC_TYPES: SignDocType[] = ["contract", "model_release", "invoice"];
+export type SignDocType = "contract" | "model_release" | "invoice" | "event_waiver" | "client_intake";
+
+export const SIGN_DOC_TYPES: SignDocType[] = ["contract", "model_release", "invoice", "event_waiver", "client_intake"];
+/** Internal documents (never sent to clients for signature). */
+export const INTERNAL_DOC_TYPES: SignDocType[] = ["client_intake"];
+export function isSignableDocType(docType: SignDocType): boolean {
+  return !INTERNAL_DOC_TYPES.includes(docType);
+}
 export const PAY_METHODS = ["venmo", "cashapp", "paypal", "invoice", "stripe", "card"] as const;
 
 /** Signing tokens are 16 random bytes hex-encoded (32 lowercase hex chars). */
@@ -127,6 +134,8 @@ const PAY_LINE = "Payment methods: Venmo, Cash App, PayPal, emailed invoice, Str
 export function defaultDocumentTitle(docType: SignDocType): string {
   if (docType === "contract") return "Service Agreement";
   if (docType === "model_release") return "Model Release";
+  if (docType === "event_waiver") return "Event Waiver";
+  if (docType === "client_intake") return "Client Intake Checklist";
   return "Invoice";
 }
 
@@ -184,21 +193,35 @@ export function buildDocumentTemplate(docType: SignDocType, project: TemplatePro
   if (docType === "model_release") {
     return {
       title: `${title} - ${client}`,
-      body: [
-        "MODEL RELEASE",
-        "I, " + client + " (" + email + "), grant WYZ Design LLC and Torree Harris permission to use photographs and video from the session described below.",
-        "",
-        "Shoot date: " + date,
-        "Location: " + location,
-        "Photographer: Torree Harris, WYZ Design LLC",
-        "Usage scope: portfolio, website, social media, and marketing for WYZ Design LLC. No resale of images. No use that is unlawful or defamatory.",
-        "",
-        "I confirm I am 18 years or older. I understand I may request in writing that specific images not be published, and WYZ Design LLC will honor that request.",
-        "I have received no compensation other than the agreed session terms, and this release is given freely.",
-        "",
-        "Photographer: Torree Harris, WYZ Design LLC (approved electronically in the WYZ Design admin).",
-        "Model: signed below via the secure link.",
-      ].join("\n"),
+      body: buildModelRelease({
+        talentName: client,
+        talentEmail: project.client_email,
+        shootDate: project.shoot_date,
+        location: project.location,
+        compensation: project.agreed_price_cents ? `${money(project.agreed_price_cents)} session fee` : null,
+      }),
+    };
+  }
+
+  if (docType === "event_waiver") {
+    return {
+      title: `${title} - ${client}`,
+      body: buildEventWaiver({
+        attendeeName: client,
+        eventName: project.scope,
+        eventDate: project.shoot_date,
+      }),
+    };
+  }
+
+  if (docType === "client_intake") {
+    return {
+      title: `${title} - ${client}`,
+      body: buildAdultContentIntake({
+        clientName: client,
+        clientEmail: project.client_email,
+        notes: project.scope,
+      }),
     };
   }
 

@@ -26,7 +26,7 @@ function escPdfText(s: string): string {
 }
 
 export function buildSignedDocumentPdf(input: SignedPdfInput): Buffer {
-  const label = input.docType === "model_release" ? "MODEL RELEASE" : input.docType === "invoice" ? "INVOICE" : "CONTRACT";
+  const label = input.docType === "model_release" ? "MODEL RELEASE" : input.docType === "invoice" ? "INVOICE" : input.docType === "event_waiver" ? "EVENT WAIVER" : input.docType === "client_intake" ? "CLIENT INTAKE" : "CONTRACT";
   const lines: string[] = [];
   lines.push(`WYZ DESIGN LLC - SIGNED ${label}`);
   lines.push(`Document: ${input.docTitle}`);

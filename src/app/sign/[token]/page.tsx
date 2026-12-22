@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getServiceClient } from "@/lib/supabase";
-import { isValidSignToken, isSignableStatus, isCompletedStatus, type SignDocType } from "@/lib/signing";
+import { isValidSignToken, isSignableStatus, isCompletedStatus, isSignableDocType, type SignDocType } from "@/lib/signing";
 import SignForm from "./SignForm";
 
 export const dynamic = "force-dynamic";
@@ -109,11 +109,14 @@ export default async function SignPage({ params }: { params: Promise<{ token: st
   const doc = loaded.doc;
   const project = loaded.project;
 
+  if (!isSignableDocType(doc.doc_type)) {
+    return <Unavailable message="We couldn't find this document. It may have been replaced, or the link may be incomplete." />;
+  }
   if (!isSignableStatus(doc.status) && !isCompletedStatus(doc.status)) {
     return <Unavailable message="This document isn't available to sign yet. If you were expecting a link, ask us to resend it once it's ready." />;
   }
 
-  const label = doc.doc_type === "model_release" ? "Model Release" : doc.doc_type === "invoice" ? "Invoice" : "Contract";
+  const label = doc.doc_type === "model_release" ? "Model Release" : doc.doc_type === "invoice" ? "Invoice" : doc.doc_type === "event_waiver" ? "Event Waiver" : "Contract";
   const amount = money(doc.amount_cents);
   const completed = isCompletedStatus(doc.status);
 

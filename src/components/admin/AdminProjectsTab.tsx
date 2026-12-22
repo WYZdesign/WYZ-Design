@@ -13,7 +13,7 @@ type Project = {
 };
 
 type Doc = {
-  id: string; project_id?: string | null; doc_type: "contract" | "model_release" | "invoice";
+  id: string; project_id?: string | null; doc_type: "contract" | "model_release" | "invoice" | "event_waiver" | "client_intake";
   title: string; body: string; amount_cents?: number | null; due_date?: string | null;
   status: string; approval_note?: string | null; payment_method?: string | null;
   sign_token?: string | null; signer_name?: string | null; signer_email?: string | null;
@@ -26,6 +26,8 @@ const DOC_TYPES = [
   ["contract", "Contract"],
   ["model_release", "Model Release"],
   ["invoice", "Invoice"],
+  ["event_waiver", "Event Waiver"],
+  ["client_intake", "Client Intake (internal)"],
 ] as const;
 const PAY_METHODS = ["venmo", "cashapp", "paypal", "invoice", "stripe", "card"];
 
@@ -267,6 +269,13 @@ export function ProjectsTab() {
                         <p className="text-[11px] text-white/50 mt-1">
                           {money(d.amount_cents)}{d.due_date ? ` · due ${d.due_date}` : ""}
                         </p>
+                        {d.doc_type === "client_intake" ? (
+                          <div className="flex flex-wrap items-center gap-2 mt-2">
+                            <span className="text-[10px] uppercase tracking-[0.1em] text-white/40">Internal checklist, not sent to client</span>
+                            {d.status === "draft" && <button className={btn} onClick={() => moveDoc(d.id, "approved")}>Mark complete</button>}
+                            {d.status !== "void" && <button className={btn} onClick={() => moveDoc(d.id, "void")}>Void</button>}
+                          </div>
+                        ) : (
                         <div className="flex flex-wrap gap-2 mt-2">
                           {d.status === "draft" && <button className={btn} onClick={() => moveDoc(d.id, "pending_approval")}>Submit for approval</button>}
                           {d.status === "pending_approval" && <button className={btn} onClick={() => moveDoc(d.id, "approved")}>Approve</button>}
@@ -275,6 +284,7 @@ export function ProjectsTab() {
                           {(d.status === "sent" || d.status === "signed") && <button className={btn} onClick={() => moveDoc(d.id, "paid")}>Mark paid</button>}
                           {d.status !== "void" && d.status !== "paid" && <button className={btn} onClick={() => moveDoc(d.id, "void")}>Void</button>}
                         </div>
+                        )}
                         {d.sign_token && (d.status === "sent" || d.status === "signed" || d.status === "paid") && (
                           <div className="mt-2 flex flex-wrap items-center gap-2 bg-black/20 border border-white/10 px-2.5 py-1.5">
                             <code className="text-[10px] text-white/60 break-all">/sign/{d.sign_token}</code>
@@ -305,7 +315,7 @@ export function ProjectsTab() {
                       <input placeholder="Amount ($)" className={inputCls} value={newDoc.amount} onChange={(e) => setNewDoc({ ...newDoc, amount: e.target.value })} />
                       <input type="date" className={inputCls} value={newDoc.due} onChange={(e) => setNewDoc({ ...newDoc, due: e.target.value })} />
                     </div>
-                    <textarea placeholder="Body / terms (optional). Use Fill template to start from the project details." rows={7} className={inputCls} value={newDoc.body} onChange={(e) => setNewDoc({ ...newDoc, body: e.target.value })} />
+                    <textarea placeholder="Body / terms (optional). Use Fill template for a contract, model release, event waiver, invoice, or internal client intake checklist prefilled from this project." rows={7} className={inputCls} value={newDoc.body} onChange={(e) => setNewDoc({ ...newDoc, body: e.target.value })} />
                     <p className="text-[10px] text-white/40">Payment methods on invoices: {PAY_METHODS.join(", ")} (no Zelle). Approval is required before any send.</p>
                     <div className="flex flex-wrap gap-2">
                       <button type="button" className={btn} onClick={fillTemplate}>Fill template</button>

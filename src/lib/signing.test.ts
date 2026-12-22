@@ -9,8 +9,11 @@ import {
   validateSignSubmission,
   buildDocumentTemplate,
   defaultDocumentTitle,
+  isSignableDocType,
+  SIGN_DOC_TYPES,
   wrapLine,
 } from "@/lib/signing";
+import { buildModelRelease, buildEventWaiver, buildAdultContentIntake } from "@/lib/contracts";
 import { buildSignedDocumentPdf } from "@/lib/sign-pdf";
 
 const TOKEN = "a".repeat(32);
@@ -116,6 +119,11 @@ describe("document templates", () => {
     expect(defaultDocumentTitle("contract")).toBe("Service Agreement");
     expect(defaultDocumentTitle("model_release")).toBe("Model Release");
     expect(defaultDocumentTitle("invoice")).toBe("Invoice");
+    expect(defaultDocumentTitle("event_waiver")).toBe("Event Waiver");
+    expect(defaultDocumentTitle("client_intake")).toBe("Client Intake Checklist");
+    expect(SIGN_DOC_TYPES).toEqual(expect.arrayContaining(["event_waiver", "client_intake"]));
+    expect(isSignableDocType("event_waiver")).toBe(true);
+    expect(isSignableDocType("client_intake")).toBe(false);
   });
 
   it("fills contract details and never mentions Zelle as accepted", () => {
@@ -135,9 +143,56 @@ describe("document templates", () => {
   it("includes release confirmation, usage scope, and model release fields", () => {
     const t = buildDocumentTemplate("model_release", project);
     expect(t.body).toContain("MODEL RELEASE");
-    expect(t.body).toContain("Shoot date: 2027-01-10");
+    expect(t.body).toContain("Shoot date: Sunday, January 10, 2027");
     expect(t.body).toContain("18 years or older");
     expect(t.body).toContain("No resale");
+    expect(t.body).toContain("Images may NOT be used for explicit/adult content distribution");
+    expect(t.body).toContain("$1,200 session fee");
+  });
+
+  it("builds the FD event attendee waiver template", () => {
+    const t = buildDocumentTemplate("event_waiver", project);
+    expect(t.title).toBe("Event Waiver - Vernon Avenue Records");
+    expect(t.body).toContain("FD EVENT PARTICIPATION ACKNOWLEDGMENT");
+    expect(t.body).toContain("at my own risk in a working studio space");
+    expect(t.body).toContain("non-refundable within 48 hours");
+    expect(t.body).not.toMatch(/Zelle/);
+  });
+
+  it("builds the internal adult-content client intake checklist", () => {
+    const t = buildDocumentTemplate("client_intake", project);
+    expect(t.title).toBe("Client Intake Checklist - Vernon Avenue Records");
+    expect(t.body).toContain("INTERNAL USE ONLY");
+    expect(t.body).toContain("QUICK-SCORE CHECKLIST");
+    expect(t.body).toContain("HARD STOP");
+    expect(t.body).toContain("john@var.example");
+  });
+
+  it("lets an event waiver be signed without DOB/18+ fields", () => {
+    const res = validateSignSubmission("event_waiver", {
+      signer_name: "Event Guest",
+      signer_email: "guest@example.com",
+      agreed: true,
+    });
+    expect(res.ok).toBe(true);
+    if (res.ok) expect(res.value.signer_dob).toBeNull();
+  });
+
+  it("supports private-only and custom usage limits in the model release builder", () => {
+    const body = buildModelRelease({
+      talentName: "Jane Doe",
+      shootDate: "2027-02-01",
+      privateOnly: true,
+      otherRestriction: "No crop above the waist",
+    });
+    expect(body).toContain("[x] Images may be used ONLY in a private/client-facing context");
+    expect(body).toContain("[ ] Images may be used on WYZ Design's public portfolio/socials");
+    expect(body).toContain("[x] Other restriction: No crop above the waist");
+  });
+
+  it("builders handle missing optional fields with fallbacks", () => {
+    expect(buildEventWaiver({}).toLowerCase()).toContain("fd photo studio event");
+    expect(buildAdultContentIntake({})).toContain("[client name]");
   });
 
   it("includes invoice payment methods without Zelle", () => {

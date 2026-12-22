@@ -252,6 +252,8 @@ const DOC_LABELS: Record<string, string> = {
   contract: "contract",
   model_release: "model release",
   invoice: "invoice",
+  event_waiver: "event waiver",
+  client_intake: "client intake checklist",
 };
 
 /** Sends a client the secure signing link once an admin has approved + sent the document. */

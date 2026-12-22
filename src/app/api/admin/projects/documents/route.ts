@@ -3,7 +3,7 @@ import { randomBytes } from "node:crypto";
 import { getServiceClient } from "@/lib/supabase";
 import { requireAdmin } from "@/lib/admin-auth";
 import { logger } from "@/lib/logger";
-import { buildSignUrl } from "@/lib/signing";
+import { buildSignUrl, SIGN_DOC_TYPES, isSignableDocType, type SignDocType } from "@/lib/signing";
 import { getSiteUrl } from "@/lib/site-url";
 import { sendDocumentForSignature } from "@/lib/email";
 
@@ -25,7 +25,7 @@ import { sendDocumentForSignature } from "@/lib/email";
  * NEVER Zelle (ruleset 13b — Torree does not use it).
  */
 
-const DOC_TYPES = ["contract", "model_release", "invoice"];
+const DOC_TYPES = SIGN_DOC_TYPES;
 const PAY_METHODS = ["venmo", "cashapp", "paypal", "invoice", "stripe", "card"];
 const ALLOWED_TRANSITIONS: Record<string, string[]> = {
   draft: ["pending_approval", "void"],
@@ -89,7 +89,7 @@ export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
     const docType = String(body.doc_type || "");
-    if (!DOC_TYPES.includes(docType)) return NextResponse.json({ error: "invalid doc_type" }, { status: 400 });
+    if (!DOC_TYPES.includes(docType as SignDocType)) return NextResponse.json({ error: "invalid doc_type" }, { status: 400 });
     const title = String(body.title || "").trim();
     if (!title) return NextResponse.json({ error: "title required" }, { status: 400 });
 
@@ -137,7 +137,16 @@ export async function PATCH(req: NextRequest) {
     const { data: cur, error: e1 } = await supabase.from("project_documents").select("*").eq("id", id).single();
     if (e1 || !cur) return NextResponse.json({ error: "document not found" }, { status: 404 });
 
-    const allowed = ALLOWED_TRANSITIONS[cur.status] || [];
+    if (next === "sent" && !isSignableDocType(cur.doc_type as SignDocType)) {
+      return NextResponse.json({ error: "Internal checklists cannot be sent to a client for signature." }, { status: 400 });
+    }
+    const allowed = cur.doc_type === "client_intake"
+      ? cur.status === "draft"
+        ? ["approved", "void"]
+        : cur.status === "approved"
+          ? ["void"]
+          : []
+      : ALLOWED_TRANSITIONS[cur.status] || [];
     if (!allowed.includes(next)) {
       return NextResponse.json({ error: `cannot move ${cur.status} → ${next}` }, { status: 400 });
     }
