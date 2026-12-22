@@ -88,10 +88,10 @@ export default function PhotoRetouching() {
                 </div>
                 <div className="border-b border-gray-200 dark:border-[#444] pb-4">
                   <div className="flex justify-between">
-                    <span className="font-semibold text-[#333333] dark:text-[#e0e0e0]">Bulk (10+ photos)</span>
-                    <span className="text-[#DF3131] font-bold">Custom quote</span>
+                    <span className="font-semibold text-[#333333] dark:text-[#e0e0e0]">Extra batches (after first 10)</span>
+                    <span className="text-[#DF3131] font-bold">$40 per 10</span>
                   </div>
-                  <p className="text-sm text-[#666665] dark:text-white/60 mt-1">Send the set and we will quote it before any work begins.</p>
+                  <p className="text-sm text-[#666665] dark:text-white/60 mt-1">Retouches are $5 each for up to 10 photos. More than 10 drops to a flat $40 per extra batch of 10.</p>
                 </div>
                 <div>
                   <div className="flex justify-between">

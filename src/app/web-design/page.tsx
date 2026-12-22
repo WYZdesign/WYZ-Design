@@ -11,7 +11,7 @@ import ScrollReveal from "@/components/ScrollReveal";
 import EnhancedMarquee from "@/components/EnhancedMarquee";
 
 import { CheckIcon, StarIcon } from "@/components/icons";
-function FlipCard({ plan }: { plan: { name: string; price: string; features: string[]; accent: boolean; img: string } }) {
+export function FlipCard({ plan }: { plan: { name: string; price: string; features: string[]; accent: boolean; img: string } }) {
   const [flipped, setFlipped] = useState(false);
 
   return (
@@ -170,7 +170,7 @@ function SiteCard({ site, index }: { site: typeof CLIENT_SITES[0]; index: number
   );
 }
 
-export default function WebDesignPage() {
+export default function WebDesignPage({ embedded = false }: { embedded?: boolean } = {}) {
   const [activeStep, setActiveStep] = useState(0);
   const stepTimer = useRef<NodeJS.Timeout | null>(null);
   const stepPaused = useRef(false);
@@ -270,7 +270,10 @@ return (
           </section>
         </ScrollReveal>
 
-        {/* ═══ PRICING ═══ */}
+        {/* ═══ PRICING ═══ (standalone /web-design only; the /services page
+            renders the same flip-cards near the top of its service grid and
+            passes embedded to avoid a duplicate section) */}
+        {!embedded && (
         <ScrollReveal animation="fadeUp">
           <section className="section-gap bg-white dark:bg-[#1C1C1E]">
             <div className="max-w-[115rem] mx-auto px-6 lg:px-12">
@@ -290,6 +293,7 @@ return (
             </div>
           </section>
         </ScrollReveal>
+        )}
 
         {/* ═══ CTA ═══ */}
         <ScrollReveal animation="fadeUp">
@@ -304,6 +308,7 @@ return (
           </section>
         </ScrollReveal>
       </section>
+      {!embedded && (
       <ServiceForm
         services={["Website Design", "Website Redesign", "Landing Page", "E-Commerce", "SEO Audit", "Maintenance"]}
         formType="web-design-quote"
@@ -311,6 +316,7 @@ return (
         subtitle="Tell us what the site needs to do, who it is for, and when you need it live."
         submitLabel="REQUEST A QUOTE"
       />
+      )}
     </>
   );
 }

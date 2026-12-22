@@ -10,7 +10,7 @@ import EnhancedMarquee from "@/components/EnhancedMarquee";
 import TextSplit from "@/components/TextSplit";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
 import PlansPage from "@/app/plans/page";
-import WebDesignPage from "@/app/web-design/page";
+import WebDesignPage, { FlipCard } from "@/app/web-design/page";
 import ServiceForm from "@/components/ServiceForm";
 
 const CATEGORIES = ["All Services", "Branding Design", "Photography", "Videography", "Consultation", "Web Design"];
@@ -137,7 +137,7 @@ onClick={() => {
 }
 
  export default function ServicesPage() {
-  const [active, setActive] = useState("Photography");
+  const [active, setActive] = useState("All Services");
 
   const filtered = active === "All Services" ? ALL_SERVICES_RAW : ALL_SERVICES_RAW.filter(s => s.cat === active);
 
@@ -302,6 +302,29 @@ return (
   </ErrorBoundary>
   </ScrollReveal>
 
+ {/* ── Website Pricing (relocated 2026-12-22 next to the service grid instead of
+     a full scroll-length later inside the merged Web Design section, per
+     visual/UX audit board #73) ── */}
+ <ScrollReveal animation="fadeUp">
+  <section className="section-gap bg-white dark:bg-[#1C1C1E]">
+    <div className="max-w-[115rem] mx-auto px-6 lg:px-12">
+      <div className="text-center mb-14">
+        <span className="text-[11px] font-bold tracking-[0.25em] uppercase text-[#DF3131] block mb-2">PRICING</span>
+        <h2 className="text-[1.5rem] sm:text-[1.75rem] md:text-[2rem] lg:text-[2.5rem] font-heading font-black tracking-[0.08em] uppercase text-[#333] dark:text-[#e0e0e0] mb-4">WEBSITE PRICES</h2>
+      </div>
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-7xl mx-auto" style={{ perspective: "2200px" }}>
+        {[
+          { name: "Starter", price: "$499", features: ["1-page landing", "Mobile responsive", "Contact form", "Basic SEO", "7-day delivery"], accent: false, img: "/images/web-design/site_1.jpg" },
+          { name: "Business", price: "$1,299", features: ["Up to 5 pages", "Custom design", "CMS integration", "Advanced SEO", "Analytics setup", "14-day delivery"], accent: true, img: "/images/web-design/site_2.jpg" },
+          { name: "E-Commerce", price: "$2,499", features: ["Unlimited products", "Payment processing", "Inventory management", "Custom checkout", "Full SEO suite", "30-day delivery"], accent: false, img: "/images/web-design/site_3.jpg" },
+        ].map((plan) => (
+          <FlipCard key={plan.name} plan={plan} />
+        ))}
+      </div>
+    </div>
+  </section>
+ </ScrollReveal>
+
  {/* ── Strategy Wizard ── */}
  <ScrollReveal animation="fadeUp" delay={0.1}>
  <StrategyWizard />
@@ -312,12 +335,12 @@ return (
            subscription tiers that are the pricing canon for this page. */}
       <PlansPage />
       {/* merged from /web-design: owner confirmed Web Design content stays. */}
-      <WebDesignPage />
+      <WebDesignPage embedded />
       <ServiceForm
         services={ALL_SERVICES_RAW.map((s) => s.name)}
         formType="booking"
         title="Book a Service"
-        subtitle="Pick what you need and tell us the details. We will come back with a plan and a price."
+        subtitle="Pick what you need, a shoot, a design project, or a website, and tell us the details. We will come back with a plan and a price."
         submitLabel="REQUEST A BOOKING"
       />
 </main>

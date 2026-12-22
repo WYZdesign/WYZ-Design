@@ -36,7 +36,7 @@ const FAQ_ITEMS = [
   },
   {
     q: "How fast can you turn a project around?",
-    a: "RAW files are delivered the same day, always. Your fully edited album lands within 72 hours. You keep the entire album plus project files on request. Basic edits across the whole album are free; individual retouches are $5 each."
+    a: "RAW files are delivered the same day, always. Your fully edited album lands within 72 hours. You keep the entire album plus project files on request. Basic edits across the whole album are free. Individual retouches are $5 each for up to 10 photos. Order more than 10 and it drops to a flat $40 per extra batch of 10."
   },
   {
     q: "Do you offer refunds?",
