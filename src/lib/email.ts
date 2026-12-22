@@ -342,6 +342,47 @@ export async function sendSignedAdminAlert(data: {
   return sendEmail(data.to, `Signed: ${subjectLine(data.docTitle)}`, html);
 }
 
+/** Sends the private vault access link once an admin has confirmed payment. */
+export async function sendVaultAccessEmail(data: {
+  to: string;
+  clientName?: string | null;
+  dropTitle: string;
+  accessUrl: string;
+  paymentNote?: string | null;
+}): Promise<boolean> {
+  const name = escapeHtml(data.clientName || "there");
+  const title = escapeHtml(data.dropTitle);
+  const url = escapeHtml(data.accessUrl);
+  const html = `
+<!DOCTYPE html>
+<html>
+<body style="margin:0;padding:0;background:#f5f5f5;font-family:Helvetica,Arial,sans-serif">
+  <div style="max-width:600px;margin:40px auto;background:#fff;border-radius:8px;overflow:hidden">
+    <div style="background:#111;padding:28px 36px;text-align:center">
+      <p style="color:#DF3131;font-size:11px;font-weight:700;letter-spacing:0.3em;text-transform:uppercase;margin:0 0 8px">WYZ Design</p>
+      <h1 style="color:#fff;font-size:22px;font-weight:900;margin:0;letter-spacing:0.05em;text-transform:uppercase">Access Confirmed</h1>
+    </div>
+    <div style="padding:32px 36px">
+      <p style="font-size:15px;color:#333;line-height:1.6;margin:0 0 16px">Hey ${name},</p>
+      <p style="font-size:15px;color:#333;line-height:1.6;margin:0 0 16px">
+        Your payment for <strong>${title}</strong> is confirmed. Open your private access page below (18+ verification required) to get your delivery link.
+      </p>
+      <p style="text-align:center;margin:24px 0">
+        <a href="${url}" style="display:inline-block;background:#DF3131;color:#fff;text-decoration:none;padding:14px 26px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;font-size:13px">Open Private Access</a>
+      </p>
+      <p style="font-size:12px;color:#777;line-height:1.6;margin:0 0 16px;word-break:break-all">Or paste this link: ${url}</p>
+      ${data.paymentNote ? `<p style="font-size:13px;color:#555;line-height:1.6;margin:0 0 16px">${escapeHtml(data.paymentNote)}</p>` : ""}
+      <p style="font-size:12px;color:#777;line-height:1.6;margin:0">Please keep this link private. Questions? Reply to this email or text (213) 399-9610.</p>
+    </div>
+    <div style="background:#f0f0f0;padding:18px 36px;text-align:center">
+      <p style="font-size:11px;color:#757575;margin:0">WYZ Design LLC, Los Angeles, CA, info@wyzdesign.com</p>
+    </div>
+  </div>
+</body>
+</html>`.trim();
+  return sendEmail(data.to, `Access confirmed: ${subjectLine(data.dropTitle)}`, html, { replyTo: "info@wyzdesign.com" });
+}
+
 /** Sends the gift-card code to the buyer. Called only after Stripe confirms payment. */
 export async function sendGiftCardEmail(data: GiftCardEmail): Promise<boolean> {
   const when = new Date(data.expiresAt).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });

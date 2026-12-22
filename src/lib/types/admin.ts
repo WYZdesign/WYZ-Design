@@ -34,6 +34,7 @@ export const NAV_SECTIONS: { label: string; items: { id: string; icon: string; l
     { id: "newsletter", icon: "●", label: "Newsletter" },
     { id: "chats", icon: "○", label: "Chats" },
     { id: "nsfw", icon: "!", label: "Content" },
+    { id: "vault", icon: "V", label: "Vault" },
   ]},
   { label: "SYSTEM", items: [
     { id: "health", icon: "◎", label: "Health" },
@@ -46,7 +47,7 @@ export const NAV_SECTIONS: { label: string; items: { id: string; icon: string; l
   ]},
 ];
 
-export type TabId = "overview" | "projects" | "bookkeeping" | "income" | "expenses" | "reports" | "analytics" | "seo" | "traffic" | "forms" | "users" | "newsletter" | "chats" | "nsfw" | "health" | "automations" | "export" | "profile" | "bugs";
+export type TabId = "overview" | "projects" | "bookkeeping" | "income" | "expenses" | "reports" | "analytics" | "seo" | "traffic" | "forms" | "users" | "newsletter" | "chats" | "nsfw" | "vault" | "health" | "automations" | "export" | "profile" | "bugs";
 
 export interface NsfwAdminData {
   gatedCategories: string[];
