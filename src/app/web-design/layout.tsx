@@ -29,7 +29,7 @@ export default function WebDesignLayout({ children }: { children: React.ReactNod
             serviceType: "Custom Website Design and Development",
             description: "Custom website design and development. Fast, responsive, SEO-optimized websites that convert. Starting at $500.",
             provider: { "@id": "https://www.wyzdesign.com/#organization" },
-            areaServed: ["Los Angeles", "Chicago", "United States"],
+            areaServed: ["Los Angeles", "United States"],
             url: "https://www.wyzdesign.com/web-design",
             offers: { "@type": "Offer", "price": "500", "priceCurrency": "USD" },
           }),

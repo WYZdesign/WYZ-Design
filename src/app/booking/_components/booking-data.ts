@@ -34,7 +34,7 @@ export const SERVICES = [
 
 export const PRICING_MAP: Record<string, string> = {
   "Photoshoot": "$100/hr",
-  "Photo Retouching": "from $15",
+  "Photo Retouching": "from $5",
   "Event Photography": "from $200",
   "Product Photography": "$120",
   "Headshot Session": "$100",

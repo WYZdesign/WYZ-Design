@@ -5,7 +5,7 @@ import Link from "next/link";
 
 const SERVICES = [
   { name: "Photoshoot", price: 100, unit: "hr", cat: "Photography" },
-  { name: "Photo Retouching", price: 15, unit: "photo", cat: "Photography" },
+  { name: "Photo Retouching", price: 5, unit: "photo", cat: "Photography" },
   { name: "Event Photography", price: 200, unit: "3hr", cat: "Photography" },
   { name: "Graphic Design", price: 150, unit: "3hr", cat: "Design" },
   { name: "Logo Design", price: 100, unit: "3hr", cat: "Design" },
@@ -48,7 +48,7 @@ const FAQ_ITEMS = [
   },
   {
     q: "Do you work with brands outside Los Angeles?",
-    a: "Yes. We're based in LA and Chicago but work with clients nationwide. Remote sessions, video calls, and digital deliverables are our bread and butter."
+    a: "We're Los Angeles based and that's home base for shoots. For remote-only work (websites, design, editing, strategy) we work with clients anywhere. If you've got LA ties or you're visiting town, we'll make a shoot happen."
   },
 ];
 

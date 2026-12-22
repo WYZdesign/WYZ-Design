@@ -29,7 +29,7 @@ export const COMMUNITY_HIGHLIGHTS = [
     name: "Event Meetups",
     short: "Monthly IRL and virtual hangouts. Network with photographers, designers, and musicians.",
     details: [
-      "First Friday of every month: virtual hangout on Discord voice. Second Saturday: IRL meetup at rotating locations in Chicago and LA.",
+      "First Friday of every month: virtual hangout on Discord voice. Second Saturday: IRL meetup at rotating locations in Los Angeles; virtual hangouts worldwide",
       "Past meetups: gallery walks, rooftop shoots, studio takeovers, DIY show collaborations.",
       "Not just networking, these are where real friendships and collabs form. Many WYZ event partnerships started at meetups.",
       "Zero cost to attend. Just show up. Virtual sessions are recorded for members who can't make it live.",

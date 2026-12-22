@@ -17,7 +17,7 @@ const CATEGORIES = ["All Services", "Branding Design", "Photography", "Videograp
 
 const ALL_SERVICES_RAW = [
  { cat: "Photography", name: "Photoshoot", price: "$100", dur: "1 HR", desc: "Capture authentic moments with sleek, professional photography.", img: "/images/services/Photography.webp", bookLink: "/booking-calendar/photoshoot" },
-  { cat: "Photography", name: "Photo Retouching", price: "from $15", dur: "2 HR", desc: "Basic to advanced professional photo retouching.", img: "/images/services/Photo Retouching.jpg", bookLink: "/booking" },
+  { cat: "Photography", name: "Photo Retouching", price: "from $5", dur: "PER PHOTO", desc: "Individual retouches $5 each. Basic edits across the whole album are free.", img: "/images/services/Photo Retouching.jpg", bookLink: "/booking" },
  { cat: "Photography", name: "Event Photography", price: "$200", dur: "3 HR", desc: "Expertly capturing every moment, from public showcases to private events.", img: "/images/services/Event Photography.jpg", bookLink: "/booking-calendar/event-photography" },
  { cat: "Photography", name: "Product Photography", price: "$120", dur: "2 HR", desc: "Professional product photography with clean backgrounds and multiple angles.", img: "/images/photography-categories/Products.jpg", bookLink: "/booking" },
  { cat: "Photography", name: "Headshot Session", price: "$100", dur: "1 HR", desc: "Professional headshots for profiles, portfolios, and casting calls.", img: "/images/services/Photography.webp", bookLink: "/booking-calendar/photoshoot" },

@@ -90,7 +90,7 @@ export const SERVICE_LIST = [
   { cat: "Photography", name: "Event Photography", desc: "Capturing every moment, from public showcases to private events.", dur: "3 hr", price: "$200", href: "/services/event-photography", img: "/images/services/Event Photography.jpg" },
   { cat: "Branding Design", name: "Logo Design", desc: "Custom logos designed to represent who you are.", dur: "3 hr", price: "$100", href: "/booking", img: "/images/services/Logo Design.jpg" },
   { cat: "Web Design", name: "Website Design", desc: "Professional website design to help your business thrive online.", dur: "3 hr", price: "$500", href: "/booking", img: "/images/services/Website Design.jpg" },
-  { cat: "Photography", name: "Photo Retouching", desc: "Basic to Advanced Professional Photo Retouching.", dur: "2 hr", price: "$50", href: "/services/photo-retouching", img: "/images/services/Photo Retouching.jpg" },
+  { cat: "Photography", name: "Photo Retouching", desc: "Individual retouches $5 each. Basic edits across the whole album are free.", dur: "per photo", price: "from $5", href: "/services/photo-retouching", img: "/images/services/Photo Retouching.jpg" },
   { cat: "Videography", name: "Video Shoot", desc: "Make an unforgettable impression with professional video production.", dur: "3 hr", price: "$200", href: "/booking", img: "/images/services/Video Shoot.jpg" },
 ];
 
@@ -514,7 +514,7 @@ export const FAQ_ITEMS = [
  { q: "Do you offer SEO services?", a: "Yes! We provide SEO audits starting at $50, covering keyword analysis, on-page optimization recommendations, and a competitor breakdown report." },
  { q: "What does a website design package include?", a: "Our $500 website package includes up to 5 custom pages, mobile-responsive design, contact form integration, basic SEO setup, and one round of revisions." },
  { q: "Can I add extra pages to my website later?", a: "Yes. Additional pages are available for $75 each. We also offer ongoing maintenance and update packages." },
- { q: "Do you offer retouching for personal photos?", a: "Yes! Photo retouching starts at $50 and covers skin smoothing, color correction, background removal, and blemish cleanup." },
+ { q: "Do you offer retouching for personal photos?", a: "Yes! Individual retouches are $5 each and cover skin smoothing, color correction, background removal, and blemish cleanup. Basic edits across the whole album are free." },
  { q: "What is a Creative Consultation?", a: "A free 30-minute strategy session where we discuss your vision, goals, and recommend the best services and packages for your project." },
  { q: "Can I book a consultation for logo design specifically?", a: "Yes! Our dedicated Logo Consultation is a 2-hour deep-dive session for $50, covering competitor research, mood boards, and initial concept direction." },
  { q: "Do you offer package deals or bundles?", a: "Yes! Our subscription plans (Starter Pack, Business Boost, Pro Plus, Ultimate Suite) bundle multiple services at a significant discount." },

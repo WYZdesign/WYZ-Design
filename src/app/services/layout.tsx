@@ -29,7 +29,7 @@ export default function ServicesLayout({ children }: { children: React.ReactNode
             serviceType: "Photography, Graphic Design, Web Design, Videography, Branding, Printing, Event Production",
             description: "Professional photography, graphic design, videography, web design, branding, and consultation services by WYZ Design.",
             provider: { "@id": "https://www.wyzdesign.com/#organization" },
-            areaServed: ["Los Angeles", "Chicago", "United States"],
+            areaServed: ["Los Angeles", "United States"],
             url: "https://www.wyzdesign.com/services",
             hasOfferCatalog: {
               "@type": "OfferCatalog",

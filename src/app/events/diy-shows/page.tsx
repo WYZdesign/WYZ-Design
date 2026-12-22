@@ -46,7 +46,7 @@ export default function DIYShowsPage() {
         "@context": "https://schema.org",
         "@type": "ItemList",
         name: "WYZ Design DIY Shows",
-        description: "DIY music shows and underground events hosted by WYZ Design in Chicago and Los Angeles.",
+        description: "DIY music shows and underground events hosted by WYZ Design in Los Angeles (roots in Chicago).",
         itemListElement: DIY_SHOWS_RAW.slice(0, 5).map((event, i) => ({
           "@type": "ListItem",
           position: i + 1,

@@ -46,7 +46,7 @@ export default function ContactPage() {
             </div>
             <div className="p-6 bg-white dark:bg-[#252528] border border-[#E2E2E2] dark:border-[#333]">
               <p className="text-[13px] font-bold tracking-[0.08em] text-[#333] dark:text-[#e0e0e0] mb-2">LOCATION</p>
-              <p className="text-[#666] dark:text-[#666] text-[14px]">Chicago + Los Angeles</p>
+              <p className="text-[#666] dark:text-[#666] text-[14px]">Los Angeles · remote anywhere</p>
             </div>
           </div>
 

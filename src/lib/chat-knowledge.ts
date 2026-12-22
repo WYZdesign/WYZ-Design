@@ -34,7 +34,7 @@ Torreé Marcel is the lead creative: photographer, designer, and web builder who
 - Nomadic Breed, /nomadic-breed: an independent magazine published under WYZ Design, founded January 2022, digital-first with print to follow. Issue 001, "A Wild Yet Zealous Publication", 16 pages, published January 2026, free digital or $15 print. Contributors can pitch via /contact.
 
 ## SERVICES (flat rate; time shown is what the price covers)
-Photography (/services): Photoshoot $100 per 1 hr; Photo Retouching from $15 per photo (2 hr session block); Event Photography $200 (3 hr); Product Photography $120 (2 hr); Headshot Session $100 (1 hr); Behind the Scenes $150 (2 hr).
+Photography (/services): Photoshoot $100 per 1 hr; Photo Retouching from $5 per photo (retouches $5 each; basic edits across the whole album free); Event Photography $200 (3 hr); Product Photography $120 (2 hr); Headshot Session $100 (1 hr); Behind the Scenes $150 (2 hr).
 Branding Design: Graphic Design $150 (3 hr); Logo Design $100 (3 hr); Brand Identity Package $300 (6 hr, logo, colors, typography, guidelines); Social Media Kit $200 (4 hr); Business Card Design $75 (1 hr); Flyer Design $75 (1 hr).
 Videography: Video Shoot $200 (3 hr); Video Editing $200 (4 hr); Motion Graphics $150 (2 hr); Music Video Production $500 flat ($250 shoot, $250 edit); Short Form Content $100 (1 hr); Event Recap Video $250 (4 hr).
 Consultation: Creative Consultation free (30 min); Logo Consultation $50 (2 hr); Marketing Consultation $50 (1 hr); Brand Strategy Session $75 (2 hr); Content Planning $50 (1 hr); Launch Strategy Session $75 (2 hr).

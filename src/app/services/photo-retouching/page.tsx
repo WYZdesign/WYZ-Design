@@ -73,19 +73,12 @@ export default function PhotoRetouching() {
               <div className="space-y-4">
                 <div className="pb-4 border-b border-gray-200 dark:border-[#444]">
                   <div className="flex justify-between">
-                    <span className="font-semibold text-[#333333] dark:text-[#e0e0e0]">Retouch Session</span>
-                    <span className="text-[#DF3131] font-bold">$50</span>
+                    <span className="font-semibold text-[#333333] dark:text-[#e0e0e0]">Individual Retouch</span>
+                    <span className="text-[#DF3131] font-bold">$5/photo</span>
                   </div>
-                  <p className="text-sm text-[#666665] dark:text-white/60 mt-1">One session: send a focused set, we edit and deliver the finals.</p>
+                  <p className="text-sm text-[#666665] dark:text-white/60 mt-1">Skin smoothing, blemish removal, color correction. Basic edits across a whole shoot album are free.</p>
                 </div>
-                <p className="text-[12px] font-bold tracking-[0.12em] uppercase text-[#666665] dark:text-white/50 pt-1">Per-photo volume pricing</p>
-                <div className="border-b border-gray-200 dark:border-[#444] pb-4">
-                  <div className="flex justify-between">
-                    <span className="font-semibold text-[#333333] dark:text-[#e0e0e0]">Basic Retouch</span>
-                    <span className="text-[#DF3131] font-bold">$15/photo</span>
-                  </div>
-                  <p className="text-sm text-[#666665] dark:text-white/60 mt-1">Skin smoothing, blemish removal, color correction.</p>
-                </div>
+                <p className="text-[12px] font-bold tracking-[0.12em] uppercase text-[#666665] dark:text-white/50 pt-1">Advanced work</p>
                 <div className="border-b border-gray-200 dark:border-[#444] pb-4">
                   <div className="flex justify-between">
                     <span className="font-semibold text-[#333333] dark:text-[#e0e0e0]">Advanced Retouch</span>
@@ -96,9 +89,9 @@ export default function PhotoRetouching() {
                 <div className="border-b border-gray-200 dark:border-[#444] pb-4">
                   <div className="flex justify-between">
                     <span className="font-semibold text-[#333333] dark:text-[#e0e0e0]">Bulk (10+ photos)</span>
-                    <span className="text-[#DF3131] font-bold">$12/photo</span>
+                    <span className="text-[#DF3131] font-bold">Custom quote</span>
                   </div>
-                  <p className="text-sm text-[#666665] dark:text-white/60 mt-1">Basic retouch for 10 or more images.</p>
+                  <p className="text-sm text-[#666665] dark:text-white/60 mt-1">Send the set and we will quote it before any work begins.</p>
                 </div>
                 <div>
                   <div className="flex justify-between">

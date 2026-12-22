@@ -232,7 +232,7 @@ export const PAGES: Record<string, PageSEO> = {
   },
   "service-retouching": {
     title: "Photo Retouching Service",
-    description: "Professional photo retouching from basic cleanup to advanced editing. Fast turnaround, transparent pricing. Starting at $50.",
+    description: "Professional photo retouching from basic cleanup to advanced editing. Fast turnaround, transparent pricing. From $5 per photo.",
     path: "/services/photo-retouching",
     keywords: ["photo retouching", "image editing", "professional retouching"],
     priority: 0.6,

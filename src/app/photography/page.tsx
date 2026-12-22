@@ -680,7 +680,7 @@ return (
  <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
  {[
  { name: "PHOTOSHOOT", price: "$100", dur: "1 HR", cat: "Photography", desc: "Capture authentic moments with sleek, professional photography.", bookLink: "/booking-calendar/photoshoot", img: "/images/photography/photoshoot_camera.jpg" },
- { name: "PHOTO RETOUCHING", price: "$50", dur: "2 HR", cat: "Photography", desc: "Basic to advanced professional photo retouching.", bookLink: "/booking", img: "/images/photography/retouching_camera.jpg" },
+ { name: "PHOTO RETOUCHING", price: "from $5", dur: "PER PHOTO", cat: "Photography", desc: "Individual retouches $5 each. Basic edits across the whole album are free.", bookLink: "/booking", img: "/images/photography/retouching_camera.jpg" },
  { name: "EVENT PHOTOGRAPHY", price: "$200", dur: "3 HR", cat: "Photography", desc: "Expertly capturing every moment, from public showcases to private events.", bookLink: "/booking-calendar/event-photography", img: "/images/events/event_0002.jpg" },
  ].map((s) => (
  <PhotoFlipCard key={s.name} s={s} />

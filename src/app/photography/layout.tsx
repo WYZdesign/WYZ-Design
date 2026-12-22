@@ -29,7 +29,7 @@ export default function PhotographyLayout({ children }: { children: React.ReactN
             serviceType: "Professional Photography",
             description: "Professional photography for portraits, events, editorial, and commercial. High-resolution images with 24-hour turnaround.",
             provider: { "@id": "https://www.wyzdesign.com/#organization" },
-            areaServed: ["Los Angeles", "Chicago", "United States"],
+            areaServed: ["Los Angeles", "United States"],
             url: "https://www.wyzdesign.com/photography",
             hasOfferCatalog: {
               "@type": "OfferCatalog",
