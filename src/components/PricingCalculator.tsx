@@ -5,7 +5,7 @@ import Link from "next/link";
 
 const SERVICES = [
   { name: "Photoshoot", price: 100, unit: "hr", cat: "Photography" },
-  { name: "Photo Retouching", price: 50, unit: "session", cat: "Photography" },
+  { name: "Photo Retouching", price: 15, unit: "photo", cat: "Photography" },
   { name: "Event Photography", price: 200, unit: "3hr", cat: "Photography" },
   { name: "Graphic Design", price: 150, unit: "3hr", cat: "Design" },
   { name: "Logo Design", price: 100, unit: "3hr", cat: "Design" },
@@ -36,7 +36,7 @@ const FAQ_ITEMS = [
   },
   {
     q: "How fast can you turn a project around?",
-    a: "Standard turnaround is 3-5 business days for most services. Rush delivery is available for an additional fee. Ask us before booking if timing is critical."
+    a: "RAW files are delivered the same day, always. Your fully edited album lands within 72 hours. You keep the entire album plus project files on request. Basic edits across the whole album are free; individual retouches are $5 each."
   },
   {
     q: "Do you offer refunds?",

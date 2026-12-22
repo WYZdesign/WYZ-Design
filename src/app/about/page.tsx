@@ -9,6 +9,7 @@ import EnhancedMarquee from "@/components/EnhancedMarquee";
 import TextSplit from "@/components/TextSplit";
 import AnimatedCounter from "@/components/AnimatedCounter";
 import LeadMagnet from "@/components/LeadMagnet";
+import Testimonials from "@/components/Testimonials";
 import { SUB_BRANDS, taglineColor } from "@/lib/brands";
 import { themeColor, themeText } from "@/lib/theme-colors";
 
@@ -159,7 +160,7 @@ export default function AboutPage() {
                   WYZ Design started in Chicago's DIY art and music scene, making flyers for friends, shooting shows in basements, and learning every part of the creative process by doing it. <span className="text-[#DF3131] font-bold">Torreé Marcel</span> built this from the ground up: 90+ events, 45+ clients, 200k+ photos, and a creative standard that doesn't drop based on who's paying.
               </p>
               <p className="text-[#666] dark:text-white/70 text-[16px] sm:text-[17px] leading-relaxed">
-                  Now based in Los Angeles, we help artists, brands, studios, and anyone with a creative vision turn scattered ideas into work that looks and feels like them. We don't outsource or pass you around. We do the work ourselves, start to finish.
+                  Now based in Los Angeles with free access to FD Photo Studio in DTLA for in-studio work, we help artists, brands, studios, and anyone with a creative vision turn scattered ideas into work that looks and feels like them. We don't outsource or pass you around. We do the work ourselves, start to finish.
 </p>
             </div>
           </div>
@@ -288,6 +289,7 @@ export default function AboutPage() {
           per the owner's request to put the closing "Ready to build" CTA
           after every other section instead of mid-page. */}
       <ScrollReveal animation="fadeUp">
+        <Testimonials />
         <section className="section-gap bg-[#DF3131]">
           <div className="max-w-3xl mx-auto px-6 text-center">
             <h2 className="text-[1.8rem] sm:text-[2.2rem] lg:text-[3rem] font-heading font-black text-white tracking-[0.08em] uppercase mb-4">
