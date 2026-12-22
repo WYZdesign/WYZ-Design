@@ -31,10 +31,10 @@ export default function FoodPhotographyPage() {
         "First project gets 15% off, and a free 30-minute consult to plan the shots.",
       ]}
       images={[
-        { src: "/images/photography-categories/Products.jpg", alt: "Product photography of a branded bucket hat on white" },
-        { src: "/images/photography-categories/Products.avif", alt: "Product photography of a jar on a soft light backdrop" },
-        { src: "/images/designs/flyers_jpegs/GFT Menu (updated).jpg", alt: "Food brand menu design for Greater Funtimez" },
-        { src: "/images/designs/flyers_pngs/Drink Menu_pngs_Drink Menu.png.png", alt: "Drink menu design for a themed party" },
+        { src: "/images/food-photography/food-macarons.webp", alt: "Colorful macarons shot for a food and kitchen brand event in Chicago" },
+        { src: "/images/food-photography/food-charcuterie.webp", alt: "Charcuterie board spread with cured meats, pickles, and dips" },
+        { src: "/images/food-photography/drinks-wine-service.webp", alt: "Wine bottles chilled on ice with glassware for an event" },
+        { src: "/images/food-photography/kitchen-interior.webp", alt: "Modern kitchen interior with serving pieces and wine bottles" },
       ]}
       serviceName="Food and Product Photography"
       servicePrice="120"

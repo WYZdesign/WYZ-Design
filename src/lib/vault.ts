@@ -4,8 +4,9 @@
  * Stage 1: 18+ age confirmation on /vault (AgeGateModal + useNsfwSession).
  * Stage 2: payment/subscriber gate with manual admin confirmation. Payment rails
  * stay flexible (Venmo, Cash App, PayPal, CCBill/SegPay/Verotel, crypto, cash);
- * the actual delivery link points off-domain to separate storage, so nothing
- * explicit is stored on wyzdesign.com hosting.
+ * the actual delivery link can point to a partitioned Google Drive folder,
+ * local delivery, or any private link, so nothing explicit is stored on
+ * wyzdesign.com hosting.
  */
 
 export type VaultPaymentRail =
@@ -121,7 +122,7 @@ export function validateVaultDropInput(input: {
   }
   const payment_note = typeof input.payment_note === "string" && input.payment_note.trim() ? input.payment_note.trim().slice(0, 2000) : null;
   const delivery_url = typeof input.delivery_url === "string" && input.delivery_url.trim() ? input.delivery_url.trim().slice(0, 2000) : null;
-  if (delivery_url && !/^https?:\/\//i.test(delivery_url)) errors.push("delivery_url must start with http:// or https://");
+  if (delivery_url && !/^https?:\/\//i.test(delivery_url)) errors.push("delivery_url must be a link starting with http:// or https:// (e.g. a Google Drive folder link)");
   const statusRaw = typeof input.status === "string" ? input.status : "draft";
   if (!["draft", "active", "archived"].includes(statusRaw)) errors.push("invalid status");
   if (errors.length) return { ok: false, errors };

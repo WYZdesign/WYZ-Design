@@ -29,8 +29,8 @@ function DropCard({ drop, onSave, busy }: { drop: VaultDrop; onSave: (id: string
           </select>
         </div>
         <div>
-          <label className={labelCls}>Off-domain delivery URL</label>
-          <input className={inputCls} placeholder="https://..." value={deliveryUrl} onChange={(e) => setDeliveryUrl(e.target.value)} />
+          <label className={labelCls}>Delivery URL (Google Drive folder link or private link)</label>
+          <input className={inputCls} placeholder="https://drive.google.com/..." value={deliveryUrl} onChange={(e) => setDeliveryUrl(e.target.value)} />
         </div>
       </div>
       {drop.payment_note && <p className="text-[11px] text-white/45 whitespace-pre-wrap mb-2">Payment note: {drop.payment_note}</p>}
@@ -133,7 +133,7 @@ export function VaultTab() {
         <button className={btn} onClick={() => setShowNew(!showNew)}>{showNew ? "Cancel" : "+ New Drop"}</button>
       </div>
       <p className="text-[12px] text-white/50 leading-relaxed">
-        The age gate and payment gate live here on wyzdesign.com. Delivery URLs point off-domain to separate storage. Nothing explicit is hosted on the site. Confirming a request emails the client their private age-gated access link.
+        The age gate and payment gate live here on wyzdesign.com. Delivery URLs can point to a partitioned Google Drive folder or another private link, so nothing explicit is hosted on the site. Confirming a request emails the client their private age-gated access link.
       </p>
       {error && <p className="text-[12px] text-red-400">{error}</p>}
       {notice && <p className="text-[12px] text-[#6fcf73] border border-[#2e7d32]/40 bg-[#2e7d32]/10 px-3 py-2">{notice}</p>}
@@ -147,7 +147,7 @@ export function VaultTab() {
               <option value="draft">draft</option><option value="active">active</option><option value="archived">archived</option>
             </select>
           </div>
-          <div><label className={labelCls}>Off-domain delivery URL (leave blank until the separate storage link exists)</label><input className={inputCls} placeholder="https://..." value={form.delivery_url} onChange={(e) => setForm({ ...form, delivery_url: e.target.value })} /></div>
+          <div><label className={labelCls}>Delivery URL (Google Drive folder link or private link, optional until ready)</label><input className={inputCls} placeholder="https://drive.google.com/..." value={form.delivery_url} onChange={(e) => setForm({ ...form, delivery_url: e.target.value })} /></div>
           <div className="sm:col-span-2"><label className={labelCls}>Description</label><textarea rows={2} className={inputCls} value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} /></div>
           <div className="sm:col-span-2"><label className={labelCls}>Payment note (shown on the request form, optional)</label><textarea rows={2} className={inputCls} value={form.payment_note} onChange={(e) => setForm({ ...form, payment_note: e.target.value })} /></div>
           <div className="sm:col-span-2"><button disabled={busy} className="px-4 py-2 bg-[#DF3131] text-white text-[11px] font-bold tracking-[0.1em] uppercase disabled:opacity-50">{busy ? "Saving..." : "Create Drop"}</button></div>

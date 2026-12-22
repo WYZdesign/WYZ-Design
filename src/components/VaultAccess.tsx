@@ -84,7 +84,7 @@ export default function VaultAccess({ token }: { token: string }) {
               Open private delivery
             </a>
             <p className="text-[12px] text-[#777] dark:text-white/50 mt-4 leading-relaxed">
-              Your files open in a separate private storage account. Please don&apos;t share this link.
+              Your files open at your private delivery link (for example a shared Google Drive folder). Please don&apos;t share this link.
             </p>
           </div>
         ) : null}
