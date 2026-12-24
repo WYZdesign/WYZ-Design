@@ -8,6 +8,7 @@ import { useRef, useState, useEffect, useCallback, createContext, useContext } f
 import { FiChevronLeft, FiChevronRight, FiPlay, FiX } from "@/components/icons/wyz-icons";
 import { useModalA11y } from "@/hooks/useModalA11y";
 import { useZeal } from "@/components/ZealProvider";
+import { getLoopPeriod, requiredCopies, wrapLoopOffset } from "@/lib/carousel-loop";
 
 function markRecapPlayed(earn: (action: string) => Promise<unknown>) {
   try {
@@ -102,6 +103,7 @@ export function VideoCarousel({ items, onPlay }: { items: { title: string; video
   const trackRef = useRef<HTMLDivElement>(null);
   const wrapRef = useRef<HTMLDivElement>(null);
   const offsetRef = useRef(0);
+  const periodRef = useRef(0);
   const paused = useRef(false);
   const secRef = useRef<HTMLDivElement>(null);
   const touchStartX = useRef<number | null>(null);
@@ -144,37 +146,51 @@ export function VideoCarousel({ items, onPlay }: { items: { title: string; video
   let raf: number;
   const tick = () => {
   if (!paused.current && el) {
-  offsetRef.current -= 0.575;
-   const period = el.scrollWidth / copies;
-   if (period > 0 && Math.abs(offsetRef.current) >= period) offsetRef.current += period;
-  el.style.transform = `translateX(${offsetRef.current}px)`;
+   let period = periodRef.current;
+   if (period <= 0) {
+     period = getLoopPeriod(el, items.length, copies);
+     periodRef.current = period;
+   }
+   if (period > 0) {
+     offsetRef.current = wrapLoopOffset(offsetRef.current - 0.575, period);
+     el.style.transform = `translateX(${offsetRef.current}px)`;
+   }
   }
   raf = requestAnimationFrame(tick);
   };
   raf = requestAnimationFrame(tick);
   return () => cancelAnimationFrame(raf);
-  }, [copies]);
+  }, [copies, items.length]);
 
   useEffect(() => {
     const wrap = wrapRef.current;
     const track = trackRef.current;
     if (!wrap || !track) return;
     const measure = () => {
-      const containerWidth = wrap.clientWidth;
-      const oneCopyWidth = track.scrollWidth / copies;
-      if (containerWidth <= 0 || oneCopyWidth <= 0) return;
-      const needed = Math.max(3, Math.ceil((containerWidth * 2) / oneCopyWidth));
+      const period = getLoopPeriod(track, items.length, copies);
+      if (period <= 0) return;
+      periodRef.current = period;
+      offsetRef.current = wrapLoopOffset(offsetRef.current, period);
+      const needed = requiredCopies(wrap.clientWidth, period, 3);
       if (needed > copies) setCopies(needed);
     };
+    measure();
     const t = setTimeout(measure, 400);
+    const raf = requestAnimationFrame(measure);
+    const ro = new ResizeObserver(measure);
+    ro.observe(wrap);
+    ro.observe(track);
     window.addEventListener("resize", measure);
-    return () => { clearTimeout(t); window.removeEventListener("resize", measure); };
+    return () => { clearTimeout(t); cancelAnimationFrame(raf); ro.disconnect(); window.removeEventListener("resize", measure); };
   }, [copies, items]);
 
   const scroll = useCallback((dir: number) => {
-  offsetRef.current += dir * 340;
-  if (trackRef.current) trackRef.current.style.transform = `translateX(${offsetRef.current}px)`;
-  }, []);
+  const el = trackRef.current;
+  if (!el) return;
+  const period = periodRef.current || getLoopPeriod(el, items.length, copies);
+  offsetRef.current = wrapLoopOffset(offsetRef.current + dir * 340, period);
+  el.style.transform = `translateX(${offsetRef.current}px)`;
+  }, [copies, items.length]);
 
   const [list, setList] = useState(items);
 

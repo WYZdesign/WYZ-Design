@@ -6,6 +6,7 @@ import { type Product, CATEGORIES, SORT_OPTIONS, ARCHIVE_IMAGES } from "@/lib/da
 import { shuffleArray } from "@/lib/utils";
 import { ParallaxHero, DynamicContentUnderHero, SquareQuote, BundleSets, ProductGrid, QuickViewModal } from "@/components/merch/MerchSections";
 import { usePrintfulCatalog } from "@/hooks/usePrintfulCatalog";
+import { getLoopPeriod, requiredCopies } from "@/lib/carousel-loop";
 
 import { FiX as GlX } from "@/components/icons/wyz-icons";
 export default function MerchPage() {
@@ -39,6 +40,7 @@ export default function MerchPage() {
   // a real scrollLeft instead of a translateX, since this strip keeps its own
   // native scroll-snap feel.
   const dbcTrackRef = useRef<HTMLDivElement>(null);
+  const dbcPeriodRef = useRef(0);
   const dbcPaused = useRef(false);
   // 2026-12-19 (Claude): was a fixed 2x. Same blind spot as every other
   // carousel on the site that used to hardcode its copy count -- fine for
@@ -63,16 +65,19 @@ export default function MerchPage() {
     const el = dbcTrackRef.current;
     if (!el || ARCHIVE_IMAGES.length === 0) return;
     const measure = () => {
-      const containerWidth = el.clientWidth;
-      const oneCopyWidth = el.scrollWidth / dbcCopies;
-      if (containerWidth <= 0 || oneCopyWidth <= 0) return;
-      const needed = Math.max(2, Math.ceil((containerWidth * 2) / oneCopyWidth));
+      const period = getLoopPeriod(el, archiveOrder.length, dbcCopies);
+      if (period <= 0) return;
+      dbcPeriodRef.current = period;
+      const needed = requiredCopies(el.clientWidth, period, 2);
       if (needed > dbcCopies) setDbcCopies(needed);
     };
+    measure();
     const t = setTimeout(measure, 400);
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
     window.addEventListener("resize", measure);
-    return () => { clearTimeout(t); window.removeEventListener("resize", measure); };
-  }, [dbcCopies]);
+    return () => { clearTimeout(t); ro.disconnect(); window.removeEventListener("resize", measure); };
+  }, [dbcCopies, archiveOrder.length]);
 
   useEffect(() => {
     const el = dbcTrackRef.current;
@@ -80,15 +85,22 @@ export default function MerchPage() {
     let raf: number;
     const tick = () => {
       if (!dbcPaused.current) {
-        const period = el.scrollWidth / dbcCopies;
-        el.scrollLeft += 0.6;
-        if (el.scrollLeft >= period) el.scrollLeft -= period;
+        let period = dbcPeriodRef.current;
+        if (period <= 0) {
+          period = getLoopPeriod(el, archiveOrder.length, dbcCopies);
+          dbcPeriodRef.current = period;
+        }
+        if (period > 0) {
+          let next = el.scrollLeft + 0.6;
+          if (next >= period) next -= period;
+          el.scrollLeft = next;
+        }
       }
       raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [dbcCopies]);
+  }, [dbcCopies, archiveOrder.length]);
 
   return (
     <>

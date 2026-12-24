@@ -108,7 +108,7 @@ export default function Footer() {
     <footer aria-label="Site footer" data-chat-avoid className="relative overflow-hidden bg-[#111] dark:bg-[#111]">
       {/* Newsletter banner */}
       <div className="bg-[#111] dark:bg-[#111]">
-        <div className="max-w-[115rem] mx-auto px-6 lg:px-12 py-14 lg:py-16 flex flex-col md:flex-row items-center justify-between gap-8">
+        <div className="max-w-[115rem] mx-auto px-6 lg:px-12 py-20 sm:py-24 lg:py-32 flex flex-col md:flex-row items-center justify-between gap-10 md:gap-16">
           <div className="text-center md:text-left">
             <h3 className="text-white dark:text-white font-heading font-bold text-xl sm:text-2xl tracking-[0.08em] whitespace-nowrap">STAY IN THE LOOP</h3>
             <p className={`${textSecondary} text-[14px] mt-1`}>Get exclusive updates, promotions, and behind-the-scenes content.</p>
@@ -118,7 +118,7 @@ export default function Footer() {
                 width, and flex-nowrap means it can never wrap again even if a
                 7th icon is added later; overflow-x-auto is just a safety net
                 so nothing gets clipped on an even narrower device. */}
-            <div className="flex flex-nowrap items-center overflow-x-auto no-scrollbar justify-center md:justify-start gap-2 sm:gap-3 mt-4 pb-8 sm:pb-6">
+            <div className="flex flex-nowrap items-center overflow-x-auto no-scrollbar justify-center md:justify-start gap-2 sm:gap-3 mt-5 pb-8 sm:pb-10">
               {SOCIALS.map((s, i) => (
                 <a key={i} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label}
                   className={`shrink-0 h-9 w-9 sm:h-11 sm:w-11 flex items-center justify-center border ${socialBorder} ${socialText} hover:border-white hover:text-white hover:bg-white/10 transition-all rounded-full`}>

@@ -7,6 +7,7 @@ import { useRef, useEffect, useCallback, useState } from "react";
 import { staticSrc } from "@/lib/static-src";
 import { shuffleArray } from "@/lib/utils";
 import { useRegisterReadiness } from "@/hooks/usePageReadiness";
+import { getLoopPeriod, requiredCopies, wrapLoopOffset } from "@/lib/carousel-loop";
 
 const CAROUSEL_H = "h-[232px] sm:h-[338px] md:h-[423px]";
 
@@ -30,6 +31,17 @@ function getSrc(item: CarouselItem): string {
 function getAlt(item: CarouselItem): string {
   if (typeof item === "string") return "";
   return item.alt || "";
+}
+
+// 2026-12-24 (site session perf pass): raw carousel <img> tiles and the
+// readiness preload probe used to fetch the full original local image file
+// (many 100-300KB originals x 30-45 tiles). Route local image paths through
+// Next's own image optimizer (w=828, q=75, avif/webp) so tiles are resized,
+// re-encoded, and cached like every other image on the site. Videos and
+// non-local URLs pass through untouched.
+function optimizedCarouselSrc(src: string, width = 828): string {
+  if (!src.startsWith("/images/")) return src;
+  return `/_next/image?url=${encodeURIComponent(src)}&w=${width}&q=75`;
 }
 
 // 2026-12-23 (Claude): "diy-video" removed -- the home carousels' gallery
@@ -103,7 +115,7 @@ function preload(item: CarouselItem, capMs: number): Promise<boolean> {
       const img = new window.Image();
       img.onload = () => { (img.decode ? img.decode().catch(() => {}) : Promise.resolve()).then(() => finish(true)); };
       img.onerror = () => finish(false);
-      img.src = getSrc(item);
+      img.src = optimizedCarouselSrc(getSrc(item));
     }
   });
 }
@@ -111,6 +123,7 @@ function preload(item: CarouselItem, capMs: number): Promise<boolean> {
 export function SmoothCarousel({ items, className = "", speed = 0.575, direction = "left", shuffleOnMount = false, onItemClick, readinessId }: { items: CarouselItem[]; className?: string; speed?: number; direction?: "left" | "right"; shuffleOnMount?: boolean; onItemClick?: (src: string) => void; /** Opt-in: registers this carousel's preload-ready state with the page's loading gate (see usePageReadiness). Only the above-the-fold carousel on home/page.tsx passes this -- the others intentionally stay lazy/ungated, same as before. */ readinessId?: string }) {
   const trackRef = useRef<HTMLDivElement>(null);
   const offsetRef = useRef(0);
+  const periodRef = useRef(0);
   const paused = useRef(false);
   const sectionRef = useRef<HTMLDivElement>(null);
   const clickTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -207,15 +220,26 @@ export function SmoothCarousel({ items, className = "", speed = 0.575, direction
     const track = trackRef.current;
     if (!section || !track) return;
     const measure = () => {
-      const containerWidth = section.clientWidth;
-      const oneCopyWidth = track.scrollWidth / copies;
-      if (containerWidth <= 0 || oneCopyWidth <= 0) return;
-      const needed = Math.max(2, Math.ceil((containerWidth * 2) / oneCopyWidth));
+      const period = getLoopPeriod(track, list.length, copies);
+      if (period <= 0) return;
+      periodRef.current = period;
+      // Keep the current translate normalized against the freshly measured
+      // exact period (images/fonts can settle after the preload probe).
+      offsetRef.current = wrapLoopOffset(offsetRef.current, period);
+      const needed = requiredCopies(section.clientWidth, period, 2);
       if (needed > copies) setCopies(needed);
     };
     measure();
+    const raf = requestAnimationFrame(measure);
+    const ro = new ResizeObserver(measure);
+    ro.observe(section);
+    ro.observe(track);
     window.addEventListener("resize", measure);
-    return () => window.removeEventListener("resize", measure);
+    return () => {
+      cancelAnimationFrame(raf);
+      ro.disconnect();
+      window.removeEventListener("resize", measure);
+    };
   }, [ready, copies, list]);
 
   useEffect(() => {
@@ -253,15 +277,19 @@ export function SmoothCarousel({ items, className = "", speed = 0.575, direction
     let raf: number;
     const tick = () => {
       if (!paused.current && el) {
-        offsetRef.current -= speed * dirRef.current;
-        // The track holds `copies` repeats of the list plus one trailing gap,
-        // so scrollWidth / copies is exactly one period. Wrap both directions
-        // seamlessly regardless of how many copies were needed to cover the
-        // viewport.
-        const period = el.scrollWidth / copies;
-        if (offsetRef.current <= -period) offsetRef.current += period;
-        else if (offsetRef.current >= period) offsetRef.current -= period;
-        el.style.transform = `translateX(${offsetRef.current}px)`;
+        let period = periodRef.current;
+        if (period <= 0) {
+          period = getLoopPeriod(el, list.length, copies);
+          periodRef.current = period;
+        }
+        if (period > 0) {
+          // dirRef is +1 for left-moving (negative translate) and -1 for
+          // right-moving (positive translate). Wrap always keeps the offset
+          // in (-period, 0] so neither edge of the track can ever be exposed.
+          const next = offsetRef.current - speed * dirRef.current;
+          offsetRef.current = wrapLoopOffset(next, period);
+          el.style.transform = `translateX(${offsetRef.current}px)`;
+        }
       }
       raf = requestAnimationFrame(tick);
     };
@@ -283,7 +311,8 @@ export function SmoothCarousel({ items, className = "", speed = 0.575, direction
   const handleTouchEnd = (e: React.TouchEvent) => {
     if (touchStartX.current !== null) {
       const dx = e.changedTouches[0].clientX - touchStartX.current;
-      offsetRef.current += dx * 2;
+      const period = periodRef.current || (trackRef.current ? getLoopPeriod(trackRef.current, list.length, copies) : 0);
+      offsetRef.current = wrapLoopOffset(offsetRef.current + dx * 2, period);
       if (trackRef.current) trackRef.current.style.transform = `translateX(${offsetRef.current}px)`;
     }
     touchStartX.current = null;
@@ -341,16 +370,16 @@ export function SmoothCarousel({ items, className = "", speed = 0.575, direction
                   // site buffering before play.
                   preload="auto"
                   tabIndex={-1}
-                  onError={(e) => { e.currentTarget.parentElement?.style.setProperty("display", "none"); }}
+                  onError={(e) => { e.currentTarget.style.setProperty("visibility", "hidden"); }}
                 />
               ) : (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
-                  src={src}
+                  src={optimizedCarouselSrc(src)}
                   alt={getAlt(item)}
                   className="h-full w-auto max-w-none block transition-transform duration-300 group-hover:scale-[1.035]"
                   draggable={false}
-                  onError={(e) => { e.currentTarget.parentElement?.style.setProperty("display", "none"); }}
+                  onError={(e) => { e.currentTarget.style.setProperty("visibility", "hidden"); }}
                 />
               )}
             </div>
@@ -364,6 +393,7 @@ export function SmoothCarousel({ items, className = "", speed = 0.575, direction
 export function LogoCarousel({ items, speed = 0.575 }: { items: { name: string; img: string }[]; speed?: number }) {
  const trackRef = useRef<HTMLDivElement>(null);
  const offsetRef = useRef(0);
+ const periodRef = useRef(0);
  const paused = useRef(false);
  const sectionRef = useRef<HTMLDivElement>(null);
  const clickTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -415,13 +445,18 @@ export function LogoCarousel({ items, speed = 0.575 }: { items: { name: string; 
  if (!shouldLoad) return;
  let cancelled = false;
  setReady(false);
- Promise.all(uniqueLogos.map((logo) => new Promise<void>((resolve) => {
+ Promise.all(uniqueLogos.map((logo) => new Promise<boolean>((resolve) => {
  const img = new window.Image();
- const timer = setTimeout(() => resolve(), 3500);
- img.onload = () => { clearTimeout(timer); resolve(); };
- img.onerror = () => { clearTimeout(timer); resolve(); };
+ const timer = setTimeout(() => resolve(true), 3500);
+ img.onload = () => { clearTimeout(timer); resolve(true); };
+ img.onerror = () => { clearTimeout(timer); resolve(false); };
  img.src = staticSrc(logo.img);
- }))).then(() => { if (!cancelled) setReady(true); });
+ }))).then((oks) => {
+   if (cancelled) return;
+   const survivors = uniqueLogos.filter((_, i) => oks[i]);
+   if (survivors.length > 0 && survivors.length !== uniqueLogos.length) setUniqueLogos(survivors);
+   setReady(true);
+ });
  return () => { cancelled = true; };
  // eslint-disable-next-line react-hooks/exhaustive-deps
  }, [items, shouldLoad]);
@@ -444,15 +479,24 @@ export function LogoCarousel({ items, speed = 0.575 }: { items: { name: string; 
  const track = trackRef.current;
  if (!section || !track) return;
  const measure = () => {
- const containerWidth = section.clientWidth;
- const oneCopyWidth = track.scrollWidth / copies;
- if (containerWidth <= 0 || oneCopyWidth <= 0) return;
- const needed = Math.max(3, Math.ceil((containerWidth * 2) / oneCopyWidth));
+ const period = getLoopPeriod(track, uniqueLogos.length, copies);
+ if (period <= 0) return;
+ periodRef.current = period;
+ offsetRef.current = -wrapLoopOffset(-offsetRef.current, period);
+ const needed = requiredCopies(section.clientWidth, period, 3);
  if (needed > copies) setCopies(needed);
  };
  measure();
+ const raf = requestAnimationFrame(measure);
+ const ro = new ResizeObserver(measure);
+ ro.observe(section);
+ ro.observe(track);
  window.addEventListener("resize", measure);
- return () => window.removeEventListener("resize", measure);
+ return () => {
+   cancelAnimationFrame(raf);
+   ro.disconnect();
+   window.removeEventListener("resize", measure);
+ };
  }, [ready, copies, uniqueLogos.length]);
 
  useEffect(() => {
@@ -461,16 +505,23 @@ export function LogoCarousel({ items, speed = 0.575 }: { items: { name: string; 
  let raf: number;
  const tick = () => {
  if (!paused.current && el) {
- offsetRef.current += speed;
- const period = el.scrollWidth / copies;
- if (offsetRef.current >= period) offsetRef.current -= period;
- el.style.transform = `translateX(${-offsetRef.current}px)`;
+   let period = periodRef.current;
+   if (period <= 0) {
+     period = getLoopPeriod(el, uniqueLogos.length, copies);
+     periodRef.current = period;
+   }
+   if (period > 0) {
+     // offsetRef stays positive (distance scrolled); translateX is its
+     // negative wrapped into (-period, 0] so the strip stays covered.
+     offsetRef.current = -wrapLoopOffset(-(offsetRef.current + speed), period);
+     el.style.transform = `translateX(${-offsetRef.current}px)`;
+   }
  }
  raf = requestAnimationFrame(tick);
  };
  raf = requestAnimationFrame(tick);
  return () => cancelAnimationFrame(raf);
- }, [speed, ready, copies]);
+ }, [speed, ready, copies, uniqueLogos.length]);
 
  const handleClick = () => {
  paused.current = true;
@@ -486,7 +537,8 @@ export function LogoCarousel({ items, speed = 0.575 }: { items: { name: string; 
  const handleTouchEnd = (e: React.TouchEvent) => {
  if (touchStartX.current !== null) {
  const dx = e.changedTouches[0].clientX - touchStartX.current;
- offsetRef.current -= dx * 2;
+ const period = periodRef.current || (trackRef.current ? getLoopPeriod(trackRef.current, uniqueLogos.length, copies) : 0);
+ offsetRef.current = -wrapLoopOffset(-(offsetRef.current - dx * 2), period);
  if (trackRef.current) trackRef.current.style.transform = `translateX(${-offsetRef.current}px)`;
  }
  touchStartX.current = null;
@@ -522,7 +574,7 @@ export function LogoCarousel({ items, speed = 0.575 }: { items: { name: string; 
       alt={logo.name}
       draggable={false}
       className="wyz-client-logo h-10 sm:h-12 max-w-[110px] sm:max-w-[150px] w-auto object-contain grayscale hover:grayscale-0 dark:invert dark:hover:invert-0 transition-all duration-300"
-      onError={(e) => { e.currentTarget.style.display = "none"; }}
+      onError={(e) => { e.currentTarget.style.visibility = "hidden"; }}
     />
  </div>
  ))}

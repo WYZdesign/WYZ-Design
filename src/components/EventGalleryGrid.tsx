@@ -44,7 +44,7 @@ export default function EventGalleryGrid({ galleries }: { galleries: EventGaller
                   src={staticSrc(g.cover)}
                   alt={locked ? "18+ gallery" : g.label}
                   fill
-                  unoptimized
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                   className={`object-contain transition-all duration-500 ${locked ? "blur-2xl scale-110" : ""}`}
                 />
                 {locked && (

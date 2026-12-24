@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import SafeImage from "@/components/SafeImage";
 import NsfwImage from "@/components/NsfwImage";
 import { shuffleArray } from "@/lib/utils";
+import { getLoopPeriod, requiredCopies, wrapLoopOffset } from "@/lib/carousel-loop";
 
 type AutoScrollRowProps = {
   images: string[];
@@ -27,6 +28,7 @@ export function AutoScrollRow({ images: rawImages, label, speed, onImageClick, i
   const trackRef = useRef<HTMLDivElement>(null);
   const wrapRef = useRef<HTMLDivElement>(null);
   const offsetRef = useRef(0);
+  const periodRef = useRef(0);
   const paused = useRef(false);
   const resumeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   // 2026-12-19 (Claude): was a hardcoded 3x ("tripled"). Same issue as the
@@ -40,14 +42,19 @@ export function AutoScrollRow({ images: rawImages, label, speed, onImageClick, i
 
   useEffect(() => {
     const element = trackRef.current;
-    if (!element || images.length <= 4) return;
+    if (!element || images.length === 0) return;
     let frame: number;
     const animate = () => {
       if (!paused.current) {
-        offsetRef.current += speed;
-        const period = element.scrollWidth / copies;
-        if (offsetRef.current >= period) offsetRef.current -= period;
-        element.style.transform = `translateX(${-offsetRef.current}px)`;
+        let period = periodRef.current;
+        if (period <= 0) {
+          period = getLoopPeriod(element, images.length, copies);
+          periodRef.current = period;
+        }
+        if (period > 0) {
+          offsetRef.current = -wrapLoopOffset(-(offsetRef.current + speed), period);
+          element.style.transform = `translateX(${-offsetRef.current}px)`;
+        }
       }
       frame = requestAnimationFrame(animate);
     };
@@ -65,17 +72,22 @@ export function AutoScrollRow({ images: rawImages, label, speed, onImageClick, i
   useEffect(() => {
     const wrap = wrapRef.current;
     const track = trackRef.current;
-    if (!wrap || !track || images.length <= 4) return;
+    if (!wrap || !track || images.length === 0) return;
     const measure = () => {
-      const containerWidth = wrap.clientWidth;
-      const oneCopyWidth = track.scrollWidth / copies;
-      if (containerWidth <= 0 || oneCopyWidth <= 0) return;
-      const needed = Math.max(3, Math.ceil((containerWidth * 2) / oneCopyWidth));
+      const period = getLoopPeriod(track, images.length, copies);
+      if (period <= 0) return;
+      periodRef.current = period;
+      offsetRef.current = -wrapLoopOffset(-offsetRef.current, period);
+      const needed = requiredCopies(wrap.clientWidth, period, 3);
       if (needed > copies) setCopies(needed);
     };
+    measure();
     const t = setTimeout(measure, 400);
+    const ro = new ResizeObserver(measure);
+    ro.observe(wrap);
+    ro.observe(track);
     window.addEventListener("resize", measure);
-    return () => { clearTimeout(t); window.removeEventListener("resize", measure); };
+    return () => { clearTimeout(t); ro.disconnect(); window.removeEventListener("resize", measure); };
   }, [copies, images]);
 
   const repeatedImages: string[] = [];

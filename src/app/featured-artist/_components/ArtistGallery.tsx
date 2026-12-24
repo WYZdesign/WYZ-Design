@@ -99,7 +99,7 @@ export default function ArtistGallery() {
    </button>
    )}
  <Image src={staticSrc(ARTIST_GALLERY[lbIdx].src)} alt={ARTIST_GALLERY[lbIdx].label}
- width={900} height={1200} unoptimized
+ width={900} height={1200} sizes="90vw"
  className="max-h-[90vh] max-w-[90vw] object-contain" onClick={(e) => e.stopPropagation()} />
  <div className="absolute bottom-4 text-white/50 text-sm">{lbIdx + 1} / {ARTIST_GALLERY.length}</div>
  </div>

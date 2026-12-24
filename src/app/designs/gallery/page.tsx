@@ -31,7 +31,7 @@ export default function DesignGalleryIndex() {
               className="group border border-[#E2E2E2] dark:border-white/10 hover:border-[#DF3131] rounded-lg overflow-hidden bg-[#F5F5F3] dark:bg-white/[0.03] transition-colors text-center"
             >
               <div className="relative aspect-[4/3] bg-[#F5F5F3] dark:bg-black">
-                <Image src={staticSrc(cover)} alt={d.label} fill unoptimized className="object-contain p-4" />
+                <Image src={staticSrc(cover)} alt={d.label} fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" className="object-contain p-4" />
               </div>
               <div className="p-4">
                 <h2 className="text-[#333] dark:text-white font-heading font-bold uppercase tracking-[0.1em] group-hover:text-[#DF3131] transition-colors">

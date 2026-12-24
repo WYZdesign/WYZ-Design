@@ -7,7 +7,7 @@
 import { useRef, useEffect, useCallback, useState } from "react";
 import Image from "next/image";
 import { FiX, FiChevronLeft, FiChevronRight, FiCamera } from "@/components/icons/wyz-icons";
-import { SmoothCarousel } from "@/components/home/HomeCarousels";
+import { SmoothCarousel, type CarouselItem } from "@/components/home/HomeCarousels";
 import { useSwipe } from "@/hooks/useSwipe";
 import { useModalA11y } from "@/hooks/useModalA11y";
 
@@ -73,7 +73,7 @@ return (
   );
 }
 
-export function AutoScrollRow({ items, speed = 0.805, className = "" }: { items: string[]; speed?: number; className?: string }) {
+export function AutoScrollRow({ items, speed = 0.805, className = "", shuffleOnMount = false }: { items: CarouselItem[]; speed?: number; className?: string; shuffleOnMount?: boolean }) {
   // Shared engine: uniform height, natural width, fully preloaded before it shows, seamless loop.
-  return <SmoothCarousel items={items} speed={speed} className={className} />;
+  return <SmoothCarousel items={items} speed={speed} className={className} shuffleOnMount={shuffleOnMount} />;
 }

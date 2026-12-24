@@ -44,7 +44,7 @@ export default function EventGalleryIndex() {
               src="/images/photo-mixers/FD_ART_1_001.webp"
               alt="FD Photo Mixers in Los Angeles"
               fill
-              unoptimized
+              sizes="(max-width: 1024px) 100vw, 55vw"
               className="object-cover group-hover:scale-[1.02] transition-transform duration-500"
             />
           </div>

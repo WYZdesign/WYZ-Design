@@ -306,7 +306,7 @@ export default function ModelArchivePage() {
   </button>
   )}
  <Image src={staticSrc(albumImages[lightboxIdx])} alt={`${selectedModel} ${lightboxIdx + 1}`}
- width={900} height={1200} unoptimized
+ width={900} height={1200} sizes="90vw"
  className="max-h-[90vh] max-w-[90vw] object-contain" onClick={(e) => e.stopPropagation()} />
   <div className="absolute bottom-4 text-white/50 text-sm" aria-live="polite" aria-atomic="true">{lightboxIdx + 1} / {albumImages.length}</div>
  </div>

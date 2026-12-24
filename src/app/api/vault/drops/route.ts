@@ -24,7 +24,7 @@ export async function GET() {
         : error.message;
       return NextResponse.json({ drops: [], error: hint }, { status: 500 });
     }
-    return NextResponse.json({ drops: data || [] });
+    return NextResponse.json({ drops: data || [] }, { headers: { "Cache-Control": "public, s-maxage=60, stale-while-revalidate=300" } });
   } catch (e) {
     logger.error("vault:drops", e);
     return NextResponse.json({ drops: [] }, { status: 500 });

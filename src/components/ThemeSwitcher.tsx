@@ -43,10 +43,14 @@ export function ThemeSwitcher({ compact = false }: { compact?: boolean } = {}) {
         aria-expanded={open}
       >
         <span
-          className="w-8 h-5 rounded-full flex-shrink-0 border border-black/10 dark:border-white/15 shadow-sm"
-          style={{ background: `linear-gradient(90deg, ${currentPair.primary} 50%, ${theme.swatch} 50%)` }}
+          className="relative w-8 h-5 rounded-full flex-shrink-0 overflow-hidden border border-black/10 dark:border-white/15 shadow-sm"
           aria-hidden="true"
-        />
+        >
+          <span
+            className="absolute -inset-[35%]"
+            style={{ background: `linear-gradient(90deg, ${currentPair.primary} 50%, ${theme.swatch} 50%)` }}
+          />
+        </span>
         {!compact && <span className="hidden sm:inline">{theme.label}</span>}
       </button>
 
@@ -81,7 +85,13 @@ export function ThemeSwitcher({ compact = false }: { compact?: boolean } = {}) {
                       : "border-transparent hover:border-[#E2E2E2] dark:hover:border-[#444] hover:bg-[#F5F5F3] dark:hover:bg-[#2a2a2a]"
                   }`}
                 >
-                  <span className="relative w-full h-4 rounded-full border border-black/10 dark:border-white/15 shadow-sm" style={{ background: `linear-gradient(90deg, ${pair.primary} 50%, ${t.swatch} 50%)` }}>
+                  <span className="relative block w-full h-5">
+                    <span className="absolute inset-0 rounded-full overflow-hidden border border-black/10 dark:border-white/15 shadow-sm">
+                      <span
+                        className="absolute -inset-[35%]"
+                        style={{ background: `linear-gradient(90deg, ${pair.primary} 50%, ${t.swatch} 50%)` }}
+                      />
+                    </span>
                     {active && (
                       <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-[#DF3131] text-white flex items-center justify-center">
                         <FiCheck className="w-2.5 h-2.5" />

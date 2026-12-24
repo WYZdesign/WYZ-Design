@@ -255,6 +255,8 @@ const PHOTO_COVERS: Record<string, string> = {
  * @response JSON with album name, image URLs array, and count
  * @auth None
  */
+const CACHE_HEADERS = { "Cache-Control": "public, s-maxage=300, stale-while-revalidate=3600" };
+
 export async function GET(req: NextRequest) {
   {
     const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
@@ -313,7 +315,7 @@ export async function GET(req: NextRequest) {
     }
     if (isModel || minioFiles.length > 0) {
       const dbg = req.nextUrl.searchParams.get("debug") === "1" ? { minioHost: (() => { try { return new URL(MINIO_PUBLIC).host; } catch { return "(unset)"; } })(), last: MINIO_DEBUG } : undefined;
-      return NextResponse.json({ album, images, count: images.length, isModel: isModel || minioFiles.length > 0, ...(dbg ? { debug: dbg } : {}) });
+      return NextResponse.json({ album, images, count: images.length, isModel: isModel || minioFiles.length > 0, ...(dbg ? { debug: dbg } : {}) }, { headers: CACHE_HEADERS });
     }
   }
 
@@ -326,24 +328,24 @@ export async function GET(req: NextRequest) {
       const catFiles = await listMinioS3(`events/${album.toLowerCase()}/`, limit);
       images.push(...catFiles);
     }
-    return NextResponse.json({ album, images, count: images.length });
+    return NextResponse.json({ album, images, count: images.length }, { headers: CACHE_HEADERS });
   }
 
   // 3. Generic MinIO fallback (dated/archive albums, event folders)
   const staticEvents = MINIO_GALLERIES.events as Record<string, string[]>;
   const staticGeneric = (staticEvents[album.toLowerCase()] || []).slice(0, mode === "cover" ? 1 : limit);
   if (staticGeneric.length > 0) {
-    return NextResponse.json({ album, images: staticGeneric, count: staticGeneric.length });
+    return NextResponse.json({ album, images: staticGeneric, count: staticGeneric.length }, { headers: CACHE_HEADERS });
   }
   if (mode !== "cover") {
     const generic = await listMinioS3(`events/${album.toLowerCase()}/`, limit);
     if (generic.length > 0) {
-      return NextResponse.json({ album, images: generic, count: generic.length });
+      return NextResponse.json({ album, images: generic, count: generic.length }, { headers: CACHE_HEADERS });
     }
   } else {
     const generic = await listMinioS3(`events/${album.toLowerCase()}/`, 1);
     if (generic.length > 0) {
-      return NextResponse.json({ album, images: generic, count: generic.length });
+      return NextResponse.json({ album, images: generic, count: generic.length }, { headers: CACHE_HEADERS });
     }
   }
 

@@ -25,6 +25,15 @@ import AgeGateModal from "@/components/AgeGateModal";
 export type GalleryItem = { src: string; title: string; sub: string };
 export type GallerySibling = { href: string; label: string };
 
+// 2026-12-24 (site session perf pass): the scanNsfw branch renders raw <img>
+// elements via NsfwImage (it needs an element ref for client-side scanning),
+// which bypassed Next's image optimizer -- route those srcs through
+// /_next/image too so event gallery photos are resized/re-encoded/cached.
+function optimizedGallerySrc(src: string, width = 828, quality = 75): string {
+  if (!src || !(src.startsWith("http") || src.startsWith("/"))) return src;
+  return `/_next/image?url=${encodeURIComponent(src)}&w=${width}&q=${quality}`;
+}
+
 type Props = {
   label: string;
   desc?: string;
@@ -157,7 +166,7 @@ export default function GalleryView({
               >
                 {scanNsfw ? (
                   <NsfwImage
-                    src={staticSrc(it.src)}
+                    src={optimizedGallerySrc(it.src, 828)}
                     alt={it.title}
                     canReveal={nsfwSession.ageVerified}
                     onNsfwDetected={() => setAnyNsfwDetected(true)}
@@ -171,7 +180,7 @@ export default function GalleryView({
                     alt={it.title}
                     width={900}
                     height={900}
-                    unoptimized
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                     loading="lazy"
                     className="w-full h-auto object-contain"
                   />
@@ -220,7 +229,7 @@ export default function GalleryView({
           <div className="flex flex-col items-center gap-4 px-12 sm:px-16 max-h-full" onClick={(e) => e.stopPropagation()}>
             {scanNsfw ? (
               <NsfwImage
-                src={staticSrc(active.src)}
+                src={optimizedGallerySrc(active.src, 1200)}
                 alt={active.title}
                 canReveal={nsfwSession.ageVerified}
                 onNsfwDetected={() => setAnyNsfwDetected(true)}
@@ -233,7 +242,7 @@ export default function GalleryView({
                 alt={active.title}
                 width={1400}
                 height={1400}
-                unoptimized
+                sizes="(max-width: 768px) 100vw, 1200px"
                 className="max-h-[76vh] w-auto object-contain"
               />
             )}

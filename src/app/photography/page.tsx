@@ -26,6 +26,18 @@ import { CLIENT_LOGOS_RAW } from "@/lib/data/home";
 import { VideoCarousel, VideoModal } from "@/components/events/EventsVideo";
 import { PHOTO_MIXERS_RAW } from "@/lib/data/events";
 import { themeColor } from "@/lib/theme-colors";
+import { FEATURED_MODEL_COVERS, PHOTOGRAPHY_CAROUSEL_1, PHOTOGRAPHY_CAROUSEL_2, PHOTOGRAPHY_CAROUSEL_3 } from "@/lib/data/photography-carousels";
+
+const MODEL_SLIDES = [
+  { name: "ADRIENNE", title: "Signed Model" },
+  { name: "CAMILLE", title: "Professional" },
+  { name: "CRISTINA", title: "Experienced" },
+  { name: "DANIELLE", title: "Rising Star" },
+  { name: "STAR", title: "Featured" },
+  { name: "GRAYSON", title: "New Face" },
+  { name: "WOLF", title: "Editorial" },
+];
+const makeModelSlides = () => MODEL_SLIDES.map((m, i) => ({ ...m, cover: FEATURED_MODEL_COVERS[i] }));
 
  export default function PhotographyPage() {
  const [activeAlbum, setActiveAlbum] = useState<string | null>(null);
@@ -67,26 +79,10 @@ import { themeColor } from "@/lib/theme-colors";
  // dead fetch; this is the value it always ended up using in production.
  const albumCovers = ALBUM_COVERS_STATIC;
 
-const [featuredModels, setFeaturedModels] = useState([
-  { name: "ADRIENNE", cover: "/images/photography/carousel_3/wix_0283.jpg", title: "Signed Model" },
-  { name: "CAMILLE", cover: "/images/photography/carousel_3/wix_0285.jpg", title: "Professional" },
-  { name: "CRISTINA", cover: "/images/photography/carousel_3/wix_0287.jpg", title: "Experienced" },
-  { name: "DANIELLE", cover: "/images/photography/carousel_3/wix_0289.jpg", title: "Rising Star" },
-  { name: "STAR", cover: "/images/photography/carousel_3/wix_0291.jpg", title: "Featured" },
-  { name: "GRAYSON", cover: "/images/photography/carousel_3/wix_0296.jpg", title: "New Face" },
-  { name: "WOLF", cover: "/images/photography/carousel_3/wix_0298.jpg", title: "Editorial" },
-]);
+const [featuredModels, setFeaturedModels] = useState(makeModelSlides);
 
 useEffect(() => {
-  setFeaturedModels(shuffleArray([
-  { name: "ADRIENNE", cover: "/images/photography/carousel_3/wix_0283.jpg", title: "Signed Model" },
-  { name: "CAMILLE", cover: "/images/photography/carousel_3/wix_0285.jpg", title: "Professional" },
-  { name: "CRISTINA", cover: "/images/photography/carousel_3/wix_0287.jpg", title: "Experienced" },
-  { name: "DANIELLE", cover: "/images/photography/carousel_3/wix_0289.jpg", title: "Rising Star" },
-  { name: "STAR", cover: "/images/photography/carousel_3/wix_0291.jpg", title: "Featured" },
-  { name: "GRAYSON", cover: "/images/photography/carousel_3/wix_0296.jpg", title: "New Face" },
-  { name: "WOLF", cover: "/images/photography/carousel_3/wix_0298.jpg", title: "Editorial" },
-  ]));
+  setFeaturedModels(shuffleArray(makeModelSlides()));
 }, []);
  const [modelIdx, setModelIdx] = useState(0);
  const [modelAutoPlay, setModelAutoPlay] = useState(true);
@@ -99,150 +95,13 @@ useEffect(() => {
  return () => clearInterval(t);
   }, [modelAutoPlay, featuredModels.length]);
 
- // 2026-12-23 (Claude): was a plain const falling back to this same static
- // list every time (the "carousel1.length > 0" branch was dead -- carousel1
- // was always an empty array left over from a removed GDrive fetch, see
- // albumCovers above), so this row never shuffled between page loads.
- // Matches the carouselImages3 shuffle-on-mount pattern below.
- const [CAROUSEL_IMAGES_1, setCarouselImages1] = useState<string[]>([
- "/images/photography/carousel_1/wix_0216.jpg",
- "/images/photography/carousel_1/wix_0166.jpg",
- "/images/photography/carousel_1/wix_0168.jpg",
- "/images/photography/carousel_1/wix_0169.jpg",
- "/images/photography/carousel_1/wix_0174.jpg",
- "/images/photography/carousel_1/wix_0176.jpg",
- "/images/photography/carousel_1/wix_0181.jpg",
- "/images/photography/carousel_1/wix_0184.jpg",
- "/images/photography/carousel_1/wix_0188.jpg",
- "/images/photography/carousel_1/wix_0192.jpg",
- "/images/photography/carousel_1/wix_0195.jpg",
- "/images/photography/carousel_1/wix_0198.jpg",
- "/images/photography/carousel_1/wix_0199.jpg",
- "/images/photography/carousel_1/wix_0200.jpg",
- "/images/photography/carousel_1/wix_0201.jpg",
- "/images/photography/carousel_1/wix_0203.jpg",
- "/images/photography/carousel_1/wix_0207.jpg",
- "/images/photography/carousel_1/wix_0210.jpg",
- "/images/photography/carousel_1/wix_0212.jpg",
- "/images/photography/carousel_1/wix_0213.jpg",
- "/images/photography/carousel_1/wix_0429.jpg",
- "/images/photography/carousel_1/wix_0431.jpg",
- "/images/photography/carousel_1/wix_0432.jpg",
- "/images/photography/carousel_1/wix_0434.jpg",
- "/images/photography/carousel_1/wix_0438.jpg",
- "/images/photography/carousel_1/wix_0440.jpg",
- "/images/photography/carousel_1/wix_0444.jpg",
- "/images/photography/carousel_1/wix_0445.jpg",
- "/images/photography/carousel_1/wix_0446.jpg",
- ]);
-
- useEffect(() => {
-  setCarouselImages1((prev) => shuffleArray(prev));
- }, []);
-
- // Same dead-fallback issue as CAROUSEL_IMAGES_1 above -- never shuffled.
- const [CAROUSEL_IMAGES_2, setCarouselImages2] = useState<string[]>([
- "/images/photography/carousel_2/wix_0281.jpg",
- "/images/photography/carousel_2/wix_0219.jpg",
- "/images/photography/carousel_2/wix_0222.jpg",
- "/images/photography/carousel_2/wix_0224.jpg",
- "/images/photography/carousel_2/wix_0225.jpg",
- "/images/photography/carousel_2/wix_0227.jpg",
- "/images/photography/carousel_2/wix_0231.jpg",
- "/images/photography/carousel_2/wix_0234.jpg",
- "/images/photography/carousel_2/wix_0235.jpg",
- "/images/photography/carousel_2/wix_0240.jpg",
- "/images/photography/carousel_2/wix_0242.jpg",
- "/images/photography/carousel_2/wix_0243.jpg",
- "/images/photography/carousel_2/wix_0245.jpg",
- "/images/photography/carousel_2/wix_0257.jpg",
- "/images/photography/carousel_2/wix_0259.jpg",
- "/images/photography/carousel_2/wix_0261.jpg",
- "/images/photography/carousel_2/wix_0264.jpg",
- "/images/photography/carousel_2/wix_0266.jpg",
- "/images/photography/carousel_2/wix_0273.jpg",
- "/images/photography/carousel_2/wix_0278.jpg",
- "/images/photography/carousel_2/wix_0447.jpg",
- "/images/photography/carousel_2/wix_0448.jpg",
- "/images/photography/carousel_2/wix_0331.jpg",
- "/images/photography/carousel_2/wix_0333.jpg",
- "/images/photography/carousel_2/wix_0334.jpg",
- "/images/photography/carousel_2/wix_0338.jpg",
- "/images/photography/carousel_2/wix_0341.jpg",
- "/images/photography/carousel_2/wix_0348.jpg",
- "/images/photography/carousel_2/wix_0350.jpg",
- ]);
-
- useEffect(() => {
-  setCarouselImages2((prev) => shuffleArray(prev));
- }, []);
-
- const [carouselImages3, setCarouselImages3] = useState<string[]>([
-  "/images/photography/carousel_3/wix_0329.jpg",
-  "/images/photography/carousel_3/wix_0283.jpg",
-  "/images/photography/carousel_3/wix_0285.jpg",
-  "/images/photography/carousel_3/wix_0287.jpg",
-  "/images/photography/carousel_3/wix_0289.jpg",
-  "/images/photography/carousel_3/wix_0291.jpg",
-  "/images/photography/carousel_3/wix_0294.jpg",
-  "/images/photography/carousel_3/wix_0296.jpg",
-  "/images/photography/carousel_3/wix_0298.jpg",
-  "/images/photography/carousel_3/wix_0299.jpg",
-  "/images/photography/carousel_3/wix_0303.jpg",
-  "/images/photography/carousel_3/wix_0305.jpg",
-  "/images/photography/carousel_3/wix_0308.jpg",
-  "/images/photography/carousel_3/wix_0309.jpg",
-  "/images/photography/carousel_3/wix_0311.jpg",
-  "/images/photography/carousel_3/wix_0319.jpg",
-  "/images/photography/carousel_3/wix_0321.jpg",
-  "/images/photography/carousel_3/wix_0324.jpg",
-  "/images/photography/carousel_3/wix_0326.jpg",
-  "/images/photography/carousel_3/wix_0328.jpg",
-  "/images/photography/carousel_3/wix_0352.jpg",
-  "/images/photography/carousel_3/wix_0353.jpg",
-  "/images/photography/carousel_3/wix_0355.jpg",
-  "/images/photography/carousel_3/wix_0356.jpg",
-  "/images/photography/carousel_3/wix_0360.jpg",
-  "/images/photography/carousel_3/wix_0361.jpg",
-  "/images/photography/carousel_3/wix_0366.jpg",
-  "/images/photography/carousel_3/wix_0369.jpg",
-  "/images/photography/carousel_3/wix_0371.jpg",
- ]);
-
- useEffect(() => {
-  setCarouselImages3(shuffleArray([
-  "/images/photography/carousel_3/wix_0329.jpg",
-  "/images/photography/carousel_3/wix_0283.jpg",
-  "/images/photography/carousel_3/wix_0285.jpg",
-  "/images/photography/carousel_3/wix_0287.jpg",
-  "/images/photography/carousel_3/wix_0289.jpg",
-  "/images/photography/carousel_3/wix_0291.jpg",
-  "/images/photography/carousel_3/wix_0294.jpg",
-  "/images/photography/carousel_3/wix_0296.jpg",
-  "/images/photography/carousel_3/wix_0298.jpg",
-  "/images/photography/carousel_3/wix_0299.jpg",
-  "/images/photography/carousel_3/wix_0303.jpg",
-  "/images/photography/carousel_3/wix_0305.jpg",
-  "/images/photography/carousel_3/wix_0308.jpg",
-  "/images/photography/carousel_3/wix_0309.jpg",
-  "/images/photography/carousel_3/wix_0311.jpg",
-  "/images/photography/carousel_3/wix_0319.jpg",
-  "/images/photography/carousel_3/wix_0321.jpg",
-  "/images/photography/carousel_3/wix_0324.jpg",
-  "/images/photography/carousel_3/wix_0326.jpg",
-  "/images/photography/carousel_3/wix_0328.jpg",
-  "/images/photography/carousel_3/wix_0352.jpg",
-  "/images/photography/carousel_3/wix_0353.jpg",
-  "/images/photography/carousel_3/wix_0355.jpg",
-  "/images/photography/carousel_3/wix_0356.jpg",
-  "/images/photography/carousel_3/wix_0360.jpg",
-  "/images/photography/carousel_3/wix_0361.jpg",
-  "/images/photography/carousel_3/wix_0366.jpg",
-  "/images/photography/carousel_3/wix_0369.jpg",
-  "/images/photography/carousel_3/wix_0371.jpg",
-  ]));
- }, []);
-
+ // 2026-12-24 (site session): carousel data now lives in
+ // src/lib/data/photography-carousels.ts. Each row alternates photography ->
+ // design (evenly spaced), all three rows are disjoint, and the Featured
+ // Models covers are excluded from the rows so nothing repeats across the
+ // carousels on this page. shuffleOnMount shuffles within each type only,
+ // keeping the alternation + zero duplicates intact while still shuffling
+ // on every refresh.
 return (
   <main className="pb-0 bg-white dark:bg-[#111]">
   {/* Structured data for this route now lives in layout.tsx, merged with
@@ -367,7 +226,7 @@ return (
   </section>
   {/* IMAGE CAROUSEL 1 */}
  <section className="py-2">
-  <AutoScrollRow items={CAROUSEL_IMAGES_1} />
+  <AutoScrollRow items={PHOTOGRAPHY_CAROUSEL_1} shuffleOnMount />
  </section>
 
 {/* MODEL ARCHIVE */}
@@ -660,7 +519,7 @@ return (
 
  {/* IMAGE CAROUSEL 2 */}
  <section className="py-6">
-  <AutoScrollRow items={CAROUSEL_IMAGES_2} />
+  <AutoScrollRow items={PHOTOGRAPHY_CAROUSEL_2} shuffleOnMount />
  </section>
 
  {/* VIDEO RECAPS — outreach says photo/video; surface the recaps here */}
@@ -704,7 +563,7 @@ return (
 
  {/* IMAGE CAROUSEL 3 - bottom above footer */}
  <section className="py-6">
-   <AutoScrollRow items={carouselImages3} />
+   <AutoScrollRow items={PHOTOGRAPHY_CAROUSEL_3} shuffleOnMount />
  </section>
 
   {activeAlbum && <AlbumModal album={activeAlbum} onClose={() => setActiveAlbum(null)} />}

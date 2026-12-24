@@ -63,7 +63,9 @@ export function ThemeCustomizer() {
         className="w-full flex items-center justify-between gap-2 px-4 py-3 min-h-[44px] text-left text-[12px] font-bold tracking-[0.04em] text-[#333] dark:text-white hover:bg-[#F5F5F3] dark:hover:bg-[#2a2a2a]"
       >
         <span className="flex items-center gap-2">
-          <span className="w-4 h-4 rounded-full border border-black/10 dark:border-white/20" style={{ background: "conic-gradient(red,yellow,lime,cyan,blue,magenta,red)" }} aria-hidden="true" />
+          <span className="relative w-5 h-5 rounded-full overflow-hidden border border-black/10 dark:border-white/20" aria-hidden="true">
+            <span className="absolute -inset-[30%]" style={{ background: "conic-gradient(red,yellow,lime,cyan,blue,magenta,red)" }} />
+          </span>
           Customize colors{active ? " (active)" : ""}
         </span>
         <FiChevronDown className={`w-4 h-4 transition-transform ${open ? "rotate-180" : ""}`} />
