@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { RandomLoader } from "@/components/splash/LoadingScreens";
 import { useSplashScrollLock } from "@/hooks/useSplashScrollLock";
-import { ReadinessProvider, usePageReadiness } from "@/hooks/usePageReadiness";
+import { ReadinessProvider, usePageReadiness, useRegisterReadiness } from "@/hooks/usePageReadiness";
 import HomePage from "@/app/home/page";
 
 const SEEN_KEY = "wyz-splash-seen";
@@ -38,7 +38,33 @@ function HomeEntryGate() {
   // already ready by the time the animation itself finishes, this still
   // reveals immediately, same as before.
   const [animDone, setAnimDone] = useState(false);
+  const [fontsReady, setFontsReady] = useState(false);
   const { progress, allRegisteredReady } = usePageReadiness();
+
+  // 2026-12-24 (site session): fonts are part of the real above-the-fold
+  // load too -- the hero headline would otherwise repeat its layout/swap
+  // animation right after the splash lifts. Keep this capped so a blocked
+  // font file can never hold the gate open on its own.
+  useRegisterReadiness("home-fonts", fontsReady, !entered);
+  useEffect(() => {
+    let finished = false;
+    const done = () => {
+      if (finished) return;
+      finished = true;
+      setFontsReady(true);
+    };
+    const cap = window.setTimeout(done, 2500);
+    try {
+      if (typeof document !== "undefined" && document.fonts?.ready) {
+        document.fonts.ready.then(done).catch(done);
+      } else {
+        done();
+      }
+    } catch {
+      done();
+    }
+    return () => window.clearTimeout(cap);
+  }, []);
 
   // Show the loader once per browser session. Returning to "/" in the same
   // session skips straight to content; a new session gets the brand moment again.

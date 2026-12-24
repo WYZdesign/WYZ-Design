@@ -9,6 +9,7 @@ import TextSplit from "@/components/TextSplit";
 import { VideoMuteProvider, VideoCarousel, VideoModal } from "@/components/events/EventsVideo";
 import { CLIENT_EVENTS_RAW } from "@/lib/data/events";
 import { shuffleArray } from "@/lib/utils";
+import PageLoadGate from "@/components/PageLoadGate";
 
 export default function ClientEventsPage() {
   const [modalVideo, setModalVideo] = useState<{ video: string; title: string } | null>(null);
@@ -20,6 +21,7 @@ export default function ClientEventsPage() {
 
   return (
   <VideoMuteProvider>
+  <PageLoadGate label="Loading client events">
   <main className="pb-12 bg-white dark:bg-[#1C1C1E]">
   <script
     type="application/ld+json"
@@ -100,6 +102,7 @@ export default function ClientEventsPage() {
 
   {modalVideo && <VideoModal video={modalVideo.video} title={modalVideo.title} onClose={() => setModalVideo(null)} />}
   </main>
+  </PageLoadGate>
   </VideoMuteProvider>
   );
 }

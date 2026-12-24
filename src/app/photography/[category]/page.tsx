@@ -10,6 +10,7 @@ import { useSession } from "next-auth/react";
 import { FiChevronLeft, FiX, FiChevronRight } from "@/components/icons/wyz-icons";
 import { NSFW_CATEGORIES } from "@/lib/nsfw-constants";
 import { AutoScrollRow, MarqueeTitle } from "@/components/PhotographyCategoryRows";
+import PageLoadGate from "@/components/PageLoadGate";
 const GATED_CATEGORIES = NSFW_CATEGORIES;
 
 import { CATEGORY_ALBUMS, CATEGORY_META } from "@/lib/data/photography-category";
@@ -75,6 +76,7 @@ export default function CategoryPage() {
   }, [slideshowIndex]);
 
  return (
+  <PageLoadGate label={`Loading ${meta.label.toLowerCase()}`}>
   <div className="min-h-screen bg-white dark:bg-[#111] pb-20">
  <div className="pt-24">
  <h1><MarqueeTitle text={meta.label.toUpperCase()} /></h1>
@@ -127,5 +129,6 @@ export default function CategoryPage() {
     categoryLabel={isGated ? meta.label : undefined}
   />
   </div>
+  </PageLoadGate>
   );
 }

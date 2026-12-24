@@ -26,6 +26,7 @@ import { CLIENT_LOGOS_RAW } from "@/lib/data/home";
 import { VideoCarousel, VideoModal } from "@/components/events/EventsVideo";
 import { PHOTO_MIXERS_RAW } from "@/lib/data/events";
 import { themeColor } from "@/lib/theme-colors";
+import PageLoadGate from "@/components/PageLoadGate";
 import { FEATURED_MODEL_COVERS, PHOTOGRAPHY_CAROUSEL_1, PHOTOGRAPHY_CAROUSEL_2, PHOTOGRAPHY_CAROUSEL_3 } from "@/lib/data/photography-carousels";
 
 const MODEL_SLIDES = [
@@ -103,6 +104,7 @@ useEffect(() => {
  // keeping the alternation + zero duplicates intact while still shuffling
  // on every refresh.
 return (
+  <PageLoadGate label="Loading photography">
   <main className="pb-0 bg-white dark:bg-[#111]">
   {/* Structured data for this route now lives in layout.tsx, merged with
       the offer catalog that used to be duplicated here as a second,
@@ -226,7 +228,7 @@ return (
   </section>
   {/* IMAGE CAROUSEL 1 */}
  <section className="py-2">
-  <AutoScrollRow items={PHOTOGRAPHY_CAROUSEL_1} shuffleOnMount />
+  <AutoScrollRow items={PHOTOGRAPHY_CAROUSEL_1} shuffleOnMount readinessId="photography-carousel-1" />
  </section>
 
 {/* MODEL ARCHIVE */}
@@ -576,5 +578,6 @@ return (
     submitLabel="REQUEST A SHOOT"
   />
   </main>
+  </PageLoadGate>
  );
 }

@@ -21,6 +21,7 @@ import { CASE_STUDIES } from "./_components/case-studies";
 import { QuickViewModal } from "@/components/merch/MerchSections";
 import { type Product, fmt } from "@/lib/data/merch";
 import { StarIcon } from "@/components/icons";
+import PageLoadGate from "@/components/PageLoadGate";
 
 function Carousel({ images, direction = "left", onOpen }: { images: string[]; direction?: "left" | "right"; scrollRef?: React.RefObject<HTMLDivElement | null>; onOpen?: (src: string) => void }) {
   // Shared carousel: uniform height, natural width, preloaded before it shows, seamless loop.
@@ -84,6 +85,7 @@ export default function DesignsPage() {
  };
 
  return (
+  <PageLoadGate label="Loading design work">
   <main className="pb-0 bg-white dark:bg-[#1C1C1E]">
  <style>{[
  "@keyframes fadeInUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}",
@@ -384,5 +386,6 @@ export default function DesignsPage() {
  {lbSrc && <SimpleLightbox src={lbSrc} onClose={() => setLbSrc(null)} />}
  <QuickViewModal product={selectedMerchProduct} onClose={() => setSelectedMerchProduct(null)} />
  </main>
+ </PageLoadGate>
  );
 }

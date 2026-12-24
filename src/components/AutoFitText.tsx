@@ -1,5 +1,5 @@
 "use client";
-import { useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { ReactNode, CSSProperties } from "react";
 
 /**
@@ -25,14 +25,59 @@ import type { ReactNode, CSSProperties } from "react";
  * worst case a very long/narrow combination wraps instead of cropping, which
  * is the same as every heading elsewhere on the site.
  *
- * Usage: put this INSIDE the existing h2/h3 in place of the title string,
- * passing the same classes (color/weight/tracking/uppercase/etc.) that used
- * to live on the heading tag itself -- this component only ever touches
- * font-size and white-space, nothing else, so the visual design is
- * unchanged apart from long words shrinking instead of wrapping-and-cropping.
- * Re-measures on resize and once webfonts finish loading (a late font swap
- * can change the measured width after first paint).
+ * 2026-12-24 (site session perf/loading pass): /photography/archive mounts
+ * ~300 of these at once. The old useLayoutEffect + 10-write binary search
+ * forced hundreds of synchronous reflows during hydration, freezing the page
+ * ~14s and holding the loading gate. Now:
+ * - runs after paint (useEffect), not during hydration/layout
+ * - only measures elements near the viewport (IntersectionObserver)
+ * - measures one line with canvas measureText instead of writing DOM styles
+ *   and reading scrollWidth 10 times (zero forced reflows)
+ * - falls back to DOM measurement only if canvas is unavailable
  */
+function measureWithCanvas(el: HTMLElement, parentWidth: number, min: number, text: string) {
+  const cs = getComputedStyle(el);
+  const natural = parseFloat(cs.fontSize) || 0;
+  if (!natural || !text) return null;
+  const canvas = document.createElement("canvas");
+  const ctx = canvas.getContext("2d");
+  if (!ctx || typeof ctx.measureText !== "function") return null;
+  ctx.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+  const withSpacing = ctx as CanvasRenderingContext2D & { letterSpacing?: string };
+  if ("letterSpacing" in withSpacing) {
+    withSpacing.letterSpacing = cs.letterSpacing === "normal" ? "0px" : cs.letterSpacing;
+  }
+  let rendered = text;
+  if (cs.textTransform === "uppercase") rendered = text.toUpperCase();
+  else if (cs.textTransform === "lowercase") rendered = text.toLowerCase();
+  const width = ctx.measureText(rendered).width;
+  if (!width || width <= parentWidth) return { size: null as number | null, wrap: true };
+  const scaled = (parentWidth / width) * natural * 0.99;
+  if (scaled <= min) return { size: min, wrap: true };
+  return { size: Math.max(min, Math.floor(scaled * 100) / 100), wrap: false };
+}
+
+function measureWithDom(el: HTMLElement, parentWidth: number, min: number) {
+  el.style.fontSize = "";
+  el.style.whiteSpace = "nowrap";
+  const natural = parseFloat(getComputedStyle(el).fontSize) || 0;
+  if (!natural || el.scrollWidth <= parentWidth) {
+    el.style.whiteSpace = "";
+    return { size: null as number | null, wrap: true };
+  }
+  let lo = min;
+  let hi = natural;
+  let best = min;
+  for (let i = 0; i < 8; i++) {
+    const mid = (lo + hi) / 2;
+    el.style.fontSize = `${mid}px`;
+    if (el.scrollWidth <= parentWidth) { best = mid; lo = mid; } else { hi = mid; }
+  }
+  el.style.fontSize = "";
+  el.style.whiteSpace = "";
+  return { size: best, wrap: best <= min };
+}
+
 export default function AutoFitText({
   children,
   min = 13,
@@ -48,55 +93,77 @@ export default function AutoFitText({
   const [overrideSize, setOverrideSize] = useState<number | null>(null);
   const [allowWrap, setAllowWrap] = useState(true);
 
-  useLayoutEffect(() => {
+  useEffect(() => {
     const el = ref.current;
     const parent = el?.parentElement;
     if (!el || !parent) return;
 
     let raf = 0;
+    let visible = false;
+    let ro: ResizeObserver | undefined;
+
     const fit = () => {
-      // Reset to the natural (CSS-defined) size/white-space before
-      // measuring, so a previous, possibly-narrower measurement never
-      // ratchets the size down permanently (e.g. after a resize that made
-      // the card wider again).
-      el.style.fontSize = "";
-      el.style.whiteSpace = "nowrap";
-      const available = parent.clientWidth;
-      if (available <= 0) { el.style.whiteSpace = ""; return; }
-      const natural = parseFloat(getComputedStyle(el).fontSize) || 0;
-      if (!natural || el.scrollWidth <= available) {
-        // Fits as-is at the normal responsive size -- no override needed,
-        // pixel-identical to before this component existed.
+      if (!visible) return;
+      // Clear any previous inline override so the natural responsive CSS size
+      // is what we measure again after a resize.
+      if (el.style.fontSize) {
+        el.style.fontSize = "";
         el.style.whiteSpace = "";
+      }
+      const available = parent.clientWidth;
+      if (available <= 0) return;
+      const text = (el.textContent || "").trim();
+      const measured = measureWithCanvas(el, available, min, text) || measureWithDom(el, available, min);
+      if (measured.size === null) {
         setOverrideSize(null);
         setAllowWrap(true);
-        return;
+      } else {
+        setOverrideSize(measured.size);
+        setAllowWrap(measured.wrap);
       }
-      let lo = min;
-      let hi = natural;
-      let best = min;
-      for (let i = 0; i < 10; i++) {
-        const mid = (lo + hi) / 2;
-        el.style.fontSize = `${mid}px`;
-        if (el.scrollWidth <= available) { best = mid; lo = mid; } else { hi = mid; }
-      }
-      el.style.fontSize = `${best}px`;
-      const stillOverflows = el.scrollWidth > available;
-      el.style.whiteSpace = stillOverflows ? "normal" : "nowrap";
-      setOverrideSize(best);
-      setAllowWrap(stillOverflows);
     };
 
-    fit();
-    const ro = new ResizeObserver(() => {
+    const schedule = () => {
+      if (!visible) return;
       cancelAnimationFrame(raf);
       raf = requestAnimationFrame(fit);
-    });
-    ro.observe(parent);
-    if (typeof document !== "undefined" && "fonts" in document) {
-      (document as { fonts?: { ready?: Promise<unknown> } }).fonts?.ready?.then(fit).catch(() => {});
+    };
+
+    const start = () => {
+      if (visible) return;
+      visible = true;
+      schedule();
+      if (typeof ResizeObserver !== "undefined") {
+        ro = new ResizeObserver(schedule);
+        ro.observe(parent);
+      }
+    };
+
+    let io: IntersectionObserver | undefined;
+    if (typeof IntersectionObserver !== "undefined") {
+      io = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((e) => e.isIntersecting)) {
+            io?.disconnect();
+            start();
+          }
+        },
+        { rootMargin: "300px 0px" }
+      );
+      io.observe(el);
+    } else {
+      start();
     }
-    return () => { ro.disconnect(); cancelAnimationFrame(raf); };
+
+    if (typeof document !== "undefined" && "fonts" in document) {
+      (document as { fonts?: { ready?: Promise<unknown> } }).fonts?.ready?.then(schedule).catch(() => {});
+    }
+
+    return () => {
+      io?.disconnect();
+      ro?.disconnect();
+      cancelAnimationFrame(raf);
+    };
   }, [children, min]);
 
   return (
@@ -107,12 +174,6 @@ export default function AutoFitText({
         ...style,
         ...(overrideSize ? { fontSize: `${overrideSize}px` } : null),
         whiteSpace: allowWrap ? undefined : "nowrap",
-        // Last-resort fallback for the rare case where even the floor size
-        // doesn't fit on one line: break the word itself rather than
-        // overflow the card. Deliberately "break-word", not "anywhere" --
-        // "anywhere" counts its own break opportunities toward intrinsic
-        // sizing and can collapse a box to one letter per line (see the
-        // 2026-11-30 globals.css h1/h2/h3 fix for the same footgun).
         overflowWrap: allowWrap ? "break-word" : undefined,
         display: "inline-block",
         maxWidth: "100%",

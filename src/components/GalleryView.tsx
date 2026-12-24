@@ -21,6 +21,7 @@ import { MarqueeTitle } from "@/components/PhotographyCategoryRows";
 import NsfwImage from "@/components/NsfwImage";
 import { useNsfwSession } from "@/hooks/useNsfwSession";
 import AgeGateModal from "@/components/AgeGateModal";
+import PageLoadGate from "@/components/PageLoadGate";
 
 export type GalleryItem = { src: string; title: string; sub: string };
 export type GallerySibling = { href: string; label: string };
@@ -104,6 +105,7 @@ export default function GalleryView({
   const active = idx !== null ? items[idx] : null;
 
   return (
+    <PageLoadGate label={`Loading ${label}`}>
     <div className="min-h-screen bg-white dark:bg-[#111] pb-28">
       <div className="pt-28">
         <h1><MarqueeTitle text={label.toUpperCase()} /></h1>
@@ -270,5 +272,6 @@ export default function GalleryView({
         />
       )}
     </div>
+    </PageLoadGate>
   );
 }

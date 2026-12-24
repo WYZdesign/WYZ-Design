@@ -7,6 +7,7 @@ import ScrollReveal from "@/components/ScrollReveal";
 import NsfwImage from "@/components/NsfwImage";
 import AgeGateModal from "@/components/AgeGateModal";
 import AutoFitText from "@/components/AutoFitText";
+import PageLoadGate from "@/components/PageLoadGate";
 import { useNsfwSession } from "@/hooks/useNsfwSession";
 import { FiChevronLeft, FiX, FiChevronRight } from "@/components/icons/wyz-icons";
 import DATED_ALBUMS from "@/lib/data/dated-albums.json";
@@ -109,6 +110,7 @@ export default function PhotographyArchivePage() {
   }, [active, images.length, idx]);
 
   return (
+    <PageLoadGate label="Loading photo archive">
     <main className="min-h-screen bg-page text-heading">
       <section className="relative overflow-hidden pt-28 pb-14 md:pt-36 md:pb-20">
         <HeroDots />
@@ -299,5 +301,6 @@ export default function PhotographyArchivePage() {
         categoryLabel={active ? fmtDate(active.date) : undefined}
       />
     </main>
+    </PageLoadGate>
   );
 }

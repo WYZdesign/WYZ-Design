@@ -13,6 +13,7 @@ import { useZeal } from "@/components/ZealProvider";
 import { useModalA11y } from "@/hooks/useModalA11y";
 import { useNsfwSession } from "@/hooks/useNsfwSession";
 import AgeGateModal from "@/components/AgeGateModal";
+import PageLoadGate from "@/components/PageLoadGate";
 import { MODELS } from "./_components/models-data";
 
 export default function ModelArchivePage() {
@@ -91,6 +92,7 @@ export default function ModelArchivePage() {
  }, [lightboxIdx, albumImages.length]);
 
  return (
+ <PageLoadGate label="Loading model archive">
  <main className="pb-16 bg-white dark:bg-[#111]">
  <div className="max-w-[115rem] mx-auto px-6 lg:px-12 pt-32 lg:pt-40">
  {/* Header */}
@@ -312,5 +314,6 @@ export default function ModelArchivePage() {
  </div>
  )}
  </main>
+ </PageLoadGate>
  );
 }

@@ -5,72 +5,100 @@
 // but intentionally generic so any other heavy/slow page can gate its own
 // loading transition on it the same way.
 //
-// Why this exists: the splash screen used to dismiss on a pure timer (the
-// picked loader animation's own fixed-length onDone, or a 4.5s failsafe),
-// completely independent of whether the home page's first carousel strip
-// or hero video had actually finished loading over the network. On a fast
-// connection that's invisible; on a slower one (reported live on an iPhone
-// 13) the splash would drop before those tiles/video had bytes in hand, so
-// the "real" page underneath still showed blank/loading gaps for a beat
-// right after reveal -- the exact "carousels still show gaps" complaint,
-// just moved one layer up from where the Round 9-13 carousel-internal fixes
-// (dedup copies, broken-tile filtering, IntersectionObserver-gated preload)
-// already solved the *in-carousel* version of this.
-//
-// Usage: wrap the gate + the content it's gating in <ReadinessProvider>.
-// Any content component that should hold the gate open calls
-// useRegisterReadiness(id, ready, active) with its own boolean "am I
-// actually ready" state (ready=false while loading, true once loaded/failed
-// -- a component should still resolve on error rather than hang forever).
-// The gate itself reads { total, resolved, progress, allRegistered }
-// from usePageReadiness() and decides when (and whether) to show a
-// percentage/animation while it waits, always paired with its own hard
-// failsafe timer as a backstop in case a producer never calls back.
+// 2026-12-24 (site session, dynamic-progress pass): each producer can now
+// report fractional progress (0..1) as its own work completes, not just a
+// single false->true flip. The carousel reports every tile that finishes
+// its preload probe, so the home loading bar advances with real network
+// progress instead of jumping 0 / 50 / 100. Boolean-only producers still
+// work unchanged (0 until ready, then 1).
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 
-type ReadinessState = { total: number; resolved: number };
+type ReadinessState = { total: number; resolved: number; progressById: Record<string, number> };
 
 type ReadinessContextValue = {
   register: (id: string) => void;
   resolve: (id: string) => void;
+  report: (id: string, progress: number) => void;
   total: number;
   resolved: number;
+  progressById: Record<string, number>;
 };
 
 const ReadinessContext = createContext<ReadinessContextValue | null>(null);
 
+function clamp01(n: number) {
+  if (!Number.isFinite(n)) return 0;
+  return Math.max(0, Math.min(1, n));
+}
+
 export function ReadinessProvider({ children }: { children: React.ReactNode }) {
-  const [state, setState] = useState<ReadinessState>({ total: 0, resolved: 0 });
+  const [state, setState] = useState<ReadinessState>({ total: 0, resolved: 0, progressById: {} });
   const registeredIds = useRef(new Set<string>());
   const resolvedIds = useRef(new Set<string>());
 
   const register = useCallback((id: string) => {
     if (registeredIds.current.has(id)) return;
     registeredIds.current.add(id);
-    setState((s) => ({ ...s, total: s.total + 1 }));
+    setState((s) => ({
+      ...s,
+      total: s.total + 1,
+      progressById: { ...s.progressById, [id]: s.progressById[id] ?? 0 },
+    }));
   }, []);
 
   const resolve = useCallback((id: string) => {
-    // A component can call resolve() before register() is flushed to state
-    // in the same tick (e.g. a cached/instant image load) -- track against
-    // the ref set (synchronous) rather than the id being registered first,
-    // so a readiness flip is never lost the way it could be waiting on
-    // state from the previous render.
     if (resolvedIds.current.has(id)) return;
+    // A component can resolve before register() is flushed to state in the
+    // same tick (e.g. an instant/cached load) -- track against the ref set
+    // (synchronous) and register it here if needed, so a readiness flip is
+    // never lost.
+    const wasRegistered = registeredIds.current.has(id);
+    registeredIds.current.add(id);
     resolvedIds.current.add(id);
-    setState((s) => ({ ...s, resolved: s.resolved + 1 }));
+    setState((s) => ({
+      ...s,
+      total: wasRegistered ? s.total : s.total + 1,
+      resolved: s.resolved + 1,
+      progressById: { ...s.progressById, [id]: 1 },
+    }));
+  }, []);
+
+  const report = useCallback((id: string, value: number) => {
+    const v = clamp01(value);
+    if (!registeredIds.current.has(id)) {
+      registeredIds.current.add(id);
+      setState((s) => ({
+        ...s,
+        total: s.total + 1,
+        progressById: { ...s.progressById, [id]: v },
+      }));
+      return;
+    }
+    if (resolvedIds.current.has(id)) return;
+    setState((s) => {
+      const prev = s.progressById[id] ?? 0;
+      if (Math.abs(prev - v) < 0.004) return s;
+      return { ...s, progressById: { ...s.progressById, [id]: v } };
+    });
   }, []);
 
   const value = useMemo<ReadinessContextValue>(
-    () => ({ register, resolve, total: state.total, resolved: state.resolved }),
-    [register, resolve, state.total, state.resolved]
+    () => ({
+      register,
+      resolve,
+      report,
+      total: state.total,
+      resolved: state.resolved,
+      progressById: state.progressById,
+    }),
+    [register, resolve, report, state.total, state.resolved, state.progressById]
   );
 
   return <ReadinessContext.Provider value={value}>{children}</ReadinessContext.Provider>;
 }
 
 /** Producer side: a content component reports its own readiness under a stable id. */
-export function useRegisterReadiness(id: string, ready: boolean, active: boolean = true) {
+export function useRegisterReadiness(id: string, ready: boolean, active: boolean = true, progress?: number) {
   const ctx = useContext(ReadinessContext);
 
   useEffect(() => {
@@ -81,9 +109,15 @@ export function useRegisterReadiness(id: string, ready: boolean, active: boolean
   }, [ctx, active, id]);
 
   useEffect(() => {
-    if (!ctx || !active || !ready) return;
-    ctx.resolve(id);
-  }, [ctx, active, id, ready]);
+    if (!ctx || !active) return;
+    if (ready) {
+      ctx.resolve(id);
+      return;
+    }
+    if (typeof progress === "number") {
+      ctx.report(id, progress);
+    }
+  }, [ctx, active, id, ready, progress]);
 }
 
 /**
@@ -98,10 +132,16 @@ export function usePageReadiness(): { total: number; resolved: number; progress:
   const ctx = useContext(ReadinessContext);
   const total = ctx?.total ?? 0;
   const resolved = ctx?.resolved ?? 0;
+  let progress = 0;
+  if (ctx && total > 0) {
+    let sum = 0;
+    for (const value of Object.values(ctx.progressById)) sum += clamp01(value);
+    progress = Math.min(1, sum / total);
+  }
   return {
     total,
     resolved,
-    progress: total === 0 ? 0 : Math.min(1, resolved / total),
+    progress,
     allRegisteredReady: total > 0 && resolved >= total,
   };
 }

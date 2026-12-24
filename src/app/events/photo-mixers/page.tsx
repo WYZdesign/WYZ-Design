@@ -7,6 +7,7 @@ import ScrollReveal from "@/components/ScrollReveal";
 import EnhancedMarquee from "@/components/EnhancedMarquee";
 import TextSplit from "@/components/TextSplit";
 import { FiX } from "@/components/icons/wyz-icons";
+import PageLoadGate from "@/components/PageLoadGate";
 
 const GALLERY_IMAGES = [
   "/images/photo-mixers/FD_ART_1_001.webp",
@@ -33,6 +34,7 @@ export default function PhotoMixersPage() {
   const [lightbox, setLightbox] = useState<number | null>(null);
 
   return (
+  <PageLoadGate label="Loading photo mixers">
   <main className="pb-12 bg-white dark:bg-[#1C1C1E]">
   <script
     type="application/ld+json"
@@ -189,5 +191,6 @@ export default function PhotoMixersPage() {
     </div>
   )}
   </main>
+  </PageLoadGate>
   );
 }

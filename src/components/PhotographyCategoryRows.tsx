@@ -31,6 +31,27 @@ export function AutoScrollRow({ images: rawImages, label, speed, onImageClick, i
   const periodRef = useRef(0);
   const paused = useRef(false);
   const resumeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  // 2026-12-24 (site session perf/loading pass): a category page renders
+  // many album rows, and each row's 3x loop copies are all eager images.
+  // Mount a row's images only once it is within 800px of the viewport so
+  // off-screen rows don't download/decode hundreds of images on first load.
+  const [shouldLoad, setShouldLoad] = useState(false);
+
+  useEffect(() => {
+    const el = wrapRef.current;
+    if (!el) return;
+    const obs = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting) {
+          setShouldLoad(true);
+          obs.disconnect();
+        }
+      },
+      { rootMargin: "800px 0px" }
+    );
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
   // 2026-12-19 (Claude): was a hardcoded 3x ("tripled"). Same issue as the
   // home page carousels (see HomeCarousels.tsx) -- a fixed repeat count can
   // be narrower than the viewport on a short album or a wide desktop
@@ -42,7 +63,7 @@ export function AutoScrollRow({ images: rawImages, label, speed, onImageClick, i
 
   useEffect(() => {
     const element = trackRef.current;
-    if (!element || images.length === 0) return;
+    if (!element || !shouldLoad || images.length === 0) return;
     let frame: number;
     const animate = () => {
       if (!paused.current) {
@@ -63,7 +84,7 @@ export function AutoScrollRow({ images: rawImages, label, speed, onImageClick, i
       cancelAnimationFrame(frame);
       if (resumeTimer.current) clearTimeout(resumeTimer.current);
     };
-  }, [images.length, speed, copies]);
+  }, [images.length, speed, copies, shouldLoad]);
 
   useEffect(() => {
     setCopies(3);
@@ -72,7 +93,7 @@ export function AutoScrollRow({ images: rawImages, label, speed, onImageClick, i
   useEffect(() => {
     const wrap = wrapRef.current;
     const track = trackRef.current;
-    if (!wrap || !track || images.length === 0) return;
+    if (!wrap || !track || !shouldLoad || images.length === 0) return;
     const measure = () => {
       const period = getLoopPeriod(track, images.length, copies);
       if (period <= 0) return;
@@ -88,7 +109,7 @@ export function AutoScrollRow({ images: rawImages, label, speed, onImageClick, i
     ro.observe(track);
     window.addEventListener("resize", measure);
     return () => { clearTimeout(t); ro.disconnect(); window.removeEventListener("resize", measure); };
-  }, [copies, images]);
+  }, [copies, images, shouldLoad]);
 
   const repeatedImages: string[] = [];
   for (let c = 0; c < copies; c++) repeatedImages.push(...images);
@@ -100,9 +121,9 @@ export function AutoScrollRow({ images: rawImages, label, speed, onImageClick, i
         <div className="flex-1 h-px bg-white/10" />
         <span className="text-[12px] text-[#999] dark:text-white/25 font-mono">{images.length} photos</span>
       </div>
-      <div ref={wrapRef} className="overflow-hidden cursor-grab px-2">
+      <div ref={wrapRef} className="overflow-hidden cursor-grab px-2 min-h-[240px] sm:min-h-[297px] md:min-h-[338px] lg:min-h-[381px]">
         <div ref={trackRef} className="flex gap-3 will-change-transform">
-          {repeatedImages.map((src, index) => (
+          {shouldLoad && repeatedImages.map((src, index) => (
             <div
               key={index}
               className="flex-shrink-0 h-[240px] sm:h-[297px] md:h-[338px] lg:h-[381px] overflow-hidden group rounded-sm"

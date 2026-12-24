@@ -48,13 +48,119 @@ function getModel() {
   return modelPromise;
 }
 
+// 2026-12-24 (site session perf/loading pass): run classification in a Web
+// Worker so TensorFlow.js model loading/inference never blocks the main
+// thread (page loading gate timers, image decode, scroll, taps). The main
+// thread draws a 224px frame and transfers the RGBA buffer. If workers are
+// unavailable/fail we fall back to the old main-thread path.
+type WorkerReply = { id: number; predictions?: NsfwPrediction[]; error?: string };
+
+let nsfwWorker: Worker | null = null;
+let workerBroken = false;
+let nextWorkerId = 1;
+const workerPending = new Map<number, { resolve: (p: NsfwPrediction[]) => void; reject: (e: Error) => void }>();
+
+function rejectWorkerPending(message: string) {
+  for (const pending of workerPending.values()) pending.reject(new Error(message));
+  workerPending.clear();
+}
+
+function getNsfwWorker(): Worker | null {
+  if (workerBroken) return null;
+  if (typeof Worker === "undefined") {
+    workerBroken = true;
+    return null;
+  }
+  if (nsfwWorker) return nsfwWorker;
+  try {
+    const worker = new Worker(new URL("../lib/nsfw-worker.ts", import.meta.url));
+    worker.onmessage = (event: MessageEvent<WorkerReply>) => {
+      const reply = event.data;
+      const pending = workerPending.get(reply.id);
+      if (!pending) return;
+      workerPending.delete(reply.id);
+      if (reply.error) pending.reject(new Error(reply.error));
+      else pending.resolve(reply.predictions || []);
+    };
+    worker.onerror = () => {
+      workerBroken = true;
+      nsfwWorker = null;
+      rejectWorkerPending("NSFW worker failed");
+      try { worker.terminate(); } catch { /* ignore */ }
+    };
+    nsfwWorker = worker;
+    return worker;
+  } catch {
+    workerBroken = true;
+    return null;
+  }
+}
+
+function classifyWithWorker(img: HTMLImageElement): Promise<NsfwPrediction[]> {
+  const worker = getNsfwWorker();
+  if (!worker) return Promise.reject(new Error("NSFW worker unavailable"));
+  const size = 224;
+  const canvas = document.createElement("canvas");
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return Promise.reject(new Error("Canvas unavailable"));
+  ctx.drawImage(img, 0, 0, size, size);
+  const imageData = ctx.getImageData(0, 0, size, size);
+  const data = new Uint8Array(imageData.data.buffer);
+  return new Promise((resolve, reject) => {
+    const id = nextWorkerId++;
+    workerPending.set(id, { resolve, reject });
+    try {
+      worker.postMessage({ id, width: size, height: size, data }, [data.buffer]);
+    } catch (e) {
+      workerPending.delete(id);
+      reject(e as Error);
+    }
+  });
+}
+
+async function classifyImage(img: HTMLImageElement): Promise<NsfwPrediction[]> {
+  try {
+    return await classifyWithWorker(img);
+  } catch {
+    const model = await getModel();
+    return model.classify(img);
+  }
+}
+
 const scanPromises = new Map<string, Promise<ScanResult>>();
+
+// Small queue + yield between jobs so bursts of visible images never starve
+// the main thread even if the worker falls back to main-thread inference.
+const scanQueue: Array<() => void> = [];
+let activeScans = 0;
+const MAX_CONCURRENT_SCANS = 2;
+
+function enqueueScan<T>(task: () => Promise<T>): Promise<T> {
+  return new Promise<T>((resolve, reject) => {
+    const run = () => {
+      activeScans += 1;
+      window.setTimeout(() => {
+        task()
+          .then(resolve, reject)
+          .finally(() => {
+            activeScans -= 1;
+            const next = scanQueue.shift();
+            if (next) window.setTimeout(next, 40);
+          });
+      }, 0);
+    };
+    if (activeScans < MAX_CONCURRENT_SCANS) run();
+    else scanQueue.push(run);
+  });
+}
+
 function scanOnce(src: string, img: HTMLImageElement): Promise<ScanResult> {
   const existing = scanPromises.get(src);
   if (existing) return existing;
-  const promise = (async () => {
-    const model = await getModel();
-    const predictions = await model.classify(img);
+  const promise = enqueueScan(async () => {
+    const predictions = await classifyImage(img);
     const nsfwPreds = predictions.filter(
       (p) => (p.className === "Porn" || p.className === "Sexy") && p.probability > 0.3
     );
@@ -64,7 +170,7 @@ function scanOnce(src: string, img: HTMLImageElement): Promise<ScanResult> {
       return { nsfw: true, label: topNsfw.className, confidence: totalNsfwConfidence };
     }
     return { nsfw: false, label: "Neutral", confidence: 0 };
-  })();
+  });
   scanPromises.set(src, promise);
   return promise;
 }

@@ -131,6 +131,7 @@ export function SmoothCarousel({ items, className = "", speed = 0.575, direction
   const dirRef = useRef(direction === "right" ? -1 : 1);
   const [list, setList] = useState<CarouselItem[]>(() => Array.from(new Map(items.map((item) => [getSrc(item), item])).values()));
   const [ready, setReady] = useState(false);
+  const [preloadProgress, setPreloadProgress] = useState(0);
   // 2026-12-19 (Claude): used to be a hardcoded "doubled" (2x) list. On a
   // short list (or a very wide desktop window) 2 copies can be narrower than
   // the visible viewport, so the loop wraps before a full screen's worth of
@@ -167,7 +168,7 @@ export function SmoothCarousel({ items, className = "", speed = 0.575, direction
   // internally to flip into its post-load layout-measuring effect below --
   // reusing it here means the splash gate and the carousel's own internal
   // logic can never disagree about what "ready" means.
-  useRegisterReadiness(readinessId ?? "", ready, !!readinessId);
+  useRegisterReadiness(readinessId ?? "", ready, !!readinessId, preloadProgress);
 
   useEffect(() => { dirRef.current = direction === "right" ? -1 : 1; }, [direction]);
 
@@ -193,8 +194,19 @@ export function SmoothCarousel({ items, className = "", speed = 0.575, direction
     // reshuffle can repeat sources when a type has fewer items than slots; that is fine for the loop.
     setList(finalList);
     setReady(false);
+    setPreloadProgress(0);
     setCopies(2);
-    Promise.all(finalList.map((it) => preload(it, 3500))).then((oks) => {
+    let done = 0;
+    const total = finalList.length;
+    Promise.all(
+      finalList.map((it) =>
+        preload(it, 3500).then((ok) => {
+          done += 1;
+          if (!cancelled && total > 0) setPreloadProgress(done / total);
+          return ok;
+        })
+      )
+    ).then((oks) => {
       if (cancelled) return;
       // Drop confirmed-broken tiles before the list is ever shown, so a dead
       // file never shows up as a gap. Fall back to the full list in the
@@ -202,6 +214,7 @@ export function SmoothCarousel({ items, className = "", speed = 0.575, direction
       // isn't left completely empty.
       const survivors = finalList.filter((_, idx) => oks[idx]);
       setList(survivors.length > 0 ? survivors : finalList);
+      setPreloadProgress(1);
       setReady(true);
     });
     return () => { cancelled = true; };

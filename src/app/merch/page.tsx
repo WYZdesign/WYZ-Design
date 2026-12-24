@@ -7,6 +7,7 @@ import { shuffleArray } from "@/lib/utils";
 import { ParallaxHero, DynamicContentUnderHero, SquareQuote, BundleSets, ProductGrid, QuickViewModal } from "@/components/merch/MerchSections";
 import { usePrintfulCatalog } from "@/hooks/usePrintfulCatalog";
 import { getLoopPeriod, requiredCopies } from "@/lib/carousel-loop";
+import PageLoadGate from "@/components/PageLoadGate";
 
 import { FiX as GlX } from "@/components/icons/wyz-icons";
 export default function MerchPage() {
@@ -103,6 +104,7 @@ export default function MerchPage() {
   }, [dbcCopies, archiveOrder.length]);
 
   return (
+    <PageLoadGate label="Loading shop">
     <>
       <main className="min-h-screen bg-[#FEFEFD] dark:bg-[#1C1C1E]">
         <ParallaxHero />
@@ -219,6 +221,7 @@ export default function MerchPage() {
 
       <QuickViewModal product={selectedProduct} onClose={() => setSelectedProduct(null)} />
     </>
+    </PageLoadGate>
   );
 
 }

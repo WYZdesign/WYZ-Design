@@ -73,7 +73,7 @@ return (
   );
 }
 
-export function AutoScrollRow({ items, speed = 0.805, className = "", shuffleOnMount = false }: { items: CarouselItem[]; speed?: number; className?: string; shuffleOnMount?: boolean }) {
+export function AutoScrollRow({ items, speed = 0.805, className = "", shuffleOnMount = false, readinessId }: { items: CarouselItem[]; speed?: number; className?: string; shuffleOnMount?: boolean; readinessId?: string }) {
   // Shared engine: uniform height, natural width, fully preloaded before it shows, seamless loop.
-  return <SmoothCarousel items={items} speed={speed} className={className} shuffleOnMount={shuffleOnMount} />;
+  return <SmoothCarousel items={items} speed={speed} className={className} shuffleOnMount={shuffleOnMount} readinessId={readinessId} />;
 }

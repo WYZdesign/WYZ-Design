@@ -110,6 +110,7 @@ const nextConfig: NextConfig = {
             "base-uri 'self'",
             "form-action 'self'",
             "media-src 'self' https://*.supabase.co https://minio.wyzmind.tech blob:",
+            "worker-src 'self' blob:",
             "object-src 'none'",
             "upgrade-insecure-requests",
             "report-to csp-endpoint",
@@ -126,6 +127,7 @@ const nextConfig: NextConfig = {
             "base-uri 'self'",
             "form-action 'self'",
             "media-src 'self' https://*.supabase.co https://minio.wyzmind.tech blob:",
+            "worker-src 'self' blob:",
             "object-src 'none'",
             // 2026-12-20 (Claude): "upgrade-insecure-requests" is a no-op in a
             // Report-Only policy by spec (it can't actually upgrade/block

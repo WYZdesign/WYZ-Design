@@ -3,6 +3,7 @@ import Image from "next/image";
 import { staticSrc } from "@/lib/static-src";
 import Link from "next/link";
 import { DESIGN_CATEGORIES, DESIGN_CATEGORY_KEYS } from "@/lib/data/design-galleries";
+import PageLoadGate from "@/components/PageLoadGate";
 
 export const metadata: Metadata = {
   title: "Design Gallery | WYZ Design",
@@ -12,6 +13,7 @@ export const metadata: Metadata = {
 
 export default function DesignGalleryIndex() {
   return (
+    <PageLoadGate label="Loading design gallery">
     <div className="min-h-screen bg-white dark:bg-[#111] pt-24 pb-24 px-6">
       <h1 className="font-heading font-black text-[#333] dark:text-white text-center text-[2rem] sm:text-[2.6rem] tracking-[0.1em] uppercase mb-3">
         Design Gallery
@@ -50,5 +52,6 @@ export default function DesignGalleryIndex() {
         </Link>
       </div>
     </div>
+    </PageLoadGate>
   );
 }

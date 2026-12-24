@@ -9,6 +9,7 @@ import TextSplit from "@/components/TextSplit";
 import { VideoMuteProvider, VideoCarousel, VideoModal } from "@/components/events/EventsVideo";
 import { DIY_SHOWS_RAW, DIY_HERO_CLIPS } from "@/lib/data/events";
 import { shuffleArray } from "@/lib/utils";
+import PageLoadGate from "@/components/PageLoadGate";
 
 const ITEMS_PER_PAGE = 12;
 
@@ -38,6 +39,7 @@ export default function DIYShowsPage() {
 
   return (
   <VideoMuteProvider>
+  <PageLoadGate label="Loading DIY shows">
   <main className="pb-12 bg-white dark:bg-[#1C1C1E]">
   <script
     type="application/ld+json"
@@ -172,6 +174,7 @@ export default function DIYShowsPage() {
 
   {modalVideo && <VideoModal video={modalVideo.video} title={modalVideo.title} onClose={() => setModalVideo(null)} />}
   </main>
+  </PageLoadGate>
   </VideoMuteProvider>
   );
 }

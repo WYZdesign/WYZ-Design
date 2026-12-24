@@ -5,6 +5,7 @@ import { EVENT_GALLERIES, EVENT_KEYS } from "@/lib/data/event-galleries";
 import { PHOTO_MIXERS_RAW } from "@/lib/data/events";
 import { isNsfwGallery } from "@/lib/nsfw-constants";
 import EventGalleryGrid, { type EventGalleryCardData } from "@/components/EventGalleryGrid";
+import PageLoadGate from "@/components/PageLoadGate";
 
 export const metadata: Metadata = {
   title: "Event Galleries | WYZ Design",
@@ -25,6 +26,7 @@ export default function EventGalleryIndex() {
   });
 
   return (
+    <PageLoadGate label="Loading event galleries">
     <div className="min-h-screen bg-[#0A0A0A] pt-28 pb-28 px-6 sm:px-10 lg:px-16">
       <h1 className="font-heading font-black text-white text-center text-[2rem] sm:text-[2.6rem] tracking-[0.1em] uppercase mb-4">
         Event Galleries
@@ -79,5 +81,6 @@ export default function EventGalleryIndex() {
         </Link>
       </div>
     </div>
+    </PageLoadGate>
   );
 }

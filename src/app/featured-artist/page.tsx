@@ -12,6 +12,7 @@ import { FiUser, FiEdit3, FiCalendar, FiMapPin, FiHeart, FiArrowRight, FiX, FiCh
 import ScrollReveal from "@/components/ScrollReveal";
 import { useZeal } from "@/components/ZealProvider";
 import ArtistGallery from "./_components/ArtistGallery";
+import PageLoadGate from "@/components/PageLoadGate";
 import { ARTIST_GALLERY } from "./_components/ArtistGallery";
 
 const WS = [
@@ -66,6 +67,7 @@ export default function FeaturedArtistPage() {
  };
 
  return (
+ <PageLoadGate label="Loading featured artist">
  <main className="pt-0 pb-0 bg-white">
  {/* ═══ HERO - Full biography split ═══ */}
  <section className="relative -mt-20 lg:-mt-24 min-h-screen flex flex-col lg:flex-row overflow-hidden">
@@ -257,5 +259,6 @@ export default function FeaturedArtistPage() {
  </ScrollReveal>
  )}
  </main>
+ </PageLoadGate>
  );
 }

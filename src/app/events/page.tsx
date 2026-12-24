@@ -11,6 +11,7 @@ import EnhancedMarquee from "@/components/EnhancedMarquee";
 import TextSplit from "@/components/TextSplit";
 import { getSiteUrl } from "@/lib/site-url";
 import { VideoMuteProvider, VideoCarousel, VideoModal } from "@/components/events/EventsVideo";
+import PageLoadGate from "@/components/PageLoadGate";
 
 import YouTubeSection from "./_components/YouTubeSection";
 import { ALL_EVENT_IMAGES, CLIENT_EVENTS_RAW, DIY_SHOWS_RAW, DIY_HERO_CLIPS, PHOTO_MIXERS_RAW } from "@/lib/data/events";
@@ -47,6 +48,7 @@ const [heroVideo, setHeroVideo] = useState<string | null>(null);
 
  return (
   <VideoMuteProvider>
+  <PageLoadGate label="Loading events">
   <main className="pb-12 bg-white dark:bg-[#1C1C1E]">
   <script
     type="application/ld+json"
@@ -295,6 +297,7 @@ const [heroVideo, setHeroVideo] = useState<string | null>(null);
   submitLabel="REQUEST COVERAGE"
  />
  </main>
+ </PageLoadGate>
  </VideoMuteProvider>
  );
 }
