@@ -18,6 +18,7 @@ import { PAPER_TYPES, STICKER_TYPES } from "./_components/print-data";
 import PaperAccordion from "./_components/PaperAccordion";
 import StickerCard from "./_components/StickerCard";
 import FlipCardInline from "./_components/FlipCardInline";
+import PageLoadGate from "@/components/PageLoadGate";
 export default function PrintingPage() {
  const { earn } = useZeal();
   const [quoteSubmitted, setQuoteSubmitted] = useState(false);
@@ -36,6 +37,7 @@ export default function PrintingPage() {
 
  return (
  <>
+  <PageLoadGate label="Loading printing">
   <main className="min-h-screen bg-white dark:bg-[#1C1C1E] pb-20">
 {/* ── Hero: Split (desktop video/text, mobile merged) ── */}
   <ScrollReveal animation="fadeUp">
@@ -287,6 +289,7 @@ export default function PrintingPage() {
  />
  </div>
  </main>
+ </PageLoadGate>
  </>
  );
 }

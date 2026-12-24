@@ -11,6 +11,7 @@ import AnimatedCounter from "@/components/AnimatedCounter";
 import LeadMagnet from "@/components/LeadMagnet";
 import { SUB_BRANDS, taglineColor } from "@/lib/brands";
 import { themeColor, themeText } from "@/lib/theme-colors";
+import PageLoadGate from "@/components/PageLoadGate";
 
 import NomadicBreedPage from "@/app/nomadic-breed/page";
 import DyingBreedCrewPage from "@/app/dying-breed-crew/page";
@@ -27,6 +28,7 @@ export default function AboutPage() {
   const [isHovering, setIsHovering] = useState(false);
 
   return (
+    <PageLoadGate label="Loading about">
     <main className="pt-0">
       {/* HERO */}
       <ScrollReveal animation="fadeUp">
@@ -308,5 +310,6 @@ export default function AboutPage() {
         </section>
       </ScrollReveal>
 </main>
+    </PageLoadGate>
   );
 }

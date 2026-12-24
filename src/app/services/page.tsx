@@ -12,6 +12,7 @@ import { ErrorBoundary } from "@/components/ErrorBoundary";
 import PlansPage from "@/app/plans/page";
 import WebDesignPage, { FlipCard } from "@/app/web-design/page";
 import ServiceForm from "@/components/ServiceForm";
+import PageLoadGate from "@/components/PageLoadGate";
 
 const CATEGORIES = ["All Services", "Branding Design", "Photography", "Videography", "Consultation", "Web Design"];
 
@@ -142,6 +143,7 @@ onClick={() => {
   const filtered = active === "All Services" ? ALL_SERVICES_RAW : ALL_SERVICES_RAW.filter(s => s.cat === active);
 
 return (
+  <PageLoadGate label="Loading services">
   <main className="pb-12 bg-white dark:bg-[#1C1C1E]">
   {/* Structured data for this route now lives in layout.tsx, merged with
       the offer catalog that used to be duplicated here as a second,
@@ -355,5 +357,6 @@ return (
         submitLabel="REQUEST A BOOKING"
       />
 </main>
+  </PageLoadGate>
  );
 }

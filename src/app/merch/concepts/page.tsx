@@ -4,6 +4,7 @@ import { useState } from "react";
 import SafeImage from "@/components/SafeImage";
 import Link from "next/link";
 import ScrollReveal from "@/components/ScrollReveal";
+import PageLoadGate from "@/components/PageLoadGate";
 
 const CONCEPTS = [
   { name: "Yu Yi", meaning: "Embodies the universal yearning for connection - a thread that binds us across distance, culture, and time.", img: "/images/merch/dbc-archive/98442d-488e206ac0954202bc9563140aa2b55b~mv2.jpg", category: "Arc Collection" },
@@ -27,6 +28,7 @@ export default function ConceptArchivePage() {
   const filtered = activeCollection === "All" ? CONCEPTS : CONCEPTS.filter(c => c.category === activeCollection);
 
   return (
+    <PageLoadGate label="Loading concepts">
     <main className="min-h-screen bg-white dark:bg-[#1C1C1E] pb-20">
       {/* Hero */}
       <section className="relative min-h-[50vh] flex items-center justify-center bg-[#111] overflow-hidden hero-banner">
@@ -105,5 +107,6 @@ export default function ConceptArchivePage() {
         </ScrollReveal>
       </div>
     </main>
+    </PageLoadGate>
   );
 }

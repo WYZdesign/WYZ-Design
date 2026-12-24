@@ -110,7 +110,7 @@ export default function PhotographyArchivePage() {
   }, [active, images.length, idx]);
 
   return (
-    <PageLoadGate label="Loading photo archive">
+    <PageLoadGate label="Loading photo archive" mediaCapMs={2800}>
     <main className="min-h-screen bg-page text-heading">
       <section className="relative overflow-hidden pt-28 pb-14 md:pt-36 md:pb-20">
         <HeroDots />

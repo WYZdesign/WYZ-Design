@@ -44,6 +44,10 @@ describe("loading gates", () => {
       ["src", "app", "designs", "gallery", "page.tsx"],
       ["src", "app", "merch", "page.tsx"],
       ["src", "app", "featured-artist", "page.tsx"],
+      ["src", "app", "about", "page.tsx"],
+      ["src", "app", "printing", "page.tsx"],
+      ["src", "app", "services", "page.tsx"],
+      ["src", "app", "merch", "concepts", "page.tsx"],
     ]) {
       expect(read(...rel), `${rel.join("/")} should use PageLoadGate`).toMatch(/PageLoadGate/);
     }

@@ -32,6 +32,8 @@ type PageLoadGateProps = {
   minMs?: number;
   /** Hard ceiling: reveal regardless of readiness once this elapses. */
   failsafeMs?: number;
+  /** Ceiling for waiting on visible media before revealing anyway. */
+  mediaCapMs?: number;
 };
 
 function PageLoadGateInner({
@@ -39,6 +41,7 @@ function PageLoadGateInner({
   label = "Loading",
   minMs = 200,
   failsafeMs = 6000,
+  mediaCapMs = 4000,
 }: PageLoadGateProps) {
   const [minElapsed, setMinElapsed] = useState(minMs <= 0);
   const [closing, setClosing] = useState(false);
@@ -166,7 +169,7 @@ function PageLoadGateInner({
       tick();
     }, 60);
     timers.poll = window.setInterval(tick, 100);
-    timers.cap = window.setTimeout(finish, 4200);
+    timers.cap = window.setTimeout(finish, mediaCapMs);
     if (typeof MutationObserver !== "undefined") {
       observer = new MutationObserver(() => {
         if (!cancelled && !finished) scan();
@@ -181,7 +184,7 @@ function PageLoadGateInner({
       if (timers.cap !== undefined) window.clearTimeout(timers.cap);
       observer?.disconnect();
     };
-  }, [entered]);
+  }, [entered, mediaCapMs]);
 
   useEffect(() => {
     if (entered || closing) return;

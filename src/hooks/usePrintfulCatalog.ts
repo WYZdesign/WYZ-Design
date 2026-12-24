@@ -8,11 +8,41 @@ export type CatalogStatus = "idle" | "loading" | "loaded" | "error";
 // Shared live-catalog fetch, extracted from src/app/merch/page.tsx so any page
 // that wants real, order-able products (not mock/archive data) can pull the
 // same retrying fetch against /api/printful-catalog instead of duplicating it.
+const CATALOG_CACHE_KEY = "wyz:printful-catalog:v1";
+const CATALOG_CACHE_TTL_MS = 5 * 60 * 1000;
+
+function readCatalogCache(): Product[] | null {
+  try {
+    const raw = localStorage.getItem(CATALOG_CACHE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as { ts?: number; products?: Product[] };
+    if (!parsed?.ts || !Array.isArray(parsed.products)) return null;
+    if (Date.now() - parsed.ts > CATALOG_CACHE_TTL_MS) return null;
+    return parsed.products;
+  } catch {
+    return null;
+  }
+}
+
+function writeCatalogCache(products: Product[]) {
+  try {
+    localStorage.setItem(CATALOG_CACHE_KEY, JSON.stringify({ ts: Date.now(), products }));
+  } catch {
+    /* private mode / storage full: just skip caching */
+  }
+}
+
 export function usePrintfulCatalog() {
   const [products, setProducts] = useState<Product[]>([]);
   const [catalogStatus, setCatalogStatus] = useState<CatalogStatus>("idle");
 
   useEffect(() => {
+    const cached = readCatalogCache();
+    if (cached && cached.length > 0) {
+      setProducts(cached);
+      setCatalogStatus("loaded");
+      return;
+    }
     setCatalogStatus("loading");
     let attempts = 0;
     const maxAttempts = 3;
@@ -39,6 +69,7 @@ export function usePrintfulCatalog() {
           }));
           setProducts(printfulProducts);
           setCatalogStatus("loaded");
+          writeCatalogCache(printfulProducts);
         })
         .catch(() => {
           attempts++;
