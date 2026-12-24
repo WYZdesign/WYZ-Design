@@ -5,6 +5,7 @@
 
 import { useRef, useEffect, useCallback, useState } from "react";
 import { staticSrc } from "@/lib/static-src";
+import NsfwImage from "@/components/NsfwImage";
 import { shuffleArray } from "@/lib/utils";
 import { useRegisterReadiness } from "@/hooks/usePageReadiness";
 import { getLoopPeriod, requiredCopies, wrapLoopOffset } from "@/lib/carousel-loop";
@@ -52,6 +53,26 @@ const VIDEO_TYPES = new Set(["video", "logo-intro"]);
 
 function isVideo(item: CarouselItem): boolean {
   return typeof item !== "string" && !!item.type && VIDEO_TYPES.has(item.type);
+}
+
+// 2026-12-24 (Claude, site session follow-up): the home carousels' photo
+// pool is filtered by isNsfwPath() (mixed-carousel.ts) before it ever gets
+// here, but that filter only matches a handful of literal keywords in the
+// file path (bodypaint/boudoir/nude/...). A model's individual photo that
+// happens to contain bodypaint/implied nudity but is filed under an
+// ordinary name (e.g. "/images/models/CORI/Cori-159.JPG") has no such
+// keyword and slips straight through onto the public home page, fully
+// visible, with no age gate and no blur -- live-confirmed on production.
+// Route every "photography" tile (the only type sourced from real photo
+// shoots; "design"/"logo-intro" tiles are graphic-design/brand work and
+// were never a risk) through the same real, per-image nsfwjs scan the
+// gallery and archive pages already use, so a mis-filed explicit photo gets
+// permanently blurred (canReveal=false -- this strip is decorative, not a
+// gallery, so there is no tap-to-reveal here, only the existing galleries
+// that already carry proper age verification) instead of rendering in the
+// clear.
+function isPhotographyTile(item: CarouselItem): boolean {
+  return typeof item === "string" || !item.type || item.type === "photography";
 }
 
 /** Keep the type order (photo, design, video, ...) but randomize which item lands in each slot. */
@@ -384,6 +405,15 @@ export function SmoothCarousel({ items, className = "", speed = 0.575, direction
                   preload="auto"
                   tabIndex={-1}
                   onError={(e) => { e.currentTarget.style.setProperty("visibility", "hidden"); }}
+                />
+              ) : isPhotographyTile(item) ? (
+                <NsfwImage
+                  src={optimizedCarouselSrc(src)}
+                  alt={getAlt(item)}
+                  wrapperClassName="relative inline-block overflow-hidden h-full"
+                  className="h-full w-auto max-w-none block transition-transform duration-300 group-hover:scale-[1.035]"
+                  canReveal={false}
+                  loading="eager"
                 />
               ) : (
                 // eslint-disable-next-line @next/next/no-img-element
