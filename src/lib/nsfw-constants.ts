@@ -37,7 +37,13 @@ export function isNsfwPath(src: string): boolean {
   return /(?:^|[/_.\-\s])(bodypaint|boudoir|nude|nudity|topless|lingerie)(?:[/_.\-\s]|$)/i.test(src);
 }
 
+/** Gallery slugs explicitly known to contain nudity/partial nudity, even when
+ *  the event name itself has no NSFW keyword (e.g. "BoW 3"). */
+export const NSFW_GALLERY_SLUGS = ["event-bodypaint", "bow-3"];
+
 /** Check whether an event gallery or album label should be age-gated. */
 export function isNsfwGallery(text: string): boolean {
+  const low = text.toLowerCase();
+  if (NSFW_GALLERY_SLUGS.some((slug) => low.includes(slug))) return true;
   return /bodypaint|boudoir|nude|nudity|topless|lingerie/i.test(text);
 }

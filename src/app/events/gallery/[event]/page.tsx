@@ -45,5 +45,12 @@ export default async function EventGalleryPage({ params }: { params: Promise<{ e
     siblings: [{ href: "/events", label: "Back to Events" }],
   };
   if (gated) return <NsfwGalleryGate {...galleryProps} />;
-  return <GalleryView {...galleryProps} />;
+  // 2026-12-24 (Claude): scanNsfw=true is the safety net for galleries the
+  // keyword check (isNsfwGallery, above) doesn't catch -- e.g. "BoW 3" has
+  // no NSFW word in its name but its photos included unguarded topless
+  // bodypaint shots. Every non-keyword-gated event gallery now runs the
+  // same real client-side NSFW scanner the photography pages use, so a
+  // mislabeled gallery still gets blurred/gated per-image instead of
+  // rendering fully public.
+  return <GalleryView {...galleryProps} scanNsfw />;
 }

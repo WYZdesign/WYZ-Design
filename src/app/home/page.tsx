@@ -123,7 +123,19 @@ export default function HomePage() {
         <TextSplit stagger={0.04} direction="up">Wild Vision. Zealous Execution.</TextSplit>
       </p>
 <TextMaskReveal direction="up">
-        <h1 className="wz-stack text-[2rem] sm:text-[2.5rem] md:text-[3rem] lg:text-[4rem] font-heading font-black text-white tracking-[0.08em] text-center mb-6 sm:mb-10 max-w-lg mx-auto" style={{ lineHeight: 0.9 }}>
+        {/* 2026-12-24 (Claude): the shared .wz-stack class (used sitewide for
+             hero h1s, see globals.css) sets width:min-content, which for a
+             multi-word phrase is -- by definition -- only as wide as its
+             single widest WORD, since any inter-word space is a valid wrap
+             point. That forced every word here onto its own line (WE /
+             MAKE / WHAT / WORKS, 4 lines) regardless of the manual <br/>
+             below. Torree asked for exactly "WE MAKE" / "WHAT WORKS" --
+             2 lines. Overriding just this h1's width to max-content (wins
+             over the class via inline style, same mx-auto/max-width:100%
+             centering still applies) keeps every other page's wz-stack
+             hero untouched and gives this one box enough room for each
+             2-word line to render on a single line. */}
+          <h1 className="wz-stack text-[2rem] sm:text-[2.5rem] md:text-[3rem] lg:text-[4rem] font-heading font-black text-white tracking-[0.08em] text-center mb-6 sm:mb-10 max-w-xl mx-auto" style={{ lineHeight: 0.9, width: "max-content" }}>
            <span><span className="text-[#DF3131]"><TextSplit stagger={0.03} direction="up">WE</TextSplit></span> <TextSplit stagger={0.03} direction="up">MAKE</TextSplit></span><br />
            <span><TextSplit stagger={0.03} direction="up">WHAT</TextSplit> <span className="text-[#DF3131]"><TextSplit stagger={0.03} direction="up">WORKS</TextSplit></span></span>
         </h1>
@@ -290,7 +302,8 @@ export default function HomePage() {
          <div className="relative overflow-hidden rounded-2xl border border-[#E2E2E2] dark:border-[#444] bg-white dark:bg-[#252528] p-6 sm:p-8 lg:p-10 text-center hover:border-[#DF3131] hover:shadow-xl hover:shadow-[#DF3131]/10 transition-all duration-500 shine-sweep glow-border">
            <div className="absolute inset-0 bg-gradient-to-br from-[#DF3131]/5 via-transparent to-[#C9A227]/5 pointer-events-none" />
            <div className="relative flex flex-col items-center gap-4">
-             <div className="w-16 h-16 mx-auto flex items-center justify-center rounded-full bg-[#DF3131]/10 text-[#DF3131] group-hover:bg-[#DF3131] group-hover:text-white transition-all duration-300 group-hover:scale-[1.02] group-hover:rotate-3">
+             <div className="w-16 h-16 mx-auto flex items-center justify-center rounded-full bg-[#DF3131]/10 text-[#DF3131] transition-all duration-300 group-hover:scale-[1.02] group-hover:rotate-3 group-hover:invert">
+               {/* 2026-12-24 (Claude): was a solid group-hover:bg-[#DF3131] fill + white icon -- Torree reported it read as just "red with the circle" on hover and wanted the icon to stay visible via an invert instead, so swapped to group-hover:invert (flips the existing red-tint circle + red icon to their inverted colors, no new fill). */}
                <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M13 10V3L4 14h7v7l9-11h-7z" />
                </svg>

@@ -7,6 +7,8 @@ interface NsfwImageProps {
   src: string;
   alt: string;
   className?: string;
+  /** Optional override for the outer wrapper (defaults to inline-block shrink-to-fit). */
+  wrapperClassName?: string;
   alwaysBlurred?: boolean;
   onNsfwDetected?: (src: string, label: string, confidence: number) => void;
   canReveal?: boolean;
@@ -76,6 +78,7 @@ export default function NsfwImage({
   src,
   alt,
   className = "",
+  wrapperClassName = "relative inline-block overflow-hidden",
   alwaysBlurred = false,
   onNsfwDetected,
   canReveal = false,
@@ -161,7 +164,7 @@ export default function NsfwImage({
     // wrapper just shrink-to-fit removes the circularity entirely, and
     // switches from a cropping object-cover to object-contain so NSFW
     // photos render uncropped like every other photo on the site.
-    <div className="relative inline-block overflow-hidden">
+    <div className={wrapperClassName}>
       {/* eslint-disable-next-line @next/next/no-img-element -- needs a raw ref + onLoad gate for the NSFW blur overlay */}
       <img
         ref={imgRef}

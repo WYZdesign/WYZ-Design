@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import OutreachLanding from "@/components/OutreachLanding";
 
 export const metadata: Metadata = {
-  title: "Event Coverage in Los Angeles | WYZ Design",
+  title: "Event Coverage in Los Angeles",
   description: "Show-night, party, and venue event photography in Los Angeles. $200 for up to 3 hours, 48-hour gallery delivery, first project 15% off.",
   alternates: { canonical: "/event-coverage" },
   openGraph: {
-    title: "Event Coverage in Los Angeles | WYZ Design",
+    title: "Event Coverage in Los Angeles",
     description: "Show-night and venue event coverage in LA. $200 for up to 3 hours.",
     url: "https://www.wyzdesign.com/event-coverage",
     siteName: "WYZ Design",

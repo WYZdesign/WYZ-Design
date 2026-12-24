@@ -23,6 +23,7 @@ const PUBLIC_ROUTES: Array<{ path: string; priority?: number; changeFrequency?: 
   { path: "/events/diy-shows", priority: 0.6, changeFrequency: "monthly" },
   { path: "/designs", priority: 0.8, changeFrequency: "weekly" },
   { path: "/services", priority: 0.8, changeFrequency: "monthly" },
+  { path: "/packages", priority: 0.8, changeFrequency: "monthly" },
   { path: "/gear", priority: 0.6, changeFrequency: "monthly" },
   { path: "/printing", priority: 0.7, changeFrequency: "monthly" },
   { path: "/about", priority: 0.7, changeFrequency: "yearly" },

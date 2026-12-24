@@ -7,7 +7,7 @@ import SignForm from "./SignForm";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Sign Document | WYZ Design",
+  title: "Sign Document",
   robots: { index: false, follow: false },
 };
 

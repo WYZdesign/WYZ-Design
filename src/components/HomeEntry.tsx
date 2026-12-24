@@ -90,13 +90,39 @@ export default function HomeEntry() {
           tabIndex={0}
           aria-label="Skip intro"
         >
-          <RandomLoader onDone={finish} />
+          {/* 2026-12-23 (Claude): unmount the loader's own scene (its
+              graphics/text/animation) the instant the exit starts, instead
+              of letting it keep rendering while this div's opacity ramps
+              down over EXIT_MS. Previously the loader's own busy imagery
+              stayed fully visible through most of that fade while the real
+              homepage (below) was simultaneously fading up underneath --
+              for a good chunk of that ~450ms window BOTH scenes were
+              clearly visible at once, double-exposed on top of each other.
+              Reproduced live: the loader's graphic and the real hero
+              headline/buttons both legible on screen at the same time,
+              reading exactly as the reported "flash" on every fresh load.
+              Dropping to a flat color here the moment closing starts means
+              only a plain #111 sheet fades out, so the homepage fading in
+              at the same time (see the sibling div below) reads as one
+              clean dissolve instead of two unrelated scenes colliding. */}
+          {!closing && <RandomLoader onDone={finish} />}
         </div>
       )}
       <div
         aria-hidden={!entered}
         inert={!entered ? true : undefined}
-        style={entered ? undefined : { opacity: 0, pointerEvents: "none" }}
+        style={{
+          // 2026-12-23 (Claude): fade the homepage in over the SAME EXIT_MS
+          // window the overlay fades out over (driven by the same `closing`
+          // flag), instead of the previous hard cut from opacity 0 to 1 the
+          // instant `entered` flipped true. Paired with the loader-graphic
+          // unmount above, this makes the handoff a single synchronized
+          // crossfade -- flat color dissolving while the real page
+          // simultaneously resolves underneath -- rather than a snap.
+          opacity: closing || entered ? 1 : 0,
+          pointerEvents: entered ? undefined : "none",
+          transition: closing && !entered ? `opacity ${EXIT_MS}ms ease` : undefined,
+        }}
       >
         <HomePage />
       </div>

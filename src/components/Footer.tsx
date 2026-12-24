@@ -23,6 +23,7 @@ const SITEMAP = {
     { href: "/about", label: "About" },
     { href: "/brands", label: "Our Brands" },
     { href: "/services#plans", label: "Pricing" },
+    { href: "/packages", label: "Packages" },
     { href: "/merch", label: "Merch Store" },
     { href: "/loyalty#gift-card", label: "Gift Cards" },
     { href: "/loyalty", label: "Rewards" },
@@ -117,7 +118,7 @@ export default function Footer() {
                 width, and flex-nowrap means it can never wrap again even if a
                 7th icon is added later; overflow-x-auto is just a safety net
                 so nothing gets clipped on an even narrower device. */}
-            <div className="flex flex-nowrap items-center overflow-x-auto no-scrollbar justify-center md:justify-start gap-2 sm:gap-3 mt-4 pb-3">
+            <div className="flex flex-nowrap items-center overflow-x-auto no-scrollbar justify-center md:justify-start gap-2 sm:gap-3 mt-4 pb-8 sm:pb-6">
               {SOCIALS.map((s, i) => (
                 <a key={i} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label}
                   className={`shrink-0 h-9 w-9 sm:h-11 sm:w-11 flex items-center justify-center border ${socialBorder} ${socialText} hover:border-white hover:text-white hover:bg-white/10 transition-all rounded-full`}>

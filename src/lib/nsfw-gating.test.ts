@@ -17,6 +17,7 @@ describe("NSFW gating coverage", () => {
     expect(isNsfwPath("/images/models/CITLALI/Boudoir-01.jpg")).toBe(true);
     expect(isNsfwPath("/images/models/ARCANA/2020-09-15_001.webp")).toBe(false);
     expect(isNsfwGallery("Event Bodypaint event-bodypaint")).toBe(true);
+    expect(isNsfwGallery("BoW 3 bow-3")).toBe(true);
     expect(isNsfwGallery("AMFM Event (Slump) amfm-event-slump")).toBe(false);
   });
 

@@ -3,6 +3,7 @@ import { useState, useRef, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { CheckIcon } from "@/components/icons";
+import AutoFitText from "@/components/AutoFitText";
 import { STICKER_TYPES } from "./print-data";
 
 export default function StickerCard({ sticker }: { sticker: typeof STICKER_TYPES[0] }) {
@@ -49,7 +50,7 @@ export default function StickerCard({ sticker }: { sticker: typeof STICKER_TYPES
       always clears the image regardless of its brightness/content. */}
   <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent" />
   <div className="absolute bottom-0 left-0 right-0 p-5">
-  <h3 className="font-heading font-black text-white text-[22px] tracking-[0.05em] mb-3">{sticker.name}</h3>
+  <h3 className="mb-3"><AutoFitText min={14} className="font-heading font-black text-white text-[22px] tracking-[0.05em]">{sticker.name}</AutoFitText></h3>
   </div>
   </div>
   <div className="p-5">
@@ -72,7 +73,7 @@ export default function StickerCard({ sticker }: { sticker: typeof STICKER_TYPES
     </div>
     <div className="relative z-10 text-center flex flex-col items-center justify-center w-full">
      <span className="text-[11px] font-bold tracking-[0.2em] uppercase text-white/70 block text-center mb-2">Sticker Type</span>
-     <h3 className="font-heading font-black text-white text-[24px] tracking-[0.03em] text-center mb-3">{sticker.name}</h3>
+     <h3 className="w-full text-center mb-3"><AutoFitText min={15} className="font-heading font-black text-white text-[24px] tracking-[0.03em]">{sticker.name}</AutoFitText></h3>
      <p className="text-white/80 text-[15px] leading-relaxed mb-4 text-center">{sticker.desc}</p>
      <div className="space-y-2 text-center w-full">
      {sticker.features.map((f) => (

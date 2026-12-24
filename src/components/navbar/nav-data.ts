@@ -44,6 +44,7 @@ export const ALL_PAGES = [
   { title: "About", href: "/about", desc: "Our mission, Torree, and brands", tags: ["about", "mission", "torree", "story", "brand"] },
   { title: "Gear & Equipment", href: "/gear", desc: "Camera, lighting, audio kit and studio access", tags: ["gear", "equipment", "camera", "lens", "lighting", "audio", "kit", "canon", "sigma"] },
   { title: "Plans & Pricing", href: "/services#plans", desc: "Subscription plans and à la carte pricing", tags: ["plan", "price", "subscription", "monthly", "package"] },
+  { title: "Packages", href: "/packages", desc: "Project packages from diagnostic to full campaign", tags: ["package", "packages", "stripe", "buy", "brand", "web", "campaign", "retainer", "diagnostic"] },
   { title: "Merch Store", href: "/merch", desc: "Official WYZ Design merchandise", tags: ["merch", "store", "shop", "buy", "tshirt", "hoodie"] },
   { title: "Printing", href: "/printing", desc: "Business cards, flyers, banners, stickers", tags: ["print", "business card", "flyer", "banner", "sticker"] },
   { title: "Web Design", href: "/services#web-design", desc: "Custom website design and development", tags: ["web", "website", "site", "seo", "online"] },

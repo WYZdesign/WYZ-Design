@@ -374,8 +374,18 @@ export default function Navbar() {
              <div className={`grid transition-[grid-template-rows] duration-300 ease-in-out ${acctPanelOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}>
              <div className="overflow-hidden">
              <div className="pl-6 pr-16 pb-4">
-                {/* Theme Switcher */}
-                <div className="mb-3">
+                {/* Theme Switcher.
+                    2026-12-24 (Claude): Torree asked for this specific
+                    (mobile side-panel) instance of the theme button to
+                    stretch more fully across the panel and sit centered,
+                    instead of its default intrinsic-width/left-aligned
+                    look. ThemeSwitcher itself is shared with the desktop
+                    header (plain and compact variants), so rather than
+                    changing its own markup -- which would also restyle
+                    those -- this overrides just its rendered width/
+                    alignment here via descendant selectors scoped to this
+                    wrapper only. */}
+                <div className="mb-3 [&>div]:w-full [&_button]:w-full [&_button]:justify-center">
                   <ThemeSwitcher />
                 </div>
 

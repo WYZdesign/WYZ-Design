@@ -6,6 +6,21 @@ import { staticSrc } from "@/lib/static-src";
 import { useEffect, useMemo, useState } from "react";
 import { FiChevronLeft, FiChevronRight, FiX } from "@/components/icons/wyz-icons";
 import { MarqueeTitle } from "@/components/PhotographyCategoryRows";
+// 2026-12-24 (Claude): optional per-image NSFW safety net (scanNsfw prop).
+// GalleryView is shared by designs/gallery (logos/flyers/mockups -- never
+// scan, keeps the nsfwjs model out of that bundle entirely) and
+// events/gallery/[event] (real event photos of people). Event galleries
+// were previously only protected by a whole-gallery keyword match on the
+// label/slug (NsfwGalleryGate -> isNsfwGallery()); "BoW 3" proved that gap
+// live -- a gallery whose name says nothing about its content rendered
+// fully public topless bodypaint shots with zero gating. scanNsfw runs the
+// same real client-side scanner used on /photography/archive and the
+// photography category pages as a fallback for exactly that case: images
+// stay blurred/tap-to-reveal if the scanner flags anything, even when the
+// gallery's own label gave no warning.
+import NsfwImage from "@/components/NsfwImage";
+import { useNsfwSession } from "@/hooks/useNsfwSession";
+import AgeGateModal from "@/components/AgeGateModal";
 
 export type GalleryItem = { src: string; title: string; sub: string };
 export type GallerySibling = { href: string; label: string };
@@ -18,6 +33,8 @@ type Props = {
   backLabel: string;
   siblings?: GallerySibling[];
   showFilters?: boolean;
+  /** Safety-net per-image NSFW scan (see import comment above). Off by default. */
+  scanNsfw?: boolean;
 };
 
 export default function GalleryView({
@@ -28,9 +45,16 @@ export default function GalleryView({
   backLabel,
   siblings = [],
   showFilters = true,
+  scanNsfw = false,
 }: Props) {
   const [sub, setSub] = useState("All");
   const [idx, setIdx] = useState<number | null>(null);
+  const nsfwSession = useNsfwSession();
+  const [anyNsfwDetected, setAnyNsfwDetected] = useState(false);
+
+  useEffect(() => {
+    setAnyNsfwDetected(false);
+  }, [label]);
 
   useEffect(() => {
     setSub("All");
@@ -86,6 +110,20 @@ export default function GalleryView({
             <FiChevronLeft /> {backLabel}
           </Link>
 
+          {scanNsfw && anyNsfwDetected && !nsfwSession.ageVerified && (
+            <div className="mb-8 border border-[#DF3131]/30 bg-[#DF3131]/5 px-5 py-4 text-center">
+              <p className="text-[13px] text-[#333] dark:text-white/80 mb-3">
+                This gallery contains content flagged as 18+. Verify your age to view it unblurred.
+              </p>
+              <button
+                onClick={nsfwSession.requestVerification}
+                className="inline-block bg-[#DF3131] text-white px-5 py-2.5 font-heading font-bold tracking-[0.1em] uppercase text-[12px] hover:bg-[#B82020] transition-colors"
+              >
+                Verify Age
+              </button>
+            </div>
+          )}
+
           {showFilters && subs.length > 1 && (
             <div className="flex flex-wrap items-center justify-center gap-3 mb-12">
               <button
@@ -117,15 +155,27 @@ export default function GalleryView({
                 onClick={() => open(it.src)}
                 className="group mb-5 sm:mb-6 lg:mb-8 block w-full break-inside-avoid overflow-hidden rounded-xl bg-[#F5F5F3] dark:bg-white/[0.03] border border-[#E2E2E2] dark:border-white/10 hover:border-[#DF3131] transition-colors text-center"
               >
-                <Image
-                  src={staticSrc(it.src)}
-                  alt={it.title}
-                  width={900}
-                  height={900}
-                  unoptimized
-                  loading="lazy"
-                  className="w-full h-auto object-contain"
-                />
+                {scanNsfw ? (
+                  <NsfwImage
+                    src={staticSrc(it.src)}
+                    alt={it.title}
+                    canReveal={nsfwSession.ageVerified}
+                    onNsfwDetected={() => setAnyNsfwDetected(true)}
+                    loading="lazy"
+                    wrapperClassName="relative block w-full overflow-hidden"
+                    className="w-full h-auto object-contain"
+                  />
+                ) : (
+                  <Image
+                    src={staticSrc(it.src)}
+                    alt={it.title}
+                    width={900}
+                    height={900}
+                    unoptimized
+                    loading="lazy"
+                    className="w-full h-auto object-contain"
+                  />
+                )}
                 <span className="flex items-center justify-center gap-3 px-4 py-3">
                   <span className="text-[#555] dark:text-white/70 text-[12px] truncate">{it.title}</span>
                 </span>
@@ -168,14 +218,25 @@ export default function GalleryView({
             <FiChevronLeft className="w-10 h-10" />
           </button>
           <div className="flex flex-col items-center gap-4 px-12 sm:px-16 max-h-full" onClick={(e) => e.stopPropagation()}>
-            <Image
-              src={staticSrc(active.src)}
-              alt={active.title}
-              width={1400}
-              height={1400}
-              unoptimized
-              className="max-h-[76vh] w-auto object-contain"
-            />
+            {scanNsfw ? (
+              <NsfwImage
+                src={staticSrc(active.src)}
+                alt={active.title}
+                canReveal={nsfwSession.ageVerified}
+                onNsfwDetected={() => setAnyNsfwDetected(true)}
+                loading="eager"
+                className="max-h-[76vh] w-auto object-contain"
+              />
+            ) : (
+              <Image
+                src={staticSrc(active.src)}
+                alt={active.title}
+                width={1400}
+                height={1400}
+                unoptimized
+                className="max-h-[76vh] w-auto object-contain"
+              />
+            )}
             <div className="text-center">
               <p className="text-white text-sm">{active.title}</p>
               <p className="text-white/55 text-xs mt-1">{idx! + 1} / {items.length}</p>
@@ -189,6 +250,15 @@ export default function GalleryView({
             <FiChevronRight className="w-10 h-10" />
           </button>
         </div>
+      )}
+
+      {scanNsfw && (
+        <AgeGateModal
+          open={nsfwSession.showModal}
+          onClose={nsfwSession.closeModal}
+          onVerified={nsfwSession.onVerified}
+          categoryLabel={label}
+        />
       )}
     </div>
   );

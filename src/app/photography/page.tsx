@@ -66,8 +66,6 @@ import { themeColor } from "@/lib/theme-colors";
  // then silently fell back to these same static values anyway. Removed the
  // dead fetch; this is the value it always ended up using in production.
  const albumCovers = ALBUM_COVERS_STATIC;
- const carousel1: string[] = [];
- const carousel2: string[] = [];
 
 const [featuredModels, setFeaturedModels] = useState([
   { name: "ADRIENNE", cover: "/images/photography/carousel_3/wix_0283.jpg", title: "Signed Model" },
@@ -101,7 +99,12 @@ useEffect(() => {
  return () => clearInterval(t);
   }, [modelAutoPlay, featuredModels.length]);
 
- const CAROUSEL_IMAGES_1 = carousel1.length > 0 ? carousel1 : [
+ // 2026-12-23 (Claude): was a plain const falling back to this same static
+ // list every time (the "carousel1.length > 0" branch was dead -- carousel1
+ // was always an empty array left over from a removed GDrive fetch, see
+ // albumCovers above), so this row never shuffled between page loads.
+ // Matches the carouselImages3 shuffle-on-mount pattern below.
+ const [CAROUSEL_IMAGES_1, setCarouselImages1] = useState<string[]>([
  "/images/photography/carousel_1/wix_0216.jpg",
  "/images/photography/carousel_1/wix_0166.jpg",
  "/images/photography/carousel_1/wix_0168.jpg",
@@ -131,9 +134,14 @@ useEffect(() => {
  "/images/photography/carousel_1/wix_0444.jpg",
  "/images/photography/carousel_1/wix_0445.jpg",
  "/images/photography/carousel_1/wix_0446.jpg",
- ];
+ ]);
 
- const CAROUSEL_IMAGES_2 = carousel2.length > 0 ? carousel2 : [
+ useEffect(() => {
+  setCarouselImages1((prev) => shuffleArray(prev));
+ }, []);
+
+ // Same dead-fallback issue as CAROUSEL_IMAGES_1 above -- never shuffled.
+ const [CAROUSEL_IMAGES_2, setCarouselImages2] = useState<string[]>([
  "/images/photography/carousel_2/wix_0281.jpg",
  "/images/photography/carousel_2/wix_0219.jpg",
  "/images/photography/carousel_2/wix_0222.jpg",
@@ -163,7 +171,11 @@ useEffect(() => {
  "/images/photography/carousel_2/wix_0341.jpg",
  "/images/photography/carousel_2/wix_0348.jpg",
  "/images/photography/carousel_2/wix_0350.jpg",
- ];
+ ]);
+
+ useEffect(() => {
+  setCarouselImages2((prev) => shuffleArray(prev));
+ }, []);
 
  const [carouselImages3, setCarouselImages3] = useState<string[]>([
   "/images/photography/carousel_3/wix_0329.jpg",
@@ -596,7 +608,7 @@ return (
       <div className="absolute inset-0 z-10 bg-black/30" />
 <div className="absolute inset-0 flex items-center justify-center z-20 pointer-events-none px-4 text-center">
        <p className="text-white text-[clamp(0.85rem,4.2vw,2rem)] leading-[1.05] font-heading font-black tracking-[0.08em] uppercase dark:drop-shadow-none drop-shadow-lg transition-all duration-500 group-hover:opacity-0 absolute" style={{ overflowWrap: "anywhere" }}>{a}</p>
-       <p className="text-white/90 text-[12px] sm:text-[13px] md:text-[14px] leading-snug drop-shadow-lg opacity-0 group-hover:opacity-100 transition-all duration-500">{ALBUM_DESC[a]}</p>
+       <p className="text-white/90 text-[12px] sm:text-[13px] md:text-[14px] leading-snug dark:drop-shadow-none drop-shadow-lg opacity-0 group-hover:opacity-100 transition-all duration-500">{ALBUM_DESC[a]}</p>
       </div>
 {isNsfw && !nsfwSession.ageVerified && (
           <div className="absolute top-2 right-2 z-30 bg-black/20 pointer-events-none">

@@ -3,6 +3,7 @@
 import { useState, useMemo, useEffect, useRef } from "react";
 import SafeImage from "@/components/SafeImage";
 import { type Product, CATEGORIES, SORT_OPTIONS, ARCHIVE_IMAGES } from "@/lib/data/merch";
+import { shuffleArray } from "@/lib/utils";
 import { ParallaxHero, DynamicContentUnderHero, SquareQuote, BundleSets, ProductGrid, QuickViewModal } from "@/components/merch/MerchSections";
 import { usePrintfulCatalog } from "@/hooks/usePrintfulCatalog";
 
@@ -44,11 +45,19 @@ export default function MerchPage() {
   // typical widths, but not guaranteed to cover 2 full viewports on a very
   // wide monitor. Grows the same way the home page fix does.
   const [dbcCopies, setDbcCopies] = useState(2);
+  // 2026-12-23 (Claude): this strip (and every other carousel on the site,
+  // per an explicit "all carousels should randomly shuffle each refresh"
+  // request) rendered ARCHIVE_IMAGES in its stored order every page load.
+  // Shuffle once per mount; dbcDoubled below just repeats this order.
+  const [archiveOrder, setArchiveOrder] = useState(ARCHIVE_IMAGES);
+  useEffect(() => {
+    setArchiveOrder(shuffleArray(ARCHIVE_IMAGES));
+  }, []);
   const dbcDoubled = useMemo(() => {
     const out: typeof ARCHIVE_IMAGES = [];
-    for (let c = 0; c < dbcCopies; c++) out.push(...ARCHIVE_IMAGES);
+    for (let c = 0; c < dbcCopies; c++) out.push(...archiveOrder);
     return out;
-  }, [dbcCopies]);
+  }, [dbcCopies, archiveOrder]);
 
   useEffect(() => {
     const el = dbcTrackRef.current;
@@ -154,7 +163,7 @@ export default function MerchPage() {
                     scroll it into the browser's own lazy-load threshold --
                     visible as a trailing wave of pop-in/blank tiles. Eager,
                     since it's only 24 lightweight tiles total. */}
-                <SafeImage src={img} alt={`Dying Breed Crew lookbook ${(i % ARCHIVE_IMAGES.length) + 1}`} width={600} loading="eager" className="w-full h-full object-contain transition-transform duration-700 group-hover:scale-[1.02]" />
+                <SafeImage src={img} alt={`Dying Breed Crew lookbook ${(i % archiveOrder.length) + 1}`} width={600} loading="eager" className="w-full h-full object-contain transition-transform duration-700 group-hover:scale-[1.02]" />
                 <span className="absolute bottom-3 left-3 px-2 py-1 bg-black/70 text-white text-[10px] font-bold tracking-[0.1em] uppercase opacity-0 group-hover:opacity-100 transition-opacity">DBC Archive</span>
               </div>
             ))}

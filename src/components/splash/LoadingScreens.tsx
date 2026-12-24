@@ -223,13 +223,19 @@ function CounterReveal({ onDone }: LoaderProps) {
 }
 
 /* ---------- 2. Logo draw: the crown's outline draws itself on, then the gold mark locks in ---------- */
+// 2026-12-24 (Claude): Torree reported this drawn outline was "the wrong
+// shape" -- it was a rough 3-evenly-spaced-peaks guess that never matched
+// the real crown (/wyz-crown.webp, which CrownLogo renders once the draw
+// finishes): the real mark has two small jagged points on the left, two
+// thin tall twin spikes center, then a lower sweeping flourish on the
+// right (not a third symmetric peak). Re-traced to follow that silhouette.
 function LogoDraw({ onDone }: LoaderProps) {
   useAutoDone(onDone);
   return (
     <Scene>
       <div className="wyzld-draw" style={{ marginBottom: "clamp(14px,2.6vh,22px)", position: "relative", display: "flex", justifyContent: "center", padding: "6px 16px" }}>
         <svg viewBox="0 0 128 84" width="clamp(82px, 16vw, 112px)" height={(112 * 84) / 128 / 1.36} aria-hidden="true" style={{ overflow: "visible" }}>
-          <path d="M6 80 L2 34 L26 50 L40 16 L54 40 L64 8 L80 34 L104 24 L122 80 Z" fill="none" stroke={G} strokeWidth="3" strokeLinejoin="round" />
+          <path d="M8 80 L12 40 L26 58 L32 34 L42 52 L50 6 L56 30 L64 10 L72 46 L84 34 L96 50 L106 38 L116 62 L120 80 Z" fill="none" stroke={G} strokeWidth="3" strokeLinejoin="round" />
         </svg>
         <div className="wyzld-draw-flash" style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center" }}>
           <CrownLogo size={112} />

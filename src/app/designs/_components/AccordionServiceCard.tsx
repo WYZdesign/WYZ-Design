@@ -3,6 +3,7 @@ import { useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { FiArrowRight } from "@/components/icons/wyz-icons";
+import AutoFitText from "@/components/AutoFitText";
 import { themeColor, themeOn, themeText } from "@/lib/theme-colors";
 
 export default function AccordionServiceCard({ img, title, desc, accent = "#DF3131", isOpen, onToggle }: {
@@ -19,7 +20,7 @@ export default function AccordionServiceCard({ img, title, desc, accent = "#DF31
  <span className="text-[18px] font-bold transition-all duration-300" style={{ color: isOpen ? themeOn(accent) : themeText(accent), transform: isOpen ? "rotate(45deg)" : "rotate(0deg)" }}>+</span>
  </div>
  <div className="flex-1">
-  <h3 className="font-heading font-black text-[#333] dark:text-[#e0e0e0] text-[20px] sm:text-[24px] tracking-[0.04em] leading-snug mb-3">{title}</h3>
+  <h3 className="mb-3"><AutoFitText min={14} className="font-heading font-black text-[#333] dark:text-[#e0e0e0] text-[20px] sm:text-[24px] tracking-[0.04em] leading-snug">{title}</AutoFitText></h3>
  </div>
   <div className="hidden sm:block w-[60px] h-[60px] relative rounded-lg overflow-hidden flex-shrink-0">
   <Image src={img} alt={title} fill sizes="60px" className="w-full h-full object-cover" />

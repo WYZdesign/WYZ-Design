@@ -5,6 +5,7 @@
 
 import { useRef, useEffect, useCallback, useState } from "react";
 import { staticSrc } from "@/lib/static-src";
+import { shuffleArray } from "@/lib/utils";
 
 const CAROUSEL_H = "h-[232px] sm:h-[338px] md:h-[423px]";
 
@@ -30,7 +31,11 @@ function getAlt(item: CarouselItem): string {
   return item.alt || "";
 }
 
-const VIDEO_TYPES = new Set(["video", "diy-video", "logo-intro"]);
+// 2026-12-23 (Claude): "diy-video" removed -- the home carousels' gallery
+// cycle no longer includes DIY event recap clips (see mixed-carousel.ts);
+// DIY recap footage still plays on its own, intentionally, on /events and
+// /events/diy-shows, just not mixed into these carousels anymore.
+const VIDEO_TYPES = new Set(["video", "logo-intro"]);
 
 function isVideo(item: CarouselItem): boolean {
   return typeof item !== "string" && !!item.type && VIDEO_TYPES.has(item.type);
@@ -78,10 +83,10 @@ function preload(item: CarouselItem, capMs: number): Promise<boolean> {
       const v = document.createElement("video");
       // 2026-12-20 (Claude): was preload="auto", which tells the browser to
       // fetch the *entire* file for every single video tile used just to
-      // probe "does this load okay" -- with 3 home-page carousels x 15
-      // diy-video + 15 logo-intro tiles each, that's up to 90 full video
-      // downloads queued the instant the page mounts, competing for
-      // bandwidth with everything actually visible. "metadata" still fires
+      // probe "does this load okay" -- with 3 home-page carousels x up to
+      // 20 logo-intro video tiles each, that's a lot of full video downloads
+      // queued the instant the page mounts, competing for bandwidth with
+      // everything actually visible. "metadata" still fires
       // onloadeddata/oncanplaythrough in practice for these short pre-cut
       // clips, and the capMs timeout below already treats "no event yet" as
       // success, so this doesn't change the gating guarantee -- it just
@@ -306,7 +311,19 @@ export function SmoothCarousel({ items, className = "", speed = 0.575, direction
                   loop
                   autoPlay
                   playsInline
-                  preload="metadata"
+                  // 2026-12-24 (Claude): this tag only mounts once shouldLoad
+                  // has gone true (IntersectionObserver-gated, see above) and
+                  // the readiness probe above has already resolved -- so by
+                  // the time this exists, it's already near-viewport, not
+                  // part of the initial page-load burst the "metadata" probe
+                  // choice was protecting against. "metadata" here meant the
+                  // browser fetched only the first frame and then streamed
+                  // the rest just-in-time during autoplay, which is exactly
+                  // what read as mid-playback stutter/skipping on a slower
+                  // connection. "auto" tells it to fetch the whole (short,
+                  // pre-cut) clip up front instead, same as a real streaming
+                  // site buffering before play.
+                  preload="auto"
                   tabIndex={-1}
                   onError={(e) => { e.currentTarget.parentElement?.style.setProperty("display", "none"); }}
                 />
@@ -355,7 +372,17 @@ export function LogoCarousel({ items, speed = 0.575 }: { items: { name: string; 
  // it's getting close to view (still well before the user scrolls to it).
  const [shouldLoad, setShouldLoad] = useState(false);
 
- const uniqueLogos = Array.from(new Map(items.map((l) => [l.img, l])).values());
+ const dedupedLogos = Array.from(new Map(items.map((l) => [l.img, l])).values());
+ // 2026-12-23 (Claude): this strip rendered `items` in whatever order the
+ // caller's static array happened to list logos in -- same order every
+ // single page load, unlike the photo/design carousels. Shuffle once per
+ // mount (naming the state "uniqueLogos" so every existing use below keeps
+ // working unchanged against the shuffled order).
+ const [uniqueLogos, setUniqueLogos] = useState(dedupedLogos);
+ useEffect(() => {
+ setUniqueLogos(shuffleArray(dedupedLogos));
+ // eslint-disable-next-line react-hooks/exhaustive-deps
+ }, []);
 
  useEffect(() => {
  const sec = sectionRef.current;
@@ -536,7 +563,14 @@ export function VideoPlaylist({ videos }: { videos: string[] }) {
   aria-hidden="true"
   tabIndex={-1}
   onEnded={advance}
-  preload="metadata"
+  // 2026-12-24 (Claude): this is the hero's own logo-intro video, already
+  // the first thing visible on load (unlike the off-screen carousel tiles
+  // below, which stay gated behind shouldLoad) -- "metadata" meant it
+  // started playing off just the first frame and streamed the rest
+  // just-in-time, which is exactly what read as stutter/skipping at the
+  // very top of the page. "auto" has it buffer the whole (short) clip
+  // before/while it starts, same fix as the carousel tiles.
+  preload="auto"
   />
  </div>
  );

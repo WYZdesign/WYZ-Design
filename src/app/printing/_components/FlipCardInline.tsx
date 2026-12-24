@@ -2,6 +2,7 @@
 import { useState, useRef, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import AutoFitText from "@/components/AutoFitText";
 
 export default function FlipCardInline({ title, subtitle, img, backTitle, backContent, backNote, backBg, orderLink, orderLabel, orderClass }: {
   title: string; subtitle: string; img?: string; backTitle: string; backContent: React.ReactNode; backNote: string; backBg: string; orderLink: string; orderLabel: string; orderClass: string;
@@ -40,13 +41,13 @@ export default function FlipCardInline({ title, subtitle, img, backTitle, backCo
               over the photo no matter how bright/busy the image is. */}
           <div className="absolute inset-0 bg-black/80" />
           <div className="absolute inset-0 flex flex-col items-center justify-center z-10 px-6 text-center">
-            <h2 className="text-[1.5rem] sm:text-[1.75rem] md:text-[2rem] lg:text-[2.5rem] font-heading font-black tracking-[0.15em] uppercase text-white drop-shadow-lg">{title}</h2>
+            <h2 className="w-full text-center"><AutoFitText min={15} className="text-[1.5rem] sm:text-[1.75rem] md:text-[2rem] lg:text-[2.5rem] font-heading font-black tracking-[0.15em] uppercase text-white drop-shadow-lg">{title}</AutoFitText></h2>
             <p className="text-white/80 text-[15px] tracking-[0.1em] uppercase mt-3">{subtitle}</p>
           </div>
         </div>
         ) : (
         <div className="border border-[#E2E2E2] dark:border-[#444] bg-white dark:bg-[#252528] p-8 lg:p-10 text-center hover:border-[#DF3131] transition-all hover:shadow-xl hover:shadow-[#DF3131]/10 h-full flex flex-col justify-center">
-          <h2 className="text-[1.5rem] sm:text-[1.75rem] md:text-[2rem] lg:text-[2.5rem] font-heading font-black tracking-[0.15em] uppercase text-[#333] dark:text-[#e0e0e0] group-hover:text-[#DF3131] transition-colors mb-4">{title}</h2>
+          <h2 className="w-full text-center mb-4"><AutoFitText min={15} className="text-[1.5rem] sm:text-[1.75rem] md:text-[2rem] lg:text-[2.5rem] font-heading font-black tracking-[0.15em] uppercase text-[#333] dark:text-[#e0e0e0] group-hover:text-[#DF3131] transition-colors">{title}</AutoFitText></h2>
           <p className="text-[#DF3131] text-[16px] tracking-[0.1em] uppercase opacity-80 group-hover:opacity-100 transition-opacity">{subtitle}</p>
           <div className="mt-6 flex items-center justify-center gap-2 text-[13px] text-[#666] dark:text-[#aaa]">
             <span>Hover or tap to see pricing</span>
@@ -59,7 +60,7 @@ export default function FlipCardInline({ title, subtitle, img, backTitle, backCo
       <div className="absolute inset-0" style={{ transform: "rotateY(180deg)", backfaceVisibility: "hidden", WebkitBackfaceVisibility: "hidden" } as React.CSSProperties}>
         <div className={`w-full h-full ${backBg} text-white p-5 sm:p-8 lg:p-12 flex flex-col justify-between overflow-y-auto relative`}>
           <div className="relative z-10 text-center">
-            <h2 className="font-heading font-black text-white text-[1.5rem] tracking-[0.1em] uppercase mb-4">{backTitle}</h2>
+            <h2 className="w-full text-center mb-4"><AutoFitText min={14} className="font-heading font-black text-white text-[1.5rem] tracking-[0.1em] uppercase">{backTitle}</AutoFitText></h2>
             {backContent}
             <p className="text-white/60 text-[11px] mt-2">{backNote}</p>
           </div>

@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import SafeImage from "@/components/SafeImage";
 import NsfwImage from "@/components/NsfwImage";
+import { shuffleArray } from "@/lib/utils";
 
 type AutoScrollRowProps = {
   images: string[];
@@ -13,7 +14,16 @@ type AutoScrollRowProps = {
   canReveal?: boolean;
 };
 
-export function AutoScrollRow({ images, label, speed, onImageClick, isNsfw, canReveal }: AutoScrollRowProps) {
+export function AutoScrollRow({ images: rawImages, label, speed, onImageClick, isNsfw, canReveal }: AutoScrollRowProps) {
+  // 2026-12-23 (Claude): this row rendered album.images in the exact order
+  // the data file stored them, every single page load -- never shuffled.
+  // Shuffle once on mount (naming the state "images" so every existing use
+  // below keeps working unchanged against the shuffled order).
+  const [images, setImages] = useState<string[]>(rawImages);
+  useEffect(() => {
+    setImages(shuffleArray(rawImages));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const trackRef = useRef<HTMLDivElement>(null);
   const wrapRef = useRef<HTMLDivElement>(null);
   const offsetRef = useRef(0);

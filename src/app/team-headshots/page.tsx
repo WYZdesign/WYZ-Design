@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import OutreachLanding from "@/components/OutreachLanding";
 
 export const metadata: Metadata = {
-  title: "Team Headshots in Los Angeles | WYZ Design",
+  title: "Team Headshots in Los Angeles",
   description: "Same-day team headshots for real estate, law, and corporate teams in Los Angeles. $100/hr, 48-hour delivery, first project 15% off.",
   alternates: { canonical: "/team-headshots" },
   openGraph: {
-    title: "Team Headshots in Los Angeles | WYZ Design",
+    title: "Team Headshots in Los Angeles",
     description: "Same-day team headshots for LA teams. $100/hr, 48-hour delivery.",
     url: "https://www.wyzdesign.com/team-headshots",
     siteName: "WYZ Design",

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import VaultGate from "@/components/VaultGate";
 
 export const metadata: Metadata = {
-  title: "The Vault | WYZ Design",
+  title: "The Vault",
   description: "Private 18+ collections.",
   robots: { index: false, follow: false },
 };

@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import OutreachLanding from "@/components/OutreachLanding";
 
 export const metadata: Metadata = {
-  title: "Food and Product Photography in Los Angeles | WYZ Design",
+  title: "Food and Product Photography in Los Angeles",
   description: "On-site food, drink, and product photography for LA restaurants, cafes, and brands. $120 for a 2-hour session, edited set delivered that week.",
   alternates: { canonical: "/food-photography" },
   openGraph: {
-    title: "Food and Product Photography in Los Angeles | WYZ Design",
+    title: "Food and Product Photography in Los Angeles",
     description: "On-site food and product photography for LA restaurants and cafes. $120 / 2hr.",
     url: "https://www.wyzdesign.com/food-photography",
     siteName: "WYZ Design",

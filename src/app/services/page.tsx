@@ -321,6 +321,17 @@ return (
           <FlipCard key={plan.name} plan={plan} />
         ))}
       </div>
+      <div className="text-center mt-10">
+        <p className="text-[13px] sm:text-[14px] text-[#666] dark:text-white/65 mb-3">
+          Need branding, web, AI setup, or full campaign instead of just a site?
+        </p>
+        <Link
+          href="/packages"
+          className="inline-block bg-[#333] dark:bg-white text-white dark:text-[#111] px-6 py-3 font-heading font-bold tracking-[0.12em] uppercase text-[12px] hover:bg-[#DF3131] dark:hover:bg-[#DF3131] dark:hover:text-white transition-colors"
+        >
+          View Packages
+        </Link>
+      </div>
     </div>
   </section>
  </ScrollReveal>
