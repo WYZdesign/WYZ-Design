@@ -6,6 +6,7 @@
 import { useRef, useEffect, useCallback, useState } from "react";
 import { staticSrc } from "@/lib/static-src";
 import { shuffleArray } from "@/lib/utils";
+import { useRegisterReadiness } from "@/hooks/usePageReadiness";
 
 const CAROUSEL_H = "h-[232px] sm:h-[338px] md:h-[423px]";
 
@@ -107,7 +108,7 @@ function preload(item: CarouselItem, capMs: number): Promise<boolean> {
   });
 }
 
-export function SmoothCarousel({ items, className = "", speed = 0.575, direction = "left", shuffleOnMount = false, onItemClick }: { items: CarouselItem[]; className?: string; speed?: number; direction?: "left" | "right"; shuffleOnMount?: boolean; onItemClick?: (src: string) => void }) {
+export function SmoothCarousel({ items, className = "", speed = 0.575, direction = "left", shuffleOnMount = false, onItemClick, readinessId }: { items: CarouselItem[]; className?: string; speed?: number; direction?: "left" | "right"; shuffleOnMount?: boolean; onItemClick?: (src: string) => void; /** Opt-in: registers this carousel's preload-ready state with the page's loading gate (see usePageReadiness). Only the above-the-fold carousel on home/page.tsx passes this -- the others intentionally stay lazy/ungated, same as before. */ readinessId?: string }) {
   const trackRef = useRef<HTMLDivElement>(null);
   const offsetRef = useRef(0);
   const paused = useRef(false);
@@ -138,7 +139,22 @@ export function SmoothCarousel({ items, className = "", speed = 0.575, direction
   // mount regardless of position. A carousel that's already near the top on
   // load (e.g. the first one) still starts right away -- this only delays
   // the ones further down the page.
-  const [shouldLoad, setShouldLoad] = useState(false);
+  // 2026-12-24 (site session): a carousel that opts into page-readiness gating
+  // (readinessId passed, i.e. the above-the-fold home carousel) must start
+  // preloading immediately -- while the splash overlay covers the page the
+  // IntersectionObserver below does not fire in time, which deadlocked the
+  // splash until the 9s failsafe. Loading eager here lets real readiness
+  // resolve during the splash animation instead.
+  const [shouldLoad, setShouldLoad] = useState(!!readinessId);
+
+  // Report this carousel's own preload-done state to the page-level
+  // readiness gate, when asked to (readinessId set). `ready` already means
+  // "every tile in the current list has resolved its preload probe (or hit
+  // the per-tile 3.5s cap)", the same signal this component already uses
+  // internally to flip into its post-load layout-measuring effect below --
+  // reusing it here means the splash gate and the carousel's own internal
+  // logic can never disagree about what "ready" means.
+  useRegisterReadiness(readinessId ?? "", ready, !!readinessId);
 
   useEffect(() => { dirRef.current = direction === "right" ? -1 : 1; }, [direction]);
 
@@ -515,10 +531,24 @@ export function LogoCarousel({ items, speed = 0.575 }: { items: { name: string; 
  );
 }
 
-export function VideoPlaylist({ videos }: { videos: string[] }) {
+export function VideoPlaylist({ videos, readinessId }: { videos: string[]; /** Opt-in page-readiness registration, see SmoothCarousel's readinessId. */ readinessId?: string }) {
  const videoRef = useRef<HTMLVideoElement>(null);
  const idxRef = useRef(0);
  const wrapRef = useRef<HTMLDivElement>(null);
+ // 2026-12-24 (Claude): the hero video has no other "is it actually ready"
+ // signal today (it just sets .src and calls .load()/.play()) -- add one
+ // here so the home-page loading gate can wait on it too. Resolves on
+ // loadeddata (first frame decodable) OR error (never hang the gate on a
+ // broken clip) OR a 3s cap, matching the same "don't let one slow/broken
+ // asset trap the whole page" philosophy as the carousel preload probe.
+ const [videoReady, setVideoReady] = useState(!readinessId);
+ useRegisterReadiness(readinessId ?? "", videoReady, !!readinessId);
+ useEffect(() => {
+   if (!readinessId) return;
+   setVideoReady(false);
+   const cap = window.setTimeout(() => setVideoReady(true), 3000);
+   return () => window.clearTimeout(cap);
+ }, [readinessId, videos]);
 
  const advance = useCallback(() => {
  idxRef.current = (idxRef.current + 1) % videos.length;
@@ -563,6 +593,8 @@ export function VideoPlaylist({ videos }: { videos: string[] }) {
   aria-hidden="true"
   tabIndex={-1}
   onEnded={advance}
+  onLoadedData={() => { if (readinessId) setVideoReady(true); }}
+  onError={() => { if (readinessId) setVideoReady(true); }}
   // 2026-12-24 (Claude): this is the hero's own logo-intro video, already
   // the first thing visible on load (unlike the off-screen carousel tiles
   // below, which stay gated behind shouldLoad) -- "metadata" meant it

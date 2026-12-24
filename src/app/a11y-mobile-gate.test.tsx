@@ -207,7 +207,12 @@ describe("splash entry", () => {
     // waits on input; the loader resolves on its own around 2.6s, and a
     // tap/click or any key skips straight through.
     const root = read("components", "HomeEntry.tsx");
-    expect(root).toMatch(/<RandomLoader onDone=\{finish\} \/>/);
+    // 2026-12-24: the loader's onDone now marks the brand animation finished;
+    // reveal waits for real homepage readiness (hero video + first carousel)
+    // before finish(), with tap/key still skipping straight through.
+    expect(root).toMatch(/<RandomLoader onDone=\{\(\) => setAnimDone\(true\)\} \/>/);
+    expect(root).toMatch(/allRegisteredReady/);
+    expect(root).toMatch(/<ReadinessProvider>/);
     expect(root).toMatch(/const skip = \(\) => finish\(\)/);
     expect(root).toMatch(/window\.addEventListener\("keydown", skip\)/);
     expect(fs.existsSync(srcPath("components", "splash", "LoadingScreens.tsx"))).toBe(true);

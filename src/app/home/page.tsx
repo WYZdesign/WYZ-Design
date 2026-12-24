@@ -107,7 +107,7 @@ export default function HomePage() {
     <div className="absolute inset-0 flex items-center justify-center">
     {/* Background: video fills entire hero */}
     <div className="absolute inset-0 z-0 bg-black">
-    <VideoPlaylist videos={logoIntros} />
+    <VideoPlaylist videos={logoIntros} readinessId="home-hero-video" />
     </div>
      {/* 80% + 30% black overlay (or overall opacity increase) between video and text */}
        <div className="absolute inset-0 bg-black/65 z-[1]" />
@@ -206,7 +206,7 @@ export default function HomePage() {
 <ScrollReveal animation="fadeIn" duration={1}>
    <ImageReveal direction="up">
    <section className="py-2 w-full relative overflow-hidden">
-   <SmoothCarousel items={MIXED_CAROUSEL_1} speed={0.6325} direction="right" shuffleOnMount />
+   <SmoothCarousel items={MIXED_CAROUSEL_1} speed={0.6325} direction="right" shuffleOnMount readinessId="home-carousel-1" />
    </section>
    </ImageReveal>
    </ScrollReveal>
