@@ -195,10 +195,23 @@ export default function NsfwImage({
   const [isNsfw, setIsNsfw] = useState(alwaysBlurred);
   const [revealed, setRevealed] = useState(false);
   const [scanning, setScanning] = useState(false);
+  // 2026-12-24 (site session safety pass): until a scan resolves (or a cached
+  // result is loaded), keep the image blurred. Previously a first-time visitor
+  // saw the raw image unblurred for the whole worker/model scan window before
+  // a flag could possibly apply. Now pending = blurred/safe resting state,
+  // unblurring only once classified safe (or age-verified tap-to-reveal).
+  const [scanResolved, setScanResolved] = useState(false);
   const imgRef = useRef<HTMLImageElement>(null);
   const scannedRef = useRef(false);
+  const onDetectedRef = useRef(onNsfwDetected);
+  useEffect(() => { onDetectedRef.current = onNsfwDetected; }, [onNsfwDetected]);
 
   useEffect(() => {
+    setIsNsfw(alwaysBlurred);
+    setRevealed(false);
+    setScanning(false);
+    setScanResolved(false);
+    scannedRef.current = false;
     if (typeof window === "undefined") return;
     const cacheKey = `nsfw:${src}`;
     const cached = localStorage.getItem(cacheKey);
@@ -208,14 +221,15 @@ export default function NsfwImage({
         if (Date.now() - parsed.ts < 7 * 24 * 60 * 60 * 1000) {
           if (parsed.nsfw) {
             setIsNsfw(true);
-            onNsfwDetected?.(src, parsed.label, 1);
+            onDetectedRef.current?.(src, parsed.label, 1);
           }
           scannedRef.current = true;
+          setScanResolved(true);
           return;
         }
       } catch { /* skip malformed cache */ }
     }
-  }, [src, onNsfwDetected]);
+  }, [src, alwaysBlurred]);
 
   const scanImage = useCallback(async (img: HTMLImageElement) => {
     if (scannedRef.current || alwaysBlurred) return;
@@ -234,7 +248,7 @@ export default function NsfwImage({
 
       if (result.nsfw) {
         setIsNsfw(true);
-        onNsfwDetected?.(src, result.label, result.confidence);
+        onDetectedRef.current?.(src, result.label, result.confidence);
       }
       localStorage.setItem(
         `nsfw:${src}`,
@@ -244,15 +258,28 @@ export default function NsfwImage({
       logger.warn("nsfw-image", `Scan failed for ${src}: ${(e as Error).message}`);
     } finally {
       setScanning(false);
+      setScanResolved(true);
     }
-  }, [src, alwaysBlurred, onNsfwDetected]);
+  }, [src, alwaysBlurred]);
 
   const handleReveal = useCallback(() => {
     setRevealed(true);
     onReveal?.();
   }, [onReveal]);
 
-  const showBlur = (isNsfw || alwaysBlurred) && !revealed;
+  // If the browser already had the image cached before hydration attached
+  // onLoad, kick off the scan from the effect instead of leaving it pending.
+  useEffect(() => {
+    const img = imgRef.current;
+    if (!img || scannedRef.current || alwaysBlurred) return;
+    if (img.complete && img.naturalWidth > 0) {
+      void scanImage(img);
+    }
+  }, [scanImage, alwaysBlurred]);
+
+  const pendingScan = !alwaysBlurred && !scanResolved;
+  const confirmedBlur = isNsfw || alwaysBlurred;
+  const showBlur = (confirmedBlur || pendingScan) && !revealed;
 
   return (
     // 2026-12-19 (Claude): used to put the caller's sizing className (e.g.
@@ -294,7 +321,7 @@ export default function NsfwImage({
         </div>
       )}
 
-      {showBlur && canReveal && (
+      {confirmedBlur && !revealed && canReveal && (
         <button
           onClick={(e) => { e.stopPropagation(); handleReveal(); }}
           className="absolute inset-0 z-20 flex items-center justify-center bg-black/20 hover:bg-black/30 transition-colors cursor-pointer group"
@@ -306,7 +333,7 @@ export default function NsfwImage({
         </button>
       )}
 
-      {showBlur && !canReveal && (
+      {confirmedBlur && !revealed && !canReveal && (
         <div className="absolute inset-0 z-20 flex items-center justify-center bg-black/30">
           <div className="bg-black/70 text-white/70 px-4 py-2 text-[11px] font-heading font-bold tracking-[0.1em] uppercase">
             18+ CONTENT

@@ -26,6 +26,7 @@ describe("home carousel rules", () => {
   it("never repeats a source within a carousel or across the home page carousels", () => {
     const all = carousels.flat().map((item) => item.src);
     expect(new Set(all).size).toBe(all.length);
+    expect(all).not.toContain("/images/models/CORI/Cori-159.JPG");
     for (const carousel of carousels) {
       const srcs = carousel.map((item) => item.src);
       expect(new Set(srcs).size).toBe(srcs.length);

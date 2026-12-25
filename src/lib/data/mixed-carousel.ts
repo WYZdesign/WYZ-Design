@@ -48,8 +48,13 @@ function seededShuffle<T>(array: T[], seed: number): T[] {
 // the three pools disjoint so a source can never appear as two types.
 const unique = <T,>(arr: T[]) => Array.from(new Set(arr));
 
+// Known explicit photo that slipped past the keyword filter (found live
+// during Claude's Round 15 mobile audit). Keep it off the public home
+// carousel entirely; NsfwImage scanning remains the safety net for any
+// other mis-filed photos.
+const HOME_CAROUSEL_EXCLUDED = new Set(["/images/models/CORI/Cori-159.JPG"]);
 const photoPool = unique([...HERO_IMAGES_RAW, ...MODELS_RAW_RECORDS]).filter(
-  (src) => !isNsfwPath(src)
+  (src) => !isNsfwPath(src) && !HOME_CAROUSEL_EXCLUDED.has(src)
 );
 const photoSet = new Set(photoPool);
 const designPool = unique(DESIGN_SHOWCASE_RAW).filter(
