@@ -110,7 +110,22 @@ export default function Footer() {
       <div className="bg-[#111] dark:bg-[#111]">
         <div className="max-w-[115rem] mx-auto px-6 lg:px-12 py-20 sm:py-24 lg:py-32 flex flex-col md:flex-row items-center justify-between gap-10 md:gap-16">
           <div className="text-center md:text-left">
-            <h3 className="text-white dark:text-white font-heading font-bold text-xl sm:text-2xl tracking-[0.08em] whitespace-nowrap">STAY IN THE LOOP</h3>
+            <h3 className="text-white dark:text-white font-heading font-bold text-xl sm:text-2xl tracking-[0.08em] whitespace-nowrap text-center md:text-left">STAY IN THE LOOP</h3>
+            {/* 2026-12-25 (Claude): every h1-h6 is forced text-align:center
+                site-wide by a global base rule in globals.css with no opt-out,
+                which beats an *inherited* alignment from a parent every time
+                (an inherited value has zero CSS specificity, so even a bare
+                h3{text-align:center} tag-selector rule always wins over it).
+                The wrapping div above is text-center md:text-left, and the
+                paragraph below it correctly follows that (plain elements
+                inherit normally) -- but this heading, having no text-align
+                class of its own, stayed forced-centered at every width,
+                including desktop, while the paragraph beneath it correctly
+                went left-aligned there: a centered title sitting over
+                left-aligned body copy on every single page (this footer is
+                global). Matching the wrapper's own responsive classes
+                directly on the heading (a Tailwind class always outranks a
+                plain-tag rule by specificity) fixes it at every breakpoint. */}
             <p className={`${textSecondary} text-[14px] mt-1`}>Get exclusive updates, promotions, and behind-the-scenes content.</p>
             {/* 2026-12-09 (Claude): flex-wrap let this row break onto a second
                 line on narrow phones (confirmed on iPhone 13). Smaller icons +

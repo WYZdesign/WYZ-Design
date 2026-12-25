@@ -55,9 +55,28 @@ export default function CreativeConsultation() {
           </h1>
           <p className="text-lg text-[#666665] dark:text-white/60 mb-12">A free 30-minute session to explore your vision, define your brand, and map out a creative strategy, no strings attached.</p>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-12 mb-16">
+          {/* 2026-12-25 (Claude): this two-column block sits inside the page's
+              outer text-center wrapper (the hero title/intro above are meant
+              centered), but its own content -- a bulleted list and a
+              pricing table using flex justify-between rows -- was always
+              meant to read left-aligned, the way any list or price sheet
+              does. Nothing here reset that inherited text-center back to
+              left, so the left-aligned icon bullets/the pricing component
+              themselves still visually landed left (thanks to flex), but
+              their actual *text* inherited center alignment, and the two
+              headings above them were forced to it a second time
+              independently (h1-h6 are globally text-align:center in
+              globals.css, which beats an inherited value regardless, so a
+              plain text-left here wouldn't have fixed the headings alone).
+              Live-confirmed on production: both headings centered, with a
+              wrapped bullet line centering its second line under the first
+              instead of staying flush left under the arrow icon. text-left
+              here resets the whole block for every normal child; the two
+              headings below carry their own text-left for the same reason
+              the FAQ/footer fixes needed one. */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-12 mb-16 text-left">
             <div>
-              <h2 className="text-[1.5rem] sm:text-[1.75rem] md:text-[2rem] lg:text-[2.5rem] font-heading font-bold tracking-[0.15em] uppercase text-[#333333] dark:text-[#e0e0e0] mb-4">What to Expect</h2>
+              <h2 className="text-[1.5rem] sm:text-[1.75rem] md:text-[2rem] lg:text-[2.5rem] font-heading font-bold tracking-[0.15em] uppercase text-[#333333] dark:text-[#e0e0e0] mb-4 text-left">What to Expect</h2>
               <ul className="space-y-4 text-[#666665] dark:text-white/60">
                 <li className="flex items-start gap-3">
                   <span className="text-[#DF3131] mt-1 text-xl"><GlArrowRight aria-hidden="true" /></span>
@@ -90,7 +109,7 @@ export default function CreativeConsultation() {
               </ul>
             </div>
             <div className="bg-[#f5f5f5] dark:bg-[#252528] p-8">
-              <h3 className="text-[1.25rem] sm:text-[1.5rem] md:text-[1.75rem] lg:text-[2rem] font-heading font-bold tracking-[0.15em] uppercase text-[#333333] dark:text-[#e0e0e0] mb-3">Session Details</h3>
+              <h3 className="text-[1.25rem] sm:text-[1.5rem] md:text-[1.75rem] lg:text-[2rem] font-heading font-bold tracking-[0.15em] uppercase text-[#333333] dark:text-[#e0e0e0] mb-3 text-left">Session Details</h3>
               <div className="space-y-3 text-[#666665] dark:text-white/60">
                 <div className="flex justify-between border-b border-gray-200 dark:border-[#444] pb-3">
                   <span>Duration</span>

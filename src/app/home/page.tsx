@@ -402,8 +402,18 @@ export default function HomePage() {
   <div className="max-w-7xl mx-auto px-6">
   <div className="relative flex flex-col lg:flex-row gap-8">
   <div className="lg:w-1/3 lg:sticky lg:top-28 lg:self-start">
-   <h2 className="text-[1.5rem] sm:text-[1.75rem] md:text-[2rem] lg:text-[3rem] xl:text-[3.5rem] font-heading font-black text-[#333] dark:text-white tracking-[0.08em] uppercase mb-4">FAQ</h2>
-   <div className="w-16 h-1 bg-[#DF3131] mx-auto mb-3"></div>
+   {/* 2026-12-25 (Claude): this is the one heading on the page that sits
+       beside left-aligned body copy (the intro paragraph + search box below
+       it), not inside a text-center block like every other section heading
+       -- but h2 is globally centered by default (globals.css), so with no
+       override here "FAQ" rendered centered above flush-left text, and the
+       accent bar's mx-auto centered it too, each landing at a different
+       x-position. text-left overrides the global center rule; the bar
+       drops mx-auto so it starts flush with the heading/paragraph instead
+       of floating in the middle of the column. Live-confirmed broken on
+       production before this fix. */}
+   <h2 className="text-[1.5rem] sm:text-[1.75rem] md:text-[2rem] lg:text-[3rem] xl:text-[3.5rem] font-heading font-black text-[#333] dark:text-white tracking-[0.08em] uppercase mb-4 text-left">FAQ</h2>
+   <div className="w-16 h-1 bg-[#DF3131] mb-3"></div>
   <p className="text-[#666] dark:text-white/70 text-[15px] leading-relaxed mb-4">Have questions? We have answers. If you can&apos;t find what you&apos;re looking for, reach out to our team.</p>
   <div className="relative mb-4">
   <FiSearch className="absolute left-3 top-1/2 -translate-y-1/2 text-[#666] dark:text-white/50 w-5 h-5" />
