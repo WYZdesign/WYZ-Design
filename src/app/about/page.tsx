@@ -28,7 +28,7 @@ export default function AboutPage() {
   const [isHovering, setIsHovering] = useState(false);
 
   return (
-    <PageLoadGate label="Loading about">
+    <PageLoadGate label="Loading about" mediaCapMs={2500}>
     <main className="pt-0">
       {/* HERO */}
       <ScrollReveal animation="fadeUp">

@@ -141,6 +141,70 @@ function preload(item: CarouselItem, capMs: number): Promise<boolean> {
   });
 }
 
+// 2026-12-24 (site session perf pass): only the video tiles near the visible
+// viewport should download full clips. Off-screen tiles keep metadata (so
+// dimensions/layout stay stable) and stay idle; within 250px they switch to
+// preload="auto", load in full, and play; when they scroll back out they pause.
+// Previously every <video autoPlay preload="auto"> in a mounted carousel
+// downloaded simultaneously (~7MB of intro clips on the home page).
+function CarouselVideoTile({ src, onError }: { src: string; onError: (e: React.SyntheticEvent<HTMLVideoElement>) => void }) {
+  const ref = useRef<HTMLVideoElement>(null);
+  const [loaded, setLoaded] = useState(false);
+  const [near, setNear] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (typeof IntersectionObserver === "undefined") {
+      setLoaded(true);
+      setNear(true);
+      return;
+    }
+    const obs = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setLoaded(true);
+          setNear(true);
+        } else {
+          setNear(false);
+        }
+      },
+      { rootMargin: "250px 0px" }
+    );
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (loaded) {
+      if (el.preload !== "auto") {
+        el.preload = "auto";
+        el.load();
+      }
+      if (near) el.play().catch(() => {});
+      else el.pause();
+    } else if (!near) {
+      el.pause();
+    }
+  }, [loaded, near, src]);
+
+  return (
+    <video
+      ref={ref}
+      src={src}
+      className="h-full w-auto max-w-none block"
+      muted
+      loop
+      playsInline
+      preload={loaded ? "auto" : "metadata"}
+      tabIndex={-1}
+      onError={onError}
+    />
+  );
+}
+
 export function SmoothCarousel({ items, className = "", speed = 0.575, direction = "left", shuffleOnMount = false, onItemClick, readinessId }: { items: CarouselItem[]; className?: string; speed?: number; direction?: "left" | "right"; shuffleOnMount?: boolean; onItemClick?: (src: string) => void; /** Opt-in: registers this carousel's preload-ready state with the page's loading gate (see usePageReadiness). Only the above-the-fold carousel on home/page.tsx passes this -- the others intentionally stay lazy/ungated, same as before. */ readinessId?: string }) {
   const trackRef = useRef<HTMLDivElement>(null);
   const offsetRef = useRef(0);
@@ -291,8 +355,9 @@ export function SmoothCarousel({ items, className = "", speed = 0.575, direction
     // entirely; a real scroll in/out still pauses and resumes it normally.
     const obs = new IntersectionObserver(([e]) => {
       paused.current = !e.isIntersecting;
-      // Pause off-screen videos so a long strip of clips does not burn CPU/battery.
-      sec.querySelectorAll("video").forEach((v) => { if (e.isIntersecting) v.play().catch(() => {}); else v.pause(); });
+      // Video tiles gate their own play/pause per-tile via CarouselVideoTile's
+      // own IntersectionObserver (rootMargin 250px), so only visible/near tiles
+      // download and play; no bulk play() over offscreen clips here.
     }, { threshold: 0 });
     obs.observe(sec);
     return () => obs.disconnect();
@@ -383,27 +448,8 @@ export function SmoothCarousel({ items, className = "", speed = 0.575, direction
           return (
             <div key={i} className="group flex-none h-full relative overflow-hidden rounded-sm" onClick={onItemClick && !isVideo(item) ? () => onItemClick(src) : undefined}>
               {isVideo(item) ? (
-                <video
+                <CarouselVideoTile
                   src={src}
-                  className="h-full w-auto max-w-none block"
-                  muted
-                  loop
-                  autoPlay
-                  playsInline
-                  // 2026-12-24 (Claude): this tag only mounts once shouldLoad
-                  // has gone true (IntersectionObserver-gated, see above) and
-                  // the readiness probe above has already resolved -- so by
-                  // the time this exists, it's already near-viewport, not
-                  // part of the initial page-load burst the "metadata" probe
-                  // choice was protecting against. "metadata" here meant the
-                  // browser fetched only the first frame and then streamed
-                  // the rest just-in-time during autoplay, which is exactly
-                  // what read as mid-playback stutter/skipping on a slower
-                  // connection. "auto" tells it to fetch the whole (short,
-                  // pre-cut) clip up front instead, same as a real streaming
-                  // site buffering before play.
-                  preload="auto"
-                  tabIndex={-1}
                   onError={(e) => { e.currentTarget.style.setProperty("visibility", "hidden"); }}
                 />
               ) : isPhotographyTile(item) ? (
