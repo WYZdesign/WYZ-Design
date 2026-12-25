@@ -147,9 +147,9 @@ export default function PartnershipsPage() {
                 <p className="text-[15px] text-[#666] dark:text-white/60 mb-6">{tier.desc}</p>
                 <ul className="space-y-3">
                   {tier.perks.map((perk) => (
-                    <li key={perk} className="flex items-start gap-2 text-[14px] text-[#555] dark:text-white/50">
+                    <li key={perk} className="flex items-start justify-center gap-2 text-[14px] text-[#555] dark:text-white/50 text-center">
                       <span className="text-[#DF3131] mt-0.5 shrink-0"><CheckIcon /></span>
-                      {perk}
+                      <span className="text-center">{perk}</span>
                     </li>
                   ))}
                 </ul>
@@ -184,13 +184,13 @@ export default function PartnershipsPage() {
 
               <div className="border border-[#E2E2E2] dark:border-[#444] rounded-2xl overflow-hidden bg-white dark:bg-[#1C1C1E]">
                 {board?.leaders.map((leader, i) => (
-                  <div key={leader.name} className={`flex items-center gap-4 px-6 py-5 ${i > 0 ? "border-t border-[#E2E2E2] dark:border-[#444]" : ""}`}>
+                  <div key={leader.name} className={`flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-4 px-6 py-5 text-center ${i > 0 ? "border-t border-[#E2E2E2] dark:border-[#444]" : ""}`}>
                     <span className={`w-8 h-8 shrink-0 flex items-center justify-center rounded-full font-heading font-bold text-[14px] ${i === 0 ? "bg-[#DF3131] text-white" : "bg-[#DF3131]/10 text-[#DF3131]"}`}>
                       {i + 1}
                     </span>
-                    <span className="flex-1 min-w-0 truncate font-heading font-bold text-[15px] tracking-[0.04em] text-[#333] dark:text-white">{leader.name}</span>
-                    <span className="text-[14px] text-[#666] dark:text-white/60 whitespace-nowrap hidden sm:block">{leader.conversions} {leader.conversions === 1 ? "referral" : "referrals"}</span>
-                    <span className="font-heading font-bold text-[15px] text-[#DF3131] whitespace-nowrap">${leader.earned.toLocaleString()}</span>
+                    <span className="min-w-0 font-heading font-bold text-[15px] tracking-[0.04em] text-[#333] dark:text-white text-center">{leader.name}</span>
+                    <span className="text-[14px] text-[#666] dark:text-white/60 whitespace-nowrap text-center">{leader.conversions} {leader.conversions === 1 ? "referral" : "referrals"}</span>
+                    <span className="font-heading font-bold text-[15px] text-[#DF3131] whitespace-nowrap text-center">${leader.earned.toLocaleString()}</span>
                   </div>
                 ))}
               </div>

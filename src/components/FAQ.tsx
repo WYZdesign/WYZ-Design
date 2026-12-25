@@ -24,14 +24,14 @@ export default function FAQ() {
         <div className="space-y-2">
           {FAQS.map((f, i) => (
             <div key={i} className="border border-[#E2E2E2] dark:border-[#444] bg-white dark:bg-[#252528]">
-              <button onClick={() => setOpen(open === i ? null : i)} className="w-full flex items-center justify-between px-5 py-4 text-left hover:bg-gray-50 dark:hover:bg-[#252528] transition-colors whitespace-normal">
-                <span className="text-[14px] font-semibold text-[#333333] dark:text-white pr-4">{f.q}</span>
+              <button onClick={() => setOpen(open === i ? null : i)} className="w-full flex items-center justify-center gap-3 px-5 py-4 text-center hover:bg-gray-50 dark:hover:bg-[#252528] transition-colors whitespace-normal">
+                <span className="text-[14px] font-semibold text-[#333333] dark:text-white pr-4 text-center">{f.q}</span>
                 {open === i ? <FiMinus className="w-4 h-4 text-[#DF3131] shrink-0" /> : <FiPlus className="w-4 h-4 text-[#666] dark:text-white/50 shrink-0" />}
               </button>
               <AnimatePresence>
                 {open === i && (
                   <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden">
-                    <p className="px-5 pb-4 text-[13px] text-[#666665] dark:text-white/70 leading-relaxed">{f.a}</p>
+                    <p className="px-5 pb-4 text-[13px] text-[#666665] dark:text-white/70 leading-relaxed text-center">{f.a}</p>
                   </motion.div>
                 )}
               </AnimatePresence>

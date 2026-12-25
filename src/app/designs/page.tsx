@@ -279,35 +279,35 @@ export default function DesignsPage() {
  <ScrollReveal animation="fadeUp" delay={0.1}>
   <section className="py-8 bg-white dark:bg-[#1C1C1E] border-b border-[1.5px] border-[#E2E2E2] dark:border-[#444]">
  <div className="max-w-[130rem] mx-auto px-6 lg:px-12">
-  <div className="flex flex-wrap items-center justify-between mb-4 gap-x-6 gap-y-2">
-  <div className="text-left">
-    <h2 className="text-[1.5rem] lg:text-[2rem] font-heading font-black text-[#333] dark:text-[#e0e0e0] tracking-[0.06em] mb-0 whitespace-nowrap !max-w-none">MERCH SHOP</h2>
+  <div className="flex flex-col items-center justify-center mb-4 gap-3 text-center">
+  <div className="text-center">
+    <h2 className="text-[1.5rem] lg:text-[2rem] font-heading font-black text-[#333] dark:text-[#e0e0e0] tracking-[0.06em] mb-0 whitespace-nowrap !max-w-none text-center">MERCH SHOP</h2>
   </div>
-   <Link href="/merch" className="inline-flex items-center gap-2 px-6 py-2.5 bg-[#333] text-white dark:bg-white dark:text-[#111] border-[1.5px] border-[#333] dark:border-white text-[14px] font-bold tracking-[0.1em] hover:bg-[#DF3131] hover:text-white hover:border-[#DF3131] dark:hover:bg-[#DF3131] dark:hover:text-white dark:hover:border-[#DF3131] transition-all">VIEW ALL <FiArrowRight className="w-4 h-4" /></Link>
+   <Link href="/merch" className="inline-flex items-center justify-center gap-2 px-6 py-2.5 bg-[#333] text-white dark:bg-white dark:text-[#111] border-[1.5px] border-[#333] dark:border-white text-[14px] font-bold tracking-[0.1em] hover:bg-[#DF3131] hover:text-white hover:border-[#DF3131] dark:hover:bg-[#DF3131] dark:hover:text-white dark:hover:border-[#DF3131] transition-all">VIEW ALL <FiArrowRight className="w-4 h-4" /></Link>
  </div>
  <div className="relative">
  <div ref={merchScrollRef} className="flex gap-2 overflow-x-auto pb-2 px-6" style={{ scrollbarWidth: "none" }}>
 {merchProducts.map((p) => (
- <button key={p.id} type="button" onClick={() => setSelectedMerchProduct(p)} className="flex-none w-[27.8vw] min-w-[252px] sm:w-[17.2vw] sm:min-w-[159px] group cursor-pointer block text-left bg-transparent border-0 p-0" aria-label={`Quick view ${p.name}`}>
+ <button key={p.id} type="button" onClick={() => setSelectedMerchProduct(p)} className="flex-none w-[27.8vw] min-w-[252px] sm:w-[17.2vw] sm:min-w-[159px] group cursor-pointer block text-center bg-transparent border-0 p-0" aria-label={`Quick view ${p.name}`}>
     <div className="aspect-square relative dark:bg-[#252528] overflow-hidden mb-2 rounded-md">
       <Image src={p.image} alt={p.name} fill sizes="17vw" loading="eager" className="w-full h-full object-contain group-hover:scale-[1.02] transition-transform duration-500" />
       <div className="absolute inset-x-0 bottom-0 flex justify-center pb-2 pt-8 bg-gradient-to-t from-black/60 to-transparent transition-opacity duration-300 opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 [@media(hover:none)]:opacity-100">
         <span className="bg-[#DF3131] text-white text-[11px] font-bold tracking-[0.1em] uppercase px-5 py-2">Quick View</span>
       </div>
    </div>
-   <p className="text-[12px] font-bold text-[#333] dark:text-[#e0e0e0] truncate tracking-wide mb-2">{p.name}</p>
-  <p className="text-[13px] text-[#666] dark:text-[#b0b0b0]">{fmt(p.price)}</p>
+   <p className="text-[12px] font-bold text-[#333] dark:text-[#e0e0e0] truncate tracking-wide mb-2 text-center">{p.name}</p>
+  <p className="text-[13px] text-[#666] dark:text-[#b0b0b0] text-center">{fmt(p.price)}</p>
  </button>
  ))}
  {merchProducts.length > 0 && merchProducts.length < 6 && (
-  <Link href="/merch" className="flex-none w-[27.8vw] min-w-[252px] sm:w-[17.2vw] sm:min-w-[159px] group block" aria-label="Shop the full merch collection">
+  <Link href="/merch" className="flex-none w-[27.8vw] min-w-[252px] sm:w-[17.2vw] sm:min-w-[159px] group block text-center" aria-label="Shop the full merch collection">
     <div className="aspect-square relative overflow-hidden mb-2 rounded-md bg-[#333] dark:bg-[#252528] flex flex-col items-center justify-center text-center p-4 border-2 border-dashed border-[#DF3131]/60 group-hover:border-[#DF3131] transition-colors">
       <span className="font-heading font-black text-white text-[1.1rem] tracking-[0.06em] uppercase">New drops</span>
       <span className="text-white/70 text-[12px] mt-1">More pieces printed to order</span>
       <span className="mt-3 text-[11px] font-bold tracking-[0.1em] uppercase text-white bg-[#DF3131] px-4 py-2">Shop all</span>
     </div>
-    <p className="text-[12px] font-bold text-[#333] dark:text-[#e0e0e0] tracking-wide mb-2">Full collection</p>
-    <p className="text-[13px] text-[#666] dark:text-[#b0b0b0]">See everything</p>
+    <p className="text-[12px] font-bold text-[#333] dark:text-[#e0e0e0] tracking-wide mb-2 text-center">Full collection</p>
+    <p className="text-[13px] text-[#666] dark:text-[#b0b0b0] text-center">See everything</p>
   </Link>
  )}
  </div>
@@ -325,23 +325,23 @@ export default function DesignsPage() {
  <div className="space-y-4 mb-4 max-h-[320px] overflow-y-auto">
  <div className="flex gap-2 items-start">
  <div className="w-8 h-8 rounded-full bg-[#DF3131] flex items-center justify-center flex-shrink-0"><span className="text-white text-[11px] font-bold">AI</span></div>
-  <div className="bg-gray-100 rounded-2xl rounded-tl-none px-5 py-3 text-[15px] text-[#333] max-w-[85%]">Hey! I'm your design concept generator. Describe your vision, a mood, a theme, a feeling, and I'll give you creative direction.</div>
+  <div className="bg-gray-100 rounded-2xl rounded-tl-none px-5 py-3 text-[15px] text-[#333] max-w-[85%] text-center">Hey! I'm your design concept generator. Describe your vision, a mood, a theme, a feeling, and I'll give you creative direction.</div>
  </div>
  {conceptText && conceptResponse && (
  <>
  <div className="flex gap-2 items-start justify-end">
- <div className="bg-[#DF3131] text-white rounded-2xl rounded-tr-none px-5 py-3 text-[15px] max-w-[85%]">{conceptText}</div>
+ <div className="bg-[#DF3131] text-white rounded-2xl rounded-tr-none px-5 py-3 text-[15px] max-w-[85%] text-center">{conceptText}</div>
  </div>
  <div className="flex gap-2 items-start">
  <div className="w-8 h-8 rounded-full bg-[#DF3131] flex items-center justify-center flex-shrink-0"><span className="text-white text-[11px] font-bold">AI</span></div>
- <div className="bg-gray-100 rounded-2xl rounded-tl-none px-5 py-3 text-[15px] text-[#333] max-w-[85%] whitespace-pre-line">{conceptResponse}</div>
+ <div className="bg-gray-100 rounded-2xl rounded-tl-none px-5 py-3 text-[15px] text-[#333] max-w-[85%] whitespace-pre-line text-center">{conceptResponse}</div>
  </div>
  </>
  )}
  {conceptLoading && (
  <div className="flex gap-2 items-start">
  <div className="w-8 h-8 rounded-full bg-[#DF3131] flex items-center justify-center flex-shrink-0"><span className="text-white text-[11px] font-bold">AI</span></div>
- <div className="bg-gray-100 rounded-2xl rounded-tl-none px-5 py-3 text-[15px] text-[#666]">Generating concepts...</div>
+ <div className="bg-gray-100 rounded-2xl rounded-tl-none px-5 py-3 text-[15px] text-[#666] text-center">Generating concepts...</div>
  </div>
  )}
  </div>
@@ -363,17 +363,17 @@ export default function DesignsPage() {
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
       {CASE_STUDIES.map((c) => (
         <Link key={c.slug} href={c.url ?? `/designs/${c.slug}`} {...(c.url ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-          className="group relative overflow-hidden rounded-xl border border-[#E2E2E2] dark:border-[#444] p-7 min-h-[190px] flex flex-col justify-between transition-all duration-500 hover:-translate-y-1.5 hover:shadow-2xl"
+          className="group relative overflow-hidden rounded-xl border border-[#E2E2E2] dark:border-[#444] p-7 min-h-[190px] flex flex-col items-center justify-between text-center transition-all duration-500 hover:-translate-y-1.5 hover:shadow-2xl"
           style={{ background: `linear-gradient(135deg, ${c.accent}14, transparent 60%)` }}>
           <span className="pointer-events-none absolute -right-12 -top-12 w-44 h-44 rounded-full opacity-20 transition-all duration-700 group-hover:scale-150 group-hover:opacity-30" style={{ background: `radial-gradient(circle, ${c.accent}, transparent 70%)` }} />
-          <div className="relative z-10">
+          <div className="relative z-10 text-center">
             <span className="text-[11px] font-bold tracking-[0.25em] uppercase text-[color:var(--ci)] dark:text-[color:var(--ca)]" style={{ "--ci": (c as { ink?: string }).ink || c.accent, "--ca": c.accent } as React.CSSProperties}>{c.tag}</span>
-            <h3 className="font-heading font-black text-[1.35rem] sm:text-[1.6rem] tracking-[0.02em] text-[#333] dark:text-white mt-2 leading-tight">{c.name}</h3>
-            <p className="text-[14px] text-[#666] dark:text-white/60 mt-2 max-w-md leading-relaxed">{c.blurb}</p>
+            <h3 className="font-heading font-black text-[1.35rem] sm:text-[1.6rem] tracking-[0.02em] text-[#333] dark:text-white mt-2 leading-tight text-center">{c.name}</h3>
+            <p className="text-[14px] text-[#666] dark:text-white/60 mt-2 max-w-md leading-relaxed mx-auto text-center">{c.blurb}</p>
           </div>
-          <div className="relative z-10 flex items-end justify-between mt-6">
+          <div className="relative z-10 flex flex-col items-center justify-center gap-2 mt-6 text-center">
             <span className="font-heading font-black text-[1.15rem] xl:text-[1.35rem] leading-none text-[color:var(--ci)] dark:text-[color:var(--ca)]" style={{ "--ci": (c as { ink?: string }).ink || c.accent, "--ca": c.accent } as React.CSSProperties}>{c.stat}</span>
-            <span className="inline-flex items-center gap-2 text-[12px] font-bold tracking-[0.12em] uppercase text-[#333] dark:text-white transition-all">
+            <span className="inline-flex items-center justify-center gap-2 text-[12px] font-bold tracking-[0.12em] uppercase text-[#333] dark:text-white transition-all">
               {c.url ? "Visit" : "Read"} <FiArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
             </span>
           </div>

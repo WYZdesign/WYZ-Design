@@ -17,9 +17,9 @@ export default function ThreadFilterBar({ sortTab, setSortTab, activeCat, setAct
 }) {
   return (
     <>
-                  <div className="flex items-center justify-between mb-6">
-                    <h2 className="font-heading font-bold text-[18px] tracking-[0.08em] text-[#333] dark:text-[#e0e0e0] mb-4">DISCUSSIONS</h2>
-                    <span className="text-[12px] font-bold tracking-[0.12em] uppercase text-[#DF3131] mb-2">{visibleThreads.length} threads</span>
+                  <div className="flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-4 mb-6 text-center">
+                    <h2 className="font-heading font-bold text-[18px] tracking-[0.08em] text-[#333] dark:text-[#e0e0e0] mb-0 text-center">DISCUSSIONS</h2>
+                    <span className="text-[12px] font-bold tracking-[0.12em] uppercase text-[#DF3131] mb-0 text-center">{visibleThreads.length} threads</span>
                   </div>
 
                   {/* Unified Dynamic Filter Bar */}
@@ -31,7 +31,7 @@ export default function ThreadFilterBar({ sortTab, setSortTab, activeCat, setAct
                           aria-label="Sort posts"
                           value={sortTab}
                           onChange={(e) => setSortTab(e.target.value as "hot" | "new" | "top")}
-                          className="w-full appearance-none px-4 py-3 pr-10 bg-white dark:bg-[#252528] border border-[#E2E2E2] dark:border-[#333] text-[#333] dark:text-[#e0e0e0] text-[13px] font-bold tracking-[0.05em] uppercase outline-none focus:border-[#DF3131] focus:ring-1 focus:ring-[#DF3131] rounded-lg cursor-pointer"
+                          className="w-full appearance-none px-4 py-3 pr-10 bg-white dark:bg-[#252528] border border-[#E2E2E2] dark:border-[#333] text-[#333] dark:text-[#e0e0e0] text-[13px] font-bold tracking-[0.05em] uppercase text-center outline-none focus:border-[#DF3131] focus:ring-1 focus:ring-[#DF3131] rounded-lg cursor-pointer"
                         >
                           <option value="hot">Hot</option>
                           <option value="new">New</option>
@@ -55,7 +55,7 @@ export default function ThreadFilterBar({ sortTab, setSortTab, activeCat, setAct
                               setActiveCat(val);
                             }
                           }}
-                          className="w-full appearance-none px-4 py-3 pr-10 bg-white dark:bg-[#252528] border border-[#E2E2E2] dark:border-[#333] text-[#333] dark:text-[#e0e0e0] text-[13px] font-bold tracking-[0.05em] uppercase outline-none focus:border-[#DF3131] focus:ring-1 focus:ring-[#DF3131] rounded-lg cursor-pointer"
+                          className="w-full appearance-none px-4 py-3 pr-10 bg-white dark:bg-[#252528] border border-[#E2E2E2] dark:border-[#333] text-[#333] dark:text-[#e0e0e0] text-[13px] font-bold tracking-[0.05em] uppercase text-center outline-none focus:border-[#DF3131] focus:ring-1 focus:ring-[#DF3131] rounded-lg cursor-pointer"
                         >
                           <option value="all">All Categories</option>
                           {CATEGORIES.map((c) => (
@@ -81,8 +81,8 @@ export default function ThreadFilterBar({ sortTab, setSortTab, activeCat, setAct
                     </div>
 
                     {/* Desktop: Inline Composer Toggle + Quick Stats */}
-                    <div className="hidden sm:flex items-center justify-between gap-4">
-                      <div className="flex items-center gap-4 text-[12px] text-[#666] dark:text-[#b0b0b0]">
+                    <div className="hidden sm:flex flex-col items-center justify-center gap-3 text-center">
+                      <div className="flex items-center justify-center gap-4 text-[12px] text-[#666] dark:text-[#b0b0b0] text-center">
                         <span>{visibleThreads.length} threads</span>
                         <span className="px-2 py-1 bg-[#DF3131]/10 text-[#B82020] rounded-full font-bold tracking-[0.05em] uppercase">
                           {activeCat === "all" ? "All" : CATEGORIES.find(c => c.id === activeCat)?.label}

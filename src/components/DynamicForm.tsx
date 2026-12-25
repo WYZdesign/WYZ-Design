@@ -179,13 +179,13 @@ export default function DynamicForm({
   };
 
   const renderField = (field: FormField) => {
-    const inputClasses = "w-full px-4 py-3 border border-[#E2E2E2] dark:border-[#555] text-[14px] placeholder:text-[#666] text-[#333] dark:text-white dark:bg-[#252528] focus:border-[#DF3131] focus:ring-1 focus:ring-[#DF3131]/20 outline-none transition-all";
+    const inputClasses = "w-full px-4 py-3 border border-[#E2E2E2] dark:border-[#555] text-[14px] text-center placeholder:text-[#666] text-[#333] dark:text-white dark:bg-[#252528] focus:border-[#DF3131] focus:ring-1 focus:ring-[#DF3131]/20 outline-none transition-all";
     const wrapperClass = field.halfWidth ? "" : "sm:col-span-2";
 
     return (
       <div key={`${field.name}-${field.label}`} className={wrapperClass}>
         {field.type !== "checkbox" && (
-          <label htmlFor={field.name} className="block text-[13px] font-heading font-semibold tracking-[0.08em] uppercase text-[#333] dark:text-[#e0e0e0] mb-2">
+          <label htmlFor={field.name} className="block text-center text-[13px] font-heading font-semibold tracking-[0.08em] uppercase text-[#333] dark:text-[#e0e0e0] mb-2">
             {field.label}{field.required && " *"}
           </label>
         )}
@@ -196,9 +196,9 @@ export default function DynamicForm({
               type="file"
               accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm,video/quicktime"
               onChange={(e) => handleFile(field, e.target.files?.[0] || null)}
-              className="block w-full text-[13px] text-[#666] file:mr-3 file:px-4 file:py-2 file:border-0 file:bg-[#333] file:text-white file:text-[12px] file:font-bold file:tracking-[0.08em] file:uppercase hover:file:bg-[#DF3131] file:cursor-pointer"
+              className="block w-full text-center text-[13px] text-[#666] file:mr-3 file:px-4 file:py-2 file:border-0 file:bg-[#333] file:text-white file:text-[12px] file:font-bold file:tracking-[0.08em] file:uppercase hover:file:bg-[#DF3131] file:cursor-pointer"
             />
-            <div className="mt-2 text-[12px]">
+            <div className="mt-2 text-center text-[12px]">
               {uploads[field.name]?.status === "uploading" && <span className="text-[#666]">Uploading {uploads[field.name]?.name}...</span>}
               {uploads[field.name]?.status === "done" && <span className="text-[#2E7D32]">Attached: {uploads[field.name]?.name}</span>}
               {uploads[field.name]?.status === "error" && <span className="text-[#DF3131]">{uploads[field.name]?.error}</span>}
@@ -229,14 +229,14 @@ export default function DynamicForm({
             ))}
           </select>
         ) : field.type === "checkbox" ? (
-          <label className="flex items-center gap-3 cursor-pointer">
+          <label className="flex items-center justify-center gap-3 cursor-pointer text-center">
             <input
               type="checkbox"
               checked={form[field.name] === "true"}
               onChange={(e) => update(field.name, e.target.checked ? "true" : "")}
               className="w-4 h-4 accent-[#DF3131] cursor-pointer"
             />
-            <span className="text-[13px] text-[#666]">{field.label}</span>
+            <span className="text-[13px] text-[#666] text-center">{field.label}</span>
           </label>
         ) : (
           <input
@@ -268,10 +268,10 @@ export default function DynamicForm({
         {visibleFields.map(renderField)}
       </div>
 
-      {errorMsg && <p className="text-[#DF3131] text-[13px] mt-3">{errorMsg}</p>}
+      {errorMsg && <p className="text-[#DF3131] text-[13px] mt-3 text-center">{errorMsg}</p>}
 
       {paginated ? (
-        <div className="flex gap-3 mt-6">
+        <div className="flex justify-center gap-3 mt-6">
           {page > 0 && (
             <button type="button" onClick={prevPage}
               className="flex-1 py-3.5 border border-[#E2E2E2] dark:border-[#555] text-[#333] dark:text-[#e0e0e0] font-heading font-bold text-sm tracking-[0.1em] uppercase hover:bg-gray-50 dark:hover:bg-[#333] transition-all">

@@ -152,8 +152,8 @@ export default function NomadicBreedPage({ asSection = false }: { asSection?: bo
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {issues.map((issue) => (
-              <Link key={issue.number} href={`/nomadic-breed/issue-${issue.number.toString().padStart(3, "0")}`} className="group block">
-                <div className="bg-white dark:bg-[#252528] border border-[#E2E2E2] dark:border-[#333] rounded-2xl overflow-hidden hover:border-[#DF3131]/30 hover:-translate-y-1 transition-all">
+              <Link key={issue.number} href={`/nomadic-breed/issue-${issue.number.toString().padStart(3, "0")}`} className="group block text-center">
+                <div className="bg-white dark:bg-[#252528] border border-[#E2E2E2] dark:border-[#333] rounded-2xl overflow-hidden hover:border-[#DF3131]/30 hover:-translate-y-1 transition-all text-center">
                   <div className="relative aspect-[2/3] overflow-hidden">
                     <Image
                       src={issue.coverImage}
@@ -179,12 +179,12 @@ export default function NomadicBreedPage({ asSection = false }: { asSection?: bo
                       </span>
                     </div>
                   </div>
-                  <div className="p-5">
-                    <h3 className="font-heading font-black text-[#333] dark:text-white text-[1.1rem] tracking-[0.03em] mb-2 group-hover:text-[#DF3131] transition-colors">
+                  <div className="p-5 text-center">
+                    <h3 className="font-heading font-black text-[#333] dark:text-white text-[1.1rem] tracking-[0.03em] mb-2 group-hover:text-[#DF3131] transition-colors text-center">
                       {issue.title}
                     </h3>
-                    <p className="text-[#666] dark:text-[#aaa] text-[13px] leading-relaxed mb-3 line-clamp-2">{issue.description}</p>
-                    <div className="flex flex-wrap items-center gap-3 text-[11px] font-bold tracking-[0.1em] uppercase">
+                    <p className="text-[#666] dark:text-[#aaa] text-[13px] leading-relaxed mb-3 line-clamp-2 text-center">{issue.description}</p>
+                    <div className="flex flex-wrap items-center justify-center gap-3 text-[11px] font-bold tracking-[0.1em] uppercase text-center">
                       <span className="px-2 py-0.5 bg-[#DF3131]/10 text-[#DF3131] rounded">Digital-First</span>
                       <span className="px-2 py-0.5 bg-[#6E6E6E]/10 text-[#6E6E6E] rounded">Print-Ready</span>
                     </div>
@@ -193,17 +193,17 @@ export default function NomadicBreedPage({ asSection = false }: { asSection?: bo
               </Link>
             ))}
             {[0, 1].map((i) => (
-              <div key={`placeholder-${i}`} className="bg-white dark:bg-[#252528] border border-dashed border-[#E2E2E2] dark:border-[#333] rounded-2xl overflow-hidden">
-                <div className="relative aspect-[2/3] flex items-center justify-center bg-[#F5F5F3] dark:bg-[#1C1C1E]">
-                  <span className="px-2 py-1 text-[10px] font-bold tracking-[0.1em] uppercase text-[#6B6B6B] dark:text-[#999]">
+              <div key={`placeholder-${i}`} className="bg-white dark:bg-[#252528] border border-dashed border-[#E2E2E2] dark:border-[#333] rounded-2xl overflow-hidden text-center">
+                <div className="relative aspect-[2/3] flex items-center justify-center bg-[#F5F5F3] dark:bg-[#1C1C1E] text-center">
+                  <span className="px-2 py-1 text-[10px] font-bold tracking-[0.1em] uppercase text-[#6B6B6B] dark:text-[#999] text-center">
                     Coming Soon
                   </span>
                 </div>
-                <div className="p-5">
-                  <h3 className="font-heading font-black text-[#6B6B6B] dark:text-[#999] text-[1.1rem] tracking-[0.03em] mb-2">
+                <div className="p-5 text-center">
+                  <h3 className="font-heading font-black text-[#6B6B6B] dark:text-[#999] text-[1.1rem] tracking-[0.03em] mb-2 text-center">
                     Issue {`00${i + 2}`}
                   </h3>
-                  <p className="text-[#6B6B6B] dark:text-[#999] text-[13px] leading-relaxed">In the works.</p>
+                  <p className="text-[#6B6B6B] dark:text-[#999] text-[13px] leading-relaxed text-center">In the works.</p>
                 </div>
               </div>
             ))}

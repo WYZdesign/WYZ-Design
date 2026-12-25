@@ -86,13 +86,13 @@ export default function OutreachLanding({
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-start mb-12">
-            <div>
-              <h2 className="font-heading font-black tracking-[0.1em] uppercase text-[#333] dark:text-white text-[1.25rem] sm:text-[1.5rem] mb-4">What you get</h2>
+            <div className="text-center">
+              <h2 className="font-heading font-black tracking-[0.1em] uppercase text-[#333] dark:text-white text-[1.25rem] sm:text-[1.5rem] mb-4 text-center">What you get</h2>
               <ul className="space-y-3 text-[15px] text-[#555] dark:text-white/70 leading-relaxed">
                 {details.map((d) => (
-                  <li key={d} className="flex gap-3">
+                  <li key={d} className="flex items-start justify-center gap-3 text-center">
                     <span className="mt-[7px] w-2 h-2 bg-[#DF3131] shrink-0" aria-hidden="true" />
-                    <span>{d}</span>
+                    <span className="text-center">{d}</span>
                   </li>
                 ))}
               </ul>

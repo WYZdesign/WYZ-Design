@@ -54,7 +54,7 @@ export default function LeadMagnet() {
             placeholder="Your email"
             aria-label="Email address"
             required
-            className="flex-1 px-4 py-3 text-sm text-zinc-900 bg-white rounded-lg outline-none"
+            className="flex-1 px-4 py-3 text-sm text-zinc-900 bg-white rounded-lg outline-none text-center"
           />
           <button type="submit" className="px-4 py-3 bg-zinc-900 hover:bg-black text-white text-sm font-bold rounded-lg transition-colors flex items-center gap-1">
             Send <FiArrowRight className="w-4 h-4" />

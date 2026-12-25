@@ -50,25 +50,25 @@ export default function EventGalleryIndex() {
               className="object-cover group-hover:scale-[1.02] transition-transform duration-500"
             />
           </div>
-          <div className="p-6 sm:p-8 flex flex-col justify-center">
-            <p className="text-[#DF3131] text-[11px] font-bold tracking-[0.2em] uppercase mb-2">Los Angeles · 2026</p>
-            <h2 className="text-white font-heading font-bold uppercase tracking-[0.08em] text-[1.25rem] sm:text-[1.6rem] mb-2">
+          <div className="p-6 sm:p-8 flex flex-col items-center justify-center text-center">
+            <p className="text-[#DF3131] text-[11px] font-bold tracking-[0.2em] uppercase mb-2 text-center">Los Angeles · 2026</p>
+            <h2 className="text-white font-heading font-bold uppercase tracking-[0.08em] text-[1.25rem] sm:text-[1.6rem] mb-2 text-center">
               FD Photo Mixers
             </h2>
-            <p className="text-white/60 text-sm leading-relaxed mb-4">
+            <p className="text-white/60 text-sm leading-relaxed mb-4 text-center">
               {PHOTO_MIXERS_RAW.length} mixer recaps from FD Photo Studio in DTLA, plus mixer photo highlights.
               Newest LA event coverage, updated as we shoot.
             </p>
-            <span className="text-white text-[12px] font-bold tracking-[0.12em] uppercase group-hover:text-[#DF3131] transition-colors">
+            <span className="text-white text-[12px] font-bold tracking-[0.12em] uppercase group-hover:text-[#DF3131] transition-colors text-center">
               View mixers &rarr;
             </span>
           </div>
         </div>
       </Link>
 
-      <div className="max-w-[110rem] mx-auto mb-6">
-        <p className="text-[#DF3131] text-[11px] font-bold tracking-[0.2em] uppercase mb-2">Chicago roots + client events</p>
-        <h2 className="text-white font-heading font-bold uppercase tracking-[0.08em] text-[1.25rem] sm:text-[1.5rem]">
+      <div className="max-w-[110rem] mx-auto mb-6 text-center">
+        <p className="text-[#DF3131] text-[11px] font-bold tracking-[0.2em] uppercase mb-2 text-center">Chicago roots + client events</p>
+        <h2 className="text-white font-heading font-bold uppercase tracking-[0.08em] text-[1.25rem] sm:text-[1.5rem] text-center">
           Event Photo Galleries
         </h2>
       </div>

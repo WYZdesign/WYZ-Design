@@ -110,13 +110,13 @@ export default function MerchPage() {
         <ParallaxHero />
         <section id="shop" className="section-gap">
           <div className="max-w-[82rem] mx-auto px-6 lg:px-12">
-            <div className="flex flex-col gap-5 border-b border-[#e5e2df] dark:border-[#444] pb-8 sm:flex-row sm:items-end sm:justify-between">
-              <div>
-                <p className="text-[11px] font-bold tracking-[0.22em] uppercase text-[#DF3131] mb-2">WYZ Design Merch</p>
-                <h2 className="text-[2rem] sm:text-[2.5rem] sm:whitespace-nowrap font-heading font-black tracking-[0.03em] text-[#333] dark:text-white">Shop the collection</h2>
-                <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-[#666] dark:text-[#aaa]">Crew-made pieces, printed to order. Pick a piece, choose your options, and check out securely.</p>
+            <div className="flex flex-col items-center gap-5 border-b border-[#e5e2df] dark:border-[#444] pb-8 text-center">
+              <div className="text-center">
+                <p className="text-[11px] font-bold tracking-[0.22em] uppercase text-[#DF3131] mb-2 text-center">WYZ Design Merch</p>
+                <h2 className="text-[2rem] sm:text-[2.5rem] sm:whitespace-nowrap font-heading font-black tracking-[0.03em] text-[#333] dark:text-white text-center">Shop the collection</h2>
+                <p className="mt-3 max-w-xl mx-auto text-[15px] leading-relaxed text-[#666] dark:text-[#aaa] text-center">Crew-made pieces, printed to order. Pick a piece, choose your options, and check out securely.</p>
               </div>
-              <div className="wz-hscroll">
+              <div className="wz-hscroll justify-center">
                 {CATEGORIES.map((category) => (
                   <button key={category} type="button" onClick={() => setActiveCategory(category)} aria-pressed={activeCategory === category}
                     className={`min-h-11 px-4 text-[11px] font-bold tracking-[0.08em] uppercase border transition-colors ${activeCategory === category ? "bg-[#333] text-white border-[#333] dark:bg-white dark:text-[#111] dark:border-white" : "bg-white text-[#333] border-[#d9d6d3] hover:border-[#DF3131] dark:bg-[#252528] dark:text-white dark:border-[#444]"}`}>
@@ -125,11 +125,11 @@ export default function MerchPage() {
                 ))}
               </div>
             </div>
-            <div className="mt-6 flex items-center justify-end gap-4">
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-4">
               <button type="button" onClick={() => setSizeGuide(true)} className="min-h-11 border border-[#d9d6d3] dark:border-[#444] bg-white dark:bg-[#252528] px-4 text-[11px] font-bold tracking-[0.08em] uppercase text-[#333] dark:text-white hover:border-[#DF3131] transition-colors">Size Guide</button>
-              <label className="flex items-center gap-3 text-[11px] font-bold tracking-[0.08em] uppercase text-[#555] dark:text-[#aaa]">
+              <label className="flex items-center justify-center gap-3 text-[11px] font-bold tracking-[0.08em] uppercase text-[#555] dark:text-[#aaa]">
                 Sort
-                <select value={sortBy} onChange={(event) => setSortBy(event.target.value)} className="min-h-11 border border-[#d9d6d3] dark:border-[#444] bg-white dark:bg-[#252528] px-3 text-[12px] text-[#333] dark:text-white focus:border-[#DF3131] focus:outline-none">
+                <select value={sortBy} onChange={(event) => setSortBy(event.target.value)} className="min-h-11 border border-[#d9d6d3] dark:border-[#444] bg-white dark:bg-[#252528] px-3 text-[12px] text-[#333] dark:text-white focus:border-[#DF3131] focus:outline-none text-center">
                   {SORT_OPTIONS.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
                 </select>
               </label>
@@ -151,12 +151,12 @@ export default function MerchPage() {
 
         {/* Lookbook: archive strip, swipeable, hover zoom */}
         <section className="py-14 bg-[#0A0A0A] overflow-hidden">
-          <div className="max-w-[82rem] mx-auto px-6 lg:px-12 mb-6 flex items-end justify-between gap-6">
-            <div>
-              <p className="text-[11px] font-bold tracking-[0.22em] uppercase text-[#DF3131] mb-2">Lookbook</p>
-              <h2 className="text-[2rem] sm:text-[2.5rem] font-heading font-black text-white">DBC in the wild</h2>
+          <div className="max-w-[82rem] mx-auto px-6 lg:px-12 mb-6 flex flex-col items-center justify-center gap-3 text-center">
+            <div className="text-center">
+              <p className="text-[11px] font-bold tracking-[0.22em] uppercase text-[#DF3131] mb-2 text-center">Lookbook</p>
+              <h2 className="text-[2rem] sm:text-[2.5rem] font-heading font-black text-white text-center">DBC in the wild</h2>
             </div>
-            <p className="hidden sm:block text-white/50 text-[13px] max-w-xs">Crew shots from the archive. Swipe through the full set.</p>
+            <p className="hidden sm:block text-white/50 text-[13px] max-w-xs text-center mx-auto">Crew shots from the archive. Swipe through the full set.</p>
           </div>
           <div
             ref={dbcTrackRef}
@@ -190,15 +190,15 @@ export default function MerchPage() {
 
       {sizeGuide && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4" onClick={() => setSizeGuide(false)}>
-          <div role="dialog" aria-modal="true" aria-label="Size guide" className="bg-white dark:bg-[#252528] max-w-lg w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8" onClick={(e) => e.stopPropagation()}>
-            <div className="flex items-start justify-between gap-4 mb-5">
-              <h2 className="text-[1.25rem] font-heading font-black tracking-[0.06em] uppercase text-[#333] dark:text-white">Size Guide</h2>
-              <button type="button" onClick={() => setSizeGuide(false)} aria-label="Close size guide" className="min-h-11 min-w-11 text-[#666] dark:text-[#aaa] hover:text-[#DF3131] text-xl leading-none"><GlX aria-hidden="true" /></button>
+          <div role="dialog" aria-modal="true" aria-label="Size guide" className="bg-white dark:bg-[#252528] max-w-lg w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 text-center" onClick={(e) => e.stopPropagation()}>
+            <div className="relative flex items-start justify-center gap-4 mb-5">
+              <h2 className="text-[1.25rem] font-heading font-black tracking-[0.06em] uppercase text-[#333] dark:text-white text-center">Size Guide</h2>
+              <button type="button" onClick={() => setSizeGuide(false)} aria-label="Close size guide" className="absolute right-0 top-1/2 -translate-y-1/2 min-h-11 min-w-11 text-[#666] dark:text-[#aaa] hover:text-[#DF3131] text-xl leading-none"><GlX aria-hidden="true" /></button>
             </div>
-            <h3 className="text-[11px] font-bold tracking-[0.12em] uppercase text-[#DF3131] mb-2">Tops</h3>
-            <table className="w-full text-[13px] text-[#444] dark:text-[#ccc] mb-6 border-collapse">
+            <h3 className="text-[11px] font-bold tracking-[0.12em] uppercase text-[#DF3131] mb-2 text-center">Tops</h3>
+            <table className="w-full text-[13px] text-[#444] dark:text-[#ccc] mb-6 border-collapse text-center">
               <thead>
-                <tr className="text-left text-[11px] uppercase tracking-[0.08em] text-[#888] dark:text-[#999] border-b border-[#e5e2df] dark:border-[#444]">
+                <tr className="text-center text-[11px] uppercase tracking-[0.08em] text-[#888] dark:text-[#999] border-b border-[#e5e2df] dark:border-[#444]">
                   <th className="py-2">Size</th><th className="py-2">Chest (in)</th><th className="py-2">Length (in)</th>
                 </tr>
               </thead>

@@ -37,7 +37,7 @@ export default function EventGalleryGrid({ galleries }: { galleries: EventGaller
                   requestVerification();
                 }
               }}
-              className="group border border-white/10 hover:border-[#DF3131] rounded-xl overflow-hidden bg-white/[0.03] transition-colors"
+              className="group border border-white/10 hover:border-[#DF3131] rounded-xl overflow-hidden bg-white/[0.03] transition-colors text-center"
             >
               <div className="relative aspect-[4/3] bg-black overflow-hidden">
                 <Image
@@ -55,11 +55,11 @@ export default function EventGalleryGrid({ galleries }: { galleries: EventGaller
                   </div>
                 )}
               </div>
-              <div className="p-5">
-                <h2 className="text-white font-heading font-bold uppercase tracking-[0.08em] group-hover:text-[#DF3131] transition-colors">
+              <div className="p-5 text-center">
+                <h2 className="text-white font-heading font-bold uppercase tracking-[0.08em] group-hover:text-[#DF3131] transition-colors text-center">
                   {g.label}
                 </h2>
-                <p className="text-white/55 text-sm mt-2">{g.count} photos</p>
+                <p className="text-white/55 text-sm mt-2 text-center">{g.count} photos</p>
               </div>
             </Link>
           );

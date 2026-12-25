@@ -62,8 +62,8 @@ export default function DyingBreedCrewPage() {
 
       {/* Merch Preview */}
       <section className="max-w-5xl mx-auto px-6 pb-20">
-        <div className="flex items-center justify-between mb-8">
-          <h2 className="font-heading font-black text-[#333] dark:text-[#e0e0e0] text-[1.5rem] lg:text-[2rem] tracking-[0.04em]">
+        <div className="flex flex-col items-center justify-center gap-3 mb-8 text-center">
+          <h2 className="font-heading font-black text-[#333] dark:text-[#e0e0e0] text-[1.5rem] lg:text-[2rem] tracking-[0.04em] text-center">
             Latest Drops
           </h2>
           <Link href="/merch" className="inline-flex items-center gap-2 text-[#8C6A1D] text-[14px] font-bold tracking-[0.08em] uppercase hover:gap-3 transition-all">
@@ -72,13 +72,13 @@ export default function DyingBreedCrewPage() {
         </div>
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
           {merchItems.map((item) => (
-            <Link key={item.name} href="/merch" className="group block bg-white dark:bg-[#252528] border border-[#E2E2E2] dark:border-[#333] rounded-xl overflow-hidden hover:-translate-y-1 hover:shadow-lg transition-all">
+            <Link key={item.name} href="/merch" className="group block bg-white dark:bg-[#252528] border border-[#E2E2E2] dark:border-[#333] rounded-xl overflow-hidden hover:-translate-y-1 hover:shadow-lg transition-all text-center">
               <div className="relative aspect-square bg-[#F5F5F3] dark:bg-[#1C1C1E] overflow-hidden">
                 <Image src={item.img} alt={item.name} fill className="object-contain group-hover:scale-[1.02] transition-transform duration-300" sizes="(max-width: 640px) 50vw, 33vw" />
               </div>
-              <div className="p-4">
-                <p className="font-heading font-bold text-[#333] dark:text-[#e0e0e0] text-[14px] tracking-[0.02em]">{item.name}</p>
-                <p className="text-[#8C6A1D] font-bold text-[13px] mt-1">{item.price}</p>
+              <div className="p-4 text-center">
+                <p className="font-heading font-bold text-[#333] dark:text-[#e0e0e0] text-[14px] tracking-[0.02em] text-center">{item.name}</p>
+                <p className="text-[#8C6A1D] font-bold text-[13px] mt-1 text-center">{item.price}</p>
               </div>
             </Link>
           ))}

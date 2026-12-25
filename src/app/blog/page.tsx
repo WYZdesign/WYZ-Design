@@ -61,10 +61,10 @@ export default function BlogPage() {
   <Link href={`/blog/${featured.slug}`} className="hidden lg:block relative overflow-hidden group">
   <SafeImage src={featured.img} alt={featured.title} className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-700" priority />
   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
-  <div className="absolute bottom-0 left-0 right-0 p-10 flex flex-col items-start">
-  <span className="inline-flex w-fit px-2 py-0.5 bg-[#DF3131] text-white text-[11px] font-bold tracking-[0.1em] uppercase mb-2">Featured</span>
-  <h2 className="font-heading font-black text-white text-[1.5rem] tracking-[0.04em] mb-4">{featured.title}</h2>
-   <p className="text-white/70 text-[16px] max-w-md">{featured.excerpt}</p>
+  <div className="absolute bottom-0 left-0 right-0 p-10 flex flex-col items-center text-center">
+  <span className="inline-flex w-fit px-2 py-0.5 bg-[#DF3131] text-white text-[11px] font-bold tracking-[0.1em] uppercase mb-2 text-center">Featured</span>
+  <h2 className="font-heading font-black text-white text-[1.5rem] tracking-[0.04em] mb-4 text-center">{featured.title}</h2>
+   <p className="text-white/70 text-[16px] max-w-md text-center">{featured.excerpt}</p>
   </div>
   </Link>
   )}
@@ -74,8 +74,8 @@ export default function BlogPage() {
 
  {/* Search + Categories */}
  <ScrollReveal animation="fadeUp" delay={0.1}>
- <div className="flex flex-col sm:flex-row items-center gap-4 mb-6">
- <div className="relative flex-1 w-full">
+ <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-6">
+ <div className="relative flex-1 w-full max-w-xl mx-auto">
  <FiSearch className="absolute left-4 top-1/2 -translate-y-1/2 text-[#666] w-4 h-4" />
  <input
  type="text"
@@ -83,7 +83,7 @@ export default function BlogPage() {
  value={search}
  onChange={(e) => setSearch(e.target.value)}
   aria-label="Search blog posts"
-  className="w-full pl-11 pr-4 py-3 border-2 border-[#E2E2E2] dark:border-[#444] bg-white dark:bg-[#252528] text-[16px] text-[#333] dark:text-[#e0e0e0] placeholder-[#757575] outline-none focus:border-[#DF3131] transition-all rounded-lg"
+  className="w-full pl-11 pr-11 py-3 border-2 border-[#E2E2E2] dark:border-[#444] bg-white dark:bg-[#252528] text-[16px] text-[#333] dark:text-[#e0e0e0] placeholder-[#757575] text-center outline-none focus:border-[#DF3131] transition-all rounded-lg"
 />
  </div>
  </div>
@@ -91,7 +91,7 @@ export default function BlogPage() {
 
  <ScrollReveal animation="fadeUp" delay={0.15}>
  <div className="sticky top-20 lg:top-24 z-10 bg-white dark:bg-[#1C1C1E] py-3 -mx-6 px-6 lg:-mx-12 lg:px-12">
-            <div className="wz-hscroll">
+            <div className="wz-hscroll justify-center">
  {CATS.map(c => (
  <button key={c} onClick={() => setCat(c)}
  aria-pressed={cat === c}

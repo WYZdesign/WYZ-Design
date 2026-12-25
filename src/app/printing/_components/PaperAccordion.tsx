@@ -18,11 +18,11 @@ export default function PaperAccordion({ paper, index }: { paper: typeof PAPER_T
  </div>
  </button>
  <div className="overflow-hidden transition-all duration-500 ease-in-out" style={{ maxHeight: isOpen ? "400px" : "0px" }}>
- <div className="px-5 pb-5">
-  <p className="text-[#666] dark:text-[#b0b0b0] text-[15px] leading-relaxed mb-4">{paper.desc}</p>
+ <div className="px-5 pb-5 text-center">
+  <p className="text-[#666] dark:text-[#b0b0b0] text-[15px] leading-relaxed mb-4 text-center">{paper.desc}</p>
  <div className="grid grid-cols-2 gap-2">
  {paper.details.map((d) => (
-  <div key={d} className="flex items-center gap-2 text-[13px] text-[#333] dark:text-[#e0e0e0] bg-[#f9f9f9] dark:bg-[#2a2a2a] px-3 py-2">
+  <div key={d} className="flex items-center justify-center gap-2 text-[13px] text-[#333] dark:text-[#e0e0e0] bg-[#f9f9f9] dark:bg-[#2a2a2a] px-3 py-2 text-center">
  <span className="w-1.5 h-1.5 bg-[#DF3131] rounded-full flex-shrink-0" />
  {d}
  </div>

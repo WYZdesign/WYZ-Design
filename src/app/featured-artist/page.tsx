@@ -115,19 +115,19 @@ export default function FeaturedArtistPage() {
  <div className="block">
  <ArtistGallery />
  </div>
- {/* 5 Ws list - text left-aligned on all screens */}
- <div className="space-y-0 text-left">
+ {/* 5 Ws list - centered on all screens */}
+ <div className="space-y-0 text-center">
 {WS.map((w, i) => (
-  <div key={w.label} className={`group flex flex-col sm:flex-row items-center sm:items-start gap-4 sm:gap-8 py-7 ${i < WS.length - 1 ? "border-b border-[#E2E2E2]" : ""} hover:bg-[#FAFAF8] transition-colors duration-300 px-4 sm:px-6`}>
-    <div className="flex flex-col items-center gap-1 flex-shrink-0">
+  <div key={w.label} className={`group flex flex-col items-center gap-4 py-7 text-center ${i < WS.length - 1 ? "border-b border-[#E2E2E2]" : ""} hover:bg-[#FAFAF8] transition-colors duration-300 px-4 sm:px-6`}>
+    <div className="flex flex-col items-center gap-1 flex-shrink-0 text-center">
       <div className="w-10 h-10 flex items-center justify-center bg-[#DF3131]/10 text-[#DF3131] group-hover:bg-[#DF3131] group-hover:text-white transition-all duration-300 rounded-full">
         {w.icon}
       </div>
-      <span className="text-[11px] font-bold tracking-[0.2em] uppercase text-[#DF3131] mb-0">{w.label}</span>
+      <span className="text-[11px] font-bold tracking-[0.2em] uppercase text-[#DF3131] mb-0 text-center">{w.label}</span>
     </div>
-    <div className="flex-1 text-center sm:text-left">
-      <h3 className="font-heading font-bold text-[#333] text-[16px] tracking-[0.03em] mb-3">{w.label === "WHEN" ? featuredWhen ?? w.value : w.value}</h3>
-      <p className="text-[14px] text-[#666] leading-relaxed">{w.desc}</p>
+    <div className="flex-1 text-center">
+      <h3 className="font-heading font-bold text-[#333] text-[16px] tracking-[0.03em] mb-3 text-center">{w.label === "WHEN" ? featuredWhen ?? w.value : w.value}</h3>
+      <p className="text-[14px] text-[#666] leading-relaxed text-center">{w.desc}</p>
     </div>
   </div>
 ))}
@@ -229,22 +229,22 @@ export default function FeaturedArtistPage() {
  <p className="text-[14px] text-[#666]">We&apos;ll review your submission and reach out within 48 hours.</p>
  </div>
  ) : (
- <form onSubmit={handleSubmit} className="space-y-4">
+ <form onSubmit={handleSubmit} className="space-y-4 text-center">
  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
  <input name="fullName" placeholder="Full Name *" aria-label="Full name" required value={formData.fullName} onChange={handleChange}
- className="px-4 py-3 border border-[#E2E2E2] text-[14px] placeholder:text-[#757575] focus:border-[#DF3131] focus:ring-2 focus:ring-[#DF3131]/20 outline-none transition-all" />
+ className="px-4 py-3 border border-[#E2E2E2] text-[14px] text-center placeholder:text-[#757575] focus:border-[#DF3131] focus:ring-2 focus:ring-[#DF3131]/20 outline-none transition-all" />
  <input name="artistName" placeholder="Artist / Stage Name" aria-label="Artist or stage name" value={formData.artistName} onChange={handleChange}
- className="px-4 py-3 border border-[#E2E2E2] text-[14px] placeholder:text-[#757575] focus:border-[#DF3131] focus:ring-2 focus:ring-[#DF3131]/20 outline-none transition-all" />
+ className="px-4 py-3 border border-[#E2E2E2] text-[14px] text-center placeholder:text-[#757575] focus:border-[#DF3131] focus:ring-2 focus:ring-[#DF3131]/20 outline-none transition-all" />
  </div>
  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
  <input name="email" placeholder="Email *" type="email" aria-label="Email address" required value={formData.email} onChange={handleChange}
- className="px-4 py-3 border border-[#E2E2E2] text-[14px] placeholder:text-[#757575] focus:border-[#DF3131] focus:ring-2 focus:ring-[#DF3131]/20 outline-none transition-all" />
+ className="px-4 py-3 border border-[#E2E2E2] text-[14px] text-center placeholder:text-[#757575] focus:border-[#DF3131] focus:ring-2 focus:ring-[#DF3131]/20 outline-none transition-all" />
  <input name="socialMedia" placeholder="Social Media / Portfolio Link" aria-label="Social media or portfolio link" value={formData.socialMedia} onChange={handleChange}
- className="px-4 py-3 border border-[#E2E2E2] text-[14px] placeholder:text-[#757575] focus:border-[#DF3131] focus:ring-2 focus:ring-[#DF3131]/20 outline-none transition-all" />
+ className="px-4 py-3 border border-[#E2E2E2] text-[14px] text-center placeholder:text-[#757575] focus:border-[#DF3131] focus:ring-2 focus:ring-[#DF3131]/20 outline-none transition-all" />
  </div>
  <textarea name="bio" placeholder="Tell us about yourself and your art *" aria-label="About your art" required value={formData.bio} onChange={handleChange}
- className="w-full px-4 py-3 border border-[#E2E2E2] text-[14px] placeholder:text-[#757575] focus:border-[#DF3131] focus:ring-2 focus:ring-[#DF3131]/20 outline-none transition-all h-32 resize-none" />
- <div className="flex flex-wrap gap-4">
+ className="w-full px-4 py-3 border border-[#E2E2E2] text-[14px] text-center placeholder:text-[#757575] focus:border-[#DF3131] focus:ring-2 focus:ring-[#DF3131]/20 outline-none transition-all h-32 resize-none" />
+ <div className="flex flex-wrap justify-center gap-4">
  <button type="submit" disabled={submitting} className="px-8 py-4 bg-[#DF3131] text-white text-[14px] font-bold tracking-[0.08em] hover:bg-[#B82020] transition-all disabled:opacity-50 disabled:cursor-not-allowed">
  {submitting ? "SUBMITTING..." : "SUBMIT APPLICATION"}
  </button>

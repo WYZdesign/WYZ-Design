@@ -60,9 +60,9 @@ function FAQAccordion({ items }: { items: typeof FAQ_ITEMS }) {
         <div key={i}>
           <button
             onClick={() => setOpenIndex(openIndex === i ? null : i)}
-            className="w-full flex items-center justify-between gap-4 py-4 text-left hover:bg-[#f9f9f9] dark:hover:bg-[#1a1a1a] transition-colors px-2"
+            className="w-full flex flex-col items-center justify-center gap-2 py-4 text-center hover:bg-[#f9f9f9] dark:hover:bg-[#1a1a1a] transition-colors px-2"
           >
-            <span className="font-heading font-bold text-[14px] text-[#333] dark:text-[#e0e0e0] tracking-[0.02em]">{item.q}</span>
+            <span className="font-heading font-bold text-[14px] text-[#333] dark:text-[#e0e0e0] tracking-[0.02em] text-center">{item.q}</span>
             <svg
               className={`w-5 h-5 text-[#DF3131] flex-shrink-0 transition-transform duration-300 ${openIndex === i ? "rotate-45" : ""}`}
               fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"
@@ -71,8 +71,8 @@ function FAQAccordion({ items }: { items: typeof FAQ_ITEMS }) {
             </svg>
           </button>
           {openIndex === i && (
-            <div className="px-2 pb-4 animate-fadeIn">
-              <p className="text-[13px] text-[#666] dark:text-[#aaa] leading-relaxed pl-2 border-l-2 border-[#DF3131] animate-wzFadeIn">
+            <div className="px-2 pb-4 animate-fadeIn text-center">
+              <p className="text-[13px] text-[#666] dark:text-[#aaa] leading-relaxed border-t-2 border-[#DF3131] pt-3 max-w-xl mx-auto text-center animate-wzFadeIn">
                 {item.a}
               </p>
             </div>
@@ -172,12 +172,12 @@ export default function PricingCalculator() {
               <div key={service.name}
                 className={`p-4 bg-white dark:bg-[#252528] transition-all ${isActive ? "ring-2 ring-[#DF3131] ring-inset" : ""}`}>
                 <button onClick={() => toggle(service.name)} aria-pressed={isActive}
-                  className={`w-full text-left mb-2 transition-colors ${isActive ? "text-[#DF3131]" : "text-[#333] dark:text-[#e0e0e0] hover:text-[#DF3131]"}`}>
-                  <p className="font-heading font-bold text-[14px] tracking-[0.02em]">{service.name}</p>
-                  <p className="text-[12px] text-[#666] dark:text-[#aaa]">${service.price}/{service.unit}</p>
+                  className={`w-full text-center mb-2 transition-colors ${isActive ? "text-[#DF3131]" : "text-[#333] dark:text-[#e0e0e0] hover:text-[#DF3131]"}`}>
+                  <p className="font-heading font-bold text-[14px] tracking-[0.02em] text-center">{service.name}</p>
+                  <p className="text-[12px] text-[#666] dark:text-[#aaa] text-center">${service.price}/{service.unit}</p>
                 </button>
                 {isActive && (
-                  <div className="flex items-center gap-2 mt-2">
+                  <div className="flex flex-wrap items-center justify-center gap-2 mt-2">
                     <button onClick={() => updateQty(service.name, -1)} aria-label={`Remove one ${service.name}`}
                       className="w-9 h-9 border border-[#E2E2E2] dark:border-[#444] rounded flex items-center justify-center text-[#333] dark:text-[#e0e0e0] hover:border-[#DF3131] transition-colors text-base">
                       -
@@ -187,7 +187,7 @@ export default function PricingCalculator() {
                       className="w-9 h-9 border border-[#E2E2E2] dark:border-[#444] rounded flex items-center justify-center text-[#333] dark:text-[#e0e0e0] hover:border-[#DF3131] transition-colors text-base">
                       +
                     </button>
-                    <span className="text-[12px] text-[#666] dark:text-[#aaa] ml-auto">${(service.price * qty).toLocaleString()}</span>
+                    <span className="text-[12px] text-[#666] dark:text-[#aaa] text-center">${(service.price * qty).toLocaleString()}</span>
                   </div>
                 )}
               </div>
@@ -268,21 +268,13 @@ export default function PricingCalculator() {
 
       {/* FAQ Section */}
       <div className="mt-8 bg-white dark:bg-[#252528] border border-[#E2E2E2] dark:border-[#444] rounded-2xl overflow-hidden">
-        <div className="p-4 sm:p-6 border-b border-[#E2E2E2] dark:border-[#444]">
-          {/* 2026-12-09 (Claude): previously a side-by-side row (title+desc
-              on the left, button on the right) -- the title could still wrap
-              to 2 lines at narrow widths even after an earlier items-start
-              fix, and Torreé asked for the button to sit stacked below the
-              description instead of beside it. whitespace-nowrap + a smaller
-              mobile size keeps "FREQUENTLY ASKED" on one line, and the whole
-              block is now a simple vertical stack: title, description,
-              button -- no side-by-side row left to fight for width. */}
-          <div>
-            <h3 className="font-heading font-black text-[15px] sm:text-[18px] text-[#333] dark:text-[#e0e0e0] tracking-[0.03em] sm:tracking-[0.05em] whitespace-nowrap">FREQUENTLY ASKED</h3>
-            <p className="text-[12px] text-[#666] dark:text-[#aaa] mt-1">Common questions about pricing and services</p>
+        <div className="p-4 sm:p-6 border-b border-[#E2E2E2] dark:border-[#444] text-center">
+          <div className="text-center">
+            <h3 className="font-heading font-black text-[15px] sm:text-[18px] text-[#333] dark:text-[#e0e0e0] tracking-[0.03em] sm:tracking-[0.05em] whitespace-nowrap text-center">FREQUENTLY ASKED</h3>
+            <p className="text-[12px] text-[#666] dark:text-[#aaa] mt-1 text-center">Common questions about pricing and services</p>
             <button
               onClick={() => setShowFAQ(!showFAQ)}
-              className={`mt-3 px-4 py-2 text-[12px] font-bold tracking-[0.1em] uppercase border-2 transition-all ${
+              className={`mt-3 mx-auto block px-4 py-2 text-[12px] font-bold tracking-[0.1em] uppercase border-2 transition-all text-center ${
                 showFAQ
                   ? "bg-[#DF3131] text-white border-[#DF3131]"
                   : "border-[#DF3131] text-[#DF3131] hover:bg-[#DF3131] hover:text-white"

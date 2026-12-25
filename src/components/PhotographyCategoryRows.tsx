@@ -116,10 +116,10 @@ export function AutoScrollRow({ images: rawImages, label, speed, onImageClick, i
 
   return (
     <div className="mb-10">
-      <div className="flex items-center gap-3 mb-4 px-2">
-        <span className="text-[13px] text-[#666] dark:text-white/50 font-heading font-bold tracking-[0.15em] uppercase mb-2">{label}</span>
-        <div className="flex-1 h-px bg-white/10" />
-        <span className="text-[12px] text-[#999] dark:text-white/25 font-mono">{images.length} photos</span>
+      <div className="flex flex-col items-center justify-center gap-2 mb-4 px-2 text-center">
+        <span className="text-[13px] text-[#666] dark:text-white/50 font-heading font-bold tracking-[0.15em] uppercase text-center">{label}</span>
+        <div className="w-full h-px bg-white/10" />
+        <span className="text-[12px] text-[#999] dark:text-white/25 font-mono text-center">{images.length} photos</span>
       </div>
       <div ref={wrapRef} className="overflow-hidden cursor-grab px-2 min-h-[240px] sm:min-h-[297px] md:min-h-[338px] lg:min-h-[381px]">
         <div ref={trackRef} className="flex gap-3 will-change-transform">

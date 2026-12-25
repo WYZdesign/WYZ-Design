@@ -21,20 +21,20 @@ export default function NewsFeed({ feedPosts, toggleFeedLike, toggleFeedComments
           {feedPosts.map((post) => (
             <div
               key={post.id}
-              className="bg-white dark:bg-[#252528] border border-[#E2E2E2] dark:border-[#333] hover:border-[#DF3131] transition-all flex flex-col"
+              className="bg-white dark:bg-[#252528] border border-[#E2E2E2] dark:border-[#333] hover:border-[#DF3131] transition-all flex flex-col text-center"
             >
               {/* Post header */}
-              <div className="p-5 pb-0">
-                <div className="flex items-center gap-3 mb-3">
+              <div className="p-5 pb-0 text-center">
+                <div className="flex flex-col items-center justify-center gap-2 mb-3 text-center">
                   <div
                     className="w-10 h-10 rounded-full flex items-center justify-center text-white text-[14px] font-heading font-bold shrink-0"
                     style={{ backgroundColor: themeColor(post.avatar), color: post.avatar === "#C9A227" ? "#1C1408" : themeOn(post.avatar, "") || undefined }}
                   >
                     {post.author.slice(0, 1).toUpperCase()}
                   </div>
-                  <div className="flex-1 min-w-0">
-                    <div className="flex items-center gap-2">
-                      <p className="font-heading font-bold text-[14px] tracking-[0.03em] text-[#333] dark:text-[#e0e0e0] truncate mb-2">
+                  <div className="flex-1 min-w-0 text-center">
+                    <div className="flex items-center justify-center gap-2 flex-wrap text-center">
+                      <p className="font-heading font-bold text-[14px] tracking-[0.03em] text-[#333] dark:text-[#e0e0e0] truncate mb-2 text-center">
                         {post.author}
                       </p>
                       {post.type === "announcement" && (
@@ -43,7 +43,7 @@ export default function NewsFeed({ feedPosts, toggleFeedLike, toggleFeedComments
                         </span>
                       )}
                     </div>
-                    <p className="text-[12px] text-[#666] dark:text-[#b0b0b0]">
+                    <p className="text-[12px] text-[#666] dark:text-[#b0b0b0] text-center">
                       {post.handle} · {post.time}
                     </p>
                   </div>
@@ -51,8 +51,8 @@ export default function NewsFeed({ feedPosts, toggleFeedLike, toggleFeedComments
               </div>
 
               {/* Post body */}
-              <div className="px-5 pb-4 flex-1">
-                <p className="text-[15px] text-[#333] dark:text-[#e0e0e0] leading-relaxed line-clamp-4">{post.body}</p>
+              <div className="px-5 pb-4 flex-1 text-center">
+                <p className="text-[15px] text-[#333] dark:text-[#e0e0e0] leading-relaxed line-clamp-4 text-center">{post.body}</p>
               </div>
 
               {/* Image attachment placeholder */}
@@ -64,7 +64,7 @@ export default function NewsFeed({ feedPosts, toggleFeedLike, toggleFeedComments
               )}
 
               {/* Action bar */}
-              <div className="px-5 py-3 border-t border-[#E2E2E2] dark:border-[#333] flex items-center gap-1">
+              <div className="px-5 py-3 border-t border-[#E2E2E2] dark:border-[#333] flex items-center justify-center gap-1">
                 <button
                   onClick={() => toggleFeedLike(post.id)}
                   className={`flex items-center gap-1.5 px-3 py-2 rounded text-[13px] font-medium transition-colors ${
@@ -90,20 +90,20 @@ export default function NewsFeed({ feedPosts, toggleFeedLike, toggleFeedComments
               {post.showComments && (
                 <div className="border-t border-[#E2E2E2] dark:border-[#333] bg-[#F7F7F7] dark:bg-[#1C1C1E] p-5">
                   {post.commentList.length > 0 && (
-                    <div className="space-y-3 mb-4">
+                    <div className="space-y-3 mb-4 text-center">
                       {post.commentList.map((c, i) => (
-                        <div key={i} className="flex gap-3">
+                        <div key={i} className="flex flex-col items-center justify-center gap-2 text-center">
                           <div
                             className="w-8 h-8 rounded-full flex items-center justify-center shrink-0 text-white text-[12px] font-bold"
                             style={{ backgroundColor: themeColor(c.avatar), color: c.avatar === "#C9A227" ? "#1C1408" : themeOn(c.avatar, "") || undefined }}
                           >
                             {c.author.slice(0, 1).toUpperCase()}
                           </div>
-                          <div className="flex-1 min-w-0">
-                            <p className="text-[13px] text-[#666] dark:text-[#b0b0b0]">
+                          <div className="flex-1 min-w-0 text-center">
+                            <p className="text-[13px] text-[#666] dark:text-[#b0b0b0] text-center">
                               @{c.author} · {c.time}
                             </p>
-                            <p className="text-[15px] text-[#333] dark:text-[#e0e0e0] leading-relaxed">
+                            <p className="text-[15px] text-[#333] dark:text-[#e0e0e0] leading-relaxed text-center">
                               {c.body}
                             </p>
                           </div>
@@ -111,7 +111,7 @@ export default function NewsFeed({ feedPosts, toggleFeedLike, toggleFeedComments
                       ))}
                     </div>
                   )}
-                  <div className="flex gap-2">
+                  <div className="flex items-center justify-center gap-2">
                     <div className="w-8 h-8 rounded-full bg-[#333] flex items-center justify-center shrink-0 text-white text-[12px] font-bold">
                       Y
                     </div>
@@ -132,7 +132,7 @@ export default function NewsFeed({ feedPosts, toggleFeedLike, toggleFeedComments
                       }}
                       placeholder="Write a comment..."
                       aria-label="Write a comment"
-                      className="flex-1 px-4 py-2.5 bg-white dark:bg-[#252528] border border-[#E2E2E2] dark:border-[#333] text-[#333] dark:text-[#e0e0e0] text-[14px] outline-none focus:border-[#DF3131] rounded-full"
+                      className="flex-1 px-4 py-2.5 bg-white dark:bg-[#252528] border border-[#E2E2E2] dark:border-[#333] text-[#333] dark:text-[#e0e0e0] text-[14px] text-center outline-none focus:border-[#DF3131] rounded-full"
                     />
                     <button
                       onClick={() => postFeedComment(post.id)}

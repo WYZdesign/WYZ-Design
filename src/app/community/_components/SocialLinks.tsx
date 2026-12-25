@@ -17,12 +17,12 @@ export default function SocialLinks() {
             href={s.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="block p-6 bg-white dark:bg-[#252528] border border-[#E2E2E2] dark:border-[#333] hover:border-[#DF3131] transition-all group min-h-[44px]"
+            className="block p-6 bg-white dark:bg-[#252528] border border-[#E2E2E2] dark:border-[#333] hover:border-[#DF3131] transition-all group min-h-[44px] text-center"
           >
-            <p className="font-heading font-bold text-[14px] tracking-[0.08em] mb-2" style={{ color: themeText(s.color) }}>
+            <p className="font-heading font-bold text-[14px] tracking-[0.08em] mb-2 text-center" style={{ color: themeText(s.color) }}>
               {s.name}
             </p>
-            <p className="text-[16px] text-[#666] dark:text-[#b0b0b0]">{s.desc}</p>
+            <p className="text-[16px] text-[#666] dark:text-[#b0b0b0] text-center">{s.desc}</p>
           </a>
         ))}
       </div>

@@ -158,18 +158,14 @@ export default function StrategyWizard() {
 
   return (
     <>
-      <div className="mt-12 p-6 border border-[#DF3131] bg-[#DF3131]/5 flex flex-col sm:flex-row items-start justify-between gap-4">
-        <div className="text-left">
+      <div className="mt-12 p-6 border border-[#DF3131] bg-[#DF3131]/5 flex flex-col items-center justify-center gap-4 text-center">
+        <div className="text-center">
            <h3 className="text-[20.7px] font-heading font-bold text-[#333333] dark:text-white">Strategy Wizard</h3>
-           <p className="text-[13px] text-[#666665] dark:text-white/60 mt-1 max-w-2xl text-left">
+           <p className="text-[13px] text-[#666665] dark:text-white/60 mt-1 max-w-2xl mx-auto text-center">
             Answer 4 quick questions and get a personalized service recommendation with exact pricing and the best plan for your needs.
           </p>
         </div>
-        {/* 2026-12-10 (Claude): full width on mobile (was shrink-to-content,
-          left-aligned, looked like a stray pill button) -- the container's
-          own p-6 still gives it side padding; reverts to auto-width,
-          self-centered once the row goes side-by-side at sm+. */}
-        <button onClick={() => { reset(); setOpen(true); }} className="w-full sm:w-auto shrink-0 px-6 py-3 bg-[#DF3131] text-white text-[15px] font-bold tracking-[0.08em] hover:bg-[#B82020] transition-colors sm:self-center">
+        <button onClick={() => { reset(); setOpen(true); }} className="w-full sm:w-auto shrink-0 px-6 py-3 bg-[#DF3131] text-white text-[15px] font-bold tracking-[0.08em] hover:bg-[#B82020] transition-colors text-center">
           Start Wizard
         </button>
       </div>
@@ -178,14 +174,14 @@ export default function StrategyWizard() {
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm" onClick={() => setOpen(false)} role="dialog" aria-modal="true" aria-label="Service strategy wizard">
           <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} onClick={e => e.stopPropagation()} className="bg-white dark:bg-[#252528] max-w-[560px] w-[calc(100%-2rem)] max-h-[85vh] overflow-y-auto border border-[#E2E2E2] dark:border-[#444] shadow-[0_25px_60px_rgba(0,0,0,.25)]">
             {/* Header */}
-            <div className="px-6 py-4 border-b border-[#E2E2E2] dark:border-[#444] flex items-center justify-between">
+            <div className="relative px-6 py-4 border-b border-[#E2E2E2] dark:border-[#444] flex items-center justify-center text-center">
               <div>
                 <p className="text-[11px] font-bold tracking-[0.15em] text-[#DF3131] uppercase">Strategy Wizard</p>
                 <p className="text-[13px] text-[#666] dark:text-white/60 mt-0.5">
                   {step < STEPS.length ? `Question ${step + 1} of ${STEPS.length}` : "Your Recommendation"}
                 </p>
               </div>
-              <button onClick={() => setOpen(false)} className="text-[#666] dark:text-white/60 hover:text-[#333] dark:hover:text-white text-xl leading-none"><GlX aria-hidden="true" /></button>
+              <button onClick={() => setOpen(false)} aria-label="Close strategy wizard" className="absolute right-4 top-1/2 -translate-y-1/2 text-[#666] dark:text-white/60 hover:text-[#333] dark:hover:text-white text-xl leading-none"><GlX aria-hidden="true" /></button>
             </div>
 
             {/* Progress bar */}
@@ -200,12 +196,12 @@ export default function StrategyWizard() {
               <AnimatePresence mode="wait">
                 {step < STEPS.length && (
                   <motion.div key={step} initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} transition={{ duration: 0.2 }}>
-                    <h3 className="text-lg font-heading font-bold text-[#333] dark:text-white mb-4">{STEPS[step].q}</h3>
+                    <h3 className="text-lg font-heading font-bold text-[#333] dark:text-white mb-4 text-center">{STEPS[step].q}</h3>
                     <div className="space-y-2">
                       {STEPS[step].options.map(opt => (
-                        <button key={opt.value} onClick={() => pick(opt.value)} className="flex items-center gap-3 px-[18px] py-[14px] border border-[#E2E2E2] dark:border-[#444] bg-white dark:bg-[#252528] cursor-pointer transition-all duration-200 text-left w-full group hover:border-[#DF3131] hover:bg-[#DF3131] hover:text-white">
+                        <button key={opt.value} onClick={() => pick(opt.value)} className="flex items-center justify-center gap-3 px-[18px] py-[14px] border border-[#E2E2E2] dark:border-[#444] bg-white dark:bg-[#252528] cursor-pointer transition-all duration-200 text-center w-full group hover:border-[#DF3131] hover:bg-[#DF3131] hover:text-white">
                           <span className="w-[28px] h-[28px] border-2 border-[#DF3131] text-[#DF3131] flex items-center justify-center shrink-0 transition-all duration-200 group-hover:border-white group-hover:text-white"><FiChevronRight className="w-4 h-4" /></span>
-                          <span className="text-sm font-semibold text-[#333] dark:text-white group-hover:text-white">{opt.label}</span>
+                          <span className="text-sm font-semibold text-[#333] dark:text-white group-hover:text-white text-center">{opt.label}</span>
                         </button>
                       ))}
                     </div>
@@ -224,13 +220,11 @@ export default function StrategyWizard() {
 
                     {/* Recommended services */}
                     {result.services.map((s, i) => (
-                      <div key={i} className="p-4 border border-[#E2E2E2] dark:border-[#444] bg-[#FAFAF9] dark:bg-[#1C1C1E]">
-                        <div className="flex items-start justify-between">
-                          <div>
-                            <h4 className="font-heading font-extrabold text-[#333] dark:text-white text-sm mb-2">{s.name}</h4>
-                            <p className="text-[13px] text-[#666] dark:text-white/60">{s.note}</p>
-                          </div>
-                          <span className="text-[15px] font-bold text-[#DF3131] shrink-0 ml-3">{s.price}</span>
+                      <div key={i} className="p-4 border border-[#E2E2E2] dark:border-[#444] bg-[#FAFAF9] dark:bg-[#1C1C1E] text-center">
+                        <div className="flex flex-col items-center justify-center gap-1 text-center">
+                          <h4 className="font-heading font-extrabold text-[#333] dark:text-white text-sm mb-1">{s.name}</h4>
+                          <p className="text-[13px] text-[#666] dark:text-white/60 text-center">{s.note}</p>
+                          <span className="text-[15px] font-bold text-[#DF3131]">{s.price}</span>
                         </div>
                       </div>
                     ))}
@@ -257,11 +251,11 @@ export default function StrategyWizard() {
                     )}
 
                     {/* Actions */}
-                    <div className="flex gap-3 pt-2">
-                      <button onClick={reset} className="flex items-center gap-2 px-4 py-2.5 border border-[#E2E2E2] dark:border-[#444] text-[13px] font-bold text-[#333] dark:text-white/70 hover:border-[#DF3131] hover:text-[#DF3131] transition-all">
+                    <div className="flex justify-center gap-3 pt-2">
+                      <button onClick={reset} className="flex items-center justify-center gap-2 px-4 py-2.5 border border-[#E2E2E2] dark:border-[#444] text-[13px] font-bold text-[#333] dark:text-white/70 hover:border-[#DF3131] hover:text-[#DF3131] transition-all text-center">
                         <FiRotateCcw className="w-3.5 h-3.5" /> Start Over
                       </button>
-                      <button onClick={() => setOpen(false)} className="flex-1 px-4 py-2.5 bg-[#DF3131] text-white text-[13px] font-bold tracking-[0.08em] hover:bg-[#B82020] transition-colors">
+                      <button onClick={() => setOpen(false)} className="flex-1 px-4 py-2.5 bg-[#DF3131] text-white text-[13px] font-bold tracking-[0.08em] hover:bg-[#B82020] transition-colors text-center">
                         Get Started
                       </button>
                     </div>

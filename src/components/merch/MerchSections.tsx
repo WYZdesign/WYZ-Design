@@ -275,7 +275,7 @@ export function ProductGrid({ products, onSelect }: { products: Product[]; onSel
   return (
     <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-x-3 gap-y-6 sm:gap-x-4 sm:gap-y-8">
       {products.map((product) => (
-        <button type="button" key={product.id} className="group cursor-pointer text-left w-full bg-transparent border-0 p-0"
+        <button type="button" key={product.id} className="group cursor-pointer text-center w-full bg-transparent border-0 p-0"
           aria-label={`View ${product.name}`}
           onMouseEnter={() => setHoveredId(product.id)} onMouseLeave={() => setHoveredId(null)}
           onClick={() => onSelect(product)}>
@@ -312,8 +312,8 @@ export function QuickViewModal({ product, onClose }: { product: Product | null; 
       <div ref={quickViewRef} role="dialog" aria-modal="true" aria-labelledby="quick-view-title" className="bg-white dark:bg-[#252528] max-w-4xl w-full max-h-[90vh] overflow-y-auto" onClick={(event) => event.stopPropagation()}>
         <div className="grid grid-cols-1 md:grid-cols-2">
           <div className="bg-[#f7f7f5] dark:bg-[#1C1C1E] aspect-square flex items-center justify-center overflow-hidden relative"><SafeImage src={product.image} alt={product.name} width={700} className="w-full h-full object-contain p-6" /></div>
-          <div className="p-6 sm:p-8">
-            <button type="button" onClick={onClose} className="min-h-11 text-[#555] dark:text-[#aaa] hover:text-[#111] dark:hover:text-white text-[14px] mb-4 block">Back to shop</button>
+          <div className="p-6 sm:p-8 text-center">
+            <button type="button" onClick={onClose} className="min-h-11 text-[#555] dark:text-[#aaa] hover:text-[#111] dark:hover:text-white text-[14px] mb-4 block mx-auto">Back to shop</button>
             <p className="text-[12px] text-[#666] dark:text-[#aaa] font-heading font-bold tracking-[0.1em] uppercase mb-2">{product.category}</p>
             <h2 id="quick-view-title" className="text-[1.5rem] font-heading font-bold tracking-[0.06em] uppercase text-[#333] dark:text-white mb-4">{product.name}</h2>
             <p className="text-[1.5rem] font-bold text-[#DF3131] mb-4">{fmt(product.price)}</p>

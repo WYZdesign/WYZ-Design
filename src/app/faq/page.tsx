@@ -129,7 +129,7 @@ export default function FAQPage() {
                 aria-label="Search frequently asked questions"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="w-full pl-14 pr-5 py-4 border-2 border-[#E2E2E2] dark:border-[#444] bg-white dark:bg-[#252528] text-[16px] text-[#333] dark:text-[#e0e0e0] placeholder-[#757575] outline-none focus:border-[#DF3131] transition-all rounded-xl shadow-sm hover:shadow-md"
+                className="w-full pl-14 pr-14 py-4 border-2 border-[#E2E2E2] dark:border-[#444] bg-white dark:bg-[#252528] text-[16px] text-[#333] dark:text-[#e0e0e0] placeholder-[#757575] text-center outline-none focus:border-[#DF3131] transition-all rounded-xl shadow-sm hover:shadow-md"
               />
             </div>
           </div>
@@ -172,14 +172,14 @@ export default function FAQPage() {
 
             <div className="max-w-[52rem] mx-auto border-2 border-[#E2E2E2] dark:border-[#444] bg-white dark:bg-[#252528] overflow-hidden rounded-2xl shadow-2xl">
               {/* Chat Header */}
-              <div className="bg-gradient-to-r from-[#DF3131] to-[#B82020] px-6 py-5 flex items-center justify-between">
-                <div className="flex items-center gap-4">
+              <div className="relative bg-gradient-to-r from-[#DF3131] to-[#B82020] px-6 py-5 flex items-center justify-center text-center">
+                <div className="flex flex-col items-center justify-center gap-2 text-center">
                   <div className="w-12 h-12 bg-white rounded-full flex items-center justify-center shadow-lg">
                     <span className="text-[#DF3131] font-heading font-black text-[14px]">WYZ</span>
                   </div>
-                  <div>
-                    <p className="text-white font-heading font-bold text-[15px]">WYZ Design AI</p>
-                    <p className="text-white/80 text-[12px] flex items-center gap-2">
+                  <div className="text-center">
+                    <p className="text-white font-heading font-bold text-[15px] text-center">WYZ Design AI</p>
+                    <p className="text-white/80 text-[12px] flex items-center justify-center gap-2 text-center">
                       <span className="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
                       Always here to help
                     </p>
@@ -190,7 +190,7 @@ export default function FAQPage() {
                   aria-expanded={chatOpen}
                   aria-controls="wyz-ai-chat"
                   aria-label={chatOpen ? "Collapse WYZ Design AI chat" : "Open WYZ Design AI chat"}
-                  className="w-11 h-11 bg-white/20 hover:bg-white/30 rounded-full flex items-center justify-center text-white text-[20px] transition-all hover:scale-[1.02]"
+                  className="absolute right-5 top-1/2 -translate-y-1/2 w-11 h-11 bg-white/20 hover:bg-white/30 rounded-full flex items-center justify-center text-white text-[20px] transition-all hover:scale-[1.02]"
                 >
                   {chatOpen ? "−" : "+"}
                 </button>
@@ -202,7 +202,7 @@ export default function FAQPage() {
                         <div className="flex-1 overflow-y-auto p-6 space-y-4" tabIndex={0} role="region" aria-label="Search results">
                     {chatMessages.map((msg, i) => (
                       <div key={i} className={`flex ${msg.role === "user" ? "justify-end" : "justify-start"}`}>
-                        <div className={`max-w-[80%] px-5 py-4 text-[16px] leading-relaxed shadow-md ${
+                        <div className={`max-w-[80%] px-5 py-4 text-[16px] leading-relaxed shadow-md text-center ${
                           msg.role === "user"
                             ? "bg-gradient-to-br from-[#DF3131] to-[#B82020] text-white rounded-2xl rounded-br-sm"
                             : "bg-white dark:bg-[#252528] text-[#333] dark:text-[#e0e0e0] rounded-2xl rounded-bl-sm border border-[#E2E2E2] dark:border-[#444]"
@@ -223,7 +223,7 @@ export default function FAQPage() {
                       onChange={(e) => setChatInput(e.target.value)}
                       onKeyDown={(e) => e.key === "Enter" && handleSend()}
                       placeholder="Ask about services, pricing, booking..."
-                      className="flex-1 px-5 py-3 border-2 border-[#E2E2E2] text-[16px] text-[#333] dark:text-[#e0e0e0] dark:bg-[#252528] dark:border-[#444] placeholder-[#757575] outline-none focus:border-[#DF3131] transition-all rounded-lg"
+                      className="flex-1 px-5 py-3 border-2 border-[#E2E2E2] text-[16px] text-[#333] dark:text-[#e0e0e0] dark:bg-[#252528] dark:border-[#444] placeholder-[#757575] text-center outline-none focus:border-[#DF3131] transition-all rounded-lg"
                     />
                     <button
                       onClick={handleSend}
@@ -237,7 +237,7 @@ export default function FAQPage() {
 
               {/* Collapsed quick actions */}
               {!chatOpen && (
-                <div className="px-6 py-5 flex flex-wrap gap-3 bg-gradient-to-b from-[#FFFFFF] to-white dark:from-[#252528] dark:to-[#252528]">
+                <div className="px-6 py-5 flex flex-wrap justify-center gap-3 bg-gradient-to-b from-[#FFFFFF] to-white dark:from-[#252528] dark:to-[#252528]">
                   {["What services do you offer?", "How much does it cost?", "How do I get started?"].map((q) => (
                     <button
                       key={q}
@@ -282,14 +282,14 @@ export default function FAQPage() {
                     onClick={() => setOpen(isOpen ? null : realIndex)}
                     aria-expanded={isOpen}
                     aria-label={faq.q}
-                    className="w-full flex items-center gap-3 px-4 py-5 text-left group sm:gap-4 sm:px-6"
+                    className="w-full flex items-center justify-center gap-3 px-4 py-5 text-center group sm:gap-4 sm:px-6"
                   >
                     <div className={`hidden h-10 w-10 shrink-0 items-center justify-center rounded-lg transition-all duration-300 sm:flex ${
                       isOpen ? "bg-[#DF3131] text-white" : "bg-white dark:bg-[#252528] text-[#DF3131] border-2 border-[#E2E2E2] dark:border-[#444] group-hover:border-[#DF3131]"
                     }`}>
                       {(() => { const Icon = faq.icon; return <Icon className="w-5 h-5" />; })()}
                     </div>
-                     <span className={`flex-1 min-w-0 pr-1 font-heading font-bold text-[16px] leading-snug text-pretty transition-colors sm:pr-4 ${
+                     <span className={`flex-1 min-w-0 pr-1 font-heading font-bold text-[16px] leading-snug text-pretty transition-colors sm:pr-4 text-center ${
                        isOpen ? "text-[#DF3131]" : "text-[#333] dark:text-[#e0e0e0] group-hover:text-[#DF3131]"
                      }`}>
                        {faq.q}
@@ -307,7 +307,7 @@ export default function FAQPage() {
                   >
                     <div className="overflow-hidden">
                       <div className="px-6 pb-6 pt-4 border-t-2 border-[#E2E2E2] dark:border-[#444] bg-gradient-to-br from-[#FFFFFF] to-white dark:from-[#252528] dark:to-[#252528]">
-                        <p className="text-[16px] text-[#666] dark:text-[#b0b0b0] leading-[1.8]">{faq.a}</p>
+                        <p className="text-[16px] text-[#666] dark:text-[#b0b0b0] leading-[1.8] text-center">{faq.a}</p>
                       </div>
                     </div>
                   </div>

@@ -49,15 +49,15 @@ export default function StickerCard({ sticker }: { sticker: typeof STICKER_TYPES
   {/* 2026-12-10 (Claude): title strip base bumped 70->85% opaque so white text
       always clears the image regardless of its brightness/content. */}
   <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent" />
-  <div className="absolute bottom-0 left-0 right-0 p-5">
-  <h3 className="mb-3"><AutoFitText min={14} className="font-heading font-black text-white text-[22px] tracking-[0.05em]">{sticker.name}</AutoFitText></h3>
+  <div className="absolute bottom-0 left-0 right-0 p-5 text-center">
+  <h3 className="mb-3 text-center"><AutoFitText min={14} className="font-heading font-black text-white text-[22px] tracking-[0.05em]">{sticker.name}</AutoFitText></h3>
   </div>
   </div>
-  <div className="p-5">
-  <p className="text-[#666] dark:text-[#b0b0b0] text-[15px] leading-relaxed mb-4">{sticker.desc}</p>
+  <div className="p-5 text-center">
+  <p className="text-[#666] dark:text-[#b0b0b0] text-[15px] leading-relaxed mb-4 text-center">{sticker.desc}</p>
   <div className="grid grid-cols-2 gap-2">
   {sticker.features.map((f) => (
-  <div key={f} className="flex items-center gap-2 text-[13px] text-[#333] dark:text-[#e0e0e0]">
+  <div key={f} className="flex items-center justify-center gap-2 text-[13px] text-[#333] dark:text-[#e0e0e0] text-center">
   <span className="text-[#DF3131] font-bold"><CheckIcon /></span> {f}
   </div>
   ))}

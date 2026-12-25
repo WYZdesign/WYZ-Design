@@ -91,13 +91,13 @@ export default function PackagesPage() {
           {PACKAGES.map((p) => (
             <div
               key={p.id}
-              className={`flex flex-col border p-6 sm:p-7 bg-white dark:bg-[#1a1a1a] ${
+              className={`flex flex-col border p-6 sm:p-7 bg-white dark:bg-[#1a1a1a] text-center ${
                 p.featured
                   ? "border-[#DF3131] shadow-lg shadow-[#DF3131]/10"
                   : "border-[#E2E2E2] dark:border-white/10"
               }`}
             >
-              <div className="flex-1">
+              <div className="flex-1 text-center">
                 <p className="text-[11px] font-bold tracking-[0.2em] uppercase text-[#DF3131] mb-2">
                   {p.note || "One-time package"}
                 </p>

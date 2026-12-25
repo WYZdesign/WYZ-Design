@@ -13,7 +13,7 @@ export default function UpcomingEvents() {
           {UPCOMING_EVENTS.map((ev) => (
             <div
               key={ev.title}
-              className="group flex items-start gap-4 p-5 bg-white dark:bg-[#252528] border border-[#E2E2E2] dark:border-[#333] hover:border-[#DF3131] transition-all min-h-[44px]"
+              className="group flex flex-col items-center text-center gap-3 p-5 bg-white dark:bg-[#252528] border border-[#E2E2E2] dark:border-[#333] hover:border-[#DF3131] transition-all min-h-[44px]"
             >
               {/* 2026-12-10 (Claude): icon badge now inverts on card hover
                   (solid red box, white icon) instead of sitting static while
@@ -22,16 +22,16 @@ export default function UpcomingEvents() {
               <div className="w-10 h-10 rounded-full bg-[#DF3131]/10 flex items-center justify-center shrink-0 mt-0.5 group-hover:bg-[#DF3131] transition-all duration-300">
                 <FiCalendar className="w-4 h-4 text-[#DF3131] group-hover:text-white transition-colors duration-300" />
               </div>
-              <div className="min-w-0">
-                <div className="flex items-center gap-3 mb-1 flex-wrap">
-                  <p className="font-heading font-bold text-[14px] tracking-[0.05em] text-[#333] dark:text-[#e0e0e0] mb-2">
+              <div className="min-w-0 text-center">
+                <div className="flex items-center justify-center gap-3 mb-1 flex-wrap text-center">
+                  <p className="font-heading font-bold text-[14px] tracking-[0.05em] text-[#333] dark:text-[#e0e0e0] mb-2 text-center">
                     {ev.title}
                   </p>
-                  <span className="text-[11px] font-bold tracking-[0.1em] text-[#DF3131] uppercase mb-2">
+                  <span className="text-[11px] font-bold tracking-[0.1em] text-[#DF3131] uppercase mb-2 text-center">
                     {ev.date}
                   </span>
                 </div>
-                <p className="text-[16px] text-[#666] dark:text-[#b0b0b0] leading-relaxed">{ev.desc}</p>
+                <p className="text-[16px] text-[#666] dark:text-[#b0b0b0] leading-relaxed text-center">{ev.desc}</p>
               </div>
             </div>
           ))}

@@ -79,14 +79,14 @@ export default function ConceptArchivePage() {
                 <div className="relative aspect-[4/5] overflow-hidden bg-[#f5f5f5] dark:bg-[#252528] border border-[#E2E2E2] dark:border-[#444] hover:border-[#DF3131] transition-all duration-500 hover:shadow-2xl hover:shadow-[#DF3131]/10">
                    <SafeImage src={concept.img} alt={concept.name} width={500} className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-700" />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
-                  <div className="absolute bottom-0 left-0 right-0 p-6">
-                    <span className="text-[11px] font-bold tracking-[0.2em] uppercase text-[#DF3131] mb-2 block">{concept.category}</span>
-                    <h3 className="font-heading font-black text-white text-[1.5rem] tracking-[0.03em] mb-2">{concept.name}</h3>
-                    <p className={`text-white/70 text-[14px] leading-relaxed transition-all duration-500 ${expandedConcept === i ? "max-h-40 opacity-100" : "max-h-0 opacity-0 sm:max-h-0 sm:opacity-0"} overflow-hidden`}>
+                  <div className="absolute bottom-0 left-0 right-0 p-6 text-center">
+                    <span className="text-[11px] font-bold tracking-[0.2em] uppercase text-[#DF3131] mb-2 block text-center">{concept.category}</span>
+                    <h3 className="font-heading font-black text-white text-[1.5rem] tracking-[0.03em] mb-2 text-center">{concept.name}</h3>
+                    <p className={`text-white/70 text-[14px] leading-relaxed transition-all duration-500 text-center ${expandedConcept === i ? "max-h-40 opacity-100" : "max-h-0 opacity-0 sm:max-h-0 sm:opacity-0"} overflow-hidden`}>
                       {concept.meaning}
                     </p>
                     {expandedConcept !== i && (
-                      <p className="text-white/40 text-[12px] mt-2 sm:block hidden">Tap to read the story</p>
+                      <p className="text-white/40 text-[12px] mt-2 sm:block hidden text-center">Tap to read the story</p>
                     )}
                   </div>
                 </div>

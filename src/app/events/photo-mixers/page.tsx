@@ -147,17 +147,17 @@ export default function PhotoMixersPage() {
   <ScrollReveal animation="fadeUp" delay={0.1}>
   <div className="mt-16 mb-6 max-w-[130rem] mx-auto px-6 lg:px-12">
     <div className="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
-      <div className="p-6 border border-[#E2E2E2] dark:border-white/10 rounded-sm">
-        <p className="text-[11px] font-bold tracking-[0.18em] uppercase text-[#DF3131] mb-2">Who</p>
-        <p className="text-[15px] sm:text-base text-[#333] dark:text-[#e0e0e0] leading-relaxed">Photographers, models, stylists, and creatives looking to build real work together.</p>
+      <div className="p-6 border border-[#E2E2E2] dark:border-white/10 rounded-sm text-center">
+        <p className="text-[11px] font-bold tracking-[0.18em] uppercase text-[#DF3131] mb-2 text-center">Who</p>
+        <p className="text-[15px] sm:text-base text-[#333] dark:text-[#e0e0e0] leading-relaxed text-center">Photographers, models, stylists, and creatives looking to build real work together.</p>
       </div>
-      <div className="p-6 border border-[#E2E2E2] dark:border-white/10 rounded-sm">
-        <p className="text-[11px] font-bold tracking-[0.18em] uppercase text-[#DF3131] mb-2">Where</p>
-        <p className="text-[15px] sm:text-base text-[#333] dark:text-[#e0e0e0] leading-relaxed">FD Photo Studio, Los Angeles. Professional sets, controlled lighting, ready to shoot.</p>
+      <div className="p-6 border border-[#E2E2E2] dark:border-white/10 rounded-sm text-center">
+        <p className="text-[11px] font-bold tracking-[0.18em] uppercase text-[#DF3131] mb-2 text-center">Where</p>
+        <p className="text-[15px] sm:text-base text-[#333] dark:text-[#e0e0e0] leading-relaxed text-center">FD Photo Studio, Los Angeles. Professional sets, controlled lighting, ready to shoot.</p>
       </div>
-      <div className="p-6 border border-[#E2E2E2] dark:border-white/10 rounded-sm">
-        <p className="text-[11px] font-bold tracking-[0.18em] uppercase text-[#DF3131] mb-2">Why</p>
-        <p className="text-[15px] sm:text-base text-[#333] dark:text-[#e0e0e0] leading-relaxed">Leave with content, connections, and momentum. No gatekeeping, just work.</p>
+      <div className="p-6 border border-[#E2E2E2] dark:border-white/10 rounded-sm text-center">
+        <p className="text-[11px] font-bold tracking-[0.18em] uppercase text-[#DF3131] mb-2 text-center">Why</p>
+        <p className="text-[15px] sm:text-base text-[#333] dark:text-[#e0e0e0] leading-relaxed text-center">Leave with content, connections, and momentum. No gatekeeping, just work.</p>
       </div>
     </div>
     <div className="text-center mt-10">

@@ -80,15 +80,15 @@ const STUDIO_ACCESS: GearGroup[] = [
 
 function GearBlock({ group }: { group: GearGroup }) {
   return (
-    <div className="bg-white dark:bg-[#1a1a1a] border border-[#E2E2E2] dark:border-white/10 p-5 sm:p-6">
-      <h3 className="text-[13px] font-heading font-bold tracking-[0.14em] uppercase text-[#DF3131] mb-3">
+    <div className="bg-white dark:bg-[#1a1a1a] border border-[#E2E2E2] dark:border-white/10 p-5 sm:p-6 text-center">
+      <h3 className="text-[13px] font-heading font-bold tracking-[0.14em] uppercase text-[#DF3131] mb-3 text-center">
         {group.label}
       </h3>
       <ul className="space-y-1.5">
         {group.items.map((item) => (
-          <li key={item} className="text-[14px] leading-relaxed text-[#555] dark:text-white/70 flex gap-2">
-            <span className="text-[#DF3131] select-none">—</span>
-            <span>{item}</span>
+          <li key={item} className="text-[14px] leading-relaxed text-[#555] dark:text-white/70 flex items-start justify-center gap-2 text-center">
+            <span className="text-[#DF3131] select-none mt-0.5">—</span>
+            <span className="text-center">{item}</span>
           </li>
         ))}
       </ul>
@@ -137,10 +137,10 @@ export default function GearPage() {
 
         <ScrollReveal animation="fadeUp">
           <section className="mb-16">
-            <h2 className="text-[1.35rem] sm:text-[1.6rem] md:text-[1.9rem] font-heading font-bold tracking-[0.12em] uppercase text-[#333333] dark:text-[#e0e0e0] mb-2">
+            <h2 className="text-[1.35rem] sm:text-[1.6rem] md:text-[1.9rem] font-heading font-bold tracking-[0.12em] uppercase text-[#333333] dark:text-[#e0e0e0] mb-2 text-center">
               Personal Kit
             </h2>
-            <p className="text-[14px] text-[#666665] dark:text-white/50 mb-7">
+            <p className="text-[14px] text-[#666665] dark:text-white/50 mb-7 text-center">
               Owned and active on every shoot.
             </p>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
@@ -153,10 +153,10 @@ export default function GearPage() {
 
         <ScrollReveal animation="fadeUp">
           <section className="mb-16">
-            <h2 className="text-[1.35rem] sm:text-[1.6rem] md:text-[1.9rem] font-heading font-bold tracking-[0.12em] uppercase text-[#333333] dark:text-[#e0e0e0] mb-2">
+            <h2 className="text-[1.35rem] sm:text-[1.6rem] md:text-[1.9rem] font-heading font-bold tracking-[0.12em] uppercase text-[#333333] dark:text-[#e0e0e0] mb-2 text-center">
               Studio Access
             </h2>
-            <p className="text-[14px] text-[#666665] dark:text-white/50 mb-7">
+            <p className="text-[14px] text-[#666665] dark:text-white/50 mb-7 text-center">
               House equipment available through FD Photo Studio access, not personal property.
             </p>
             <div className="grid grid-cols-1 gap-5">

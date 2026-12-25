@@ -96,28 +96,28 @@ export default function ThreePointProgramPage() {
           </div>
 
           {/* Active pillar */}
-          <div id={`program-pillar-panel-${activePillar}`} role="tabpanel" aria-labelledby={`program-pillar-tab-${activePillar}`} tabIndex={0} className="bg-white dark:bg-[#252528] border border-[#E2E2E2] dark:border-[#444] p-8 sm:p-10 mb-16">
-            <div className="flex items-center gap-4 mb-6">
+          <div id={`program-pillar-panel-${activePillar}`} role="tabpanel" aria-labelledby={`program-pillar-tab-${activePillar}`} tabIndex={0} className="bg-white dark:bg-[#252528] border border-[#E2E2E2] dark:border-[#444] p-8 sm:p-10 mb-16 text-center">
+            <div className="flex flex-col items-center justify-center gap-4 mb-6 text-center">
               <div className="w-14 h-14 rounded-full bg-[#DF3131]/10 flex items-center justify-center text-[#DF3131] text-2xl shrink-0">
                 {PILLARS[activePillar].icon}
               </div>
-              <div>
-                <h2 className="text-[1.25rem] sm:text-[1.5rem] font-heading font-bold text-[#333] dark:text-[#e0e0e0] tracking-[0.05em] mb-4">{PILLARS[activePillar].title}</h2>
-                <p className="text-[#666] text-[13px] flex items-center gap-1.5"><FiCalendar className="w-3.5 h-3.5" /> {PILLARS[activePillar].timeline}</p>
+              <div className="text-center">
+                <h2 className="text-[1.25rem] sm:text-[1.5rem] font-heading font-bold text-[#333] dark:text-[#e0e0e0] tracking-[0.05em] mb-4 text-center">{PILLARS[activePillar].title}</h2>
+                <p className="text-[#666] text-[13px] flex items-center justify-center gap-1.5 text-center"><FiCalendar className="w-3.5 h-3.5" /> {PILLARS[activePillar].timeline}</p>
               </div>
             </div>
-            <p className="text-[#666] dark:text-[#b0b0b0] text-[16px] mb-6">{PILLARS[activePillar].intro}</p>
+            <p className="text-[#666] dark:text-[#b0b0b0] text-[16px] mb-6 text-center">{PILLARS[activePillar].intro}</p>
             <ul className="space-y-3 mb-6">
               {PILLARS[activePillar].items.map((item, j) => (
-                <li key={j} className="flex gap-3 text-[16px] text-[#666] dark:text-[#b0b0b0] leading-relaxed">
+                <li key={j} className="flex items-start justify-center gap-3 text-[16px] text-[#666] dark:text-[#b0b0b0] leading-relaxed text-center">
                   <FiCheck className="w-4 h-4 text-[#DF3131] mt-0.5 shrink-0" />
-                  <span>{item}</span>
+                  <span className="text-center">{item}</span>
                 </li>
               ))}
             </ul>
-            <div className="bg-[#f5f5f5] dark:bg-[#252528] p-4 rounded-lg border-l-4 border-[#DF3131]">
-              <p className="text-[12px] font-bold tracking-[0.1em] uppercase text-[#666] dark:text-white/50 mb-2">OUTCOME</p>
-              <p className="text-[16px] text-[#333] dark:text-[#e0e0e0] leading-relaxed">{PILLARS[activePillar].outcome}</p>
+            <div className="bg-[#f5f5f5] dark:bg-[#252528] p-4 rounded-lg border-t-4 border-[#DF3131] text-center">
+              <p className="text-[12px] font-bold tracking-[0.1em] uppercase text-[#666] dark:text-white/50 mb-2 text-center">OUTCOME</p>
+              <p className="text-[16px] text-[#333] dark:text-[#e0e0e0] leading-relaxed text-center">{PILLARS[activePillar].outcome}</p>
             </div>
           </div>
 

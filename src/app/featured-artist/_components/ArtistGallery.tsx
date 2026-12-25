@@ -69,9 +69,9 @@ export default function ArtistGallery() {
  )
  )}
  <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent pointer-events-none" />
- <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between pointer-events-none">
- <span className="text-white text-[12px] font-bold tracking-[0.15em] uppercase drop-shadow-md mb-2">{item.label}</span>
- <span className="text-white/60 text-[11px] font-mono">{current + 1}/{ARTIST_GALLERY.length}</span>
+ <div className="absolute bottom-3 left-3 right-3 flex flex-col items-center justify-center gap-1 pointer-events-none text-center">
+ <span className="text-white text-[12px] font-bold tracking-[0.15em] uppercase drop-shadow-md mb-0 text-center">{item.label}</span>
+ <span className="text-white/60 text-[11px] font-mono text-center">{current + 1}/{ARTIST_GALLERY.length}</span>
  </div>
  </div>
  </div>
@@ -101,7 +101,7 @@ export default function ArtistGallery() {
  <Image src={staticSrc(ARTIST_GALLERY[lbIdx].src)} alt={ARTIST_GALLERY[lbIdx].label}
  width={900} height={1200} sizes="90vw"
  className="max-h-[90vh] max-w-[90vw] object-contain" onClick={(e) => e.stopPropagation()} />
- <div className="absolute bottom-4 text-white/50 text-sm">{lbIdx + 1} / {ARTIST_GALLERY.length}</div>
+ <div className="absolute bottom-4 left-1/2 -translate-x-1/2 text-white/50 text-sm text-center">{lbIdx + 1} / {ARTIST_GALLERY.length}</div>
  </div>
  )}
  </div>

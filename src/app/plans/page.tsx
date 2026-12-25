@@ -101,7 +101,7 @@ function groupOf(f: string): (typeof FEATURE_GROUPS)[number] {
 function FeatureAccordion({ features }: { features: string[] }) {
   const [open, setOpen] = useState<string | null>(null);
   return (
-    <div className="w-full max-w-xs mx-auto text-left border-t border-white/30">
+    <div className="w-full max-w-xs mx-auto text-center border-t border-white/30">
       {FEATURE_GROUPS.map((g) => {
         const items = features.filter((f) => groupOf(f) === g);
         if (!items.length) return null;
@@ -112,7 +112,7 @@ function FeatureAccordion({ features }: { features: string[] }) {
               type="button"
               aria-expanded={isOpen}
               onClick={(e) => { e.stopPropagation(); setOpen(isOpen ? null : g); }}
-              className="w-full flex items-center justify-between gap-2 py-2.5 text-[13px] font-bold tracking-[0.06em] uppercase text-white"
+              className="w-full flex items-center justify-center gap-2 py-2.5 text-[13px] font-bold tracking-[0.06em] uppercase text-white text-center"
             >
               <span>{g} <span className="opacity-70">({items.length})</span></span>
               <span aria-hidden="true" className={`transition-transform duration-300 ${isOpen ? "rotate-45" : ""}`}>+</span>
@@ -120,8 +120,8 @@ function FeatureAccordion({ features }: { features: string[] }) {
             {isOpen && (
               <ul className="pb-3 space-y-1.5">
                 {items.map((f) => (
-                  <li key={f} className="text-[14px] text-white flex items-start gap-2">
-                    <span className="mt-0.5 shrink-0"><CheckIcon /></span>{f}
+                  <li key={f} className="text-[14px] text-white flex items-center justify-center gap-2 text-center">
+                    <span className="shrink-0"><CheckIcon /></span>{f}
                   </li>
                 ))}
               </ul>

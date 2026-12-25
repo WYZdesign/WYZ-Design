@@ -27,10 +27,10 @@ export default function ThreadList({ visibleThreads, visibleThreadCount, setVisi
           return (
             <div
               key={t.id}
-              className="bg-white dark:bg-[#252528] border border-[#E2E2E2] dark:border-[#333] overflow-hidden flex flex-col"
+              className="bg-white dark:bg-[#252528] border border-[#E2E2E2] dark:border-[#333] overflow-hidden flex flex-col text-center"
             >
               {/* Vote bar */}
-              <div className="flex items-center gap-2 px-4 py-3 bg-[#F7F7F7] dark:bg-[#1C1C1E] border-b border-[#E2E2E2] dark:border-[#333]">
+              <div className="flex items-center justify-center gap-2 px-4 py-3 bg-[#F7F7F7] dark:bg-[#1C1C1E] border-b border-[#E2E2E2] dark:border-[#333]">
                 <button
                   onClick={() => voteThread(t.id, "up")}
                   aria-label={t.voted === "up" ? "Remove upvote" : "Upvote thread"}
@@ -64,15 +64,14 @@ export default function ThreadList({ visibleThreads, visibleThreadCount, setVisi
                 >
                   <FiChevronDown className="w-5 h-5" />
                 </button>
-                <div className="flex-1" />
                 <span className="flex items-center gap-1.5 text-[12px] text-[#666] dark:text-[#b0b0b0]">
                   <FiEye className="w-3.5 h-3.5" /> {t.views}
                 </span>
               </div>
 
               {/* Content */}
-              <div className="p-5 flex-1 flex flex-col">
-                <div className="flex items-center gap-2 mb-2 flex-wrap">
+              <div className="p-5 flex-1 flex flex-col items-center text-center">
+                <div className="flex items-center justify-center gap-2 mb-2 flex-wrap text-center">
                   {flair && (
                     <span
                       className="text-[11px] font-bold tracking-[0.1em] uppercase px-2 py-0.5 rounded mb-2"
@@ -81,25 +80,25 @@ export default function ThreadList({ visibleThreads, visibleThreadCount, setVisi
                       {flair.label}
                     </span>
                   )}
-                  <span className="text-[12px] text-[#666] dark:text-[#b0b0b0]">
+                  <span className="text-[12px] text-[#666] dark:text-[#b0b0b0] text-center">
                     @{t.author} · {t.time}
                   </span>
                 </div>
                 <button
                   onClick={() => setOpenThread(isOpen ? null : t.id)}
-                  className="text-left w-full"
+                  className="text-center w-full"
                 >
-                  <p className="font-heading font-bold text-[15px] tracking-[0.03em] text-[#333] dark:text-[#e0e0e0] hover:text-[#DF3131] transition-colors line-clamp-2 mb-2">
+                  <p className="font-heading font-bold text-[15px] tracking-[0.03em] text-[#333] dark:text-[#e0e0e0] hover:text-[#DF3131] transition-colors line-clamp-2 mb-2 text-center">
                     {t.title}
                   </p>
                 </button>
-                <p className="text-[14px] text-[#666] dark:text-[#b0b0b0] leading-relaxed mt-2 line-clamp-3">
+                <p className="text-[14px] text-[#666] dark:text-[#b0b0b0] leading-relaxed mt-2 line-clamp-3 text-center">
                   {t.body}
                 </p>
-                <div className="flex items-center gap-4 mt-3 text-[13px] text-[#666] dark:text-[#b0b0b0]">
+                <div className="flex items-center justify-center gap-4 mt-3 text-[13px] text-[#666] dark:text-[#b0b0b0]">
                   <button
                     onClick={() => setOpenThread(isOpen ? null : t.id)}
-                    className="flex items-center gap-1.5 hover:text-[#DF3131] transition-colors"
+                    className="flex items-center justify-center gap-1.5 hover:text-[#DF3131] transition-colors text-center"
                   >
                     <FiMessageSquare className="w-4 h-4" /> {t.replies.length}
                   </button>
@@ -108,26 +107,26 @@ export default function ThreadList({ visibleThreads, visibleThreadCount, setVisi
 
               {/* Expanded thread with replies */}
               {isOpen && (
-                <div className="border-t border-[#E2E2E2] dark:border-[#333] bg-[#F7F7F7] dark:bg-[#1C1C1E] p-5">
-                  <div className="space-y-3 mb-4">
+                <div className="border-t border-[#E2E2E2] dark:border-[#333] bg-[#F7F7F7] dark:bg-[#1C1C1E] p-5 text-center">
+                  <div className="space-y-3 mb-4 text-center">
                     {t.replies.length === 0 && (
-                      <p className="text-[14px] text-[#666] dark:text-[#b0b0b0] italic">
+                      <p className="text-[14px] text-[#666] dark:text-[#b0b0b0] italic text-center">
                         No replies yet, be the first.
                       </p>
                     )}
                     {t.replies.map((r, i) => (
-                      <div key={i} className="flex gap-3">
+                      <div key={i} className="flex flex-col items-center justify-center gap-2 text-center">
                         <div
                           className="w-8 h-8 rounded-full flex items-center justify-center shrink-0 text-white text-[12px] font-bold"
                           style={{ backgroundColor: themeColor(r.avatar), color: r.avatar === "#C9A227" ? "#1C1408" : themeOn(r.avatar, "") || undefined }}
                         >
                           {r.author.slice(0, 1).toUpperCase()}
                         </div>
-                        <div className="flex-1 min-w-0">
-                          <p className="text-[13px] text-[#666] dark:text-[#b0b0b0]">
+                        <div className="flex-1 min-w-0 text-center">
+                          <p className="text-[13px] text-[#666] dark:text-[#b0b0b0] text-center">
                             @{r.author} · {r.time}
                           </p>
-                          <p className="text-[15px] text-[#333] dark:text-[#e0e0e0] leading-relaxed">
+                          <p className="text-[15px] text-[#333] dark:text-[#e0e0e0] leading-relaxed text-center">
                             {r.body}
                           </p>
                         </div>
@@ -135,7 +134,7 @@ export default function ThreadList({ visibleThreads, visibleThreadCount, setVisi
                     ))}
                   </div>
                   {replyBox && replyBox.id === t.id ? (
-                    <div className="flex gap-2">
+                    <div className="flex items-center justify-center gap-2">
                       <input
                         autoFocus
                         value={replyBox.text}
@@ -148,11 +147,11 @@ export default function ThreadList({ visibleThreads, visibleThreadCount, setVisi
                         }}
                         placeholder="Write a reply..."
                         aria-label="Write a reply"
-                        className="flex-1 px-4 py-3 bg-white dark:bg-[#252528] border border-[#E2E2E2] dark:border-[#333] text-[#333] dark:text-[#e0e0e0] text-[15px] outline-none focus:border-[#DF3131]"
+                        className="flex-1 px-4 py-3 bg-white dark:bg-[#252528] border border-[#E2E2E2] dark:border-[#333] text-[#333] dark:text-[#e0e0e0] text-[15px] text-center outline-none focus:border-[#DF3131]"
                       />
                       <button
                         onClick={() => postReply(t.id)}
-                        className="px-6 py-3 bg-[#DF3131] text-white font-heading font-bold tracking-[0.08em] uppercase text-[13px]"
+                        className="px-6 py-3 bg-[#DF3131] text-white font-heading font-bold tracking-[0.08em] uppercase text-[13px] text-center"
                       >
                         Send
                       </button>
@@ -160,7 +159,7 @@ export default function ThreadList({ visibleThreads, visibleThreadCount, setVisi
                   ) : (
                     <button
                       onClick={() => setReplyBox({ id: t.id, text: "" })}
-                      className="flex items-center gap-1.5 text-[14px] text-[#666] dark:text-[#b0b0b0] hover:text-[#DF3131] transition-colors"
+                      className="flex items-center justify-center gap-1.5 mx-auto text-[14px] text-[#666] dark:text-[#b0b0b0] hover:text-[#DF3131] transition-colors text-center"
                     >
                       <FiCornerDownRight className="w-4 h-4" /> Reply
                     </button>

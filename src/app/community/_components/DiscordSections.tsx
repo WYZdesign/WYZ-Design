@@ -27,19 +27,19 @@ export default function DiscordSections() {
 
       {/* Discord Channel List - 4-col grid */}
       <div className="rounded-lg overflow-hidden border border-[#E2E2E2] dark:border-[#333] mb-10">
-        <div className="bg-[#C9A227] px-6 py-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-1 sm:gap-3">
-          <div className="flex items-center gap-3 min-w-0">
+        <div className="bg-[#C9A227] px-6 py-4 flex flex-col items-center justify-center gap-2 text-center">
+          <div className="flex items-center justify-center gap-3 min-w-0 text-center">
             <FiHash className="w-5 h-5 text-white/80 shrink-0" />
-            <h3 className="font-heading font-bold text-[16px] leading-tight tracking-[0.06em] text-white break-normal">WYZ DESIGN · CHANNELS</h3>
+            <h3 className="font-heading font-bold text-[16px] leading-tight tracking-[0.06em] text-white break-normal text-center">WYZ DESIGN · CHANNELS</h3>
           </div>
         </div>
         <div className="bg-[#2B2D31] p-4 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-2">
           {DISCORD_CHANNELS.map((ch) => (
-            <div key={ch.name} className="flex items-center gap-2 px-3 py-2.5 rounded hover:bg-white/5 transition-colors">
+            <div key={ch.name} className="flex flex-col items-center justify-center gap-1 px-3 py-2.5 rounded hover:bg-white/5 transition-colors text-center">
               <FiHash className="w-4 h-4 text-[#80848E] shrink-0" />
-              <div className="flex-1 min-w-0">
-                <p className="text-[14px] font-medium text-[#DBDEE1] truncate">{ch.name}</p>
-                <p className="text-[11px] text-[#949BA4] truncate">{ch.topic}</p>
+              <div className="flex-1 min-w-0 text-center">
+                <p className="text-[14px] font-medium text-[#DBDEE1] truncate text-center">{ch.name}</p>
+                <p className="text-[11px] text-[#949BA4] truncate text-center">{ch.topic}</p>
               </div>
             </div>
           ))}

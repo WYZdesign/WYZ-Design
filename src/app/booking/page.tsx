@@ -155,36 +155,36 @@ function BookingForm() {
             </Link>
           </div>
         ) : (
-          <form ref={formRef} onSubmit={handleSubmit} aria-labelledby="booking-heading" className="mt-10 max-w-2xl mx-auto">
+          <form ref={formRef} onSubmit={handleSubmit} aria-labelledby="booking-heading" className="mt-10 max-w-2xl mx-auto text-center">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {/* Name */}
-              <div>
-                <label htmlFor="booking-name" className="block text-[13px] font-heading font-semibold tracking-[0.08em] uppercase text-[#333] dark:text-[#e0e0e0] mb-2">Full Name *</label>
-                <input id="booking-name" type="text" name="name" required className="w-full px-4 py-3 border border-[#E2E2E2] dark:border-[#555] text-[15px] text-[#333] dark:text-white dark:bg-[#252528] placeholder-[#757575] outline-none focus:border-[#DF3131] transition-colors" placeholder="Your name" />
+              <div className="text-center">
+                <label htmlFor="booking-name" className="block text-[13px] font-heading font-semibold tracking-[0.08em] uppercase text-[#333] dark:text-[#e0e0e0] mb-2 text-center">Full Name *</label>
+                <input id="booking-name" type="text" name="name" required className="w-full px-4 py-3 border border-[#E2E2E2] dark:border-[#555] text-[15px] text-[#333] dark:text-white dark:bg-[#252528] placeholder-[#757575] text-center outline-none focus:border-[#DF3131] transition-colors" placeholder="Your name" />
               </div>
 
               {/* Email */}
-              <div>
-                <label htmlFor="booking-email" className="block text-[13px] font-heading font-semibold tracking-[0.08em] uppercase text-[#333] dark:text-[#e0e0e0] mb-2">Email *</label>
-                <input id="booking-email" type="email" name="email" required className="w-full px-4 py-3 border border-[#E2E2E2] dark:border-[#555] text-[15px] text-[#333] dark:text-white dark:bg-[#252528] placeholder-[#757575] outline-none focus:border-[#DF3131] transition-colors" placeholder="you@email.com" />
+              <div className="text-center">
+                <label htmlFor="booking-email" className="block text-[13px] font-heading font-semibold tracking-[0.08em] uppercase text-[#333] dark:text-[#e0e0e0] mb-2 text-center">Email *</label>
+                <input id="booking-email" type="email" name="email" required className="w-full px-4 py-3 border border-[#E2E2E2] dark:border-[#555] text-[15px] text-[#333] dark:text-white dark:bg-[#252528] placeholder-[#757575] text-center outline-none focus:border-[#DF3131] transition-colors" placeholder="you@email.com" />
               </div>
 
               {/* Phone */}
-              <div>
-                <label htmlFor="booking-phone" className="block text-[13px] font-heading font-semibold tracking-[0.08em] uppercase text-[#333] dark:text-[#e0e0e0] mb-2">Phone</label>
-                <input id="booking-phone" type="tel" name="phone" className="w-full px-4 py-3 border border-[#E2E2E2] dark:border-[#555] text-[15px] text-[#333] dark:text-white dark:bg-[#252528] placeholder-[#757575] outline-none focus:border-[#DF3131] transition-colors" placeholder="(555) 555-5555" />
+              <div className="text-center">
+                <label htmlFor="booking-phone" className="block text-[13px] font-heading font-semibold tracking-[0.08em] uppercase text-[#333] dark:text-[#e0e0e0] mb-2 text-center">Phone</label>
+                <input id="booking-phone" type="tel" name="phone" className="w-full px-4 py-3 border border-[#E2E2E2] dark:border-[#555] text-[15px] text-[#333] dark:text-white dark:bg-[#252528] placeholder-[#757575] text-center outline-none focus:border-[#DF3131] transition-colors" placeholder="(555) 555-5555" />
               </div>
 
               {/* Service */}
-              <div>
-                <label htmlFor="booking-service" className="block text-[13px] font-heading font-semibold tracking-[0.08em] uppercase text-[#333] dark:text-[#e0e0e0] mb-2">Service *</label>
+              <div className="text-center">
+                <label htmlFor="booking-service" className="block text-[13px] font-heading font-semibold tracking-[0.08em] uppercase text-[#333] dark:text-[#e0e0e0] mb-2 text-center">Service *</label>
                 <select
                   id="booking-service"
                   name="service"
                   required
                   value={selectedService}
                   onChange={(e) => setSelectedService(e.target.value)}
-                  className="w-full px-4 py-3 border border-[#E2E2E2] dark:border-[#555] text-[15px] text-[#333] dark:text-white dark:bg-[#252528] outline-none focus:border-[#DF3131] transition-colors"
+                  className="w-full px-4 py-3 border border-[#E2E2E2] dark:border-[#555] text-[15px] text-[#333] dark:text-white dark:bg-[#252528] text-center outline-none focus:border-[#DF3131] transition-colors"
                 >
                   <option value="">Select a service</option>
                   {SERVICES.map((s) => (
@@ -194,9 +194,9 @@ function BookingForm() {
               </div>
 
               {/* Budget */}
-              <div>
-                <label htmlFor="booking-budget" className="block text-[13px] font-heading font-semibold tracking-[0.08em] uppercase text-[#333] dark:text-[#e0e0e0] mb-2">Budget Range</label>
-                <select id="booking-budget" name="budget" className="w-full px-4 py-3 border border-[#E2E2E2] dark:border-[#555] text-[15px] text-[#333] dark:text-white dark:bg-[#252528] outline-none focus:border-[#DF3131] transition-colors">
+              <div className="text-center">
+                <label htmlFor="booking-budget" className="block text-[13px] font-heading font-semibold tracking-[0.08em] uppercase text-[#333] dark:text-[#e0e0e0] mb-2 text-center">Budget Range</label>
+                <select id="booking-budget" name="budget" className="w-full px-4 py-3 border border-[#E2E2E2] dark:border-[#555] text-[15px] text-[#333] dark:text-white dark:bg-[#252528] text-center outline-none focus:border-[#DF3131] transition-colors">
                   <option value="">Select a range</option>
                   <option>Under $250</option>
                   <option>$250 - $500</option>
@@ -207,22 +207,22 @@ function BookingForm() {
               </div>
 
               {/* Preferred Date */}
-              <div>
-                <label htmlFor="booking-date" className="block text-[13px] font-heading font-semibold tracking-[0.08em] uppercase text-[#333] dark:text-[#e0e0e0] mb-2">Preferred Date</label>
-                <input id="booking-date" type="date" name="date" className="w-full px-4 py-3 border border-[#E2E2E2] dark:border-[#555] text-[15px] text-[#333] dark:text-white dark:bg-[#252528] outline-none focus:border-[#DF3131] transition-colors" />
+              <div className="text-center">
+                <label htmlFor="booking-date" className="block text-[13px] font-heading font-semibold tracking-[0.08em] uppercase text-[#333] dark:text-[#e0e0e0] mb-2 text-center">Preferred Date</label>
+                <input id="booking-date" type="date" name="date" className="w-full px-4 py-3 border border-[#E2E2E2] dark:border-[#555] text-[15px] text-[#333] dark:text-white dark:bg-[#252528] text-center outline-none focus:border-[#DF3131] transition-colors" />
               </div>
             </div>
 
             {/* Message */}
-            <div className="mt-6">
-              <label htmlFor="booking-message" className="block text-[13px] font-heading font-semibold tracking-[0.08em] uppercase text-[#333] dark:text-[#e0e0e0] mb-2">Project Details *</label>
-              <textarea id="booking-message" name="message" required rows={5} className="w-full px-4 py-3 border border-[#E2E2E2] dark:border-[#555] text-[15px] text-[#333] dark:text-white dark:bg-[#252528] placeholder-[#757575] outline-none focus:border-[#DF3131] transition-colors resize-none" placeholder="Tell us about your project, goals, and timeline..." />
+            <div className="mt-6 text-center">
+              <label htmlFor="booking-message" className="block text-[13px] font-heading font-semibold tracking-[0.08em] uppercase text-[#333] dark:text-[#e0e0e0] mb-2 text-center">Project Details *</label>
+              <textarea id="booking-message" name="message" required rows={5} className="w-full px-4 py-3 border border-[#E2E2E2] dark:border-[#555] text-[15px] text-[#333] dark:text-white dark:bg-[#252528] placeholder-[#757575] text-center outline-none focus:border-[#DF3131] transition-colors resize-none" placeholder="Tell us about your project, goals, and timeline..." />
             </div>
 
             {/* How did you hear about us */}
-            <div className="mt-6">
-              <label htmlFor="booking-source" className="block text-[13px] font-heading font-semibold tracking-[0.08em] uppercase text-[#333] dark:text-[#e0e0e0] mb-2">How did you hear about us?</label>
-              <select id="booking-source" name="source" className="w-full px-4 py-3 border border-[#E2E2E2] dark:border-[#555] text-[15px] text-[#333] dark:text-white dark:bg-[#252528] outline-none focus:border-[#DF3131] transition-colors">
+            <div className="mt-6 text-center">
+              <label htmlFor="booking-source" className="block text-[13px] font-heading font-semibold tracking-[0.08em] uppercase text-[#333] dark:text-[#e0e0e0] mb-2 text-center">How did you hear about us?</label>
+              <select id="booking-source" name="source" className="w-full px-4 py-3 border border-[#E2E2E2] dark:border-[#555] text-[15px] text-[#333] dark:text-white dark:bg-[#252528] text-center outline-none focus:border-[#DF3131] transition-colors">
                 <option value="">Select one</option>
                 <option>Instagram</option>
                 <option>TikTok</option>
@@ -234,35 +234,35 @@ function BookingForm() {
               </select>
             </div>
 
-            <div className="mt-8 flex flex-row gap-3">
-              <button type="submit" disabled={loading} aria-label="Submit booking request" className="flex-1 py-3.5 bg-[#DF3131] text-white font-heading font-bold text-sm tracking-[0.1em] uppercase hover:bg-[#B82020] transition-all disabled:opacity-50">
+            <div className="mt-8 flex flex-row justify-center gap-3">
+              <button type="submit" disabled={loading} aria-label="Submit booking request" className="flex-1 py-3.5 bg-[#DF3131] text-white font-heading font-bold text-sm tracking-[0.1em] uppercase hover:bg-[#B82020] transition-all disabled:opacity-50 text-center">
                 {loading ? "Loading..." : "Submit Request"}
               </button>
               {selectedService && effectivePrice && (
-                <button type="button" onClick={payNow} disabled={loading} aria-label={`Pay now for ${selectedService}`} className="flex-1 py-3.5 bg-[#333] text-white font-heading font-bold text-sm tracking-[0.1em] uppercase hover:bg-[#DF3131] transition-all disabled:opacity-50">
+                <button type="button" onClick={payNow} disabled={loading} aria-label={`Pay now for ${selectedService}`} className="flex-1 py-3.5 bg-[#333] text-white font-heading font-bold text-sm tracking-[0.1em] uppercase hover:bg-[#DF3131] transition-all disabled:opacity-50 text-center">
                   {loading ? "Loading..." : `Pay Now - $${effectivePrice}`}
                 </button>
               )}
             </div>
 
             {selectedService && SERVICE_PRICES[selectedService] && (
-              <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label htmlFor="booking-gift" className="block text-[12px] font-bold uppercase tracking-[0.1em] text-[#333] dark:text-[#ddd] mb-1">Gift card (optional)</label>
-                  <input id="booking-gift" value={giftCode} onChange={(e) => setGiftCode(e.target.value)} placeholder="WYZ-XXXX-XXXX-XXXX-XXXX" className="w-full border border-[#ccc] dark:border-[#444] px-3 py-2.5 text-[13px] dark:bg-[#252528] dark:text-white focus:border-[#DF3131] focus:outline-none" />
-                  <p className="text-[11px] text-[#777] dark:text-[#999] mt-1">Any balance is applied on the Stripe checkout page.</p>
+              <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4 text-center">
+                <div className="text-center">
+                  <label htmlFor="booking-gift" className="block text-[12px] font-bold uppercase tracking-[0.1em] text-[#333] dark:text-[#ddd] mb-1 text-center">Gift card (optional)</label>
+                  <input id="booking-gift" value={giftCode} onChange={(e) => setGiftCode(e.target.value)} placeholder="WYZ-XXXX-XXXX-XXXX-XXXX" className="w-full border border-[#ccc] dark:border-[#444] px-3 py-2.5 text-[13px] text-center dark:bg-[#252528] dark:text-white focus:border-[#DF3131] focus:outline-none" />
+                  <p className="text-[11px] text-[#777] dark:text-[#999] mt-1 text-center">Any balance is applied on the Stripe checkout page.</p>
                 </div>
-                <div>
-                  <label htmlFor="booking-promo" className="block text-[12px] font-bold uppercase tracking-[0.1em] text-[#333] dark:text-[#ddd] mb-1">Promo code (optional)</label>
-                  <input id="booking-promo" value={promoCode} onChange={(e) => setPromoCode(e.target.value.toUpperCase())} placeholder="CODE" className="w-full border border-[#ccc] dark:border-[#444] px-3 py-2.5 text-[13px] dark:bg-[#252528] dark:text-white focus:border-[#DF3131] focus:outline-none" />
+                <div className="text-center">
+                  <label htmlFor="booking-promo" className="block text-[12px] font-bold uppercase tracking-[0.1em] text-[#333] dark:text-[#ddd] mb-1 text-center">Promo code (optional)</label>
+                  <input id="booking-promo" value={promoCode} onChange={(e) => setPromoCode(e.target.value.toUpperCase())} placeholder="CODE" className="w-full border border-[#ccc] dark:border-[#444] px-3 py-2.5 text-[13px] text-center dark:bg-[#252528] dark:text-white focus:border-[#DF3131] focus:outline-none" />
                   {activePromo && promoApplies && (
-                    <p className="text-[11px] text-[#2e7d32] dark:text-[#6fcf73] mt-1">{activePromo.label} applied &mdash; ${activePromo.price} for {selectedService}. Limited-time, new clients only.</p>
+                    <p className="text-[11px] text-[#2e7d32] dark:text-[#6fcf73] mt-1 text-center">{activePromo.label} applied &mdash; ${activePromo.price} for {selectedService}. Limited-time, new clients only.</p>
                   )}
                   {activePromo && !promoApplies && (
-                    <p className="text-[11px] text-[#DF3131] mt-1">That code is for {activePromo.service}. Select it above to use it.</p>
+                    <p className="text-[11px] text-[#DF3131] mt-1 text-center">That code is for {activePromo.service}. Select it above to use it.</p>
                   )}
                   {!activePromo && promoCode && (
-                    <p className="text-[11px] text-[#777] dark:text-[#999] mt-1">That code isn&apos;t valid or has expired.</p>
+                    <p className="text-[11px] text-[#777] dark:text-[#999] mt-1 text-center">That code isn&apos;t valid or has expired.</p>
                   )}
                 </div>
               </div>

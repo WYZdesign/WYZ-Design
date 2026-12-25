@@ -35,15 +35,15 @@ export default function MatchPage() {
           ))}
         </div>
 
-        <div className="bg-white dark:bg-[#252528] border border-[#E2E2E2] dark:border-[#444] rounded-2xl p-10 mb-12">
-          <h2 className="text-[1.5rem] sm:text-[1.75rem] md:text-[2rem] lg:text-[2.5rem] font-heading font-bold text-[#333] dark:text-white tracking-[0.1em] mb-4">What You Get</h2>
+        <div className="bg-white dark:bg-[#252528] border border-[#E2E2E2] dark:border-[#444] rounded-2xl p-10 mb-12 text-center">
+          <h2 className="text-[1.5rem] sm:text-[1.75rem] md:text-[2rem] lg:text-[2.5rem] font-heading font-bold text-[#333] dark:text-white tracking-[0.1em] mb-4 text-center">What You Get</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {INCLUDES.map((item, i) => (
-              <div key={i} className="flex items-center gap-3">
+              <div key={i} className="flex items-center justify-center gap-3 text-center">
                 <div className="w-6 h-6 bg-[#DF3131]/10 rounded-full flex items-center justify-center shrink-0">
                   <FiCheck className="text-[#DF3131] w-3.5 h-3.5" />
                 </div>
-                <span className="text-[#555] dark:text-white/70 text-sm">{item}</span>
+                <span className="text-[#555] dark:text-white/70 text-sm text-center">{item}</span>
               </div>
             ))}
           </div>
