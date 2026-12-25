@@ -250,16 +250,16 @@ export default function WYZMiNDPage() {
                     className={`cursor-pointer transition-all duration-300 rounded-lg ${
                       isOpen ? "bg-[#E2E2E2] dark:bg-white/15 border border-[#ccc] dark:border-white/30" : "bg-[#F5F5F3] dark:bg-white/5 border border-[#E2E2E2] dark:border-white/10 hover:bg-[#eee] dark:hover:bg-white/10 hover:border-[#ccc] dark:hover:border-white/20"
                     }`}>
-                    <div className="px-5 py-3.5 flex items-center justify-between gap-4">
-                      <div className="flex-1 min-w-0">
-                        <p className="text-[#333] dark:text-white text-[14px] font-heading font-bold tracking-[0.03em] mb-2">{item.name}</p>
-                        <p className="text-[#666] dark:text-white/40 text-[12px] mt-0.5">{item.layman}</p>
+                    <div className="relative px-10 py-3.5 flex items-center justify-center gap-4 text-center">
+                      <div className="flex-1 min-w-0 text-center">
+                        <p className="text-[#333] dark:text-white text-[14px] font-heading font-bold tracking-[0.03em] mb-2 text-center">{item.name}</p>
+                        <p className="text-[#666] dark:text-white/40 text-[12px] mt-0.5 text-center">{item.layman}</p>
                       </div>
-                      <span className={`text-[#666] dark:text-white/40 text-[14px] transition-transform duration-300 shrink-0 ${isOpen ? "rotate-180" : ""}`}><GlChevronDown aria-hidden="true" /></span>
+                      <span className={`absolute right-4 top-1/2 -translate-y-1/2 text-[#666] dark:text-white/40 text-[14px] transition-transform duration-300 shrink-0 ${isOpen ? "rotate-180" : ""}`}><GlChevronDown aria-hidden="true" /></span>
                     </div>
                     <div className={`transition-all duration-300 overflow-hidden ${isOpen ? "max-h-[320px] opacity-100 pb-4" : "max-h-0 opacity-0"}`}>
-                      <div className="px-5 border-t border-[#E2E2E2] dark:border-white/10 pt-3">
-                        <p className="text-[#666] dark:text-white/60 text-[13px] leading-relaxed">{item.detail}</p>
+                      <div className="px-5 border-t border-[#E2E2E2] dark:border-white/10 pt-3 text-center">
+                        <p className="text-[#666] dark:text-white/60 text-[13px] leading-relaxed text-center">{item.detail}</p>
                       </div>
                     </div>
                   </div>
