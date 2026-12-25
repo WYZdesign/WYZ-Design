@@ -202,13 +202,12 @@ return (
 
 {/* WHY WYZ DESIGN — concrete differentiators (2026-12-22) */}
   <section className="bg-white dark:bg-[#1C1C1E] border-b border-[#E2E2E2] dark:border-white/10">
-    <div className="max-w-[130rem] mx-auto px-6 lg:px-12 py-8 sm:py-10 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-6 text-center">
+    <div className="max-w-[130rem] mx-auto px-6 lg:px-12 py-8 sm:py-10 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 text-center">
       {[
         ["Same-Day RAW", "RAW files delivered the same day, always."],
         ["72-Hour Album", "Fully edited album within 72 hours."],
         ["Whole Album", "You keep the entire album + project files on request."],
         ["$5 Retouches", "Retouches $5 each, basic edits across the album free."],
-        ["Free Studio Access", "In-studio work comes with free FD Photo Studio access."],
       ].map(([title, sub]) => (
         <div key={title}>
           <p className="font-heading font-black tracking-[0.1em] uppercase text-[13px] sm:text-[14px] text-[#DF3131] mb-1">{title}</p>
