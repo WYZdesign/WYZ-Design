@@ -545,6 +545,22 @@ return (
  </section>
  </ScrollReveal>
 
+ {/* GEAR CALLOUT */}
+ <ScrollReveal animation="fadeUp" delay={0.05}>
+ <section className="py-12 lg:py-16 bg-[#F5F5F3] dark:bg-[#252528]">
+  <div className="max-w-3xl mx-auto px-6 text-center">
+   <p className="text-[#DF3131] text-[12px] font-heading font-bold tracking-[0.18em] uppercase mb-2">Behind the Lens</p>
+   <h2 className="text-[1.5rem] sm:text-[1.75rem] md:text-[2rem] lg:text-[2.5rem] font-heading font-black text-[#333] dark:text-[#e0e0e0] tracking-[0.08em] uppercase mb-3">The Kit Behind the Shots</h2>
+   <p className="text-[15px] sm:text-[16px] text-[#666] dark:text-white/60 leading-relaxed max-w-xl mx-auto mb-6">
+     Camera, lighting, audio, and print gear, plus studio access through FD Photo Studio for bigger productions.
+   </p>
+   <Link href="/gear" className="inline-block bg-[#DF3131] text-white px-8 py-3.5 font-heading font-bold tracking-[0.12em] uppercase text-[13px] hover:bg-[#B82020] transition-colors">
+     View Gear &amp; Equipment
+   </Link>
+  </div>
+ </section>
+ </ScrollReveal>
+
  {/* BOOK TODAY */}
   <ScrollReveal animation="fadeUp" delay={0.1}>
  <section className="section-gap bg-white dark:bg-[#111]">

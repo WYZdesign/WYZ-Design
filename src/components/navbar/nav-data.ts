@@ -11,11 +11,12 @@ export const NAV_LINKS = [
 // Order within and across these groups is deliberate: About, Services, Merch,
 // F.A.O.T.M., WYZMiND, Rewards, Community, Blog, Contact, FAQ -- flattening
 // MORE_GROUPS in declaration order must reproduce that exact sequence.
+// Gear stays searchable in ALL_PAGES and is linked contextually from photography/FAQ
+// instead of taking a dropdown slot.
 export const MORE_GROUPS = [
   { links: [
     { href: "/about", label: "A B O U T" },
     { href: "/services", label: "S E R V I C E S" },
-    { href: "/gear", label: "G E A R" },
   ] },
   { links: [
     { href: "/merch", label: "M E R C H" },

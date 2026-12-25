@@ -13,6 +13,7 @@ export const FAQS = [
   { q: "How do I get started?", a: "Contact us with your needs and goals. We'll put together a clear plan of action that fits your situation. Book a free consultation at info@wyzdesign.com.", icon: FiSend },
   { q: "How do you ensure quality and satisfaction?", a: "We work closely with every client, understanding goals and requirements, then deliver custom strategies built around your specific needs.", icon: FiHelpCircle },
   { q: "Can WYZ Design work with clients remotely?", a: "Absolutely. We have extensive experience working with clients remotely and can serve you anywhere in the world.", icon: FiZap },
+  { q: "What camera, lighting, and studio gear does WYZ Design use?", a: "Personal kit includes a Canon R50 with Sigma glass, AlienBees strobes, Godox and continuous LED lighting, wireless audio, and print plus merch equipment. Larger productions also get FD Photo Studio house gear. See the full list at wyzdesign.com/gear.", icon: FiCamera },
 ];
 
 export const CATEGORIES = ["All", "Design", "Marketing", "Events", "Printing", "Getting Started"];
@@ -22,7 +23,7 @@ export const CATEGORY_MAP: Record<string, number[]> = {
   "Marketing": [3, 5],
   "Events": [8],
   "Printing": [7],
-  "Getting Started": [9, 10, 11],
+  "Getting Started": [9, 10, 11, 12],
 };
 
 export const BOT_RESPONSES: Record<string, string> = {
@@ -44,7 +45,9 @@ export const BOT_RESPONSES: Record<string, string> = {
   "contact": "Reach us at info@wyzdesign.com or call (213) 399-9610. We're based in Los Angeles, CA.",
   "hello": "Hey! I'm the WYZ Design assistant. I can help you with info about our services, pricing, booking, and more. What are you looking for?",
   "hi": "Hi there! Welcome to WYZ Design. How can I help you today?",
-  "help": "I can answer questions about our photography, web design, printing, branding, events, pricing, and more. Just ask away!",
+  "help": "I can answer questions about our photography, gear, web design, printing, branding, events, pricing, and more. Just ask away!",
+  "gear": "Our personal kit includes Canon R50 and Sigma glass, AlienBees and Godox strobes, continuous LED lighting, wireless audio, and print/merch gear. Studio access through FD Photo Studio adds larger softboxes, CYC walls, and specialty sets. Full list: wyzdesign.com/gear",
+  "equipment": "Our personal kit includes Canon R50 and Sigma glass, AlienBees and Godox strobes, continuous LED lighting, wireless audio, and print/merch gear. Studio access through FD Photo Studio adds larger softboxes, CYC walls, and specialty sets. Full list: wyzdesign.com/gear",
   "default": "Great question! For detailed assistance with that, I'd recommend reaching out to our team directly at info@wyzdesign.com or calling (213) 399-9610. Is there anything else I can help with?",
 };
 

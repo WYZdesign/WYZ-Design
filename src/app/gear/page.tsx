@@ -29,12 +29,17 @@ const PERSONAL_GEAR: GearGroup[] = [
     ],
   },
   {
-    label: "Lighting",
+    label: "Studio Lighting",
     items: [
       "Paul C. Buff AlienBees studio strobes",
       "Godox TT600 speedlite",
       "Godox X2T-C wireless TTL trigger",
       "Godox S-Type Bowens mount bracket",
+    ],
+  },
+  {
+    label: "On-Camera & Continuous",
+    items: [
       "Flashpoint Flashback Junior on-camera flash",
       "Godox FV150 continuous/strobe hybrid light",
       "Continuous RGB & bi-color LED bar/tube wands",
@@ -80,7 +85,7 @@ const STUDIO_ACCESS: GearGroup[] = [
 
 function GearBlock({ group }: { group: GearGroup }) {
   return (
-    <div className="bg-white dark:bg-[#1a1a1a] border border-[#E2E2E2] dark:border-white/10 p-5 sm:p-6 text-center">
+    <div className="h-full bg-white dark:bg-[#1a1a1a] border border-[#E2E2E2] dark:border-white/10 p-5 sm:p-6 text-center">
       <h3 className="text-[13px] font-heading font-bold tracking-[0.14em] uppercase text-[#DF3131] mb-3 text-center">
         {group.label}
       </h3>

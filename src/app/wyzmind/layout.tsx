@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "WYZMiND Systems",
-  description: "Custom creative infrastructure, intake bots, client portals, booking automation, workflow tools.",
-  keywords: ["AI creative tools", "client portal", "booking automation", "workflow intelligence"],
+  description: "Custom AI systems for studios and agencies: AI intake and replies, private knowledge vaults, client portals, booking and Stripe checkout, media safety pipelines, and browser automation.",
+  keywords: ["AI creative tools", "AI intake", "private AI vault", "client portal", "booking automation", "Stripe checkout", "media safety", "browser automation"],
   alternates: { canonical: "https://www.wyzdesign.com/wyzmind" },
   openGraph: {
     title: "WYZMiND Systems | WYZ Design",

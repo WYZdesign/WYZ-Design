@@ -3,66 +3,66 @@ import HeroDots from "@/components/HeroDots";
 import { useState, useRef, useEffect } from "react";
 import ScrollReveal from "@/components/ScrollReveal";
 import Link from "next/link";
-import { FiCpu, FiLayers, FiBarChart2, FiZap, FiFolder, FiMaximize } from "@/components/icons/wyz-icons";
+import { FiCpu, FiLayers, FiBarChart2, FiZap, FiFolder, FiMonitor } from "@/components/icons/wyz-icons";
 
 import { FiChevronDown as GlChevronDown } from "@/components/icons/wyz-icons";
 const FEATURES = [
   {
-    id: "ai",
-    title: "AI Intake & Automation",
+    id: "intake",
+    title: "AI Intake & Reply Desk",
     icon: <FiCpu />,
-    layman: "Stop drowning in DMs and emails, let smart forms handle the busywork.",
-    details: "AI reads every inquiry, figures out what the person actually wants, and either books them automatically or drafts a proposal before you even wake up. Like having a 24/7 assistant that never sleeps, never forgets, and never sends typos."
+    layman: "Every inquiry gets read, sorted, and answered without living in your inbox.",
+    details: "Reads incoming email and form inquiries, works out what the person needs, and drafts a reply or next step for approval. The site assistant and outreach desk use the same setup, with a voice check and a dedupe ledger so nobody gets contacted twice. Money, contracts, and account changes always stay behind a human gate."
   },
   {
-    id: "strategy",
-    title: "Brand Operations Engine",
+    id: "memory",
+    title: "Brand & Knowledge Brain",
     icon: <FiLayers />,
-    layman: "One place that keeps your brand rules and project context straight.",
-    details: "It keeps your brand rules, past decisions, and audience notes in one shared brief, so every quote, proposal, and handoff starts from the same facts instead of someone guessing."
+    layman: "Your rules, past work, and client notes in one searchable memory.",
+    details: "Brand rules, offers, project history, and client details live in one shared reference. Vector search finds the right answer fast, a relationship graph connects people, projects, and assets, and every reply or proposal starts from the same facts."
   },
   {
     id: "portals",
     title: "Client Portals & Dashboards",
     icon: <FiBarChart2 />,
-    layman: "One link. Everything your client needs, no more text message chaos.",
-    details: "Each client gets their own dashboard: project timeline, file delivery, invoices, messaging. They stop texting you at 11PM asking for that one file. Everything is right there. You look professional, they feel taken care of."
+    layman: "A private login for projects, files, updates, and approvals.",
+    details: "Client-facing dashboards and internal admin views built around how your studio works. Share deliverables, track project status, collect approvals, manage invoices, and keep files organized in one place instead of scattered across email and DMs."
   },
   {
     id: "booking",
-    title: "Booking & Workflow Systems",
+    title: "Booking, Forms & Payments",
     icon: <FiZap />,
-    layman: "The boring stuff handled so you can focus on the actual work.",
-    details: "Automated scheduling that syncs with your calendar. Payment processing built into every booking. Project management pipelines that move tasks from 'client sent materials' to 'delivered' without you micromanaging anything."
+    layman: "Bookings, confirmations, calendar invites, and payments connected.",
+    details: "Service forms and booking flows feed your dashboard, send branded confirmations and calendar invites, and take payment through Stripe. Supports one-off services, subscription plans, packages, gift cards, and e-commerce checkout."
   },
   {
-    id: "content",
-    title: "Content & Media Management",
+    id: "media",
+    title: "Media Ops & Content Safety",
     icon: <FiFolder />,
-    layman: "Your files stop being a disaster zone, forever.",
-    details: "Automatic file organization and naming. Cloud storage structure that makes sense. Media library with tags, search, and version history. You'll never dig through folders named 'final_FINAL_v3_REALFINAL.psd' again."
+    layman: "A clean photo, video, and merch library with safety checks built in.",
+    details: "Built for high-volume media catalogs: image optimization, album and archive pages, carousel feeds, Printful merch sync, and automated NSFW screening that runs before sensitive media is shown. Every asset gets a place and a check."
   },
   {
-    id: "3d",
-    title: "3D & Interactive Tools",
-    icon: <FiMaximize />,
-    layman: "Interactive product and space previews that help people decide.",
-    details: "Product configurators, walkthroughs, and interactive previews for sales pages and showrooms. Buyers can inspect details, change options, and understand what they are getting before they commit."
+    id: "browser",
+    title: "Browser & Outreach Automation",
+    icon: <FiMonitor />,
+    layman: "Repetitive web work handled with human checkpoints where it matters.",
+    details: "Playwright browser automation for research, lead lists, form filling, and monitoring, with a structured DOM first approach and desktop fallback. Batches can run single-file with vision checks, daily caps, and a human-in-the-loop gate before anything gets sent or paid."
   },
 ];
 
 const STACK_ITEMS = [
-  { name: "AI Assistant", category: "AI", layman: "A smart assistant that reads messages, answers questions, and handles busywork around the clock", detail: "Runs on AI models hosted by a third-party provider, so the messages you send to the assistant are processed there to answer. We do not sell your data, and your project data stays in your own workspace." },
-  { name: "Smart Memory", category: "Data", layman: "Remembers everything about your projects, clients, and past work so nothing gets lost", detail: "A knowledge system that connects the dots between people, projects, and ideas. Ask it a question and it finds the right answer instantly." },
-  { name: "Relationship Map", category: "Data", layman: "Visualizes how everything connects: who worked on what, who knows who, what goes where", detail: "A map of your business relationships. See how a client connects to a project, a skill, and a past deliverable all at once." },
-  { name: "Task Queue", category: "Infra", layman: "A smart to-do list that makes sure nothing slips through the cracks", detail: "Handles scheduling, reminders, and background tasks. If something needs doing, it's in the queue." },
-  { name: "Cloud Storage", category: "Data", layman: "Where all your files, forms, and project data live, organized and searchable", detail: "Every document, every form submission, every project file. Stored safely in the cloud, always accessible." },
-  { name: "Always-On Servers", category: "Infra", layman: "The engines that keep everything running 24/7, even while you sleep", detail: "Cloud servers that host the backend systems, monitored around the clock and kept running." },
-  { name: "Custom Code", category: "Infra", layman: "The custom-built scripts and automations that tie every piece together", detail: "Hand-written automation that connects all the tools. If two systems need to talk, custom code makes it happen." },
-  { name: "This Website", category: "Platform", layman: "What you're looking at right now, the front door to everything WYZ Design", detail: "Built with modern web technology and deployed worldwide. Fast, responsive, and built to stay available." },
-  { name: "Payments", category: "Platform", layman: "Handles all the money: bookings, subscriptions, invoices, and merch checkout", detail: "Secure payment processing integrated into every touchpoint. Automated receipts, billing, and tracking." },
-  { name: "Email System", category: "Platform", layman: "Sends every email: confirmations, updates, newsletters, and client messages", detail: "Reliable email delivery with branded templates for every type of notification." },
-  { name: "Workflow Automator", category: "Infra", layman: "Connects your apps and automates repetitive tasks so you don't have to", detail: "Visual workflows that handle data intake, processing, and cross-service tasks. Set it and forget it." },
+  { name: "AI Assistant", category: "AI", layman: "A smart assistant that reads messages, answers questions, and handles busywork around the clock", detail: "Uses hosted AI models to read, classify, and draft. Messages sent to the assistant are processed by the model provider; project data stays in your workspace and is never sold. Human approval is required before money, contracts, or sensitive account actions." },
+  { name: "Vector Memory", category: "Data", layman: "Search across your past projects, offers, notes, and decisions so nothing gets lost", detail: "Qdrant vector search over your own knowledge base. Ask a question or draft a reply and the system pulls the most relevant facts and past work instead of guessing." },
+  { name: "Relationship Graph", category: "Data", layman: "Connects clients, projects, people, and deliverables so context is always one step away", detail: "Neo4j graph links who worked on what, which client owns which project, and how assets relate. Useful for account history, referrals, and opportunity mapping." },
+  { name: "State & Task Ledger", category: "Infra", layman: "Keeps tasks, reminders, and contact history straight across every run", detail: "Structured state files, a SQLite outreach dedupe ledger, JSONL action logs, and scheduled jobs. Every outbound touch can be checked against recipient, topic, and channel before it goes out." },
+  { name: "Browser Automation", category: "Infra", layman: "Handles web tasks that do not have an API, with checks before anything is sent", detail: "Playwright runs DOM-first automation for forms, research, scraping, and monitoring, with a single-browser queue to protect resources. Desktop GUI tools are a last resort. Vision checks verify page identity and results on sensitive batches." },
+  { name: "Local + Cloud Hybrid", category: "Infra", layman: "Local services for private work, cloud where the site and clients need it", detail: "WYZMIND runs on a dedicated Windows workstation with local services and private storage, paired with a Shadow GPU VM over a private relay for heavier compute. This website runs on Vercel, with Supabase and Redis for data and queue state. GPU jobs can pause when the machine is in use." },
+  { name: "Custom Code & MCP Tools", category: "Infra", layman: "The glue that connects your tools, databases, and automations", detail: "Python and TypeScript integrations exposed through an MCP tool server for state, outreach, browser control, planning, and execution. New client systems are built from the same reusable blocks instead of starting from scratch." },
+  { name: "This Website", category: "Platform", layman: "What you're looking at right now, the front door to everything WYZ Design", detail: "Next.js 16 on Vercel with image optimization, SEO routes, slideshow and gallery systems, booking forms, and status checks. Built to stay fast on real client traffic." },
+  { name: "Payments & Commerce", category: "Platform", layman: "Handles bookings, subscriptions, gift cards, and merch checkout", detail: "Stripe checkout and payment links for services, plans, packages, and gift cards, plus Printful catalog sync for merch products, variants, and cart checkout." },
+  { name: "Email & Newsletter", category: "Platform", layman: "Sends confirmations, calendar invites, replies, and newsletters", detail: "Gmail API for inbox monitoring, replies, and confirmations; branded newsletter signup with subscriber storage and welcome emails. Outbound replies pass through the voice check before sending." },
+  { name: "Safety & Human Gates", category: "Platform", layman: "Guardrails that keep sensitive steps reviewed instead of fully automatic", detail: "Age verification gates, worker-based NSFW image screening before sensitive media appears, voice and dedupe checks on outbound messages, and human-in-the-loop approval for payments, contracts, and account changes." },
 ];
 
 const STACK_CATEGORIES = ["All", "AI", "Data", "Infra", "Platform"];
@@ -166,15 +166,15 @@ export default function WYZMiNDPage() {
                <span className="text-[#DF3131]">AI Brain</span>
              </h1>
             <p className="text-white/70 text-[16px] sm:text-lg max-w-md sm:max-w-xl mx-auto leading-relaxed">
-              The behind-the-scenes engine that keeps WYZ Design running smooth. Smart automation, organized systems, and creative tools, all built in-house.
+              The behind-the-scenes system that keeps WYZ Design running, plus custom builds for studios, agencies, and small teams that need the same kind of setup.
             </p>
             </div>
           </section>
 
         {/* Features - dynamic interactive cards */}
         <section className="max-w-[90rem] mx-auto px-6 lg:px-12 section-gap">
-          <h2 className="text-center font-heading font-black text-[1.65rem] sm:text-[2.2rem] tracking-[0.05em] text-[#333] dark:text-[#e0e0e0] mb-4">What It Powers</h2>
-          <p className="text-center text-[#666] dark:text-[#b0b0b0] text-[16px] sm:text-[17.6px] mb-12">Click any card to explore what each system actually does</p>
+          <h2 className="text-center font-heading font-black text-[1.65rem] sm:text-[2.2rem] tracking-[0.05em] text-[#333] dark:text-[#e0e0e0] mb-4">What WYZMiND Does</h2>
+          <p className="text-center text-[#666] dark:text-[#b0b0b0] text-[16px] sm:text-[17.6px] mb-12">Built in-house for WYZ Design, available as custom builds for your team. Click any card for details.</p>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 auto-rows-fr">
               {FEATURES.map((f) => {
                 const isActive = activeFeature === f.id;
@@ -257,7 +257,7 @@ export default function WYZMiNDPage() {
                       </div>
                       <span className={`text-[#666] dark:text-white/40 text-[14px] transition-transform duration-300 shrink-0 ${isOpen ? "rotate-180" : ""}`}><GlChevronDown aria-hidden="true" /></span>
                     </div>
-                    <div className={`transition-all duration-300 overflow-hidden ${isOpen ? "max-h-[200px] opacity-100 pb-4" : "max-h-0 opacity-0"}`}>
+                    <div className={`transition-all duration-300 overflow-hidden ${isOpen ? "max-h-[320px] opacity-100 pb-4" : "max-h-0 opacity-0"}`}>
                       <div className="px-5 border-t border-[#E2E2E2] dark:border-white/10 pt-3">
                         <p className="text-[#666] dark:text-white/60 text-[13px] leading-relaxed">{item.detail}</p>
                       </div>
@@ -271,13 +271,21 @@ export default function WYZMiNDPage() {
 
         {/* CTA */}
         <section className="max-w-4xl mx-auto px-6 section-gap text-center">
-          <h2 className="font-heading font-black text-[1.5rem] sm:text-[2rem] tracking-[0.05em] mb-4">Want Something Like This for Your Business?</h2>
-          <p className="text-[#666] dark:text-[#b0b0b0] text-[16px] max-w-xl mx-auto mb-8 leading-relaxed">
-            WYZMiND is our internal system, but we build custom versions for brands and studios who need smart automation, better workflows, and creative tools that actually work.
+          <h2 className="font-heading font-black text-[1.5rem] sm:text-[2rem] tracking-[0.05em] mb-4">Want a System Like This for Your Business?</h2>
+          <p className="text-[#666] dark:text-[#b0b0b0] text-[16px] max-w-2xl mx-auto mb-4 leading-relaxed">
+            WYZMiND is our internal system, and we build custom versions for studios, agencies, photographers, and small teams. Common builds include an AI intake and reply desk, a private searchable brand vault, client portals, booking and Stripe checkout, media safety pipelines, and browser automation for research and outreach.
           </p>
-          <Link href="/contact" className="inline-block bg-[#DF3131] text-white border-2 border-[#DF3131] px-8 py-4 font-heading font-bold tracking-[0.15em] uppercase text-[14px] hover:bg-[#b82020] hover:border-[#b82020] transition-all">
-            Inquire About Systems
-          </Link>
+          <p className="text-[#666] dark:text-[#b0b0b0] text-[15px] max-w-xl mx-auto mb-8 leading-relaxed">
+            Best fit: businesses with steady inquiry volume, recurring client work, or a messy content and follow-up process. You get the setup, the handoff, and a system that fits how your team already works.
+          </p>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+            <Link href="/contact" className="inline-block bg-[#DF3131] text-white border-2 border-[#DF3131] px-8 py-4 font-heading font-bold tracking-[0.15em] uppercase text-[14px] hover:bg-[#b82020] hover:border-[#b82020] transition-all">
+              Inquire About a Build
+            </Link>
+            <Link href="/packages" className="inline-block bg-transparent text-[#333] dark:text-white border-2 border-[#333] dark:border-white/60 px-8 py-4 font-heading font-bold tracking-[0.15em] uppercase text-[14px] hover:bg-[#333] hover:text-white dark:hover:bg-white dark:hover:text-[#111] transition-all">
+              View Packages
+            </Link>
+          </div>
         </section>
       </ScrollReveal>
     </main>

@@ -95,6 +95,26 @@ h1.text-left, h2.text-left, h3.text-left, h4.text-left, h5.text-left, h6.text-le
     margin-right: auto;
   }
 }
+
+/* Two-line hero headings: keep the intended phrase on each line without
+   shrinking the desktop type, while scaling the events hero down on phones
+   so "SIMPLIFY YOUR" / "EVENT PLANNING" fit one line each. */
+.wz-events-hero,
+.wz-designs-hero {
+  max-width: min(100%, 52rem);
+  margin-left: auto;
+  margin-right: auto;
+}
+@media (max-width: 639px) {
+  h1.wz-events-hero {
+    font-size: clamp(1.5rem, 8.3vw, 2.05rem) !important;
+  }
+}
+@media (max-width: 359px) {
+  h1.wz-designs-hero {
+    font-size: clamp(1.5rem, 8.3vw, 2.05rem) !important;
+  }
+}
 /* text-wrap: balance split separately from the rule above, and excludes
    .whitespace-nowrap: this file isn't inside a Tailwind @layer, so it
    otherwise beats the whitespace-nowrap utility class regardless of

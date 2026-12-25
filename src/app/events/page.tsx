@@ -144,10 +144,10 @@ const [heroVideo, setHeroVideo] = useState<string | null>(null);
      </div>
 {/* Text overlay */}
 <div className="absolute inset-0 z-10 flex flex-col items-center justify-center px-6 sm:px-10 lg:px-16 text-center">
-    <div className="relative z-10">
-      <h1 className="wz-stack text-[1.75rem] sm:text-[2.5rem] md:text-[3rem] lg:text-[4rem] font-heading font-black text-white tracking-[0.08em] mb-6 sm:mb-10 max-w-lg mx-auto" style={{ lineHeight: 0.9 }}>
-     <span className="text-[#DF3131]"><TextSplit stagger={0.03} direction="up">SIMPLIFY</TextSplit></span> <TextSplit stagger={0.03} direction="up">YOUR</TextSplit><br />
-     <TextSplit stagger={0.03} direction="up">EVENT</TextSplit> <span className="text-[#DF3131]"><TextSplit stagger={0.03} direction="up">PLANNING</TextSplit></span>
+    <div className="relative z-10 w-full">
+      <h1 className="wz-events-hero text-[1.75rem] sm:text-[2.5rem] md:text-[3rem] lg:text-[4rem] font-heading font-black text-white tracking-[0.08em] mb-6 sm:mb-10 mx-auto" style={{ lineHeight: 0.9 }}>
+     <span className="block whitespace-nowrap"><span className="text-[#DF3131]"><TextSplit stagger={0.03} direction="up">SIMPLIFY</TextSplit></span>{" "}<TextSplit stagger={0.03} direction="up">YOUR</TextSplit></span>
+     <span className="block whitespace-nowrap"><TextSplit stagger={0.03} direction="up">EVENT</TextSplit>{" "}<span className="text-[#DF3131]"><TextSplit stagger={0.03} direction="up">PLANNING</TextSplit></span></span>
     </h1>
    <p className="text-[16px] sm:text-[16px] lg:text-[17px] text-white/70 max-w-[calc(100vw-3rem)] sm:max-w-sm leading-relaxed mb-8 sm:mb-10 mx-auto">
    Let our team handle the planning, from the first idea to the final encore. You&apos;ll get an event that&apos;s easy, stress-free, and unforgettable.
