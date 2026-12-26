@@ -374,7 +374,7 @@ export default function Navbar() {
       <AnimatePresence>
         {mobileOpen && (
           <motion.div initial={{ opacity: 0, x: "100%" }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: "100%" }} transition={{ type: "tween", duration: .28, ease: [0.22, 1, 0.36, 1] }}
-            id="mobile-navigation" className="fixed inset-0 z-[var(--z-modal)] bg-white dark:bg-[#1C1C1E] min-[1440px]:hidden flex flex-col pt-12"
+            id="mobile-navigation" className="fixed inset-0 z-[var(--z-modal)] bg-white dark:bg-[#1C1C1E] min-[1440px]:hidden flex flex-col pt-14"
             data-mobile-menu="true"
             style={{ height: '100vh', overflowY: 'auto', overscrollBehavior: 'contain' }}
             onWheel={(e) => e.stopPropagation()}
@@ -386,8 +386,8 @@ export default function Navbar() {
                 over that content -- the panel's own top padding (pt-12
                 above) makes room for it. */}
             <button aria-label="Close menu" onClick={() => setMobileOpen(false)}
-              className="absolute top-3 right-3 z-30 w-8 h-8 flex items-center justify-center text-[#333] dark:text-[#e0e0e0] active:scale-95 transition-transform">
-              <HiX className="w-5 h-5" />
+              className="absolute top-2 right-2 z-30 w-11 h-11 flex items-center justify-center text-[#333] dark:text-[#e0e0e0] active:scale-95 transition-transform">
+              <HiX className="w-6 h-6" />
             </button>
             {/* Profile / Account / Login.
                 2026-12-10 (Claude): split into an always-visible header

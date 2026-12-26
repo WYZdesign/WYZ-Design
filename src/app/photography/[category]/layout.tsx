@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { findCategoryGroup } from "@/lib/data/photography-category-groups";
 
 const CATEGORY_META: Record<string, { label: string; desc: string }> = {
   Events: { label: "Events", desc: "Live shows, mixers, workshops, and community gatherings photographed by WYZ Design." },
@@ -18,10 +19,15 @@ const CATEGORY_META: Record<string, { label: string; desc: string }> = {
 
 export async function generateMetadata({ params }: { params: Promise<{ category: string }> }): Promise<Metadata> {
   const { category } = await params;
-  const key = category.charAt(0).toUpperCase() + category.slice(1);
-  const meta = CATEGORY_META[key] ?? { label: key, desc: `Professional ${category} photography by WYZ Design in Los Angeles.` };
+  const decoded = decodeURIComponent(category);
+  const group = findCategoryGroup(decoded);
+  const key = decoded.charAt(0).toUpperCase() + decoded.slice(1);
+  const meta = group
+    ? { label: group.label, desc: `${group.desc} Photographed by WYZ Design in Los Angeles.` }
+    : (CATEGORY_META[key] ?? { label: key, desc: `Professional ${decoded} photography by WYZ Design in Los Angeles.` });
   const title = `${meta.label} Photography | WYZ Design`;
-  const canonical = `https://www.wyzdesign.com/photography/${category}`;
+  const canonicalSlug = group?.slug ?? category;
+  const canonical = `https://www.wyzdesign.com/photography/${encodeURIComponent(canonicalSlug)}`;
   return {
     title,
     description: meta.desc,

@@ -60,8 +60,8 @@ export default function PricingPage() {
               </h1>
             </TextMaskReveal>
             <p className="text-lg text-[#666665] dark:text-white/60 max-w-2xl mx-auto">
-              All pricing is fixed so you never pay more than you actually need. Quoted rates
-              don&apos;t change once the work is booked.
+              Flat hourly and project rates so you know what a service costs before you book.
+              Quoted rates don&apos;t change once the work is confirmed.
             </p>
           </div>
         </ScrollReveal>
