@@ -129,6 +129,41 @@ export default function PhotographyArchivePage() {
     return () => { document.body.style.overflow = prev; };
   }, [active]);
 
+  // 2026-12-26 (Claude): this was the actual bug behind "Gallery is being
+  // prepared" showing for literally every album, regardless of backend
+  // health -- nothing in this file ever called setImages/setIdx, so
+  // `images` stayed permanently `[]` and the empty-state branch was the
+  // only one that could ever render. DATED_ALBUMS entries don't carry a
+  // full per-photo list (just `stills`/`videos` counts and one `cover`
+  // URL) -- but `cover` is always that date's `_001` file
+  // (".../dated-YYYY-MM-DD-YYYY-MM-DD/YYYY-MM-DD_001.webp"), and the
+  // network tab confirms the rest of a date's stills are the same path
+  // with `_002`, `_003`, ... up to `stills`, zero-padded to 3 digits --
+  // so the full list is derivable from `cover` + `stills` without a new
+  // API. Resets state on close too so a stale image/index from the
+  // previous album can never flash before the new one's data is ready.
+  useEffect(() => {
+    if (!active) {
+      setImages([]);
+      setIdx(null);
+      setAnyNsfwInGallery(false);
+      return;
+    }
+    setLoading(true);
+    const match = active.cover?.match(/^(.*_)(\d+)(\.\w+)$/);
+    const list = match
+      ? Array.from({ length: Math.max(1, active.stills) }, (_, i) =>
+          `${match[1]}${String(i + 1).padStart(match[2].length, "0")}${match[3]}`
+        )
+      : active.cover
+        ? [active.cover]
+        : [];
+    setImages(list);
+    setIdx(list.length > 0 ? 0 : null);
+    setAnyNsfwInGallery(false);
+    setLoading(false);
+  }, [active]);
+
   // 2026-12-25 (Claude): auto-scroll the filmstrip so the active
   // thumbnail is always in view, centered when possible.
   const filmstripRef = useRef<HTMLDivElement>(null);

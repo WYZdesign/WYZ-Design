@@ -10,6 +10,8 @@
 
 1. `414782f` — feat(site): batch UI polish - merch hero, archive, calendar, community feed (21 files, +390/-149)
 2. `2097e15` — feat(site): archive slideshow viewer, real package checkout, css dedupe (4 files, +160/-108)
+3. `891ff69` — feat(site): full handover doc + checkout serviceName key alignment (2 files, +291/-2) — **this is the live deploy**
+4. `9f00b1a` — chore: handover doc SHA refresh (docs-only; Vercel auto-cancels docs-only builds — harmless, site serves 891ff69)
 
 ---
 

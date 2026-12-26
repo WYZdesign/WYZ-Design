@@ -68,11 +68,18 @@ export function ParallaxHero() {
           Dying Breed Crew
         </p>
         <div className="inline-block w-fit text-center">
-          <h1 className="text-center whitespace-nowrap text-[1.15rem] min-[400px]:text-[1.5rem] sm:text-[2.2rem] md:text-[3.2rem] lg:text-[4.2rem] font-heading font-black leading-[0.9] tracking-[0.05em] mb-2 sm:mb-3" style={{ opacity: Math.max(0, 1 - scrollY / 500), transform: `translateY(${scrollY * 0.15}px)` }}>
+          <h1 className="text-center whitespace-nowrap text-[1.15rem] min-[400px]:text-[1.5rem] sm:text-[2.2rem] md:text-[3.2rem] lg:text-[3.5rem] xl:text-[4.2rem] font-heading font-black leading-[0.9] tracking-[0.05em] mb-2 sm:mb-3"
+          /* 2026-12-26 (Claude): the jump straight from md (3.2rem) to lg
+             (4.2rem) at exactly the 1024px breakpoint overflowed this
+             whitespace-nowrap line badly from ~1024px up to ~1150px --
+             real viewport widths (common laptop + OS scaling combos).
+             4.2rem only has room to breathe from ~1280px (xl) up; lg now
+             gets an intermediate step that fits. Same fix applied to the
+             subtitle below it, scaled by the same ratio. */ style={{ opacity: Math.max(0, 1 - scrollY / 500), transform: `translateY(${scrollY * 0.15}px)` }}>
             <span className="text-white">LAST OF A </span>
             <span className="text-[#DF3131]">DYING BREED</span>
           </h1>
-          <p className="w-full whitespace-nowrap text-center text-white text-[0.575rem] min-[400px]:text-[0.75rem] sm:text-[1.1rem] md:text-[1.6rem] lg:text-[2.1rem] font-heading font-black tracking-[0.05em] leading-[1] mb-3 sm:mb-6" style={{ textAlign: "justify", textAlignLast: "justify", opacity: Math.max(0, 1 - scrollY / 400) }}>
+          <p className="w-full whitespace-nowrap text-center text-white text-[0.575rem] min-[400px]:text-[0.75rem] sm:text-[1.1rem] md:text-[1.6rem] lg:text-[1.75rem] xl:text-[2.1rem] font-heading font-black tracking-[0.05em] leading-[1] mb-3 sm:mb-6" style={{ textAlign: "justify", textAlignLast: "justify", opacity: Math.max(0, 1 - scrollY / 400) }}>
             DYING BUT NEVER DEAD
           </p>
         </div>

@@ -11,15 +11,15 @@ import { getLoopPeriod, requiredCopies, wrapLoopOffset } from "@/lib/carousel-lo
 describe("home carousel rules", () => {
   const carousels = [MIXED_CAROUSEL_1, MIXED_CAROUSEL_2, MIXED_CAROUSEL_3];
 
-  it("cycles photography -> design -> logo-intro evenly in every carousel", () => {
+  it("cycles photography -> logo-intro evenly in every carousel, no design tiles", () => {
     for (const carousel of carousels) {
       expect(carousel.length).toBeGreaterThan(0);
-      expect(carousel.length % 3).toBe(0);
+      expect(carousel.length % 2).toBe(0);
       expect(carousel.map((item) => item.type)).toEqual(
-        Array.from({ length: carousel.length / 3 }, () => ["photography", "design", "logo-intro"]).flat()
+        Array.from({ length: carousel.length / 2 }, () => ["photography", "logo-intro"]).flat()
       );
-      expect(carousel.filter((item) => item.type === "design").length).toBe(carousel.length / 3);
-      expect(carousel.filter((item) => item.type === "logo-intro").length).toBe(carousel.length / 3);
+      expect(carousel.filter((item) => item.type === "design").length).toBe(0);
+      expect(carousel.filter((item) => item.type === "logo-intro").length).toBe(carousel.length / 2);
     }
   });
 

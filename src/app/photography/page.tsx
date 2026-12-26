@@ -471,7 +471,15 @@ return (
         }`} />
       <div className="absolute inset-0 z-10 bg-black/30" />
 <div className="absolute inset-0 flex items-center justify-center z-20 pointer-events-none px-4 text-center">
-       <p className="text-white text-[clamp(0.85rem,4.2vw,2rem)] leading-[1.05] font-heading font-black tracking-[0.08em] uppercase dark:drop-shadow-none drop-shadow-lg transition-all duration-500 group-hover:opacity-0 absolute" style={{ overflowWrap: "anywhere" }}>{g.label}</p>
+       {/* 2026-12-26 (Claude): condensing categories (Round 17) introduced
+           two-word merged labels ("Studio & Portraits", "Urbex &
+           Conceptual", etc.) into a tile/font-size tuned for single short
+           words like "EVENTS" -- at the original clamp size, a merged
+           label didn't fit in two lines and `overflowWrap: "anywhere"` was
+           forced to break mid-word ("PORTRAI" / "TS"). Merged labels now
+           get a smaller clamp so they comfortably wrap at the natural word
+           boundary instead. */}
+       <p className={`text-white leading-[1.05] font-heading font-black tracking-[0.08em] uppercase dark:drop-shadow-none drop-shadow-lg transition-all duration-500 group-hover:opacity-0 absolute ${g.label.includes("&") ? "text-[clamp(0.7rem,3vw,1.4rem)]" : "text-[clamp(0.85rem,4.2vw,2rem)]"}`} style={{ overflowWrap: "anywhere" }}>{g.label}</p>
        <p className="text-white/90 text-[12px] sm:text-[13px] md:text-[14px] leading-snug dark:drop-shadow-none drop-shadow-lg opacity-0 group-hover:opacity-100 transition-all duration-500">{g.desc}</p>
       </div>
 {isNsfw && !nsfwSession.ageVerified && (
