@@ -409,10 +409,10 @@ nav a, nav button { letter-spacing: 0.18em; font-size: 15px; }
     animation: marqueeRight 72s linear infinite;
   }
   .animate-marquee-left-fast {
-    animation: marqueeLeftFast 52s linear infinite;
+    animation: marqueeLeftFast 67.6s linear infinite;
   }
   .animate-marquee-right-fast {
-    animation: marqueeRightFast 52s linear infinite;
+    animation: marqueeRightFast 67.6s linear infinite;
   }
 
   /* Hero text readability: handled by an explicit 30% black overlay div in each
@@ -2392,8 +2392,54 @@ html:root .group:hover .wz-svc-icon.wz-svc-icon svg {
   );
 }
 
+/* Home Digital Printing banner: clean buttery vignette on hover instead of
+   the diagonal shine sweep flash. */
+.printing-vignette-overlay {
+  background:
+    radial-gradient(ellipse at center, rgba(0, 0, 0, 0) 34%, rgba(0, 0, 0, 0.42) 76%, rgba(0, 0, 0, 0.74) 100%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.06), rgba(0, 0, 0, 0.22));
+  opacity: 0;
+  transition: opacity 750ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity;
+}
+.printing-banner:hover .printing-vignette-overlay {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .printing-vignette-overlay { transition-duration: 180ms; }
+}
+
+/* ✅ Icon hover: when parent button has bg-[#DF3131] hover, child svg/span turns white */
+.icon-hover-white-on-red:hover svg,
+.icon-hover-white-on-red:hover span {
+  fill: white !important;
+  color: white !important;
+}
+
+/* Gold accent replaces redundant red in select sections (subtle brand gold) */
+.gold-accent {
+  color: #C9A227 !important;
+}
+
+/* Home Digital Printing banner: clean buttery vignette on hover instead of
+   the diagonal shine sweep flash. */
+.printing-vignette-overlay {
+  background:
+    radial-gradient(ellipse at center, rgba(0, 0, 0, 0) 34%, rgba(0, 0, 0, 0.42) 76%, rgba(0, 0, 0, 0.74) 100%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.06), rgba(0, 0, 0, 0.22));
+  opacity: 0;
+  transition: opacity 750ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity;
+}
+.printing-banner:hover .printing-vignette-overlay {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .printing-vignette-overlay { transition-duration: 180ms; }
+}
+
 /* ── Enhanced focus rings with subtle glow ──
-   More visible, more premium focus states for keyboard navigation. */
+   More visible, more premium focus states for keyboard nav */
 @layer base {
   :where(a, button, [role="button"], input, textarea, select):not(:disabled):focus-visible {
     outline: none;

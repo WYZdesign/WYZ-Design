@@ -1,3 +1,5 @@
+import { isNsfwPath } from "@/lib/nsfw-constants";
+
 // Real catalog assets for the /photography page carousels.
 // 2026-12-25 (Claude): per direct instruction, every carousel on the
 // photography page is photography-only now -- no graphic-design tiles mixed
@@ -235,7 +237,7 @@ function buildPhotographyCarousels(): [
   const pickPhotos = (pool: string[], seed: number) => {
     const out: string[] = [];
     for (const src of seededShuffle(pool, seed)) {
-      if (!used.has(src)) {
+      if (!used.has(src) && !isNsfwPath(src)) {
         used.add(src);
         out.push(src);
         if (out.length === PHOTO_COUNT_PER_ROW) break;

@@ -11,15 +11,15 @@ import { getLoopPeriod, requiredCopies, wrapLoopOffset } from "@/lib/carousel-lo
 describe("home carousel rules", () => {
   const carousels = [MIXED_CAROUSEL_1, MIXED_CAROUSEL_2, MIXED_CAROUSEL_3];
 
-  it("cycles photography -> design consistently in every carousel, with no videos", () => {
+  it("cycles photography -> design -> logo-intro evenly in every carousel", () => {
     for (const carousel of carousels) {
       expect(carousel.length).toBeGreaterThan(0);
-      expect(carousel.length % 2).toBe(0);
+      expect(carousel.length % 3).toBe(0);
       expect(carousel.map((item) => item.type)).toEqual(
-        Array.from({ length: carousel.length / 2 }, () => ["photography", "design"]).flat()
+        Array.from({ length: carousel.length / 3 }, () => ["photography", "design", "logo-intro"]).flat()
       );
-      // Designs must be evenly spaced, every second tile.
-      expect(carousel.filter((item) => item.type === "design").length).toBe(carousel.length / 2);
+      expect(carousel.filter((item) => item.type === "design").length).toBe(carousel.length / 3);
+      expect(carousel.filter((item) => item.type === "logo-intro").length).toBe(carousel.length / 3);
     }
   });
 

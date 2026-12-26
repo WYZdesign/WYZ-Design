@@ -62,7 +62,7 @@ export default function BlogPage() {
   <SafeImage src={featured.img} alt={featured.title} className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-700" priority />
   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
   <div className="absolute bottom-0 left-0 right-0 p-10 flex flex-col items-center text-center">
-  <span className="inline-flex w-fit px-2 py-0.5 bg-[#DF3131] text-white text-[11px] font-bold tracking-[0.1em] uppercase mb-2 text-center">Featured</span>
+  <span className="inline-flex w-fit px-2 py-1 bg-[#DF3131] text-white text-[11px] font-bold tracking-[0.1em] uppercase mb-1 text-center">Featured</span>
   <h2 className="font-heading font-black text-white text-[1.5rem] tracking-[0.04em] mb-4 text-center">{featured.title}</h2>
    <p className="text-white/70 text-[16px] max-w-md text-center">{featured.excerpt}</p>
   </div>

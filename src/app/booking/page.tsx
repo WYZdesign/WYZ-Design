@@ -140,7 +140,7 @@ function BookingForm() {
       <ConfettiBurst run={celebrate} />
       <div aria-live="polite" className="sr-only">{formMsg}</div>
       <div className="max-w-4xl mx-auto px-6 lg:px-12 pt-32 lg:pt-40">
-        <h1 id="booking-heading" className="text-[2rem] sm:text-[2.5rem] md:text-[3rem] lg:text-[4rem] font-heading font-black text-[#333333] dark:text-[#e0e0e0] tracking-[0.15em] text-center mb-6 sm:mb-8" style={{ lineHeight: 0.9 }}>Book a Service</h1>
+        <h1 id="booking-heading" className="text-[2rem] sm:text-[2.5rem] md:text-[3rem] lg:text-[4rem] font-heading font-black text-[#333333] dark:text-[#e0e0e0] tracking-[0.15em] text-center mb-6 sm:mb-8" style={{ lineHeight: 0.9, letterSpacing: -0.02 }}>Book a Service</h1>
         <p className="text-center text-[#666665] dark:text-[#b0b0b0] text-[15px] mt-2">Tell us about your project and we&apos;ll get back to you within 24 hours.</p>
 
         {submitted ? (
@@ -291,22 +291,22 @@ function BookingForm() {
             {/* Cash App */}
             <div className="bg-white dark:bg-[#252528] border border-[#E2E2E2] dark:border-[#333] rounded-lg p-6 text-center">
               <h3 className="font-heading font-bold text-[#333] dark:text-[#e0e0e0] mb-2">Cash App</h3>
-              <p className="text-[14px] text-[#666] dark:text-[#b0b0b0] mb-1">Personal: <span className="font-mono font-bold text-[#DF3131]">$Torye91</span></p>
-              <p className="text-[14px] text-[#666] dark:text-[#b0b0b0]">Business: <span className="font-mono font-bold text-[#DF3131]">WYZdesignLLC</span></p>
-              <p className="text-[11px] text-[#777] dark:text-[#999] mt-3">Include booking reference in note</p>
+              <p className="text-[16px] sm:text-[18px] text-[#666] dark:text-[#b0b0b0] mb-1">Personal: <span className="font-mono font-bold text-[#DF3131]">$Torye91</span></p>
+              <p className="text-[16px] sm:text-[18px] text-[#666] dark:text-[#b0b0b0]">Business: <span className="font-mono font-bold text-[#DF3131]">WYZdesignLLC</span></p>
+              <p className="text-[13px] text-[#777] dark:text-[#999] mt-3">Include booking reference in note</p>
             </div>
             {/* Venmo */}
             <div className="bg-white dark:bg-[#252528] border border-[#E2E2E2] dark:border-[#333] rounded-lg p-6 text-center">
               <h3 className="font-heading font-bold text-[#333] dark:text-[#e0e0e0] mb-2">Venmo</h3>
-              <p className="text-[14px] text-[#666] dark:text-[#b0b0b0] mb-1">Personal: <span className="font-mono font-bold text-[#DF3131]">@wild.yet.zealous</span></p>
-              <p className="text-[14px] text-[#666] dark:text-[#b0b0b0]">Business: <span className="font-mono font-bold text-[#DF3131]">@WYZdesign</span></p>
-              <p className="text-[11px] text-[#777] dark:text-[#999] mt-3">Include booking reference in note</p>
+              <p className="text-[16px] sm:text-[18px] text-[#666] dark:text-[#b0b0b0] mb-1">Personal: <span className="font-mono font-bold text-[#DF3131]">@wild.yet.zealous</span></p>
+              <p className="text-[16px] sm:text-[18px] text-[#666] dark:text-[#b0b0b0]">Business: <span className="font-mono font-bold text-[#DF3131]">@WYZdesign</span></p>
+              <p className="text-[13px] text-[#777] dark:text-[#999] mt-3">Include booking reference in note</p>
             </div>
             {/* PayPal */}
             <div className="bg-white dark:bg-[#252528] border border-[#E2E2E2] dark:border-[#333] rounded-lg p-6 text-center">
               <h3 className="font-heading font-bold text-[#333] dark:text-[#e0e0e0] mb-2">PayPal</h3>
-              <p className="text-[14px] text-[#666] dark:text-[#b0b0b0] mb-1">Business: <span className="font-mono font-bold text-[#DF3131]">WYZ Design</span></p>
-              <p className="text-[11px] text-[#777] dark:text-[#999] mt-3">Send to <span className="font-mono">paypal.me/WYZDesign</span></p>
+              <p className="text-[16px] sm:text-[18px] text-[#666] dark:text-[#b0b0b0] mb-1">Business: <span className="font-mono font-bold text-[#DF3131]">WYZ Design</span></p>
+              <p className="text-[13px] text-[#777] dark:text-[#999] mt-3">Send to <span className="font-mono">paypal.me/WYZDesign</span></p>
             </div>
           </div>
           <p className="text-center text-[12px] text-[#777] dark:text-[#999] mt-4">

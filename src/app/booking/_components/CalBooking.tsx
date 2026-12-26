@@ -51,8 +51,13 @@ export default function CalBooking({ calLink }: { calLink: string }) {
       w.Cal.loaded = false;
     }
 
+    // Detect system theme and pass theme to Cal embed init
+    const html = document.documentElement;
+    const prefersDark = html.classList.contains("dark");
+    const theme = prefersDark ? "dark" : "light";
+
     if (!w.Cal.ns?.booking) {
-      w.Cal("init", "booking", { origin: "https://app.cal.com" });
+      w.Cal("init", "booking", { origin: "https://app.cal.com", theme });
     }
     w.Cal.ns.booking("inline", { elementOrSelector: "#cal-embed", calLink });
   }, [calLink]);

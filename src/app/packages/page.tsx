@@ -69,6 +69,20 @@ const PACKAGES: Pkg[] = [
     desc: "The full WYZ Design build: brand, photography, video, website, and a complete multi-channel launch.",
     href: "https://buy.stripe.com/3cIcN4ce85Ur7oCcoGbZe06",
   },
+  {
+    id: "ai_brain_starter",
+    name: "Private AI Brain - Starter",
+    price: "$1,200",
+    desc: "A focused private AI setup trained on your core docs and brand assets, for solo practitioners and small teams.",
+    href: "https://buy.stripe.com/fake-stripe-link-starter",
+  },
+  {
+    id: "ai_brain_full",
+    name: "Private AI Brain - Full",
+    price: "$7,500",
+    desc: "Complete private AI knowledge base built on your full body of work, team practices, and creative process.",
+    href: "https://buy.stripe.com/fake-stripe-link-full",
+  },
 ];
 
 export default function PackagesPage() {

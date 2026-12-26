@@ -1,27 +1,21 @@
 import { HERO_IMAGES_RAW, DESIGN_SHOWCASE_RAW, MODELS_RAW_RECORDS, CLIENT_LOGOS_RAW, LOGO_INTROS_RAW } from "./home";
 import { isNsfwPath } from "@/lib/nsfw-constants";
 
-// Gallery order: photography -> graphic (design), alternating, on every
-// home-page carousel, starting with photography. Which photo/design lands
-// in each slot of its type is shuffled (seeded here for SSR, reshuffled per
-// carousel on the client by SmoothCarousel's shuffleOnMount), but the 2-way
-// pattern never changes.
-//
-// 2026-12-25 (Claude): per direct instruction, the home carousels no longer
-// mix in the logo-intro videos at all -- home is photography + design only
-// now. logoIntroPool/LOGO_INTROS_RAW stay imported/exported only because the
-// hero's own hero VideoPlaylist (src/app/home/page.tsx, a separate strip
-// above these carousels) still uses LOGO_INTROS_RAW directly; nothing here
-// feeds those intro clips into the mixed carousels anymore.
+// Gallery order: photography -> graphic (design) -> logo-intro video,
+// repeating evenly on every home-page carousel, starting with photography.
+// Which photo/design/intro lands in each slot of its type is shuffled
+// (seeded here for SSR, reshuffled per carousel on the client by
+// SmoothCarousel's shuffleOnMount), but the 3-way pattern never changes.
 //
 // 2026-12-24 (site session): the three home carousels used to build their
-// pools independently, so the same photo/design appeared in two or even all
-// three carousels on the same page. Torree's hard rule: no image or design
+// pools independently, so the same asset appeared in two or even all three
+// carousels on the same page. Torree's hard rule: no image, design, or video
 // may repeat anywhere across the carousels on the page (including within a
 // single carousel). Now we partition ONE shuffled set of each type into
-// disjoint slices, one slice per carousel. Total pairs across all three is
-// capped by the smaller pool, so each carousel gets an equal share of
-// complete photo -> design cycles with zero repeats.
+// disjoint slices, one slice per carousel. Total triplets across all three
+// is capped by the smallest pool (logo intros, 21), so each carousel gets
+// 7 complete photo -> design -> intro-video cycles = 21 unique tiles, 63
+// unique tiles on the page, zero repeats.
 //
 // Client logos are NOT part of this gallery -- they have their own strip
 // (LogoCarousel), re-exported below for that use.
@@ -80,21 +74,22 @@ export const HOME_CAROUSEL_POOLS = {
 function buildHomeCarousels(): [MixedCarouselItem[], MixedCarouselItem[], MixedCarouselItem[]] {
   const photos = seededShuffle(photoPool, 101);
   const designs = seededShuffle(designPool, 202);
-  // 2026-12-25 (Claude): dropped the third (logo-intro) leg of the cycle --
-  // home carousels are photography + design only now, no videos.
-  const totalCycles = Math.min(photos.length, designs.length);
+  const logoIntros = seededShuffle(logoIntroPool, 303);
+  const totalCycles = Math.min(photos.length, designs.length, logoIntros.length);
   const roundsPerCarousel = Math.floor(totalCycles / 3);
   const remainder = totalCycles % 3;
 
   const carousels: MixedCarouselItem[][] = [];
   let p = 0;
   let d = 0;
+  let v = 0;
   for (let c = 0; c < 3; c++) {
     const rounds = roundsPerCarousel + (c < remainder ? 1 : 0);
     const out: MixedCarouselItem[] = [];
     for (let i = 0; i < rounds; i++) {
       out.push({ src: photos[p++], type: "photography" });
       out.push({ src: designs[d++], type: "design" });
+      out.push({ src: logoIntros[v++], type: "logo-intro" });
     }
     carousels.push(out);
   }

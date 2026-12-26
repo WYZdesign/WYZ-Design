@@ -6,10 +6,10 @@ import HeroDots from "@/components/HeroDots";
 import ScrollReveal from "@/components/ScrollReveal";
 import NsfwImage from "@/components/NsfwImage";
 import AgeGateModal from "@/components/AgeGateModal";
-import AutoFitText from "@/components/AutoFitText";
 import PageLoadGate from "@/components/PageLoadGate";
 import { useNsfwSession } from "@/hooks/useNsfwSession";
-import { FiChevronLeft, FiX, FiChevronRight } from "@/components/icons/wyz-icons";
+import { useRegisterReadiness } from "@/hooks/usePageReadiness";
+import { FiChevronLeft, FiX, FiChevronRight, FiSearch } from "@/components/icons/wyz-icons";
 import DATED_ALBUMS from "@/lib/data/dated-albums.json";
 
 // 2026-12-24 (Claude): local-path images go through next/image's own
@@ -39,18 +39,62 @@ type DatedAlbum = {
   cover?: string;
 };
 
-function fmtDate(s: string) {
+function fmtShortDate(s: string) {
   if (!s) return "Undated";
+  const parts = s.split("-");
+  if (parts.length === 3 && parts[0].length === 4) {
+    return `${parts[1]}.${parts[2]}.${parts[0].slice(2)}`;
+  }
   const d = new Date(s + "T00:00:00");
   if (Number.isNaN(d.getTime())) return s;
-  return d.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
+  return `${String(d.getMonth() + 1).padStart(2, "0")}.${String(d.getDate()).padStart(2, "0")}.${String(d.getFullYear()).slice(2)}`;
+}
+
+/** Keeps the archive loading gate up until every rendered cover image has
+ * finished loading and its NSFW scan has resolved (no blurred/SCANNING or
+ * half-loaded placeholders left when the page reveals). */
+function ArchiveScanReadiness() {
+  const [ready, setReady] = useState(false);
+  const [progress, setProgress] = useState(0);
+  useRegisterReadiness("archive-nsfw-scan", ready, true, progress);
+
+  useEffect(() => {
+    const started = Date.now();
+    let iv: number | undefined;
+    let finished = false;
+    const finish = () => {
+      if (finished) return;
+      finished = true;
+      if (iv !== undefined) window.clearInterval(iv);
+      setProgress(1);
+      setReady(true);
+    };
+    const tick = () => {
+      const nodes = Array.from(document.querySelectorAll<HTMLElement>("main [data-nsfw-pending]"));
+      if (nodes.length === 0) {
+        if (Date.now() - started > 400) finish();
+        return;
+      }
+      const done = nodes.filter((el) => el.getAttribute("data-nsfw-pending") !== "true").length;
+      setProgress(done / nodes.length);
+      if (done === nodes.length) finish();
+    };
+    tick();
+    iv = window.setInterval(tick, 150);
+    return () => { if (iv !== undefined) window.clearInterval(iv); };
+  }, []);
+
+  return null;
 }
 
 export default function PhotographyArchivePage() {
   const albums = DATED_ALBUMS as DatedAlbum[];
   const years = useMemo(() => Array.from(new Set(albums.map((a) => a.year).filter(Boolean))).sort().reverse(), [albums]);
   const [year, setYear] = useState<string>("all");
+  const [yearStart, setYearStart] = useState(0);
   const [q, setQ] = useState("");
+  const visibleYears = 4;
+  const maxYearStart = Math.max(0, years.length - visibleYears);
   const [active, setActive] = useState<DatedAlbum | null>(null);
   const [images, setImages] = useState<string[]>([]);
   const [loading, setLoading] = useState(false);
@@ -71,7 +115,7 @@ export default function PhotographyArchivePage() {
     return albums.filter((a) => {
       if (year !== "all" && a.year !== year) return false;
       if (!needle) return true;
-      return `${a.label} ${a.date} ${a.slug} ${a.tags.join(" ")}`.toLowerCase().includes(needle);
+      return `${a.label} ${a.date} ${fmtShortDate(a.date)} ${a.slug} ${a.tags.join(" ")}`.toLowerCase().includes(needle);
     });
   }, [albums, year, q]);
 
@@ -110,8 +154,9 @@ export default function PhotographyArchivePage() {
   }, [active, images.length, idx]);
 
   return (
-    <PageLoadGate label="Loading photo archive" mediaCapMs={2800}>
+    <PageLoadGate label="Loading photo archive" waitForAllMedia mediaCapMs={45000} failsafeMs={45000}>
     <main className="min-h-screen bg-page text-heading">
+      <ArchiveScanReadiness />
       <section className="relative overflow-hidden pt-28 pb-14 md:pt-36 md:pb-20">
         <HeroDots />
         <div className="relative z-10 mx-auto max-w-6xl px-6 text-center">
@@ -132,87 +177,134 @@ export default function PhotographyArchivePage() {
 
       <section className="mx-auto max-w-6xl px-6 pb-24">
         <ScrollReveal>
-          <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between mb-8">
-            <div className="flex flex-wrap justify-center gap-2">
-              <button onClick={() => setYear("all")} className={`px-4 py-2 rounded-full text-sm border transition-colors ${year === "all" ? "bg-heading text-page border-heading" : "border-[var(--color-border-subtle)] text-muted hover:text-heading"}`}>All</button>
-              {years.map((y) => (
-                <button key={y} onClick={() => setYear(y)} className={`px-4 py-2 rounded-full text-sm border transition-colors ${year === y ? "bg-heading text-page border-heading" : "border-[var(--color-border-subtle)] text-muted hover:text-heading"}`}>{y}</button>
-              ))}
+          <div className="relative mb-10 overflow-hidden rounded-2xl border border-[var(--color-border-subtle)] bg-black/[0.025] dark:bg-white/[0.035] p-3 sm:p-4 shadow-[0_18px_50px_-34px_rgba(0,0,0,0.5)]">
+            <div className="pointer-events-none absolute -top-24 right-1/4 h-40 w-40 rounded-full bg-[#DF3131]/10 blur-3xl" />
+            <div className="pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-[#DF3131]/70 to-transparent" />
+
+            <div className="relative flex flex-col gap-3 lg:flex-row lg:items-center">
+              <div className="flex min-w-0 flex-1 items-center gap-2">
+                <button
+                  onClick={() => setYear("all")}
+                  className={`shrink-0 rounded-xl px-4 py-2.5 text-[11px] font-bold uppercase tracking-[0.14em] border transition-all duration-300 ${
+                    year === "all"
+                      ? "bg-[#DF3131] border-[#DF3131] text-white shadow-[0_6px_18px_-8px_rgba(223,49,49,0.8)]"
+                      : "border-[var(--color-border-subtle)] text-muted hover:text-heading hover:border-heading/40"
+                  }`}
+                >
+                  All years
+                </button>
+
+                <div className="flex min-w-0 flex-1 items-center gap-1">
+                  <button
+                    onClick={() => setYearStart((s) => Math.max(0, s - 1))}
+                    disabled={yearStart === 0}
+                    aria-label="Previous years"
+                    className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[var(--color-border-subtle)] text-muted transition-all hover:text-heading hover:border-heading/40 disabled:opacity-30 disabled:cursor-not-allowed"
+                  >
+                    <FiChevronLeft className="w-4 h-4" />
+                  </button>
+                  <div className="relative min-w-0 flex-1 overflow-hidden">
+                    <div
+                      className="flex transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                      style={{ transform: `translateX(-${yearStart * 25}%)` }}
+                    >
+                      {years.map((y) => (
+                        <div key={y} className="w-1/4 shrink-0 px-0.5">
+                          <button
+                            onClick={() => setYear(y)}
+                            aria-pressed={year === y}
+                            className={`w-full rounded-xl px-1 py-2.5 text-[12px] sm:text-[13px] font-bold tracking-[0.08em] border transition-all duration-300 ${
+                              year === y
+                                ? "bg-heading text-page border-heading shadow-sm"
+                                : "border-transparent bg-black/[0.04] dark:bg-white/[0.06] text-muted hover:text-heading hover:bg-black/[0.07] dark:hover:bg-white/[0.1]"
+                            }`}
+                          >
+                            {y}
+                          </button>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                  <button
+                    onClick={() => setYearStart((s) => Math.min(maxYearStart, s + 1))}
+                    disabled={yearStart >= maxYearStart}
+                    aria-label="Next years"
+                    className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[var(--color-border-subtle)] text-muted transition-all hover:text-heading hover:border-heading/40 disabled:opacity-30 disabled:cursor-not-allowed"
+                  >
+                    <FiChevronRight className="w-4 h-4" />
+                  </button>
+                </div>
+              </div>
+
+              <div className="relative w-full shrink-0 lg:w-72">
+                <FiSearch className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
+                <input
+                  value={q}
+                  onChange={(e) => setQ(e.target.value)}
+                  placeholder="Search dates or tags..."
+                  aria-label="Search albums"
+                  className="w-full rounded-xl border border-[var(--color-border-subtle)] bg-transparent py-2.5 pl-10 pr-10 text-sm text-heading placeholder:text-muted outline-none transition-colors focus:border-[#DF3131]/60"
+                />
+                {q && (
+                  <button
+                    onClick={() => setQ("")}
+                    aria-label="Clear search"
+                    className="absolute right-2 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-lg text-muted transition-colors hover:text-heading hover:bg-black/[0.05] dark:hover:bg-white/[0.08]"
+                  >
+                    <FiX className="w-3.5 h-3.5" />
+                  </button>
+                )}
+              </div>
             </div>
-            <label className="block w-full md:w-72">
-              <span className="sr-only">Search dates</span>
-              <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search date..." className="w-full rounded-xl border border-[var(--color-border-subtle)] bg-transparent px-4 py-3 text-sm text-center outline-none focus:border-heading/40" />
-            </label>
+
+            <div className="relative mt-3 flex flex-wrap items-center justify-between gap-2 px-1 text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.16em] text-muted">
+              <span>{filtered.length} of {albums.length} albums</span>
+              <span className="flex items-center gap-2">
+                {year === "all" ? "All years" : year}
+                {q && <span className="text-[#DF3131]">/ {q}</span>}
+              </span>
+            </div>
           </div>
         </ScrollReveal>
 
-        {/* 2026-12-24 (Claude): full redesign per direct request --
-            was a uniform 1/2/3-col grid of short (h-44) cropped covers with
-            all the info stacked in a plain block underneath, which read as
-            a flat photo grid rather than a set of individual albums. Now:
-            - matches the /photography category-card language (full-bleed
-              cover, black gradient overlay, centered white uppercase
-              title, secondary info revealed on hover) instead of looking
-              like a loose gallery of random images.
-            - CSS multi-column masonry with more columns on desktop (up to
-              5 at xl, vs. 3 before) and a cycled aspect ratio per card for
-              a collage/brick rhythm instead of one uniform grid cell shape.
-            - title/stats sit in an AutoFitText-wrapped block with real
-              padding so they scale down rather than wrap-and-crop against
-              the card's bottom edge.
-            - covers route through optimizedRemote() (Next's own image
-              optimizer) instead of shipping each original full-resolution
-              file -- the main fix for the slow load Torree flagged.
-            - every cover is an NsfwImage (client-side nsfwjs scan + blur +
-              gated reveal), not a raw <img>, so nothing here can show full
-              nudity ungated even though this dataset has no NSFW tagging
-              to filter on up front (see note above). NsfwImage renders
-              object-contain rather than object-cover (a deliberate choice
-              in that shared component, so gated photos elsewhere are never
-              cropped) -- letterboxed against the dark overlay here, which
-              reads cleanly rather than stretched/cropped oddly. */}
+        {/* Collage masonry: every card sizes to its cover's own aspect ratio
+            (no letterboxed bars), covers fill their frame edge to edge, and a
+            compact date/stats stack slides up over an 80% black hover overlay. */}
         <div className="columns-2 sm:columns-3 lg:columns-4 xl:columns-5 gap-4 sm:gap-5">
-          {filtered.map((album, i) => {
-            const aspect = ["aspect-[4/5]", "aspect-square", "aspect-[3/4]", "aspect-[5/6]"][i % 4];
+          {filtered.map((album) => {
             const extraTags = album.tags.filter((t) => t !== "dated").slice(0, 2);
             return (
               <button key={album.slug} onClick={() => setActive(album)}
-                className={`group relative mb-4 sm:mb-5 block w-full break-inside-avoid overflow-hidden rounded-2xl border border-[var(--color-border-subtle)] bg-black text-left ${aspect}`}>
+                className="group relative mb-4 sm:mb-5 block w-full break-inside-avoid overflow-hidden rounded-xl border border-[var(--color-border-subtle)] bg-black text-left">
                 {album.cover ? (
                   <NsfwImage
                     src={optimizedRemote(album.cover, 640)}
-                    alt={`${fmtDate(album.date)} cover`}
+                    alt={`${fmtShortDate(album.date)} cover`}
                     canReveal={nsfwSession.ageVerified}
-                    loading="lazy"
+                    loading="eager"
+                    fit="cover"
                     onNsfwDetected={() => setAnyNsfwInGallery(true)}
-                    wrapperClassName="absolute inset-0 overflow-hidden"
-                    className="w-full h-full object-contain transition-transform duration-500 group-hover:scale-[1.04]"
+                    wrapperClassName="block w-full overflow-hidden"
+                    className="block w-full h-auto transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                   />
                 ) : (
-                  <div className="absolute inset-0 w-full h-full bg-gradient-to-br from-[#DF3131]/25 via-[#1C1C1E] to-[#C9A227]/25 flex flex-col items-center justify-center gap-1 px-4">
-                    <span className="font-heading font-black text-3xl text-white/90 leading-none">{album.date ? album.date.slice(8, 10) : "WYZ"}</span>
-                    <span className="text-[11px] tracking-[0.25em] uppercase text-white/60">{album.videos > 0 ? "Video inside" : "Coming soon"}</span>
+                  <div className="aspect-[4/5] w-full bg-gradient-to-br from-[#DF3131]/25 via-[#1C1C1E] to-[#C9A227]/25 flex flex-col items-center justify-center gap-1 px-4">
+                    <span className="font-heading font-black text-2xl text-white/90 leading-none">{fmtShortDate(album.date)}</span>
+                    <span className="text-[10px] tracking-[0.25em] uppercase text-white/60">{album.videos > 0 ? "Video inside" : "Coming soon"}</span>
                   </div>
                 )}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-black/0 pointer-events-none" />
-                <div className="absolute inset-0 flex flex-col items-center justify-end text-center p-4 sm:p-5 pointer-events-none">
-                  <p className="text-[10px] tracking-[0.25em] uppercase text-white/60 mb-1">{album.year || "Archive"}</p>
-                  <h2 className="w-full">
-                    <AutoFitText min={13} className="font-[family-name:var(--font-cinzel)] text-white leading-tight text-[1.1rem] sm:text-[1.35rem]">
-                      {fmtDate(album.date)}
-                    </AutoFitText>
-                  </h2>
-                  <p className="mt-2 text-[12px] sm:text-[13px] text-white/0 group-hover:text-white/80 transition-colors duration-300 leading-snug">
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent sm:hidden" />
+                <div className="pointer-events-none absolute inset-0 hidden bg-black/80 opacity-0 transition-opacity duration-500 ease-out sm:block sm:group-hover:opacity-100" />
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 translate-y-0 p-3 text-left opacity-100 transition-all duration-500 ease-out sm:translate-y-6 sm:opacity-0 sm:group-hover:translate-y-0 sm:group-hover:opacity-100">
+                  <p className="font-heading text-[11px] sm:text-[12px] font-bold tracking-[0.18em] uppercase text-white">
+                    {fmtShortDate(album.date)}
+                  </p>
+                  <p className="mt-1 text-[10px] sm:text-[11px] leading-snug text-white/75">
                     {album.stills.toLocaleString()} photo{album.stills === 1 ? "" : "s"}
                     {album.videos ? ` · ${album.videos} video${album.videos === 1 ? "" : "s"}` : ""}
                     {album.rated4plus ? ` · ${album.rated4plus} top picks` : ""}
+                    {extraTags.length > 0 ? ` · ${extraTags.join(" · ")}` : ""}
                   </p>
-                  <div className="mt-2 flex flex-wrap justify-center gap-1.5 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                    {extraTags.map((tag) => (
-                      <span key={tag} className="text-[10px] px-2 py-0.5 rounded-full border border-white/25 text-white/70">{tag}</span>
-                    ))}
-                    {album.videos > 0 && <span className="text-[10px] px-2 py-0.5 rounded-full border border-white/25 text-white/70">video</span>}
-                  </div>
                 </div>
               </button>
             );
@@ -229,7 +321,7 @@ export default function PhotographyArchivePage() {
           <div className="flex items-center justify-between gap-4 px-4 md:px-8 py-4 border-b border-white/10">
             <div className="min-w-0 text-center flex-1">
               <p className="text-[11px] tracking-[0.25em] uppercase text-white/50">{active.year || "Archive"}</p>
-              <h3 className="text-white font-[family-name:var(--font-cinzel)] text-xl md:text-2xl truncate">{fmtDate(active.date)}</h3>
+              <h3 className="text-white font-[family-name:var(--font-cinzel)] text-xl md:text-2xl truncate">{fmtShortDate(active.date)}</h3>
               <p className="text-white/50 text-sm">{active.stills} photos{active.videos ? ` · ${active.videos} videos` : ""}</p>
             </div>
             <button onClick={() => setActive(null)} className="shrink-0 w-11 h-11 rounded-full border border-white/20 text-white flex items-center justify-center hover:bg-white/10" aria-label="Close gallery"><FiX /></button>
@@ -257,7 +349,7 @@ export default function PhotographyArchivePage() {
                   <button key={i} onClick={() => setIdx(i)} className="mb-3 block w-full break-inside-avoid text-center" aria-label={`Open photo ${i + 1}`}>
                     <NsfwImage
                       src={optimizedRemote(src, 640)}
-                      alt={`${fmtDate(active.date)} photo ${i + 1}`}
+                      alt={`${fmtShortDate(active.date)} photo ${i + 1}`}
                       canReveal={nsfwSession.ageVerified}
                       loading="lazy"
                       onNsfwDetected={() => setAnyNsfwInGallery(true)}
@@ -282,7 +374,7 @@ export default function PhotographyArchivePage() {
             <div className="relative w-full max-w-6xl h-full flex items-center justify-center">
               <NsfwImage
                 src={optimizedRemote(images[idx], 1200)}
-                alt={`${fmtDate(active.date)} photo ${idx + 1}`}
+                alt={`${fmtShortDate(active.date)} photo ${idx + 1}`}
                 canReveal={nsfwSession.ageVerified}
                 loading="eager"
                 onNsfwDetected={() => setAnyNsfwInGallery(true)}
@@ -298,7 +390,7 @@ export default function PhotographyArchivePage() {
         open={nsfwSession.showModal}
         onClose={nsfwSession.closeModal}
         onVerified={nsfwSession.onVerified}
-        categoryLabel={active ? fmtDate(active.date) : undefined}
+        categoryLabel={active ? fmtShortDate(active.date) : undefined}
       />
     </main>
     </PageLoadGate>

@@ -253,6 +253,52 @@ export function CarouselFirstFewReadiness({ items, count = 4, readinessId }: { i
   return null;
 }
 
+export function HomeVideoReadiness({ items, readinessId }: { items: CarouselItem[]; readinessId: string }) {
+  const [ready, setReady] = useState(false);
+  const [progress, setProgress] = useState(0);
+  useRegisterReadiness(readinessId, ready, true, progress);
+
+  useEffect(() => {
+    const videoSrcs = Array.from(new Set(items.filter(isVideo).map((item) => getSrc(item))));
+    if (videoSrcs.length === 0) {
+      setProgress(1);
+      setReady(true);
+      return;
+    }
+    let cancelled = false;
+    let done = 0;
+    let next = 0;
+    const loadOne = async (src: string) => {
+      try {
+        const res = await fetch(src, { cache: "force-cache" });
+        if (res.ok) await res.arrayBuffer();
+      } catch {
+        // A broken clip must never trap the splash gate.
+      }
+      done += 1;
+      if (!cancelled) setProgress(done / videoSrcs.length);
+    };
+    const worker = async () => {
+      while (!cancelled) {
+        const index = next++;
+        if (index >= videoSrcs.length) return;
+        await loadOne(videoSrcs[index]);
+      }
+    };
+    Promise.all(
+      Array.from({ length: Math.min(4, videoSrcs.length) }, () => worker())
+    ).then(() => {
+      if (!cancelled) {
+        setProgress(1);
+        setReady(true);
+      }
+    });
+    return () => { cancelled = true; };
+  }, [items]);
+
+  return null;
+}
+
 export function SmoothCarousel({ items, className = "", speed = 0.575, direction = "left", shuffleOnMount = false, onItemClick, readinessId }: { items: CarouselItem[]; className?: string; speed?: number; direction?: "left" | "right"; shuffleOnMount?: boolean; onItemClick?: (src: string) => void; /** Opt-in: registers this carousel's preload-ready state with the page's loading gate (see usePageReadiness). Only the above-the-fold carousel on home/page.tsx passes this -- the others intentionally stay lazy/ungated, same as before. */ readinessId?: string }) {
   const trackRef = useRef<HTMLDivElement>(null);
   const offsetRef = useRef(0);
@@ -493,6 +539,7 @@ export function SmoothCarousel({ items, className = "", speed = 0.575, direction
             shift once tiles do mount. */}
         {shouldLoad && repeated.map((item, i) => {
           const src = getSrc(item);
+          const drop = () => setList((prev) => prev.filter((entry) => getSrc(entry) !== src));
           return (
             <div key={i} className="group flex-none h-full relative overflow-hidden rounded-sm" onClick={onItemClick && !isVideo(item) ? () => onItemClick(src) : undefined}>
               {isVideo(item) ? (
@@ -508,6 +555,8 @@ export function SmoothCarousel({ items, className = "", speed = 0.575, direction
                   className="h-full w-auto max-w-none block transition-transform duration-300 group-hover:scale-[1.035]"
                   canReveal={false}
                   loading="eager"
+                  hideUntilSafe
+                  onNsfwDetected={drop}
                 />
               ) : (
                 // eslint-disable-next-line @next/next/no-img-element

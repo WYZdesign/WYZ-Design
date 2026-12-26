@@ -34,6 +34,8 @@ type PageLoadGateProps = {
   failsafeMs?: number;
   /** Ceiling for waiting on visible media before revealing anyway. */
   mediaCapMs?: number;
+  /** Wait for every image/video in main, not just the visible ones (used on cover grids). */
+  waitForAllMedia?: boolean;
 };
 
 function PageLoadGateInner({
@@ -42,6 +44,7 @@ function PageLoadGateInner({
   minMs = 200,
   failsafeMs = 6000,
   mediaCapMs = 4000,
+  waitForAllMedia = false,
 }: PageLoadGateProps) {
   const [minElapsed, setMinElapsed] = useState(minMs <= 0);
   const [closing, setClosing] = useState(false);
@@ -137,7 +140,7 @@ function PageLoadGateInner({
       const scope: ParentNode = document.querySelector("main") || document.body;
       const nodes = scope.querySelectorAll<HTMLElement>("img, video");
       for (const el of nodes) {
-        if (!candidates.has(el) && isVisible(el)) candidates.add(el);
+        if (!candidates.has(el) && (waitForAllMedia || isVisible(el))) candidates.add(el);
       }
       for (const el of Array.from(candidates)) {
         if (!document.body.contains(el)) candidates.delete(el);
@@ -184,7 +187,7 @@ function PageLoadGateInner({
       if (timers.cap !== undefined) window.clearTimeout(timers.cap);
       observer?.disconnect();
     };
-  }, [entered, mediaCapMs]);
+  }, [entered, mediaCapMs, waitForAllMedia]);
 
   useEffect(() => {
     if (entered || closing) return;

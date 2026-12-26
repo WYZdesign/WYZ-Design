@@ -24,7 +24,7 @@ const EXIT_MS = 450;
 // that signal never arrives at all (a thrown error, a registration that
 // never fires) so a single broken page never traps a visitor on the loader
 // forever.
-const FAILSAFE_MS = 9000;
+const FAILSAFE_MS = 45000;
 
 function HomeEntryGate() {
   const [entered, setEntered] = useState(false);
@@ -39,7 +39,9 @@ function HomeEntryGate() {
   // reveals immediately, same as before.
   const [animDone, setAnimDone] = useState(false);
   const [fontsReady, setFontsReady] = useState(false);
-  const { progress, allRegisteredReady } = usePageReadiness();
+  const { progress, allRegisteredReady, total } = usePageReadiness();
+  const readinessRef = useRef({ total, ready: allRegisteredReady });
+  readinessRef.current = { total, ready: allRegisteredReady };
 
   // 2026-12-24 (site session): fonts are part of the real above-the-fold
   // load too -- the hero headline would otherwise repeat its layout/swap
@@ -80,8 +82,9 @@ function HomeEntryGate() {
   // below, or the manual skip path) says it's done. closingRef guards
   // against double-firing -- auto-complete plus a stray key/click in the
   // same tick would otherwise restart the exit fade from the top.
-  const finish = () => {
+  const finish = (force = false) => {
     if (closingRef.current || entered) return;
+    if (!force && readinessRef.current.total > 0 && !readinessRef.current.ready) return;
     closingRef.current = true;
     setClosing(true);
     window.setTimeout(() => {
@@ -109,7 +112,7 @@ function HomeEntryGate() {
 
   useEffect(() => {
     if (entered) return;
-    const failsafe = window.setTimeout(finish, FAILSAFE_MS);
+    const failsafe = window.setTimeout(() => finish(true), FAILSAFE_MS);
     return () => window.clearTimeout(failsafe);
     // eslint-disable-next-line react-hooks/exhaustive-deps -- finish is stable for the lifetime of one mount
   }, [entered]);
@@ -151,7 +154,7 @@ function HomeEntryGate() {
             transition: `opacity ${EXIT_MS}ms ease`,
             cursor: "pointer",
           }}
-          onClick={finish}
+          onClick={() => finish()}
           role="button"
           tabIndex={0}
           aria-label="Skip intro"
@@ -199,7 +202,7 @@ function HomeEntryGate() {
       )}
       <div
         aria-hidden={!entered}
-        inert={!entered ? true : undefined}
+        inert={!entered || !allRegisteredReady ? true : undefined}
         style={{
           // 2026-12-23 (Claude): fade the homepage in over the SAME EXIT_MS
           // window the overlay fades out over (driven by the same `closing`
@@ -209,7 +212,7 @@ function HomeEntryGate() {
           // crossfade -- flat color dissolving while the real page
           // simultaneously resolves underneath -- rather than a snap.
           opacity: closing || entered ? 1 : 0,
-          pointerEvents: entered ? undefined : "none",
+          pointerEvents: entered && allRegisteredReady ? undefined : "none",
           transition: closing && !entered ? `opacity ${EXIT_MS}ms ease` : undefined,
         }}
       >

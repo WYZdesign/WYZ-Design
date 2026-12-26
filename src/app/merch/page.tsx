@@ -154,7 +154,7 @@ export default function MerchPage() {
           <div className="max-w-[82rem] mx-auto px-6 lg:px-12 mb-6 flex flex-col items-center justify-center gap-3 text-center">
             <div className="text-center">
               <p className="text-[11px] font-bold tracking-[0.22em] uppercase text-[#DF3131] mb-2 text-center">Lookbook</p>
-              <h2 className="text-[2rem] sm:text-[2.5rem] font-heading font-black text-white text-center">DBC in the wild</h2>
+              <h2 className="whitespace-nowrap max-w-full text-[2rem] sm:text-[2.5rem] font-heading font-black text-white text-center">DBC in the wild</h2>
             </div>
             <p className="hidden sm:block text-white/50 text-[13px] max-w-xs text-center mx-auto">Crew shots from the archive. Swipe through the full set.</p>
           </div>

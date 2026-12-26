@@ -4,8 +4,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { FiCamera, FiMonitor, FiVideo, FiMessageCircle, FiGlobe, FiSearch, FiAward } from "@/components/icons/wyz-icons";
 import ScrollReveal from "@/components/ScrollReveal";
-import { SmoothCarousel, LogoCarousel, VideoPlaylist, CarouselFirstFewReadiness } from "@/components/home/HomeCarousels";
+import { SmoothCarousel, LogoCarousel, VideoPlaylist, CarouselFirstFewReadiness, HomeVideoReadiness } from "@/components/home/HomeCarousels";
 import { MIXED_CAROUSEL_1, MIXED_CAROUSEL_2, MIXED_CAROUSEL_3 } from "@/lib/data/mixed-carousel";
+
+const ALL_HOME_CAROUSEL_ITEMS = [...MIXED_CAROUSEL_1, ...MIXED_CAROUSEL_2, ...MIXED_CAROUSEL_3];
 import { LOGO_INTROS_RAW, CLIENT_LOGOS_RAW, FAQ_ITEMS } from "@/lib/data/home";
 
 import Testimonials from "@/components/Testimonials";
@@ -65,6 +67,7 @@ export default function HomePage() {
 
   return (
   <main className="pt-0">
+  <HomeVideoReadiness items={ALL_HOME_CAROUSEL_ITEMS} readinessId="home-carousel-videos" />
   <script
    type="application/ld+json"
    dangerouslySetInnerHTML={{
@@ -355,7 +358,7 @@ export default function HomePage() {
 
 {/* ═══ DIGITAL PRINTING BANNER ═══ */}
   <ScrollReveal animation="scaleIn" delay={0.1}>
-  <section className="relative py-8 sm:section-gap overflow-hidden bg-black hero-banner">
+  <section className="printing-banner relative py-8 sm:section-gap overflow-hidden bg-black hero-banner">
   <div className="absolute inset-0">
    {/* 2026-12-20 (Claude): was `priority` -- this section sits well below the
        fold (after the hero, services tabs, and plans tab), so marking it
@@ -367,7 +370,8 @@ export default function HomePage() {
    <Image src="/images/printing/wix_0164.jpg" alt="Digital Printing" fill sizes="100vw" className="w-full h-full object-cover opacity-60" />
   </div>
   <div className="absolute inset-0 bg-black/20 z-[1]" />
-  <div className="relative z-10 flex flex-col items-center justify-center h-full text-center shine-sweep">
+  <div className="printing-vignette-overlay absolute inset-0 z-[2] pointer-events-none" aria-hidden="true" />
+  <div className="relative z-10 flex flex-col items-center justify-center h-full text-center">
 {/* 2026-12-10 (Claude): title/subtitle were fixed breakpoint sizes that
       bottomed out at 0.78rem / 9px on small phones -- barely readable --
       because they also needed whitespace-nowrap to avoid wrapping. Switched

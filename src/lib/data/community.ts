@@ -93,6 +93,19 @@ export const NEWS_POSTS = [
     type: "insight",
     hasImage: false,
   },
+  {
+    id: 25,
+    author: "WYZ Design",
+    handle: "@wyzdesign",
+    avatar: "#DF3131",
+    time: "2d",
+    body: "New Dying Breed Crew tees just dropped. Limited run, first come first served. Link in bio to grab yours before they&apos;re gone.",
+    likes: 203,
+    comments: 56,
+    shares: 41,
+    type: "announcement",
+    hasImage: true,
+  },
 ];
 
 

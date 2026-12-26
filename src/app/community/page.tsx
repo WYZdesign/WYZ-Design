@@ -138,7 +138,7 @@ export default function ForumPage() {
           ? {
               ...t,
               replies: [
-                ...t.replies,
+                ...(t.replies ?? []),
                 { author: "you", avatar: "#333333", time: "now", body: replyBox.text.trim() },
               ],
             }
@@ -153,8 +153,8 @@ export default function ForumPage() {
     setThreads(
       threads.map((t) => {
         if (t.id !== id) return t;
-        const wasUp = t.voted === "up";
-        const wasDown = t.voted === "down";
+        const wasUp = t.voted === "up" ? true : false;
+        const wasDown = t.voted === "down" ? true : false;
         let delta = 0;
         if (dir === "up") {
           delta = wasUp ? -1 : wasDown ? 2 : 1;
@@ -173,8 +173,8 @@ export default function ForumPage() {
   const sortedThreads = [...threads].sort((a, b) => {
     if (sortTab === "top") return b.likes - a.likes;
     if (sortTab === "new") return b.id - a.id;
-    const aHot = a.likes * 1.5 + a.replies.length * 2;
-    const bHot = b.likes * 1.5 + b.replies.length * 2;
+    const aHot = a.likes * 1.5 + (a.replies?.length ?? 0) * 2;
+    const bHot = b.likes * 1.5 + (b.replies?.length ?? 0) * 2;
     return bHot - aHot;
   });
 

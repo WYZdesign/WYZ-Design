@@ -15,6 +15,10 @@ interface NsfwImageProps {
   onReveal?: () => void;
   loading?: "lazy" | "eager";
   sizes?: string;
+  /** Object-fit mode; defaults to contain so gated photos are never cropped. */
+  fit?: "contain" | "cover";
+  /** Keep the tile out of sight until the scan resolves safe (or removed by parent). */
+  hideUntilSafe?: boolean;
 }
 
 interface NsfwPrediction {
@@ -191,6 +195,8 @@ export default function NsfwImage({
   onReveal,
   loading = "lazy",
   sizes,
+  fit = "contain",
+  hideUntilSafe = false,
 }: NsfwImageProps) {
   const [isNsfw, setIsNsfw] = useState(alwaysBlurred);
   const [revealed, setRevealed] = useState(false);
@@ -280,6 +286,7 @@ export default function NsfwImage({
   const pendingScan = !alwaysBlurred && !scanResolved;
   const confirmedBlur = isNsfw || alwaysBlurred;
   const showBlur = (confirmedBlur || pendingScan) && !revealed;
+  const hiddenForSafety = hideUntilSafe && !revealed && (pendingScan || (confirmedBlur && !canReveal));
 
   return (
     // 2026-12-19 (Claude): used to put the caller's sizing className (e.g.
@@ -294,10 +301,8 @@ export default function NsfwImage({
     // Putting the real sizing classes on the <img> itself (a replaced
     // element: height:100% + width:auto resolves cleanly and non-
     // circularly from its own intrinsic aspect ratio) and letting this
-    // wrapper just shrink-to-fit removes the circularity entirely, and
-    // switches from a cropping object-cover to object-contain so NSFW
-    // photos render uncropped like every other photo on the site.
-    <div className={wrapperClassName}>
+    // wrapper just shrink-to-fit removes the circularity entirely.
+    <div className={wrapperClassName} data-nsfw-pending={pendingScan ? "true" : "false"}>
       {/* eslint-disable-next-line @next/next/no-img-element -- needs a raw ref + onLoad gate for the NSFW blur overlay */}
       <img
         ref={imgRef}
@@ -305,23 +310,27 @@ export default function NsfwImage({
         alt={alt}
         loading={loading}
         sizes={sizes}
-        className={`${className} object-contain transition-all duration-500 ${
-          showBlur ? "blur-xl scale-110" : ""
-        }`}
+        className={`${className} ${fit === "cover" ? "object-cover" : "object-contain"} transition-all duration-500 ${
+          hiddenForSafety ? "opacity-0" : ""
+        } ${showBlur && !hideUntilSafe ? "blur-xl scale-110" : ""}`}
         onLoad={() => {
           if (imgRef.current) {
             void scanImage(imgRef.current);
           }
         }}
+        onError={() => {
+          setScanning(false);
+          setScanResolved(true);
+        }}
       />
 
-      {scanning && (
+      {!hideUntilSafe && scanning && (
         <div className="absolute top-2 right-2 bg-black/60 text-[10px] text-white/60 px-2 py-1 font-mono z-10">
           SCANNING
         </div>
       )}
 
-      {confirmedBlur && !revealed && canReveal && (
+      {!hideUntilSafe && confirmedBlur && !revealed && canReveal && (
         <button
           onClick={(e) => { e.stopPropagation(); handleReveal(); }}
           className="absolute inset-0 z-20 flex items-center justify-center bg-black/20 hover:bg-black/30 transition-colors cursor-pointer group"
@@ -333,7 +342,7 @@ export default function NsfwImage({
         </button>
       )}
 
-      {confirmedBlur && !revealed && !canReveal && (
+      {!hideUntilSafe && confirmedBlur && !revealed && !canReveal && (
         <div className="absolute inset-0 z-20 flex items-center justify-center bg-black/30">
           <div className="bg-black/70 text-white/70 px-4 py-2 text-[11px] font-heading font-bold tracking-[0.1em] uppercase">
             18+ CONTENT
