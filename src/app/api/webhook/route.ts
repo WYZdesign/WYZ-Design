@@ -12,6 +12,7 @@ import { sendBookingConfirmation } from "@/lib/email";
 import Stripe from "stripe";
 import { logger } from "@/lib/logger";
 
+// webhook secret rotation 2026-12-26
 export async function POST(req: NextRequest) {
   // Accept comma-separated signing secrets so events from multiple Stripe accounts
   // (WYZ Design + Muse) delivered to this project all verify.
