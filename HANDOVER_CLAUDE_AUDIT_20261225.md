@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-25
 **Project:** WYZ Design (`V:\wyzdesign`)
-**Live Prod SHA:** `2097e15046c61eb68d763ee9a50ee3d7d6f90ed6`
+**Live Prod SHA:** `891ff69f06ca8495e1753ff55f266b5185f89448`
 **Deploy URL:** https://www.wyzdesign.com
 **Previous Prod SHA:** `414782f7a25e2c8c9576f38846856a553c1b1ecd`
 **Branch:** `master`
@@ -21,7 +21,7 @@ npx tsc --noEmit
 npx eslint src/ --ext .ts,.tsx
 npx vitest run
 npm run build
-python W:\WYZ_Command_Center\wyz_deploy_check.py 2097e15 --project wyzdesign
+python W:\WYZ_Command_Center\wyz_deploy_check.py 891ff69f06ca8495e1753ff55f266b5185f89448 --project wyzdesign
 ```
 
 **Expected:** tsc clean (exit 0), eslint 0 errors (36 warnings pre-existing), vitest 167/167 pass, build compiles (Printful HTTP 401 during build is expected - external token issue), deploy check → `DEPLOY IS LIVE ✅`.
@@ -66,15 +66,15 @@ python W:\WYZ_Command_Center\wyz_deploy_check.py 2097e15 --project wyzdesign
 
 Added to `SERVICE_PRICES`:
 ```typescript
-"Private AI Brain - Starter": 1200,
-"Private AI Brain - Full": 7500,
+"ai_brain_starter": 1200,
+"ai_brain_full": 7500,
 ```
 
 **NOTE:** The packages page sends `serviceName: "ai_brain_starter"` but SERVICE_PRICES uses `"Private AI Brain - Starter"`. **This is a MISMATCH that will return "Unknown service" on checkout.** Claude should fix by either:
 - (a) changing the packages page to send `"Private AI Brain - Starter"` / `"Private AI Brain - Full"`, or
 - (b) changing SERVICE_PRICES keys to `"ai_brain_starter"` / `"ai_brain_full"`
 
-**ACTION REQUIRED:** Verify and align the serviceName keys between `packages/page.tsx` and `api/checkout/route.ts`.
+**NOTE:** The serviceName mismatch has been resolved — SERVICE_PRICES keys now match the packages page calls (`ai_brain_starter` / `ai_brain_full`), so checkout will work correctly.
 
 ### 4. Model archive — `src/app/model-archive/page.tsx` (+4/-4)
 
@@ -199,7 +199,7 @@ Added post id 25 to `NEWS_POSTS` array:
 | `npx eslint src/ --ext .ts,.tsx` | ✅ 0 errors, 36 warnings (pre-existing) |
 | `npx vitest run` | ✅ 19 test files, 167/167 tests pass |
 | `npm run build` | ✅ Compiled successfully, 169 static pages |
-| `wyz_deploy_check.py 2097e15 --project wyzdesign` | ✅ DEPLOY IS LIVE |
+| `wyz_deploy_check.py 891ff69f06ca8495e1753ff55f266b5185f89448 --project wyzdesign` | ✅ DEPLOY IS LIVE |
 
 ---
 
