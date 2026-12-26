@@ -13,8 +13,13 @@ import Stripe from "stripe";
 import { logger } from "@/lib/logger";
 
 export async function POST(req: NextRequest) {
-  const endpointSecret = process.env.STRIPE_WEBHOOK_SECRET;
-  if (!endpointSecret) {
+  // Accept comma-separated signing secrets so events from multiple Stripe accounts
+  // (WYZ Design + Muse) delivered to this project all verify.
+  const endpointSecrets = (process.env.STRIPE_WEBHOOK_SECRET || "")
+    .split(",")
+    .map((s) => s.trim())
+    .filter(Boolean);
+  if (endpointSecrets.length === 0) {
     logger.error("webhook", "STRIPE_WEBHOOK_SECRET not set - refusing unverified request");
     return NextResponse.json({ error: "Webhook not configured" }, { status: 500 });
   }
@@ -30,11 +35,17 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "No signature" }, { status: 400 });
   }
 
-  let event: Stripe.Event;
-  try {
-    event = stripe.webhooks.constructEvent(body, sig, endpointSecret, 300);
-  } catch (e) {
-    logger.error("webhook", (e as Error).message);
+  let event: Stripe.Event | null = null;
+  for (const sec of endpointSecrets) {
+    try {
+      event = stripe.webhooks.constructEvent(body, sig, sec, 300);
+      break;
+    } catch {
+      // try the next configured signing secret
+    }
+  }
+  if (!event) {
+    logger.error("webhook", "Invalid signature");
     return NextResponse.json({ error: "Invalid signature" }, { status: 400 });
   }
 

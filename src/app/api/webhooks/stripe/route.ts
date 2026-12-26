@@ -87,22 +87,35 @@ async function sendOnboarding(session: Stripe.Checkout.Session) {
 }
 
 export async function POST(req: NextRequest) {
-  const secret = process.env.STRIPE_WEBHOOK_SECRET;
+  // Accept comma-separated signing secrets so events from multiple Stripe accounts verify.
+  const secrets = (process.env.STRIPE_WEBHOOK_SECRET || "")
+    .split(",")
+    .map((s) => s.trim())
+    .filter(Boolean);
   const stripe = getStripe();
   const raw = Buffer.from(await req.arrayBuffer());
   const sig = req.headers.get("stripe-signature");
 
-  let event: Stripe.Event;
+  let event: Stripe.Event | null = null;
   try {
-    if (secret) {
+    if (secrets.length > 0) {
       if (!sig) return NextResponse.json({ error: "Missing stripe-signature" }, { status: 400 });
-      event = stripe.webhooks.constructEvent(raw, sig, secret);
+      for (const secret of secrets) {
+        try {
+          event = stripe.webhooks.constructEvent(raw, sig, secret);
+          break;
+        } catch {
+          // try the next configured signing secret
+        }
+      }
+      if (!event) return NextResponse.json({ error: "Invalid webhook" }, { status: 400 });
     } else {
       event = JSON.parse(raw.toString("utf8")) as Stripe.Event;
     }
   } catch {
     return NextResponse.json({ error: "Invalid webhook" }, { status: 400 });
   }
+  if (!event) return NextResponse.json({ error: "Invalid webhook" }, { status: 400 });
 
   if (event.type === "checkout.session.completed") {
     const session = event.data.object as Stripe.Checkout.Session;
