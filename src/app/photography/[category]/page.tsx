@@ -14,6 +14,7 @@ import PageLoadGate from "@/components/PageLoadGate";
 const GATED_CATEGORIES = NSFW_CATEGORIES;
 
 import { CATEGORY_ALBUMS, CATEGORY_META } from "@/lib/data/photography-category";
+import { findCategoryGroup } from "@/lib/data/photography-category-groups";
 
 
 export default function CategoryPage() {
@@ -23,12 +24,21 @@ export default function CategoryPage() {
  const [allImages, setAllImages] = useState<string[]>([]);
  const nsfwSession = useNsfwSession();
 
-  // Case-insensitive lookup: URL slugs are lowercase, keys are capitalized
+  // 2026-12-25 (Claude): the /photography grid now links to condensed
+  // group slugs (e.g. "Studio & Portraits") instead of the raw 13 original
+  // category names -- resolve the group first (it also matches an old
+  // single-category deep link via any of its underlying `keys`, so a
+  // bookmarked "/photography/Studio" link still works), then pull and
+  // concatenate the real per-category albums from every key in that group.
+  // Falls back to the single-category lookup it replaced, just in case a
+  // slug matches neither (shouldn't happen, but fails safe rather than
+  // rendering an empty page).
+  const group = findCategoryGroup(category);
   const metaKey = Object.keys(CATEGORY_META).find(k => k.toLowerCase() === category.toLowerCase()) || category;
-  const meta = CATEGORY_META[metaKey] || { label: category, desc: "" };
-  const categoryKey = Object.keys(CATEGORY_ALBUMS).find(k => k.toLowerCase() === category.toLowerCase()) || category;
-  const albums = CATEGORY_ALBUMS[categoryKey] || [];
-  const isGated = GATED_CATEGORIES.some(g => g.toLowerCase() === category.toLowerCase());
+  const meta = group ? { label: group.label, desc: group.desc } : (CATEGORY_META[metaKey] || { label: category, desc: "" });
+  const groupKeys = group ? group.keys : [Object.keys(CATEGORY_ALBUMS).find(k => k.toLowerCase() === category.toLowerCase()) || category];
+  const albums = groupKeys.flatMap(k => CATEGORY_ALBUMS[k] || []);
+  const isGated = groupKeys.some(k => GATED_CATEGORIES.some(g => g.toLowerCase() === k.toLowerCase()));
  const { status } = useSession();
 
   // Auto-show age gate for NSFW categories when not verified

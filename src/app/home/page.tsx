@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { FiCamera, FiMonitor, FiVideo, FiMessageCircle, FiGlobe, FiSearch, FiAward } from "@/components/icons/wyz-icons";
 import ScrollReveal from "@/components/ScrollReveal";
-import { SmoothCarousel, LogoCarousel, VideoPlaylist } from "@/components/home/HomeCarousels";
+import { SmoothCarousel, LogoCarousel, VideoPlaylist, CarouselFirstFewReadiness } from "@/components/home/HomeCarousels";
 import { MIXED_CAROUSEL_1, MIXED_CAROUSEL_2, MIXED_CAROUSEL_3 } from "@/lib/data/mixed-carousel";
 import { LOGO_INTROS_RAW, CLIENT_LOGOS_RAW, FAQ_ITEMS } from "@/lib/data/home";
 
@@ -229,6 +229,10 @@ export default function HomePage() {
 {/* Full-width carousel - full bleed stretching to both sides */}
     <div className="relative z-10 my-16 sm:my-24 w-full overflow-hidden">
        <SmoothCarousel items={MIXED_CAROUSEL_2} speed={0.6325} shuffleOnMount />
+      {/* 2026-12-25 (Claude): this carousel stays lazy (IntersectionObserver-gated,
+          no readinessId) so bandwidth pacing is unchanged -- this sibling just
+          preloads its first few tiles quietly and reports that to the splash gate. */}
+      <CarouselFirstFewReadiness items={MIXED_CAROUSEL_2} count={4} readinessId="home-carousel-2-first-few" />
     </div>
   <div className="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
   {/* Animated tab switcher. data-chat-avoid (2026-10-10, Claude): this pair
@@ -483,6 +487,7 @@ export default function HomePage() {
   <ScrollReveal animation="fadeIn" duration={1}>
   <section className="py-6">
   <SmoothCarousel items={MIXED_CAROUSEL_3} speed={0.6325} shuffleOnMount />
+ <CarouselFirstFewReadiness items={MIXED_CAROUSEL_3} count={4} readinessId="home-carousel-3-first-few" />
    </section>
    </ScrollReveal>
 

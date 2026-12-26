@@ -1,16 +1,17 @@
 // Real catalog assets for the /photography page carousels.
+// 2026-12-25 (Claude): per direct instruction, every carousel on the
+// photography page is photography-only now -- no graphic-design tiles mixed
+// in. PHOTOGRAPHY_CAROUSEL_DESIGNS stays defined/exported below only because
+// nothing else in the file needed removing to drop it from the rows (see
+// buildRow), not because it's still used for the page's carousels.
 // 2026-12-24 (site session): Torree's rules for these carousels:
-// - no image or design may repeat anywhere across all carousels on the page
-// - designs are mixed in evenly, alternating photo -> design -> photo -> design
+// - no image may repeat anywhere across all carousels on the page
 // - every carousel loops forever with no blank gaps
 // The three photo pools below are the original Carousel 1/2/3 images minus the
-// 7 Featured Model covers (those live in their own rotating cards carousel),
-// and the design pool is drawn from the real /designs catalog
-// (src/lib/data/design-galleries.ts) so there are plenty of unique designs.
-// buildPhotographyCarousels() partitions one shuffled design list and the
-// per-row photo pools into disjoint alternating rows. The page uses
-// shuffleOnMount on each row, which shuffles WITHIN each type and therefore
-// keeps the photo/design alternation and cross-carousel uniqueness intact.
+// 7 Featured Model covers (those live in their own rotating cards carousel).
+// buildPhotographyCarousels() partitions the per-row photo pools into
+// disjoint rows. The page uses shuffleOnMount on each row, which shuffles
+// the row's own order and therefore keeps cross-carousel uniqueness intact.
 
 export type PhotographyCarouselItem = {
   src: string;
@@ -204,7 +205,11 @@ export const PHOTOGRAPHY_CAROUSEL_DESIGNS = [
 ];
 
 
-const PHOTO_COUNT_PER_ROW = 15;
+// 2026-12-25: raised from 15 -- rows no longer spend half their slots on
+// design tiles, so there's room for more real photos per row. Each pool is
+// capped by whatever unique non-featured photos it actually has (20-24), so
+// pickPhotos() stops early rather than ever repeating within a row.
+const PHOTO_COUNT_PER_ROW = 24;
 
 function seededShuffle<T>(array: T[], seed: number): T[] {
   const arr = [...array];
@@ -241,16 +246,9 @@ function buildPhotographyCarousels(): [
   const photos1 = pickPhotos(PHOTO_POOL_1, 11);
   const photos2 = pickPhotos(PHOTO_POOL_2, 22);
   const photos3 = pickPhotos(PHOTO_POOL_3, 33);
-  const designs = seededShuffle(PHOTOGRAPHY_CAROUSEL_DESIGNS, 44);
-  let d = 0;
-  const buildRow = (photos: string[]) => {
-    const out: PhotographyCarouselItem[] = [];
-    for (const src of photos) {
-      out.push({ src, type: "photography" });
-      out.push({ src: designs[d++], type: "design" });
-    }
-    return out;
-  };
+  // 2026-12-25 (Claude): photography-only rows now -- no design interleave.
+  const buildRow = (photos: string[]): PhotographyCarouselItem[] =>
+    photos.map((src) => ({ src, type: "photography" }));
   return [buildRow(photos1), buildRow(photos2), buildRow(photos3)];
 }
 

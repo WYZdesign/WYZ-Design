@@ -50,7 +50,55 @@ export default function Navbar() {
     document.addEventListener("keydown", handleEscape);
     return () => document.removeEventListener("keydown", handleEscape);
   }, [mobileOpen]);
-  useEffect(() => { document.body.style.overflow = mobileOpen ? "hidden" : ""; document.body.dataset.mobileOpen = mobileOpen ? "true" : ""; return () => { document.body.style.overflow = ""; document.body.dataset.mobileOpen = ""; }; }, [mobileOpen]);
+  // 2026-12-25 (Claude): per direct instruction, the page underneath must
+  // not scroll or respond to touch at all while the mobile panel is open --
+  // but it must NOT break the panel's own internal scrolling (flagged as a
+  // real regression from a naive attempt). Plain `body.style.overflow =
+  // "hidden"` alone doesn't reliably stop it on iOS Safari: touches over a
+  // `position: fixed` overlay can still rubber-band-scroll the body behind
+  // it. The standard fix is to also pin the body itself to `position:
+  // fixed` (freezing it at its current scroll offset via a negative `top`)
+  // while the panel is open, then release it and restore the exact scroll
+  // position on close. This only touches <body>'s own positioning -- the
+  // panel (`#mobile-navigation`) is a separate `fixed inset-0` layer with
+  // its own `overflowY: auto` + `overscrollBehavior: contain` and its own
+  // onWheel/onTouchMove handlers, untouched by any of this, so its internal
+  // scroll keeps working exactly as before.
+  useEffect(() => {
+    if (!mobileOpen) {
+      return;
+    }
+    const body = document.body;
+    const scrollY = window.scrollY;
+    const prev = { position: body.style.position, top: body.style.top, left: body.style.left, right: body.style.right, width: body.style.width, overflow: body.style.overflow };
+    body.style.position = "fixed";
+    body.style.top = `-${scrollY}px`;
+    body.style.left = "0";
+    body.style.right = "0";
+    body.style.width = "100%";
+    body.style.overflow = "hidden";
+    body.dataset.mobileOpen = "true";
+    // Belt-and-suspenders: swallow any touchmove that isn't inside the
+    // panel itself (the panel's own handlers already stop propagation for
+    // moves that start inside it, so this only ever catches the background).
+    const blockBackgroundTouch = (e: TouchEvent) => {
+      if (!(e.target as HTMLElement | null)?.closest("[data-mobile-menu]")) {
+        e.preventDefault();
+      }
+    };
+    document.addEventListener("touchmove", blockBackgroundTouch, { passive: false });
+    return () => {
+      document.removeEventListener("touchmove", blockBackgroundTouch);
+      body.style.position = prev.position;
+      body.style.top = prev.top;
+      body.style.left = prev.left;
+      body.style.right = prev.right;
+      body.style.width = prev.width;
+      body.style.overflow = prev.overflow;
+      delete body.dataset.mobileOpen;
+      window.scrollTo(0, scrollY);
+    };
+  }, [mobileOpen]);
   useEffect(() => { if (!mobileOpen) return; const close = (e: TouchEvent | MouseEvent) => { const target = e.target as HTMLElement; if (!target.closest("[data-cat-dropdown]")) setOpenCat(null); }; document.addEventListener("touchstart", close); return () => document.removeEventListener("touchstart", close); }, [mobileOpen]);
 
   useEffect(() => {
@@ -326,14 +374,20 @@ export default function Navbar() {
       <AnimatePresence>
         {mobileOpen && (
           <motion.div initial={{ opacity: 0, x: "100%" }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: "100%" }} transition={{ type: "tween", duration: .28, ease: [0.22, 1, 0.36, 1] }}
-            id="mobile-navigation" className="fixed inset-0 z-[var(--z-modal)] bg-white dark:bg-[#1C1C1E] min-[1440px]:hidden flex flex-col pt-8"
+            id="mobile-navigation" className="fixed inset-0 z-[var(--z-modal)] bg-white dark:bg-[#1C1C1E] min-[1440px]:hidden flex flex-col pt-12"
             data-mobile-menu="true"
             style={{ height: '100vh', overflowY: 'auto', overscrollBehavior: 'contain' }}
             onWheel={(e) => e.stopPropagation()}
             onTouchMove={(e) => e.stopPropagation()}>
+            {/* 2026-12-25 (Claude): per direct instruction, the top profile/login
+                section now stretches edge-to-edge (no more pr-16 reserved
+                gutter below), so the close button moved up into its own
+                clear strip in the very top-right corner instead of floating
+                over that content -- the panel's own top padding (pt-12
+                above) makes room for it. */}
             <button aria-label="Close menu" onClick={() => setMobileOpen(false)}
-              className="absolute top-4 right-4 z-30 w-7 h-7 flex items-center justify-center text-[#333] dark:text-[#e0e0e0] active:scale-95 transition-transform">
-              <HiX className="w-full h-full" />
+              className="absolute top-3 right-3 z-30 w-8 h-8 flex items-center justify-center text-[#333] dark:text-[#e0e0e0] active:scale-95 transition-transform">
+              <HiX className="w-5 h-5" />
             </button>
             {/* Profile / Account / Login.
                 2026-12-10 (Claude): split into an always-visible header
@@ -347,7 +401,7 @@ export default function Navbar() {
                 2026-12-09, Claude: the collapse itself is a tap on the
                 chevron handle below, via a CSS grid-row transition (no JS
                 height measuring needed); tapping it again brings it back. */}
-            <div className="pl-6 pr-16 pt-3 pb-1">
+            <div className="px-6 pt-3 pb-1">
               {session?.user ? (
                 <div className="flex items-center gap-3 mb-3">
                   <div className="w-12 h-12 rounded-full overflow-hidden border-2 border-[#DF3131] flex items-center justify-center bg-[#DF3131]/10 shrink-0">
@@ -373,7 +427,7 @@ export default function Navbar() {
             </div>
              <div className={`grid transition-[grid-template-rows] duration-300 ease-in-out ${acctPanelOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}>
              <div className="overflow-hidden">
-             <div className="pl-6 pr-16 pb-4">
+             <div className="px-6 pb-4">
                 {/* Theme Switcher.
                     2026-12-24 (Claude): Torree asked for this specific
                     (mobile side-panel) instance of the theme button to
@@ -386,7 +440,7 @@ export default function Navbar() {
                     alignment here via descendant selectors scoped to this
                     wrapper only. */}
                 <div className="mb-3 [&>div]:w-full [&_button]:w-full [&_button]:justify-center">
-                  <ThemeSwitcher />
+                  <ThemeSwitcher stretch />
                 </div>
 
                {/* Account widget: rewards + cart */}

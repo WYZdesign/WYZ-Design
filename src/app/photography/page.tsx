@@ -20,7 +20,8 @@ import AgeGateModal from "@/components/AgeGateModal";
 import { AlbumModal, AutoScrollRow } from "@/components/photography/PhotographyModals";
 
 import PhotoFlipCard from "./_components/PhotoFlipCard";
-import { ALBUM_COVERS_STATIC, ALBUM_DESC, ALBUMS } from "@/lib/data/photography";
+import { ALBUM_COVERS_STATIC } from "@/lib/data/photography";
+import { CATEGORY_GROUPS } from "@/lib/data/photography-category-groups";
 import { LogoCarousel } from "@/components/home/HomeCarousels";
 import { CLIENT_LOGOS_RAW } from "@/lib/data/home";
 import { VideoCarousel, VideoModal } from "@/components/events/EventsVideo";
@@ -438,38 +439,40 @@ return (
   <ScrollReveal animation="fadeUp" delay={0.05}>
   <section className="py-6 sm:py-8 lg:section-gap">
   <div className="max-w-[130rem] mx-auto px-6 lg:px-12">
-{/* 2026-10-10 (Claude, board K8): ALBUMS has exactly 6 categories. The
-       old grid-cols-2 sm:grid-cols-3 md:grid-cols-4 step broke evenness
-       right at md -- 6 items in 4 columns leaves an orphan row of 2. Both 2
-       and 3 columns divide 6 evenly (3 rows / 2 rows), so the 4-column step
-       is dropped and the grid now stays even at every breakpoint from
-       mobile through desktop. */}
-  <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5 lg:gap-6">
-  {ALBUMS.map((a, i) => {
-    const isNsfw = NSFW_CATEGORIES.some(c => c.toLowerCase() === a.toLowerCase());
+{/* 2026-12-25 (Claude): condensed from the raw 13-category ALBUMS list down
+       to CATEGORY_GROUPS (8 tiles max, per direct instruction) -- several
+       original categories now share one tile/page (see
+       photography-category-groups.ts for the groupings and rationale).
+       2026-10-10 (Claude, board K8) note still applies: 8 divides evenly by
+       2 and 4 (4 rows / 2 rows), so this grid stays even at every
+       breakpoint without a 3-column step. */}
+  <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 lg:gap-6">
+  {CATEGORY_GROUPS.map((g, i) => {
+    const isNsfw = g.keys.some(k => NSFW_CATEGORIES.some(c => c.toLowerCase() === k.toLowerCase()));
+    const cover = albumCovers[g.keys[0]];
     const handleClick = (e: React.MouseEvent) => {
       if (isNsfw && !nsfwSession.ageVerified) {
         e.preventDefault();
-        setNsfwTarget(a);
+        setNsfwTarget(g.label);
         nsfwSession.requestVerification();
         return;
       }
     };
     return (
-    <ScrollParallaxCard key={a} tiltAmount={5} scaleAmount={1.02}>
+    <ScrollParallaxCard key={g.slug} tiltAmount={5} scaleAmount={1.02}>
     <ImageHoverReveal>
-    <Link href={`/photography/${encodeURIComponent(a)}`}
+    <Link href={`/photography/${encodeURIComponent(g.slug)}`}
      onClick={handleClick}
      className="album-card group relative overflow-hidden aspect-square cursor-pointer block"
      style={{ opacity: archiveVis ? 1 : 0, transform: archiveVis ? "translateY(0)" : "translateY(20px)", transition: `all .5s ease ${i * 0.06}s` }}>
-      <Image src={albumCovers[a]} alt={a} fill sizes="(max-width:640px) 50vw, (max-width:768px) 33vw, 25vw"
+      <Image src={cover} alt={g.label} fill sizes="(max-width:640px) 50vw, (max-width:768px) 33vw, 25vw"
         className={`w-full h-full object-cover object-top transition-all duration-500 group-hover:scale-[1.02] ${
           isNsfw && !nsfwSession.ageVerified ? "blur-xl scale-110" : ""
         }`} />
       <div className="absolute inset-0 z-10 bg-black/30" />
 <div className="absolute inset-0 flex items-center justify-center z-20 pointer-events-none px-4 text-center">
-       <p className="text-white text-[clamp(0.85rem,4.2vw,2rem)] leading-[1.05] font-heading font-black tracking-[0.08em] uppercase dark:drop-shadow-none drop-shadow-lg transition-all duration-500 group-hover:opacity-0 absolute" style={{ overflowWrap: "anywhere" }}>{a}</p>
-       <p className="text-white/90 text-[12px] sm:text-[13px] md:text-[14px] leading-snug dark:drop-shadow-none drop-shadow-lg opacity-0 group-hover:opacity-100 transition-all duration-500">{ALBUM_DESC[a]}</p>
+       <p className="text-white text-[clamp(0.85rem,4.2vw,2rem)] leading-[1.05] font-heading font-black tracking-[0.08em] uppercase dark:drop-shadow-none drop-shadow-lg transition-all duration-500 group-hover:opacity-0 absolute" style={{ overflowWrap: "anywhere" }}>{g.label}</p>
+       <p className="text-white/90 text-[12px] sm:text-[13px] md:text-[14px] leading-snug dark:drop-shadow-none drop-shadow-lg opacity-0 group-hover:opacity-100 transition-all duration-500">{g.desc}</p>
       </div>
 {isNsfw && !nsfwSession.ageVerified && (
           <div className="absolute top-2 right-2 z-30 bg-black/20 pointer-events-none">
@@ -496,14 +499,19 @@ return (
   />
 
  {/* BENEFITS CARDS */}
+ {/* 2026-12-25 (Claude): per direct instruction, each tile's "READ MORE"
+     now links to its own basic page instead of all three pointing at the
+     same /services#plans anchor -- PROFESSIONAL EQUIPMENT to the existing
+     /gear page, and FLAT-RATE PRICING / TOP-QUALITY GUARANTEED to two new
+     short pages (/pricing, /guarantee) built the same way. */}
  <ScrollReveal animation="fadeUp" delay={0.1}>
  <section className="py-6 sm:py-8 lg:section-gap">
  <div className="max-w-[130rem] mx-auto px-6 lg:px-12">
  <div className="grid grid-cols-1 md:grid-cols-3 gap-0">
  {[
- { title: "FLAT-RATE\nPRICING", desc: "All pricing rates are fixed so you never pay more than you actually need.", icon: "$", bg: "#DF3131" },
- { title: "PROFESSIONAL\nEQUIPMENT", desc: "All equipment used has been tested and approved for top-tier performance every time.", icon: "\u25C6", bg: "#333" },
- { title: "TOP-QUALITY\nGUARANTEED", desc: "Satisfaction is 100% guaranteed no matter how big or small your project may be.", icon: "\u2605", bg: "#DF3131" },
+ { title: "FLAT-RATE\nPRICING", desc: "All pricing rates are fixed so you never pay more than you actually need.", icon: "$", bg: "#DF3131", href: "/pricing" },
+ { title: "PROFESSIONAL\nEQUIPMENT", desc: "All equipment used has been tested and approved for top-tier performance every time.", icon: "\u25C6", bg: "#333", href: "/gear" },
+ { title: "TOP-QUALITY\nGUARANTEED", desc: "Satisfaction is 100% guaranteed no matter how big or small your project may be.", icon: "\u2605", bg: "#DF3131", href: "/guarantee" },
  ].map((b, i) => (
  <div key={b.title} className={`p-10 text-center group ${i === 1 ? "bg-white dark:bg-[#252528]" : "bg-[#F5F5F3] dark:bg-[#DF3131]"}`}>
  <div className="w-16 h-16 mx-auto flex items-center justify-center text-white text-2xl font-bold mb-4" style={{ backgroundColor: themeColor(b.bg) }}>
@@ -511,7 +519,7 @@ return (
  </div>
  <h3 className="font-heading font-black text-[#333] dark:text-white text-[22px] tracking-[0.06em] whitespace-pre-line leading-tight mb-3">{b.title}</h3>
    <p className="text-[15px] text-[#333] dark:text-[#aaa] leading-relaxed mb-4 text-center">{b.desc}</p>
-   <Link href="/services#plans" className="inline-block text-[#B82020] text-[17px] font-bold tracking-[0.08em] hover:underline border-b-2 border-[#DF3131] pb-0.5 hover:text-[#B82020] transition-colors">READ MORE +</Link>
+   <Link href={b.href} className="inline-block text-[#B82020] text-[17px] font-bold tracking-[0.08em] hover:underline border-b-2 border-[#DF3131] pb-0.5 hover:text-[#B82020] transition-colors">READ MORE +</Link>
  </div>
  ))}
  </div>

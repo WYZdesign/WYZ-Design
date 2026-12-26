@@ -205,6 +205,54 @@ function CarouselVideoTile({ src, onError }: { src: string; onError: (e: React.S
   );
 }
 
+/**
+ * 2026-12-25 (Claude): standalone, lightweight readiness producer for a
+ * carousel that intentionally stays lazy (below-fold carousels 2 and 3 defer
+ * their own full preload behind an IntersectionObserver for bandwidth
+ * pacing -- see the shouldLoad comment in SmoothCarousel below -- and that's
+ * staying as-is). Per direct instruction, the splash should still wait for
+ * "the first few images" on every home carousel, not only the one that's
+ * already eager/above-the-fold. Rather than making a whole below-fold
+ * carousel eager (which would undo that bandwidth-pacing work), this quietly
+ * preloads just the first `count` tiles' images in the background on mount
+ * and reports only that small slice to the page's readiness gate. The
+ * carousel itself still mounts/loads lazily and independently; this never
+ * touches its shouldLoad/ready state, and the browser cache means the real
+ * carousel's own later preload of those same first few tiles is instant.
+ */
+export function CarouselFirstFewReadiness({ items, count = 4, readinessId }: { items: CarouselItem[]; count?: number; readinessId: string }) {
+  const [ready, setReady] = useState(false);
+  const [progress, setProgress] = useState(0);
+  useRegisterReadiness(readinessId, ready, true, progress);
+
+  useEffect(() => {
+    let cancelled = false;
+    const sample = Array.from(new Map(items.map((it) => [getSrc(it), it])).values()).slice(0, count);
+    if (sample.length === 0) {
+      setReady(true);
+      return;
+    }
+    let done = 0;
+    Promise.all(
+      sample.map((it) =>
+        preload(it, 3500).then(() => {
+          done += 1;
+          if (!cancelled) setProgress(done / sample.length);
+        })
+      )
+    ).then(() => {
+      if (!cancelled) setReady(true);
+    });
+    return () => {
+      cancelled = true;
+    };
+    // items is a module-level constant (MIXED_CAROUSEL_2/3 in mixed-carousel.ts),
+    // so including it here never causes an unwanted re-run.
+  }, [items, count]);
+
+  return null;
+}
+
 export function SmoothCarousel({ items, className = "", speed = 0.575, direction = "left", shuffleOnMount = false, onItemClick, readinessId }: { items: CarouselItem[]; className?: string; speed?: number; direction?: "left" | "right"; shuffleOnMount?: boolean; onItemClick?: (src: string) => void; /** Opt-in: registers this carousel's preload-ready state with the page's loading gate (see usePageReadiness). Only the above-the-fold carousel on home/page.tsx passes this -- the others intentionally stay lazy/ungated, same as before. */ readinessId?: string }) {
   const trackRef = useRef<HTMLDivElement>(null);
   const offsetRef = useRef(0);

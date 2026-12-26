@@ -7,7 +7,13 @@ import { FiDroplet, FiX, FiCheck, FiLock, FiUser } from "@/components/icons/wyz-
 import { useModalA11y } from "@/hooks/useModalA11y";
 import { ThemeCustomizer } from "@/components/ThemeCustomizer";
 
-export function ThemeSwitcher({ compact = false }: { compact?: boolean } = {}) {
+// 2026-12-25 (Claude): `stretch` is a second opt-in variant (alongside
+// `compact`) for the mobile side-panel instance -- Torree asked for the
+// little color swatch itself (not just the surrounding button) to widen
+// into a full-width centered bar there, since the text label is already
+// hidden below the `sm` breakpoint and the swatch is the only visible
+// content on an actual phone.
+export function ThemeSwitcher({ compact = false, stretch = false }: { compact?: boolean; stretch?: boolean } = {}) {
   const { theme, setTheme, availableThemes, isPersisted } = useColorTheme();
   const { theme: mode } = useLightDarkMode();
   const [open, setOpen] = useState(false);
@@ -43,7 +49,7 @@ export function ThemeSwitcher({ compact = false }: { compact?: boolean } = {}) {
         aria-expanded={open}
       >
         <span
-          className="relative w-8 h-5 rounded-full flex-shrink-0 overflow-hidden border border-black/10 dark:border-white/15 shadow-sm"
+          className={`relative h-5 rounded-full overflow-hidden border border-black/10 dark:border-white/15 shadow-sm ${stretch ? "flex-1 w-full" : "w-8 flex-shrink-0"}`}
           aria-hidden="true"
         >
           <span
@@ -51,7 +57,7 @@ export function ThemeSwitcher({ compact = false }: { compact?: boolean } = {}) {
             style={{ background: `linear-gradient(90deg, ${currentPair.primary} 50%, ${theme.swatch} 50%)` }}
           />
         </span>
-        {!compact && <span className="hidden sm:inline">{theme.label}</span>}
+        {!compact && !stretch && <span className="hidden sm:inline">{theme.label}</span>}
       </button>
 
       {open && (

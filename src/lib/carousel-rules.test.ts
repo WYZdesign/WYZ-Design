@@ -11,15 +11,15 @@ import { getLoopPeriod, requiredCopies, wrapLoopOffset } from "@/lib/carousel-lo
 describe("home carousel rules", () => {
   const carousels = [MIXED_CAROUSEL_1, MIXED_CAROUSEL_2, MIXED_CAROUSEL_3];
 
-  it("cycles photography -> design -> logo-intro consistently in every carousel", () => {
+  it("cycles photography -> design consistently in every carousel, with no videos", () => {
     for (const carousel of carousels) {
       expect(carousel.length).toBeGreaterThan(0);
-      expect(carousel.length % 3).toBe(0);
+      expect(carousel.length % 2).toBe(0);
       expect(carousel.map((item) => item.type)).toEqual(
-        Array.from({ length: carousel.length / 3 }, () => ["photography", "design", "logo-intro"]).flat()
+        Array.from({ length: carousel.length / 2 }, () => ["photography", "design"]).flat()
       );
-      // Designs must be evenly spaced, every third tile.
-      expect(carousel.filter((item) => item.type === "design").length).toBe(carousel.length / 3);
+      // Designs must be evenly spaced, every second tile.
+      expect(carousel.filter((item) => item.type === "design").length).toBe(carousel.length / 2);
     }
   });
 
@@ -37,13 +37,11 @@ describe("home carousel rules", () => {
 describe("photography carousel rules", () => {
   const carousels = [PHOTOGRAPHY_CAROUSEL_1, PHOTOGRAPHY_CAROUSEL_2, PHOTOGRAPHY_CAROUSEL_3];
 
-  it("alternates photography and design evenly, starting with photography", () => {
+  it("is photography-only in every row", () => {
     for (const carousel of carousels) {
-      expect(carousel.length).toBeGreaterThan(0);
-      expect(carousel.length % 2).toBe(0);
-      expect(carousel.map((item) => item.type)).toEqual(
-        Array.from({ length: carousel.length / 2 }, () => ["photography", "design"]).flat()
-      );
+      expect(carousel.length).toBeGreaterThanOrEqual(20);
+      expect(carousel.length).toBeLessThanOrEqual(24);
+      expect(carousel.every((item) => item.type === "photography")).toBe(true);
     }
   });
 
