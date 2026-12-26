@@ -22,8 +22,8 @@ const SERVICE_PRICES: Record<string, number> = {
   "Logo Consultation": 50,
   "Marketing Consultation": 50,
   "SEO Audit": 50,
-  "Private AI Brain - Starter": 1200,
-  "Private AI Brain - Full": 7500,
+  "ai_brain_starter": 1200,
+  "ai_brain_full": 7500,
 };
 
 function getIp(req: NextRequest): string {
