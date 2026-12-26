@@ -2409,18 +2409,6 @@ html:root .group:hover .wz-svc-icon.wz-svc-icon svg {
   .printing-vignette-overlay { transition-duration: 180ms; }
 }
 
-/* ✅ Icon hover: when parent button has bg-[#DF3131] hover, child svg/span turns white */
-.icon-hover-white-on-red:hover svg,
-.icon-hover-white-on-red:hover span {
-  fill: white !important;
-  color: white !important;
-}
-
-/* Gold accent replaces redundant red in select sections (subtle brand gold) */
-.gold-accent {
-  color: #C9A227 !important;
-}
-
 /* Home Digital Printing banner: clean buttery vignette on hover instead of
    the diagonal shine sweep flash. */
 .printing-vignette-overlay {

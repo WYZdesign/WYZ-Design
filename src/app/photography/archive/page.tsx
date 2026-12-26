@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, useRef } from "react";
 import HeroDots from "@/components/HeroDots";
 import ScrollReveal from "@/components/ScrollReveal";
 import NsfwImage from "@/components/NsfwImage";
@@ -60,6 +60,7 @@ function ArchiveScanReadiness() {
 
   useEffect(() => {
     const started = Date.now();
+    /* eslint-disable-next-line prefer-const */
     let iv: number | undefined;
     let finished = false;
     const finish = () => {
@@ -119,21 +120,37 @@ export default function PhotographyArchivePage() {
     });
   }, [albums, year, q]);
 
+  // 2026-12-25 (Claude): scroll-lock slideshow viewer. Body scroll is
+  // locked while the viewer is open so the page behind doesn't move.
   useEffect(() => {
     if (!active) return;
-    let cancelled = false;
-    setLoading(true);
-    setImages([]);
-    setIdx(null);
-    setAnyNsfwInGallery(false);
-    fetch(`/api/album-images?album=${encodeURIComponent(active.slug)}&limit=120`)
-      .then((r) => r.json())
-      .then((d) => { if (!cancelled) setImages(Array.isArray(d.images) ? d.images : []); })
-      .catch(() => { if (!cancelled) setImages([]); })
-      .finally(() => { if (!cancelled) setLoading(false); });
-    return () => { cancelled = true; };
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => { document.body.style.overflow = prev; };
   }, [active]);
 
+  // 2026-12-25 (Claude): auto-scroll the filmstrip so the active
+  // thumbnail is always in view, centered when possible.
+  const filmstripRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!active || idx === null) return;
+    const strip = filmstripRef.current;
+    if (!strip) return;
+    const thumb = strip.children[idx] as HTMLElement | undefined;
+    if (!thumb) return;
+    const target = thumb.offsetLeft - (strip.clientWidth - thumb.clientWidth) / 2;
+    strip.scrollTo({ left: Math.max(0, target), behavior: "smooth" });
+  }, [active, idx]);
+
+  useEffect(() => {
+    if (!active || idx === null || images.length < 2) return;
+    const next = new window.Image();
+    next.src = images[(idx + 1) % images.length];
+    const prev = new window.Image();
+    prev.src = images[(idx - 1 + images.length) % images.length];
+  }, [active, images, idx]);
+
+  // Preload the neighbors of the current image so arrow navigation is instant.
   useEffect(() => {
     if (!active || idx === null || images.length < 2) return;
     const next = new window.Image();
@@ -145,7 +162,7 @@ export default function PhotographyArchivePage() {
   useEffect(() => {
     if (!active) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") { if (idx !== null) setIdx(null); else setActive(null); }
+      if (e.key === "Escape") setActive(null);
       if (idx !== null && e.key === "ArrowRight") setIdx((i) => (i === null || !images.length ? i : (i + 1) % images.length));
       if (idx !== null && e.key === "ArrowLeft") setIdx((i) => (i === null || !images.length ? i : (i - 1 + images.length) % images.length));
     };
@@ -183,17 +200,6 @@ export default function PhotographyArchivePage() {
 
             <div className="relative flex flex-col gap-3 lg:flex-row lg:items-center">
               <div className="flex min-w-0 flex-1 items-center gap-2">
-                <button
-                  onClick={() => setYear("all")}
-                  className={`shrink-0 rounded-xl px-4 py-2.5 text-[11px] font-bold uppercase tracking-[0.14em] border transition-all duration-300 ${
-                    year === "all"
-                      ? "bg-[#DF3131] border-[#DF3131] text-white shadow-[0_6px_18px_-8px_rgba(223,49,49,0.8)]"
-                      : "border-[var(--color-border-subtle)] text-muted hover:text-heading hover:border-heading/40"
-                  }`}
-                >
-                  All years
-                </button>
-
                 <div className="flex min-w-0 flex-1 items-center gap-1">
                   <button
                     onClick={() => setYearStart((s) => Math.max(0, s - 1))}
@@ -211,7 +217,7 @@ export default function PhotographyArchivePage() {
                       {years.map((y) => (
                         <div key={y} className="w-1/4 shrink-0 px-0.5">
                           <button
-                            onClick={() => setYear(y)}
+                            onClick={() => setYear(year === y ? "all" : y)}
                             aria-pressed={year === y}
                             className={`w-full rounded-xl px-1 py-2.5 text-[12px] sm:text-[13px] font-bold tracking-[0.08em] border transition-all duration-300 ${
                               year === y
@@ -316,13 +322,18 @@ export default function PhotographyArchivePage() {
         )}
       </section>
 
-      {active && idx === null && (
-        <div className="fixed inset-0 z-[120] bg-black/90 flex flex-col" role="dialog" aria-modal="true">
+      {/* 2026-12-25 (Claude): scroll-locked slideshow viewer. One large
+          image, an unlimited filmstrip below it, arrow/close controls,
+          keyboard nav. The whole page behind is scroll-locked while open. */}
+      {active && (
+        <div className="fixed inset-0 z-[120] bg-black/95 flex flex-col" role="dialog" aria-modal="true" aria-label="Album slideshow">
           <div className="flex items-center justify-between gap-4 px-4 md:px-8 py-4 border-b border-white/10">
             <div className="min-w-0 text-center flex-1">
               <p className="text-[11px] tracking-[0.25em] uppercase text-white/50">{active.year || "Archive"}</p>
               <h3 className="text-white font-[family-name:var(--font-cinzel)] text-xl md:text-2xl truncate">{fmtShortDate(active.date)}</h3>
-              <p className="text-white/50 text-sm">{active.stills} photos{active.videos ? ` · ${active.videos} videos` : ""}</p>
+              <p className="text-white/50 text-sm">
+                {loading ? "Loading..." : images.length > 0 && idx !== null ? `${idx + 1} / ${images.length}` : `${active.stills} photos`}
+              </p>
             </div>
             <button onClick={() => setActive(null)} className="shrink-0 w-11 h-11 rounded-full border border-white/20 text-white flex items-center justify-center hover:bg-white/10" aria-label="Close gallery"><FiX /></button>
           </div>
@@ -332,57 +343,66 @@ export default function PhotographyArchivePage() {
               <button onClick={() => nsfwSession.requestVerification()} className="shrink-0 text-[12px] font-heading font-bold tracking-[0.1em] uppercase text-white bg-[#DF3131] hover:bg-[#B82020] px-3 py-1.5 rounded-full transition-colors">Verify Age</button>
             </div>
           )}
-          <div className="flex-1 min-h-0 overflow-y-auto p-4 md:p-8" style={{ overscrollBehavior: "contain" }}>
+          <div className="relative flex-1 min-h-0 flex items-center justify-center p-4 md:p-8">
             {loading && <p className="text-white/60 text-center py-20">Loading gallery...</p>}
             {!loading && images.length === 0 && (
-              <div className="h-full flex items-center justify-center">
-                <div className="text-center text-white/70 max-w-md">
-                  <div className="mx-auto mb-4 w-20 h-20 rounded-2xl border border-white/20 flex items-center justify-center text-white/40">WYZ</div>
-                  <p className="text-lg text-white">Gallery is being prepared</p>
-                  <p className="mt-2 text-sm text-white/60">Photos for this date are syncing. {active.videos ? "This album also includes video footage." : "Check back shortly."}</p>
-                </div>
+              <div className="text-center text-white/70 max-w-md">
+                <div className="mx-auto mb-4 w-20 h-20 rounded-2xl border border-white/20 flex items-center justify-center text-white/40">WYZ</div>
+                <p className="text-lg text-white">Gallery is being prepared</p>
+                <p className="mt-2 text-sm text-white/60">Photos for this date are syncing. {active.videos ? "This album also includes video footage." : "Check back shortly."}</p>
               </div>
             )}
-            {!loading && images.length > 0 && (
-              <div className="columns-2 sm:columns-3 lg:columns-4 gap-3 max-w-[120rem] mx-auto">
+            {!loading && images.length > 0 && idx !== null && images[idx] && (
+              <>
+                <button onClick={() => setIdx((idx - 1 + images.length) % images.length)} className="absolute left-3 md:left-6 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full border border-white/20 text-white flex items-center justify-center hover:bg-white/10 z-10" aria-label="Previous image"><FiChevronLeft /></button>
+                <div key={idx} className="relative w-full max-w-6xl h-full flex items-center justify-center archive-fade">
+                  <NsfwImage
+                    src={optimizedRemote(images[idx], 1600)}
+                    alt={`${fmtShortDate(active.date)} photo ${idx + 1}`}
+                    canReveal={nsfwSession.ageVerified}
+                    loading="eager"
+                    onNsfwDetected={() => setAnyNsfwInGallery(true)}
+                    className="max-h-full max-w-full w-auto h-auto"
+                  />
+                </div>
+                <button onClick={() => setIdx((idx + 1) % images.length)} className="absolute right-3 md:right-6 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full border border-white/20 text-white flex items-center justify-center hover:bg-white/10 z-10" aria-label="Next image"><FiChevronRight /></button>
+              </>
+            )}
+          </div>
+          {/* Filmstrip: unlimited thumbnails, 10-per-view fade scroll */}
+          {!loading && images.length > 0 && (
+            <div className="border-t border-white/10 px-3 md:px-8 py-3">
+              <div
+                ref={filmstripRef}
+                className="archive-filmstrip flex gap-2 overflow-x-auto"
+                style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
+              >
                 {images.map((src, i) => (
-                  <button key={i} onClick={() => setIdx(i)} className="mb-3 block w-full break-inside-avoid text-center" aria-label={`Open photo ${i + 1}`}>
+                  <button
+                    key={i}
+                    onClick={() => setIdx(i)}
+                    aria-label={`View photo ${i + 1}`}
+                    aria-current={idx === i}
+                    className={`archive-fade relative shrink-0 w-20 h-14 md:w-24 md:h-16 overflow-hidden rounded-md border-2 transition-all duration-300 ${
+                      idx === i
+                        ? "border-[#DF3131] opacity-100 scale-105"
+                        : "border-white/10 opacity-50 hover:opacity-90 hover:border-white/40"
+                    }`}
+                  >
                     <NsfwImage
-                      src={optimizedRemote(src, 640)}
-                      alt={`${fmtShortDate(active.date)} photo ${i + 1}`}
+                      src={optimizedRemote(src, 160)}
+                      alt={`Thumbnail ${i + 1}`}
                       canReveal={nsfwSession.ageVerified}
                       loading="lazy"
+                      fit="cover"
                       onNsfwDetected={() => setAnyNsfwInGallery(true)}
-                      className="w-full h-auto rounded-sm hover:opacity-90 transition-opacity"
+                      className="w-full h-full object-cover"
                     />
                   </button>
                 ))}
               </div>
-            )}
-          </div>
-        </div>
-      )}
-
-      {active && idx !== null && images[idx] && (
-        <div className="fixed inset-0 z-[130] bg-black/95 flex flex-col" role="dialog" aria-modal="true" aria-label="Photo viewer">
-          <div className="flex items-center justify-between px-4 md:px-8 py-4 border-b border-white/10">
-            <p className="text-white/70 text-sm">{idx + 1} / {images.length}</p>
-            <button onClick={() => setIdx(null)} className="w-11 h-11 rounded-full border border-white/20 text-white flex items-center justify-center hover:bg-white/10" aria-label="Back to collage"><FiX /></button>
-          </div>
-          <div className="relative flex-1 min-h-0 flex items-center justify-center p-4 md:p-8">
-            <button onClick={() => setIdx((idx - 1 + images.length) % images.length)} className="absolute left-3 md:left-6 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full border border-white/20 text-white flex items-center justify-center hover:bg-white/10 z-10" aria-label="Previous image"><FiChevronLeft /></button>
-            <div className="relative w-full max-w-6xl h-full flex items-center justify-center">
-              <NsfwImage
-                src={optimizedRemote(images[idx], 1200)}
-                alt={`${fmtShortDate(active.date)} photo ${idx + 1}`}
-                canReveal={nsfwSession.ageVerified}
-                loading="eager"
-                onNsfwDetected={() => setAnyNsfwInGallery(true)}
-                className="max-h-full max-w-full w-auto h-auto"
-              />
             </div>
-            <button onClick={() => setIdx((idx + 1) % images.length)} className="absolute right-3 md:right-6 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full border border-white/20 text-white flex items-center justify-center hover:bg-white/10 z-10" aria-label="Next image"><FiChevronRight /></button>
-          </div>
+          )}
         </div>
       )}
 

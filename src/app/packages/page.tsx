@@ -1,11 +1,7 @@
-import type { Metadata } from "next";
-import Link from "next/link";
+"use client";
 
-export const metadata: Metadata = {
-  title: "Packages",
-  description: "WYZ Design packages: diagnostic, brand and portrait, event coverage, web and brand launch, monthly retainer, private AI setup, and full campaign. Secure checkout via Stripe.",
-  alternates: { canonical: "/packages" },
-};
+import { useState } from "react";
+import Link from "next/link";
 
 type Pkg = {
   id: string;
@@ -13,7 +9,7 @@ type Pkg = {
   price: string;
   note?: string;
   desc: string;
-  href: string;
+  href?: string;
   featured?: boolean;
 };
 
@@ -74,33 +70,60 @@ const PACKAGES: Pkg[] = [
     name: "Private AI Brain - Starter",
     price: "$1,200",
     desc: "A focused private AI setup trained on your core docs and brand assets, for solo practitioners and small teams.",
-    href: "https://buy.stripe.com/fake-stripe-link-starter",
+    href: "#",
   },
   {
     id: "ai_brain_full",
     name: "Private AI Brain - Full",
     price: "$7,500",
     desc: "Complete private AI knowledge base built on your full body of work, team practices, and creative process.",
-    href: "https://buy.stripe.com/fake-stripe-link-full",
+    href: "#",
   },
 ];
 
 export default function PackagesPage() {
+  const [loadingId, setLoadingId] = useState<string | null>(null);
+  const [error, setError] = useState("");
+
+  const handleCheckout = async (id: string, serviceName: string, servicePrice: number) => {
+    setError("");
+    setLoadingId(id);
+    try {
+      const res = await fetch("/api/checkout", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          type: "service",
+          serviceName,
+          servicePrice,
+        }),
+      });
+      const data = await res.json();
+      if (data.url) {
+        window.location.href = data.url;
+      } else {
+        setError(data.error || "Checkout failed. Make sure Stripe is configured.");
+      }
+    } catch {
+      setError("Network error. Please try again.");
+    } finally {
+      setLoadingId(null);
+    }
+  };
+
   return (
     <main className="min-h-screen bg-white dark:bg-[#111] pb-20 pt-28 lg:pt-36 px-5 sm:px-6">
       <div className="max-w-6xl mx-auto">
         <div className="text-center mb-12">
-          <p className="text-[#DF3131] font-heading font-bold tracking-[0.25em] uppercase text-[11px] sm:text-[12px] mb-3">
-            Work With WYZ Design
-          </p>
-          <h1 className="font-heading font-black uppercase tracking-[0.08em] text-[#333] dark:text-white text-[1.75rem] sm:text-[2.4rem] lg:text-[3rem] mb-4 leading-tight">
-            Packages
-          </h1>
+          <p className="text-[#DF3131] font-heading font-bold tracking-[0.25em] uppercase text-[11px] sm:text-[12px] mb-3">Work With WYZ Design</p>
+          <h1 className="font-heading font-black uppercase tracking-[0.08em] text-[#333] dark:text-white text-[1.75rem] sm:text-[2.4rem] lg:text-[3rem] mb-4 leading-tight">Packages</h1>
           <p className="text-[15px] sm:text-base text-[#666] dark:text-white/60 max-w-2xl mx-auto leading-relaxed">
             Pick the package that fits where you are right now. Secure checkout through Stripe. Not sure which one? Book a free 30-minute consult.
           </p>
         </div>
-
+        {error && (
+          <p className="mb-6 text-center text-[13px] text-[#DF3131]">{error}</p>
+        )}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
           {PACKAGES.map((p) => (
             <div
@@ -125,22 +148,41 @@ export default function PackagesPage() {
                   {p.desc}
                 </p>
               </div>
-              <a
-                href={p.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`inline-block text-center mt-6 px-5 py-3 font-heading font-bold tracking-[0.12em] uppercase text-[12px] transition-colors ${
-                  p.featured
-                    ? "bg-[#DF3131] text-white hover:bg-[#B82020]"
-                    : "border-2 border-[#333] dark:border-white/40 text-[#333] dark:text-white hover:bg-[#333] hover:text-white dark:hover:bg-white dark:hover:text-[#111]"
-                }`}
-              >
-                {p.id === "monthly_retainer" ? "Start retainer" : `Buy ${p.price}`}
-              </a>
+              <div className="mt-6 text-center">
+                {p.id === "ai_brain_starter" ? (
+                  <button
+                    onClick={() => handleCheckout("ai_brain_starter", "ai_brain_starter", 1200)}
+                    disabled={loadingId === "ai_brain_starter"}
+                    className="inline-block w-full text-center px-5 py-3 bg-[#DF3131] text-white font-heading font-bold tracking-[0.12em] uppercase text-[12px] hover:bg-[#B82020] transition-colors disabled:opacity-50"
+                  >
+                    {loadingId === "ai_brain_starter" ? "Loading..." : `Buy ${p.price}`}
+                  </button>
+                ) : p.id === "ai_brain_full" ? (
+                  <button
+                    onClick={() => handleCheckout("ai_brain_full", "ai_brain_full", 7500)}
+                    disabled={loadingId === "ai_brain_full"}
+                    className="inline-block w-full text-center px-5 py-3 bg-[#DF3131] text-white font-heading font-bold tracking-[0.12em] uppercase text-[12px] hover:bg-[#B82020] transition-colors disabled:opacity-50"
+                  >
+                    {loadingId === "ai_brain_full" ? "Loading..." : `Buy ${p.price}`}
+                  </button>
+                ) : (
+                  <a
+                    href={p.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`inline-block text-center px-5 py-3 font-heading font-bold tracking-[0.12em] uppercase text-[12px] transition-colors ${
+                      p.featured
+                        ? "bg-[#DF3131] text-white hover:bg-[#B82020]"
+                        : "border-2 border-[#333] dark:border-white/40 text-[#333] dark:text-white hover:bg-[#333] hover:text-white dark:hover:bg-white dark:hover:text-[#111]"
+                    }`}
+                  >
+                    {p.id === "monthly_retainer" ? "Start retainer" : `Buy ${p.price}`}
+                  </a>
+                )}
+              </div>
             </div>
           ))}
         </div>
-
         <div className="mt-12 text-center">
           <p className="text-[15px] text-[#666] dark:text-white/60 mb-4">
             Want a custom scope or a monthly plan that is not listed here?
