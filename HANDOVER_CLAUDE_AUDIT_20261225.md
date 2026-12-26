@@ -1,8 +1,8 @@
 # HANDOVER: Claude Full Site Audit — Batch v2 Complete
 
-**Date:** 2026-12-25
+**Date:** 2026-12-25 (updated 2026-12-26)
 **Project:** WYZ Design (`V:\wyzdesign`)
-**Live Prod SHA:** `891ff69f06ca8495e1753ff55f266b5185f89448`
+**Live Prod SHA:** `04c91e5bb77df7c5b86f503c95fa685cb06dea20`
 **Deploy URL:** https://www.wyzdesign.com
 **Previous Prod SHA:** `414782f7a25e2c8c9576f38846856a553c1b1ecd`
 **Branch:** `master`
@@ -10,8 +10,17 @@
 
 1. `414782f` — feat(site): batch UI polish - merch hero, archive, calendar, community feed (21 files, +390/-149)
 2. `2097e15` — feat(site): archive slideshow viewer, real package checkout, css dedupe (4 files, +160/-108)
-3. `891ff69` — feat(site): full handover doc + checkout serviceName key alignment (2 files, +291/-2) — **this is the live deploy**
-4. `9f00b1a` — chore: handover doc SHA refresh (docs-only; Vercel auto-cancels docs-only builds — harmless, site serves 891ff69)
+3. `891ff69` — feat(site): full handover doc + checkout serviceName key alignment (2 files, +291/-2)
+4. `9f00b1a` — chore: handover doc SHA refresh (docs-only)
+5. `04c91e5` — fix(site): archive viewer photo loading, carousel mix, hero responsive (7 files, +94/-21) — **this is the live deploy**
+
+### Round 18 (2026-12-26) shipped in `04c91e5`
+- Archive slideshow viewer now derives the per-album image list from `cover` + `stills` (`_001`..`_NNN` zero-padded), fixing the permanent "Gallery is being prepared" empty state. Verified `_001`..`_060` all return 200 on minio.
+- Home carousels are photography -> logo-intro only (no design tiles), per Torree's confirmed answer; carousel-rules test updated (167/167 pass).
+- Merch hero "LAST OF A DYING BREED": added `lg:text-[3.5rem]` intermediate step (`xl:text-[4.2rem]`), subtitle `lg:text-[1.75rem]` -> `xl:text-[2.1rem]`, fixing overflow at 1024-1150px.
+- Merged photography category labels containing `&` get a smaller clamp so they wrap at word boundaries (no mid-word break).
+- **Stripe checkout 500 fixed (env-level):** Vercel production `STRIPE_SECRET_KEY` held a stale/expired key. Updated via Vercel API to the live vault key (`STRIPE_SECRET_KEY` / `wyzdesign_STRIPE_LIVE_SECRET_KEY`, acct `acct_1U0n04AlrkQDEH7C` Muse). Redeployed; live `/api/checkout` now returns 200 + real Stripe URL for both `ai_brain_starter` ($1,200) and `Photoshoot` ($100).
+- Cleaned up scratch `tsconfig.check29.json` / `tsconfig.check30.json`.
 
 ---
 
@@ -23,7 +32,7 @@ npx tsc --noEmit
 npx eslint src/ --ext .ts,.tsx
 npx vitest run
 npm run build
-python W:\WYZ_Command_Center\wyz_deploy_check.py 891ff69f06ca8495e1753ff55f266b5185f89448 --project wyzdesign
+python W:\WYZ_Command_Center\wyz_deploy_check.py 04c91e5bb77df7c5b86f503c95fa685cb06dea20 --project wyzdesign
 ```
 
 **Expected:** tsc clean (exit 0), eslint 0 errors (36 warnings pre-existing), vitest 167/167 pass, build compiles (Printful HTTP 401 during build is expected - external token issue), deploy check → `DEPLOY IS LIVE ✅`.
@@ -201,7 +210,7 @@ Added post id 25 to `NEWS_POSTS` array:
 | `npx eslint src/ --ext .ts,.tsx` | ✅ 0 errors, 36 warnings (pre-existing) |
 | `npx vitest run` | ✅ 19 test files, 167/167 tests pass |
 | `npm run build` | ✅ Compiled successfully, 169 static pages |
-| `wyz_deploy_check.py 891ff69f06ca8495e1753ff55f266b5185f89448 --project wyzdesign` | ✅ DEPLOY IS LIVE |
+| `wyz_deploy_check.py 04c91e5bb77df7c5b86f503c95fa685cb06dea20 --project wyzdesign` | ✅ DEPLOY IS LIVE |
 
 ---
 
