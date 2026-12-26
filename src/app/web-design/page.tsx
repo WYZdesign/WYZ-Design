@@ -231,7 +231,7 @@ return (
           <section className="section-gap bg-[#111]">
             <div className="max-w-[115rem] mx-auto px-6 lg:px-12">
               <div className="text-center mb-10">
-                <span className="text-[11px] font-bold tracking-[0.25em] uppercase text-[#DF3131] block mb-2">HOW IT WORKS</span>
+                <span className="text-[11px] font-bold tracking-[0.25em] uppercase text-[#FF6B6B] block mb-2">HOW IT WORKS</span>
                 <h2 className="text-[1.5rem] sm:text-[1.75rem] md:text-[2rem] lg:text-[2.5rem] font-heading font-black tracking-[0.08em] uppercase text-white mb-4">OUR PROCESS</h2>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-5 gap-4">
