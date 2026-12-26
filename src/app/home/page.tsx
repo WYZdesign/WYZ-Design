@@ -316,9 +316,9 @@ export default function HomePage() {
                </svg>
              </div>
              <div>
-               <h3 className="font-heading font-black text-[#333] dark:text-white text-[1.125rem] sm:text-[1.375rem] tracking-[0.08em] uppercase mb-2">MUSE — Closed Beta</h3>
+               <h3 className="font-heading font-black text-[#333] dark:text-white text-[1.125rem] sm:text-[1.375rem] tracking-[0.08em] uppercase mb-2">MUSE: Closed Beta</h3>
                <p className="text-[#666] dark:text-white/70 text-[14px] sm:text-[15px] leading-relaxed max-w-sm mx-auto mb-4">
-                 The creative growth app for artists &amp; brands. AI-powered strategy, content planning, and fan engagement — built by WYZ Design.
+                 The creative growth app for artists &amp; brands. AI-powered strategy, content planning, and fan engagement, built by WYZ Design.
                </p>
                <div className="inline-flex items-center gap-2 px-4 py-2 bg-[#DF3131] text-white text-xs font-bold tracking-[0.15em] uppercase rounded-full group-hover:bg-[#B82020] transition-all">
                  <span className="relative w-1.5 h-1.5 rounded-full bg-white animate-pulse" aria-hidden="true" />

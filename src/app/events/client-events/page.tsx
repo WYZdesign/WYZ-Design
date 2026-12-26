@@ -94,7 +94,7 @@ export default function ClientEventsPage() {
   <ScrollReveal animation="fadeUp" delay={0.1}>
   <div className="mt-12 mb-6 max-w-[130rem] mx-auto px-6 lg:px-12">
   <div className="text-center mb-4">
-   <h2 className="text-[1.5rem] sm:text-[1.75rem] md:text-[2rem] lg:text-[2.5rem] font-heading font-black text-[#333] dark:text-[#e0e0e0] tracking-[0.08em] mb-4">CLIENT EVENTS — RECAPS</h2>
+   <h2 className="text-[1.5rem] sm:text-[1.75rem] md:text-[2rem] lg:text-[2.5rem] font-heading font-black text-[#333] dark:text-[#e0e0e0] tracking-[0.08em] mb-4">CLIENT EVENTS: RECAPS</h2>
   </div>
   </div>
   <VideoCarousel items={shuffled} onPlay={(v) => setModalVideo(v)} />

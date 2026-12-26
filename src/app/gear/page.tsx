@@ -59,7 +59,7 @@ const PERSONAL_GEAR: GearGroup[] = [
   {
     label: "Print & Merch Fabrication",
     items: [
-      "75\" backdrop crossbar (two seamless rolls side by side)",
+      "75\" backdrop crossbar (two backdrop paper rolls side by side)",
       "Canon PIXMA wide-format inkjet (up to 13x19)",
       "Cricut EasyPress 3",
       "VEVOR heat press",
@@ -77,7 +77,7 @@ const STUDIO_ACCESS: GearGroup[] = [
       "Optical snoots, standard metal cone snoots, and pattern gobos",
       "C-stands and grip heads",
       "Industrial floor fans",
-      "Rolling seamless / CYC walls",
+      "Rolling backdrop / CYC walls",
       "Specialty sets: Rain Room (Main Studio B), Art 4 wood/blinds, Art 2 blackout, Hill 2 Showtime lighting rig, DTLA daylight lofts",
     ],
   },
@@ -92,7 +92,7 @@ function GearBlock({ group }: { group: GearGroup }) {
       <ul className="space-y-1.5">
         {group.items.map((item) => (
           <li key={item} className="text-[14px] leading-relaxed text-[#555] dark:text-white/70 flex items-start justify-center gap-2 text-center">
-            <span className="text-[#DF3131] select-none mt-0.5">—</span>
+            <span className="text-[#DF3131] select-none mt-0.5">•</span>
             <span className="text-center">{item}</span>
           </li>
         ))}

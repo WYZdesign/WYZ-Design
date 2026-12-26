@@ -127,8 +127,8 @@ export default function PricingCalculator() {
   // Gamified meter: each plan is a level. Level unlocks when the a-la-carte
   // total reaches the plan's monthly price (that is when the plan starts to
   // cost less than buying the same work one piece at a time).
-  const unlocked = PLANS.filter((p) => total >= p.price);
-  const best = unlocked.length ? unlocked[unlocked.length - 1] : null;
+  const available = PLANS.filter((p) => total >= p.price);
+  const best = available.length ? available[available.length - 1] : null;
   const next = PLANS.find((p) => total < p.price) || null;
   const maxPrice = PLANS[PLANS.length - 1].price;
   const pct = Math.min(100, (total / maxPrice) * 100);
@@ -235,11 +235,11 @@ export default function PricingCalculator() {
               {best ? (
                 <>
                   <p className="text-[16px] font-heading font-bold tracking-[0.03em] text-[#333] dark:text-[#e0e0e0] mb-1">
-                    {best.name} unlocked: ${best.price}/mo
+                    {best.name} available: ${best.price}/mo
                   </p>
                   <p className="text-[14px] text-[#666] dark:text-[#aaa] leading-relaxed mb-3">
                     It includes ${best.value.toLocaleString()} in services every month, which is ${saved.toLocaleString()} more than the plan costs.
-                    {next ? ` Add $${(next.price - total).toLocaleString()} more of work to unlock ${next.name}.` : " You have reached the top tier."}
+                    {next ? ` Add $${(next.price - total).toLocaleString()} more of work to reach ${next.name}.` : " You have reached the top tier."}
                   </p>
                 </>
               ) : (

@@ -259,7 +259,7 @@ export default function PlansPage() {
             </div>
             <p className="text-[#666] dark:text-[#aaa] text-[15px] leading-relaxed text-center max-w-2xl mx-auto mb-4">
               For businesses, artists, and labels that need ongoing content instead of a one-off shoot: a bundled monthly
-              retainer covering website, video, photo, graphics, and creative strategy — assessed per client.
+              retainer covering website, video, photo, graphics, and creative strategy, assessed per client.
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-center">
               <div className="p-4 border border-[#E2E2E2] dark:border-[#444]">
@@ -267,7 +267,7 @@ export default function PlansPage() {
                 <p className="text-[13px] text-[#666] dark:text-[#aaa]">Flat rate for the term, renewed every 3 months.</p>
               </div>
               <div className="p-4 border border-[#E2E2E2] dark:border-[#444]">
-                <p className="text-[11px] font-bold tracking-[0.2em] uppercase text-[#DF3131] mb-1">$200–$500/mo Starter</p>
+                <p className="text-[11px] font-bold tracking-[0.2em] uppercase text-[#DF3131] mb-1">$200-$500/mo Starter</p>
                 <p className="text-[13px] text-[#666] dark:text-[#aaa]">Individual artists and smaller businesses. Higher for established cashflow businesses.</p>
               </div>
               <div className="p-4 border border-[#E2E2E2] dark:border-[#444]">

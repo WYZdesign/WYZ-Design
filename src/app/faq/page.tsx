@@ -112,7 +112,7 @@ export default function FAQPage() {
                 </div>
                 <TextReveal text="FREQUENTLY ASKED" className="whitespace-nowrap text-[1.2rem] min-[400px]:text-[1.5rem] sm:text-[2rem] md:text-[2.5rem] lg:text-[3rem] font-heading font-black text-white tracking-[0.08em] leading-[1.05] mb-2" tag="h1" />
                 <TextReveal text="QUESTIONS" className="text-[1.5rem] sm:text-[2rem] md:text-[2.5rem] lg:text-[3rem] font-heading font-black text-[#DF3131] tracking-[0.08em] leading-[1.05] mb-4" tag="span" />
-                <p className="text-white/70 text-base sm:text-lg max-w-md mx-auto">Simplifying Creative Success — Find Answers to Everything</p>
+                <p className="text-white/70 text-base sm:text-lg max-w-md mx-auto">Simplifying Creative Success. Find Answers to Everything</p>
               </div>
             </div>
           </div>

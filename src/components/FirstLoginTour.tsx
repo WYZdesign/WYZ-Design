@@ -21,7 +21,7 @@ const STEPS = [
   {
     icon: FiStar,
     title: "Earn Zeal",
-    body: "Zeal is our loyalty currency. You earn it for daily visits, purchases, and community activity, and it unlocks tiers and perks over time.",
+    body: "Zeal is our loyalty currency. You earn it for daily visits, purchases, and community activity, and it opens tiers and perks over time.",
     href: "/loyalty",
     linkLabel: "How Zeal works",
   },

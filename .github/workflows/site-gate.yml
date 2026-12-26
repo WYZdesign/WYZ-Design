@@ -3,6 +3,9 @@ name: Site gate
 # Accessibility (axe) + mobile 320px overflow regression gate (Codex #6).
 # Runs daily against production and on demand.
 
+permissions:
+  contents: read
+
 on:
   schedule:
     - cron: "0 13 * * *"

@@ -82,13 +82,13 @@ function getArticleBySlug(slug: string): Article | null {
       excerpt: "Meet the underground creatives redefining success on their own terms. From LA's alley galleries to Berlin's basement clubs, these are the voices shaping culture from the margins.",
       content: `
         <p class="lead">The first volume of Nomadic Status introduces five creators who refuse to wait for permission.</p>
-        <h2>Mara Kuznetsova — Sound Architect, Berlin</h2>
+        <h2>Mara Kuznetsova, Sound Architect, Berlin</h2>
         <p>Mara doesn't make music for clubs. She makes it for abandoned warehouses, forest clearings, and the moments between heartbeats. Her modular synth rig travels in a pelican case; her studio is wherever the power outlet works.</p>
         <p>"I don't make ambient music. I make music for the spaces between things," she says, adjusting a patch cable. "The silence between notes is where the real composition lives."</p>
-        <h2>Diego "Daze" Morales — Muralist, Los Angeles</h2>
+        <h2>Diego "Daze" Morales, Muralist, Los Angeles</h2>
         <p>Daze paints on walls that will be painted over in six months. He knows this. He paints anyway.</p>
         <p>"The city eats its children," he says, rolling a joint on a folded newspaper. "But it also gives them walls. I'm just returning the favor."</p>
-        <h2>Jade "Jinx" Chen — Cyber-Punk Couturier, Tokyo</h2>
+        <h2>Jade "Jinx" Chen, Cyber-Punk Couturier, Tokyo</h2>
         <p>Jade's garments carry circuit boards instead of sequins. Her latest collection, "Glitch Gospel," debuted in a Shibuya parking garage to an audience of 200 people who found the location via a burned CD left in a convenience store.</p>
         <p>"Fashion is just code you wear," she says. "I'm just debugging the system."</p>
       `,
@@ -138,11 +138,11 @@ function getArticleBySlug(slug: string): Article | null {
     "in-transit-postcards-borderless": {
       slug: "in-transit-postcards-borderless",
       title: "In Transit: Postcards from the Borderless",
-      excerpt: "Journal entries from artists who live in motion. No fixed address, no permanent studio—just the work and the road.",
+      excerpt: "Journal entries from artists who live in motion. No fixed address, no permanent studio, just the work and the road.",
       content: `
         <p class="lead">Home is where your hard drive is backed up.</p>
         <h2>Entry 1: The Night Train to Marfa</p>
-        <p>Left Austin at midnight. The desert doesn't look like photos—it looks like forever. Stopped at a gas station in Fort Stockton where the clerk knew my name from an Instagram post three years ago.</p>
+        <p>Left Austin at midnight. The desert doesn't look like photos. It looks like forever. Stopped at a gas station in Fort Stockton where the clerk knew my name from an Instagram post three years ago.</p>
         <h2>Entry 2: Berlin Winter</p>
         <p>Minus 12 Celsius. The studio heating is broken. Making an album in a coat. The cold makes the bass heavier.</p>
         <h2>Entry 3: Tokyo Subway, 3:47 AM</p>

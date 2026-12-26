@@ -32,7 +32,7 @@ const DOC_TYPES = [
 const PAY_METHODS = ["venmo", "cashapp", "paypal", "invoice", "stripe", "card"];
 
 function money(cents?: number | null): string {
-  if (cents == null) return "—";
+  if (cents == null) return "-";
   return "$" + (cents / 100).toLocaleString("en-US", { minimumFractionDigits: 0, maximumFractionDigits: 2 });
 }
 
@@ -230,7 +230,7 @@ export function ProjectsTab() {
               <div className="space-y-5">
                 <div>
                   <h3 className="text-[18px] font-heading font-bold">{sel.client_name}</h3>
-                  <p className="text-[12px] text-white/50">{sel.client_email || "no email"} · {sel.client_phone || "no phone"} · source: {sel.source || "—"}</p>
+                  <p className="text-[12px] text-white/50">{sel.client_email || "no email"} · {sel.client_phone || "no phone"} · source: {sel.source || "-"}</p>
                 </div>
 
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">

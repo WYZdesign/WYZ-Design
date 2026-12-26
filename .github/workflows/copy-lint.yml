@@ -3,6 +3,9 @@ name: Copy lint
 # Enforces the house copy rules on customer-facing code (Codex #49):
 # no en/em-dashes, no AI-tell words. Comment-only lines are ignored.
 
+permissions:
+  contents: read
+
 on:
   push:
     branches: [master]
