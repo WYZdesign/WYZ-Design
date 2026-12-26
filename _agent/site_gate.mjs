@@ -47,8 +47,15 @@ for (const route of ROUTES) {
       await window.axe.run({ runOnly: ["wcag2a", "wcag2aa"] })
     );
     const v = result.violations.length;
-    if (v > 0) { failures++; console.error(`axe ${route}: ${v} -> ${result.violations.map((x) => x.id).join(",")}`); }
-    else console.log(`axe ${route}: ok`);
+    if (v > 0) {
+      failures++;
+      console.error(`axe ${route}: ${v} -> ${result.violations.map((x) => x.id).join(",")}`);
+      for (const viol of result.violations) {
+        for (const node of viol.nodes.slice(0, 4)) {
+          console.error(`  [${viol.id}] ${node.target.join(" ")} :: ${(node.failureSummary || "").replace(/\s+/g, " ").slice(0, 240)}`);
+        }
+      }
+    } else console.log(`axe ${route}: ok`);
 
     // --- mobile 320 horizontal overflow (same page load) ---
     await page.setViewportSize({ width: 320, height: 780 });
