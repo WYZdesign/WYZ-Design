@@ -252,7 +252,7 @@ export function VideoCarousel({ items, onPlay }: { items: { title: string; video
   }}>
   <div ref={trackRef} className="flex gap-3 will-change-transform">
    {list.map((v, i) => (
-   <div key={i} className={`flex-none ${CAROUSEL_H} flex items-center justify-center bg-black group cursor-pointer hover-lift`} onClick={() => onPlay?.(v)} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onPlay?.(v); } }} role="button" tabIndex={0} aria-label={`Play ${v.title}`}>
+   <div key={i} className={`flex-none ${CAROUSEL_H} flex items-center justify-center bg-black group cursor-pointer hover-lift`} onClick={() => onPlay?.(v)} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onPlay?.(v); } }} role="group" tabIndex={0} aria-label={`Play ${v.title}`}>
 <div className="relative overflow-hidden h-full w-auto max-w-[80vw]">
    <video
    src={v.video}

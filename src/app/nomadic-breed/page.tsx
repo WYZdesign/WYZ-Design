@@ -74,7 +74,7 @@ export default function NomadicBreedPage({ asSection = false }: { asSection?: bo
         <section className="relative bg-white dark:bg-[#1C1C1E] border-b border-[#E2E2E2] dark:border-[#333]">
           <div className="max-w-4xl mx-auto px-6 py-14 sm:py-20 flex flex-col items-center justify-center text-center">
             <div className="flex flex-nowrap items-center justify-center gap-1.5 mb-5">
-              <span className="whitespace-nowrap px-2 py-0.5 bg-[#DF3131]/10 text-[#DF3131] text-[9px] sm:text-[10px] font-bold tracking-[0.06em] uppercase rounded-full">
+              <span className="whitespace-nowrap px-2 py-0.5 bg-[#DF3131]/10 wz-badge-red text-[9px] sm:text-[10px] font-bold tracking-[0.06em] uppercase rounded-full">
                 Vol. 1 · Issue 001
               </span>
               <span className="whitespace-nowrap px-2 py-0.5 bg-[#6E6E6E]/10 text-[#6E6E6E] text-[9px] sm:text-[10px] font-bold tracking-[0.06em] uppercase rounded-full">
@@ -185,7 +185,7 @@ export default function NomadicBreedPage({ asSection = false }: { asSection?: bo
                     </h3>
                     <p className="text-[#666] dark:text-[#aaa] text-[13px] leading-relaxed mb-3 line-clamp-2 text-center">{issue.description}</p>
                     <div className="flex flex-wrap items-center justify-center gap-3 text-[11px] font-bold tracking-[0.1em] uppercase text-center">
-                      <span className="px-2 py-0.5 bg-[#DF3131]/10 text-[#DF3131] rounded">Digital-First</span>
+                      <span className="px-2 py-0.5 bg-[#DF3131]/10 wz-badge-red rounded">Digital-First</span>
                       <span className="px-2 py-0.5 bg-[#6E6E6E]/10 text-[#6E6E6E] rounded">Print-Ready</span>
                     </div>
                   </div>

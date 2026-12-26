@@ -202,7 +202,7 @@ export default function DynamicForm({
               {uploads[field.name]?.status === "uploading" && <span className="text-[#666]">Uploading {uploads[field.name]?.name}...</span>}
               {uploads[field.name]?.status === "done" && <span className="text-[#2E7D32]">Attached: {uploads[field.name]?.name}</span>}
               {uploads[field.name]?.status === "error" && <span className="text-[#DF3131]">{uploads[field.name]?.error}</span>}
-              {!uploads[field.name] && <span className="text-[#999]">Optional. Images, PDF or video, max 10MB.</span>}
+              {!uploads[field.name] && <span className="text-[#666] dark:text-[#aaa]">Optional. Images, PDF or video, max 10MB.</span>}
             </div>
           </div>
         ) : field.type === "textarea" ? (

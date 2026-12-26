@@ -9,16 +9,16 @@ export default function DiscordSections() {
       {/* Discord CTA - full width banner */}
       <div className="rounded-lg overflow-hidden border border-[#E2E2E2] dark:border-[#333] mb-10">
         <div className="bg-[#C9A227] p-8 text-center">
-          <FiUsers className="w-12 h-12 text-white/80 mx-auto mb-4" />
-          <h2 className="font-heading font-bold text-[24px] tracking-[0.06em] text-white mb-4">Join Our Discord</h2>
-          <p className="text-white text-[16px] max-w-md mx-auto mb-6">
+          <FiUsers className="w-12 h-12 text-[#111111]/80 mx-auto mb-4" />
+          <h2 className="font-heading font-bold text-[24px] tracking-[0.06em] text-[#111111] mb-4">Join Our Discord</h2>
+          <p className="text-[#111111] text-[16px] max-w-md mx-auto mb-6">
             Real-time chat, voice channels, event announcements, portfolio reviews, and creative collaborations.
           </p>
           <a
             href={DISCORD_INVITE}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-10 py-4 bg-white text-[#C9A227] font-heading font-bold tracking-[0.12em] uppercase text-[14px] hover:bg-gray-100 transition-colors"
+            className="inline-flex items-center gap-2 px-10 py-4 bg-[#111111] text-white font-heading font-bold tracking-[0.12em] uppercase text-[14px] hover:bg-black transition-colors"
           >
             JOIN THE SERVER <FiExternalLink className="w-4 h-4" />
           </a>
@@ -29,8 +29,8 @@ export default function DiscordSections() {
       <div className="rounded-lg overflow-hidden border border-[#E2E2E2] dark:border-[#333] mb-10">
         <div className="bg-[#C9A227] px-6 py-4 flex flex-col items-center justify-center gap-2 text-center">
           <div className="flex items-center justify-center gap-3 min-w-0 text-center">
-            <FiHash className="w-5 h-5 text-white/80 shrink-0" />
-            <h3 className="font-heading font-bold text-[16px] leading-tight tracking-[0.06em] text-white break-normal text-center">WYZ DESIGN · CHANNELS</h3>
+            <FiHash className="w-5 h-5 text-[#111111]/80 shrink-0" />
+            <h3 className="font-heading font-bold text-[16px] leading-tight tracking-[0.06em] text-[#111111] break-normal text-center">WYZ DESIGN · CHANNELS</h3>
           </div>
         </div>
         <div className="bg-[#2B2D31] p-4 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-2">
@@ -48,7 +48,7 @@ export default function DiscordSections() {
           href={DISCORD_INVITE}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex items-center justify-center gap-2 px-4 py-3 bg-[#C9A227] text-white font-heading font-bold tracking-[0.1em] uppercase text-[13px] hover:bg-[#4752C4] transition-colors"
+          className="flex items-center justify-center gap-2 px-4 py-3 bg-[#C9A227] text-[#111111] font-heading font-bold tracking-[0.1em] uppercase text-[13px] hover:bg-[#4752C4] hover:text-white transition-colors"
         >
           Join to chat <FiExternalLink className="w-4 h-4" />
         </a>

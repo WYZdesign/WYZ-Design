@@ -250,7 +250,7 @@ function BookingForm() {
                 <div className="text-center">
                   <label htmlFor="booking-gift" className="block text-[12px] font-bold uppercase tracking-[0.1em] text-[#333] dark:text-[#ddd] mb-1 text-center">Gift card (optional)</label>
                   <input id="booking-gift" value={giftCode} onChange={(e) => setGiftCode(e.target.value)} placeholder="WYZ-XXXX-XXXX-XXXX-XXXX" className="w-full border border-[#ccc] dark:border-[#444] px-3 py-2.5 text-[13px] text-center dark:bg-[#252528] dark:text-white focus:border-[#DF3131] focus:outline-none" />
-                  <p className="text-[11px] text-[#777] dark:text-[#999] mt-1 text-center">Any balance is applied on the Stripe checkout page.</p>
+                  <p className="text-[11px] text-[#6b6b6b] dark:text-[#999] mt-1 text-center">Any balance is applied on the Stripe checkout page.</p>
                 </div>
                 <div className="text-center">
                   <label htmlFor="booking-promo" className="block text-[12px] font-bold uppercase tracking-[0.1em] text-[#333] dark:text-[#ddd] mb-1 text-center">Promo code (optional)</label>
@@ -262,14 +262,14 @@ function BookingForm() {
                     <p className="text-[11px] text-[#DF3131] mt-1 text-center">That code is for {activePromo.service}. Select it above to use it.</p>
                   )}
                   {!activePromo && promoCode && (
-                    <p className="text-[11px] text-[#777] dark:text-[#999] mt-1 text-center">That code isn&apos;t valid or has expired.</p>
+                    <p className="text-[11px] text-[#6b6b6b] dark:text-[#999] mt-1 text-center">That code isn&apos;t valid or has expired.</p>
                   )}
                 </div>
               </div>
             )}
 
             <p className="text-center text-[13px] text-[#666] dark:text-[#b0b0b0] mt-4">
-              Or contact us directly at <a href="mailto:info@wyzdesign.com" className="text-[#DF3131] hover:underline">info@wyzdesign.com</a> or <a href="tel:2133999610" className="text-[#DF3131] hover:underline">(213) 399-9610</a>
+              Or contact us directly at <a href="mailto:info@wyzdesign.com" className="text-[#DF3131] underline">info@wyzdesign.com</a> or <a href="tel:2133999610" className="text-[#DF3131] underline">(213) 399-9610</a>
             </p>
           </form>
         )}
@@ -293,24 +293,24 @@ function BookingForm() {
               <h3 className="font-heading font-bold text-[#333] dark:text-[#e0e0e0] mb-2">Cash App</h3>
               <p className="text-[16px] sm:text-[18px] text-[#666] dark:text-[#b0b0b0] mb-1">Personal: <span className="font-mono font-bold text-[#DF3131]">$Torye91</span></p>
               <p className="text-[16px] sm:text-[18px] text-[#666] dark:text-[#b0b0b0]">Business: <span className="font-mono font-bold text-[#DF3131]">WYZdesignLLC</span></p>
-              <p className="text-[13px] text-[#777] dark:text-[#999] mt-3">Include booking reference in note</p>
+              <p className="text-[13px] text-[#6b6b6b] dark:text-[#999] mt-3">Include booking reference in note</p>
             </div>
             {/* Venmo */}
             <div className="bg-white dark:bg-[#252528] border border-[#E2E2E2] dark:border-[#333] rounded-lg p-6 text-center">
               <h3 className="font-heading font-bold text-[#333] dark:text-[#e0e0e0] mb-2">Venmo</h3>
               <p className="text-[16px] sm:text-[18px] text-[#666] dark:text-[#b0b0b0] mb-1">Personal: <span className="font-mono font-bold text-[#DF3131]">@wild.yet.zealous</span></p>
               <p className="text-[16px] sm:text-[18px] text-[#666] dark:text-[#b0b0b0]">Business: <span className="font-mono font-bold text-[#DF3131]">@WYZdesign</span></p>
-              <p className="text-[13px] text-[#777] dark:text-[#999] mt-3">Include booking reference in note</p>
+              <p className="text-[13px] text-[#6b6b6b] dark:text-[#999] mt-3">Include booking reference in note</p>
             </div>
             {/* PayPal */}
             <div className="bg-white dark:bg-[#252528] border border-[#E2E2E2] dark:border-[#333] rounded-lg p-6 text-center">
               <h3 className="font-heading font-bold text-[#333] dark:text-[#e0e0e0] mb-2">PayPal</h3>
               <p className="text-[16px] sm:text-[18px] text-[#666] dark:text-[#b0b0b0] mb-1">Business: <span className="font-mono font-bold text-[#DF3131]">WYZ Design</span></p>
-              <p className="text-[13px] text-[#777] dark:text-[#999] mt-3">Send to <span className="font-mono">paypal.me/WYZDesign</span></p>
+              <p className="text-[13px] text-[#6b6b6b] dark:text-[#999] mt-3">Send to <span className="font-mono">paypal.me/WYZDesign</span></p>
             </div>
           </div>
-          <p className="text-center text-[12px] text-[#777] dark:text-[#999] mt-4">
-            After sending, email <a href="mailto:info@wyzdesign.com" className="text-[#DF3131] hover:underline">info@wyzdesign.com</a> with payment screenshot + booking reference.
+          <p className="text-center text-[12px] text-[#6b6b6b] dark:text-[#999] mt-4">
+            After sending, email <a href="mailto:info@wyzdesign.com" className="text-[#DF3131] underline">info@wyzdesign.com</a> with payment screenshot + booking reference.
           </p>
         </div>
       </div>

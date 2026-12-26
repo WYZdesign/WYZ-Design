@@ -153,7 +153,7 @@ export default function MerchPage() {
         <section className="py-14 bg-[#0A0A0A] overflow-hidden">
           <div className="max-w-[82rem] mx-auto px-6 lg:px-12 mb-6 flex flex-col items-center justify-center gap-3 text-center">
             <div className="text-center">
-              <p className="text-[11px] font-bold tracking-[0.22em] uppercase text-[#DF3131] mb-2 text-center">Lookbook</p>
+              <p className="text-[11px] font-bold tracking-[0.22em] uppercase text-[#FF6B6B] mb-2 text-center">Lookbook</p>
               <h2 className="whitespace-nowrap max-w-full text-[2rem] sm:text-[2.5rem] font-heading font-black text-white text-center">DBC in the wild</h2>
             </div>
             <p className="hidden sm:block text-white/50 text-[13px] max-w-xs text-center mx-auto">Crew shots from the archive. Swipe through the full set.</p>
@@ -161,6 +161,9 @@ export default function MerchPage() {
           <div
             ref={dbcTrackRef}
             className="flex gap-4 overflow-x-auto no-scrollbar px-6 lg:px-12 pb-2"
+            tabIndex={0}
+            role="region"
+            aria-label="Dying Breed Crew lookbook"
             onMouseEnter={() => { dbcPaused.current = true; }}
             onMouseLeave={() => { dbcPaused.current = false; }}
             onTouchStart={() => { dbcPaused.current = true; }}

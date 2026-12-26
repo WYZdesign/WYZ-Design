@@ -21,7 +21,7 @@ export function FlipCard({ plan }: { plan: { name: string; price: string; featur
       onClick={() => setFlipped(f => !f)}
       onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setFlipped(f => !f); } }}
       tabIndex={0}
-      role="button"
+      role="group"
       aria-label={`${plan.name} package - click to ${flipped ? "see price" : "see features"}`}
     >
       <div

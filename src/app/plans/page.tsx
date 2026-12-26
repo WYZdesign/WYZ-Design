@@ -114,7 +114,7 @@ function FeatureAccordion({ features }: { features: string[] }) {
               onClick={(e) => { e.stopPropagation(); setOpen(isOpen ? null : g); }}
               className="w-full flex items-center justify-center gap-2 py-2.5 text-[13px] font-bold tracking-[0.06em] uppercase text-white text-center"
             >
-              <span>{g} <span className="opacity-70">({items.length})</span></span>
+              <span>{g} <span>({items.length})</span></span>
               <span aria-hidden="true" className={`transition-transform duration-300 ${isOpen ? "rotate-45" : ""}`}>+</span>
             </button>
             {isOpen && (
