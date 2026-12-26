@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-25 (updated 2026-12-26)
 **Project:** WYZ Design (`V:\wyzdesign`)
-**Live Prod SHA:** `04c91e5bb77df7c5b86f503c95fa685cb06dea20`
+**Live Prod SHA:** `9d516b89875519298f897220e263048c31898ce3`
 **Deploy URL:** https://www.wyzdesign.com
 **Previous Prod SHA:** `414782f7a25e2c8c9576f38846856a553c1b1ecd`
 **Branch:** `master`
@@ -12,7 +12,20 @@
 2. `2097e15` — feat(site): archive slideshow viewer, real package checkout, css dedupe (4 files, +160/-108)
 3. `891ff69` — feat(site): full handover doc + checkout serviceName key alignment (2 files, +291/-2)
 4. `9f00b1a` — chore: handover doc SHA refresh (docs-only)
-5. `04c91e5` — fix(site): archive viewer photo loading, carousel mix, hero responsive (7 files, +94/-21) — **this is the live deploy**
+5. `04c91e5` — fix(site): archive viewer photo loading, carousel mix, hero responsive (7 files, +94/-21)
+6. `b5ba2dc` — chore: fix copy-lint (88->0), tighten workflow permissions
+7. `b15f10e` — chore: log axe violation node details in site gate output
+8. `e06a18d` — chore(deps): bump jsdom ^30.0.1, yet-another-react-lightbox ^3.32.2 (+ Dependabot merges #20/#23/#24/#25/#15/#18)
+9. `3126655` — fix(a11y): clear all site-gate axe violations (contrast, nested-interactive, link, scroll)
+10. `9d516b8` — fix(a11y): HOW IT WORKS label on dark section uses #FF6B6B — **this is the live deploy**
+11. `eeb154f` — ci: use Node 24 (jsdom 30 / undici 8 need Node 22+) (workflow-only, Vercel auto-cancelled as no app change)
+
+### GitHub + opsec pass (2026-12-26)
+- **Copy lint** (was failing 88 issues, now 0): lint script now ignores URLs, block comments and test files; word-start matching so "accurate" no longer matches "curate". Real copy fixes across events, faq, home, nomadic-breed, plans, gear, booking, about, community, admin, PricingCalculator, FirstLoginTour.
+- **Dependabot:** merged #20 (github-script v9), #23 (vitest), #24 (vite), #25 (parse5), #15 (@types/dompurify), #18 (@supabase/ssr 0.12.7); closed #19 as superseded (next already 16.4.5); applied #16/#17 manually (jsdom 30.1.3, lightbox 3.33.2) and closed. Zero open PRs.
+- **Site gate** (was failing 10+ days on axe): all 11 routes now pass axe + 320px overflow (`site-gate: clean`). Fixes: FlipCard + EventsVideo wrapper role=group (no nested interactive), FeatureAccordion count contrast, DynamicForm hint #666, merch lookbook/FAOTM labels #FF6B6B, lookbook region focusable, booking note #6b6b6b + underlined links, about kicker #FF6B6B, Nomadic Breed `.wz-badge-red` (B82020 light / FF8080 dark), Discord gold sections dark text + dark CTA button.
+- **CI:** Node 20 -> 24 in all workflows (jsdom 30 pulls undici 8 which needs Node 22+). CI/CD Pipeline and Copy lint green on eeb154f.
+- **Opsec:** secret scanning + push protection + Dependabot security updates enabled; least-privilege `contents: read` added to workflows; Actions default workflow permission is read; scanned tracked files for secret patterns (0 hits), `.env*` gitignored, only `.env.example` tracked with empty values. Repo is public (no change made).
 
 ### Round 18 (2026-12-26) shipped in `04c91e5`
 - Archive slideshow viewer now derives the per-album image list from `cover` + `stills` (`_001`..`_NNN` zero-padded), fixing the permanent "Gallery is being prepared" empty state. Verified `_001`..`_060` all return 200 on minio.
@@ -32,7 +45,7 @@ npx tsc --noEmit
 npx eslint src/ --ext .ts,.tsx
 npx vitest run
 npm run build
-python W:\WYZ_Command_Center\wyz_deploy_check.py 04c91e5bb77df7c5b86f503c95fa685cb06dea20 --project wyzdesign
+python W:\WYZ_Command_Center\wyz_deploy_check.py 9d516b89875519298f897220e263048c31898ce3 --project wyzdesign
 ```
 
 **Expected:** tsc clean (exit 0), eslint 0 errors (36 warnings pre-existing), vitest 167/167 pass, build compiles (Printful HTTP 401 during build is expected - external token issue), deploy check → `DEPLOY IS LIVE ✅`.
