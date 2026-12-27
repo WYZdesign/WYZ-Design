@@ -99,8 +99,8 @@ export function ThemeCustomizer() {
           {slider("Shade (darker)", "shade", 60, `linear-gradient(90deg,hsl(${custom.hue},${custom.saturation}%,50%),#000)`)}
           {slider("Tint (lighter)", "tint", 60, `linear-gradient(90deg,hsl(${custom.hue},${custom.saturation}%,50%),#fff)`)}
 
-          <div className="flex items-center gap-2">
-            <span className="w-10 h-10 rounded-md flex-shrink-0" style={{ background: hex }} aria-hidden="true" />
+          <div className="grid items-center gap-2" style={{ gridTemplateColumns: "2.5rem minmax(0, 1fr) 2.75rem" }}>
+            <span className="w-full aspect-square rounded-md" style={{ background: hex }} aria-hidden="true" />
             <input
               value={hexDraft || hex}
               onChange={(e) => applyHex(e.target.value)}
@@ -111,13 +111,13 @@ export function ThemeCustomizer() {
               autoCapitalize="characters"
               autoCorrect="off"
               spellCheck={false}
-              className="flex-1 min-w-0 min-h-[44px] px-3 py-2.5 text-[16px] leading-none font-mono tracking-[0.04em] rounded-md border border-[#E2E2E2] dark:border-[#444] bg-white dark:bg-[#1C1C1E] text-[#333] dark:text-white"
+              className="w-full min-w-0 min-h-[44px] px-3 py-2.5 text-[16px] leading-none font-mono tracking-[0.04em] rounded-md border border-[#E2E2E2] dark:border-[#444] bg-white dark:bg-[#1C1C1E] text-[#333] dark:text-white"
             />
             <button
               type="button"
               onClick={resetCustom}
               aria-label="Reset custom colors"
-              className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-md border border-[#E2E2E2] dark:border-[#444] text-[#555] dark:text-[#bbb] hover:text-[var(--wyz-primary-text,#DF3131)]"
+              className="w-full min-w-0 min-h-[44px] h-11 flex items-center justify-center rounded-md border border-[#E2E2E2] dark:border-[#444] text-[#555] dark:text-[#bbb] hover:text-[var(--wyz-primary-text,#DF3131)]"
             >
               <FiRotateCcw className="w-4 h-4" />
             </button>
