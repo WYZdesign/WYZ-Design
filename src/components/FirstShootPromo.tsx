@@ -1,29 +1,78 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
-import { FiX } from "@/components/icons/wyz-icons";
+import { FiArrowRight, FiX } from "@/components/icons/wyz-icons";
 
 const STORAGE_KEY = "wyz-firstshoot50-dismissed";
+const CONSENT_KEY = "wyz_cookie_consent";
+const PROMO_CODE = "FIRSTSHOOT50";
 
 /**
- * Small, non-blocking FIRSTSHOOT50 notification card shown on the home page
- * and the photography page. Appears once per session (sessionStorage), sits
- * bottom-left so it never covers the nav, hero CTAs, or chat widget, and
- * never dims or blocks the page behind it.
+ * Small, non-blocking FIRSTSHOOT50 offer card shown on the home page and the
+ * photography page. Built to the site's own standard: dark surface, sharp
+ * corners, Montserrat display type, red accent bar, mono code block and a
+ * full-width red CTA.
+ *
+ * - Bottom-left card on tablet/desktop, full-width bottom card on phones
+ *   (narrow-mobile safe down to 320px).
+ * - Waits for the cookie banner choice before appearing so the two never
+ *   overlap, and sits inside the chat bubble's avoid footprint (data-chat-avoid)
+ *   so the chat bubble hides while it is open.
+ * - Once per session (sessionStorage), dismissible, no backdrop.
  */
 export default function FirstShootPromo() {
   const [show, setShow] = useState(false);
+  const [copied, setCopied] = useState(false);
 
   useEffect(() => {
+    let dismissed = false;
     try {
-      if (sessionStorage.getItem(STORAGE_KEY)) return;
+      dismissed = !!sessionStorage.getItem(STORAGE_KEY);
     } catch {
-      // ignore storage errors
+      dismissed = false;
     }
-    const t = window.setTimeout(() => setShow(true), 1200);
-    return () => window.clearTimeout(t);
+    if (dismissed) return;
+
+    let timer: number | undefined;
+    let hasConsent = false;
+    try {
+      hasConsent = !!localStorage.getItem(CONSENT_KEY);
+    } catch {
+      hasConsent = false;
+    }
+
+    const schedule = () => {
+      if (timer !== undefined) return;
+      timer = window.setTimeout(() => setShow(true), 900);
+    };
+
+    if (hasConsent) schedule();
+
+    const onConsent = () => schedule();
+    window.addEventListener("wyz:consent-changed", onConsent);
+    return () => {
+      window.removeEventListener("wyz:consent-changed", onConsent);
+      if (timer !== undefined) window.clearTimeout(timer);
+    };
   }, []);
+
+  useEffect(() => {
+    if (!show) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setShow(false);
+        try {
+          sessionStorage.setItem(STORAGE_KEY, "1");
+        } catch {
+          // ignore storage errors
+        }
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [show]);
 
   if (!show) return null;
 
@@ -36,35 +85,85 @@ export default function FirstShootPromo() {
     }
   };
 
+  const copyCode = async () => {
+    try {
+      await navigator.clipboard.writeText(PROMO_CODE);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1800);
+    } catch {
+      // clipboard unavailable; the code is visible to type
+    }
+  };
+
   return (
     <div
       role="dialog"
       aria-label="New client offer"
       data-chat-avoid
-      className="fixed bottom-4 left-4 z-40 w-[min(calc(100vw-2rem),310px)] rounded-xl border border-black/10 dark:border-white/15 bg-white dark:bg-[#1C1C1E] p-4 pr-9 text-left shadow-2xl"
+      className="wyz-promo-in fixed inset-x-3 bottom-3 z-40 text-left sm:inset-x-auto sm:bottom-6 sm:left-6 sm:w-[360px] lg:w-[384px]"
     >
-      <button
-        type="button"
-        onClick={dismiss}
-        aria-label="Dismiss offer"
-        className="absolute right-2 top-2 flex h-7 w-7 items-center justify-center rounded-full text-[#666] hover:text-[#111] dark:text-white/60 dark:hover:text-white"
-      >
-        <FiX className="w-3.5 h-3.5" />
-      </button>
-      <p className="text-[10px] font-heading font-bold tracking-[0.2em] uppercase text-[#DF3131] mb-1">New clients</p>
-      <p className="font-heading font-black uppercase text-[15px] leading-tight text-[#111] dark:text-white mb-1">
-        50% off your first shoot
-      </p>
-      <p className="text-[12px] text-[#666] dark:text-white/70 leading-snug mb-3">
-        Use code <span className="font-bold text-[#DF3131]">FIRSTSHOOT50</span> at checkout.
-      </p>
-      <Link
-        href="/booking?promo=FIRSTSHOOT50"
-        onClick={dismiss}
-        className="inline-block bg-[#DF3131] text-white px-4 py-2 font-heading font-bold tracking-[0.1em] uppercase text-[11px] hover:bg-[#B82020] transition-colors"
-      >
-        Book a session
-      </Link>
+      <div className="relative overflow-hidden border border-white/10 bg-[#111] text-white shadow-[0_24px_60px_-20px_rgba(0,0,0,0.7)]">
+        <div className="h-[3px] w-full bg-[#DF3131]" />
+        <div className="p-4 sm:p-5">
+          <div className="mb-3 flex items-start justify-between gap-2">
+            <div className="flex min-w-0 items-center gap-2">
+              <Image
+                src="/wyz-crown-square.png"
+                alt=""
+                width={22}
+                height={22}
+                className="h-[22px] w-[22px] shrink-0 object-contain"
+              />
+              <span className="truncate font-heading text-[10px] font-bold uppercase tracking-[0.22em] text-white/60">
+                WYZ Design
+              </span>
+            </div>
+            <button
+              type="button"
+              onClick={dismiss}
+              aria-label="Dismiss offer"
+              className="-mr-2 -mt-2 flex h-11 w-11 shrink-0 items-center justify-center text-white/55 transition-colors hover:text-white"
+            >
+              <FiX className="h-4 w-4" />
+            </button>
+          </div>
+
+          <p className="mb-1.5 font-heading text-[10px] font-bold uppercase tracking-[0.24em] text-[#FF6B6B]">
+            New Client Offer
+          </p>
+          <p className="mb-2 font-heading text-[22px] font-black uppercase leading-[0.92] tracking-[0.02em] sm:text-[26px]">
+            50% Off Your
+            <br />
+            First Shoot
+          </p>
+          <p className="mb-4 text-[13px] leading-snug text-white/65">
+            New clients get half off their first session. Apply the code at checkout.
+          </p>
+
+          <div className="flex flex-col gap-2.5">
+            <button
+              type="button"
+              onClick={copyCode}
+              aria-label={`Copy promo code ${PROMO_CODE}`}
+              className="group flex w-full items-center justify-between gap-3 border border-dashed border-white/25 bg-white/[0.04] px-3.5 py-3 text-left transition-colors hover:border-[#FF6B6B]/60"
+            >
+              <span className="font-mono text-[14px] font-bold tracking-[0.08em] text-white sm:text-[15px]">
+                {PROMO_CODE}
+              </span>
+              <span className="font-heading text-[10px] font-bold uppercase tracking-[0.16em] text-[#FF6B6B]">
+                {copied ? "Copied" : "Copy"}
+              </span>
+            </button>
+            <Link
+              href="/booking?promo=FIRSTSHOOT50"
+              onClick={dismiss}
+              className="flex w-full items-center justify-center gap-2 bg-[#DF3131] px-4 py-3.5 font-heading text-[12px] font-bold uppercase tracking-[0.12em] text-white transition-colors hover:bg-[#B82020]"
+            >
+              Book a session <FiArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
+        </div>
+      </div>
     </div>
   );
 }

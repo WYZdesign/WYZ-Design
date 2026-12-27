@@ -944,6 +944,18 @@ select:focus-visible {
   color: #FF8080 !important;
 }
 
+/* FIRSTSHOOT50 promo toast entrance */
+@keyframes wyzPromoIn {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.wyz-promo-in {
+  animation: wyzPromoIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .wyz-promo-in { animation: none; }
+}
+
 /* Range sliders (theme customizer + any others): clean full-bleed gradient
    track, no visible border/edge, fully rounded custom thumb. */
 input[type="range"] {
