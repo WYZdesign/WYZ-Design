@@ -18,9 +18,8 @@
 //   same gate (e.g. a heavy carousel can opt in with readinessId)
 // - scroll is locked while the overlay is up, and a hard failsafe reveals
 //   the page anyway so one slow/broken asset can never trap a visitor.
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ReadinessProvider, usePageReadiness, useRegisterReadiness } from "@/hooks/usePageReadiness";
-import { useSplashScrollLock } from "@/hooks/useSplashScrollLock";
 
 const EXIT_MS = 350;
 
@@ -53,10 +52,31 @@ function PageLoadGateInner({
   const [mediaReady, setMediaReady] = useState(false);
   const [mediaProgress, setMediaProgress] = useState(0);
   const { progress, allRegisteredReady } = usePageReadiness();
+  const overlayRef = useRef<HTMLDivElement>(null);
 
   useRegisterReadiness("__page_gate_fonts", fontsReady, !entered);
   useRegisterReadiness("__page_gate_media", mediaReady, !entered, mediaProgress);
-  useSplashScrollLock(!entered);
+
+  // Block scroll gestures on the loading overlay itself only. Never lock
+  // html/body globally here: a lingering global lock (or an iOS overflow
+  // restore quirk) could leave a visitor unable to scroll the page after
+  // the reveal. Overlay-scoped listeners stop wheel/touch from moving the
+  // page underneath while the gate is up, and vanish with the overlay.
+  useEffect(() => {
+    if (entered) return;
+    const el = overlayRef.current;
+    if (!el) return;
+    const block = (e: Event) => {
+      e.preventDefault();
+      e.stopPropagation();
+    };
+    el.addEventListener("wheel", block, { passive: false });
+    el.addEventListener("touchmove", block, { passive: false });
+    return () => {
+      el.removeEventListener("wheel", block);
+      el.removeEventListener("touchmove", block);
+    };
+  }, [entered]);
 
   useEffect(() => {
     if (minMs <= 0) return;
@@ -216,10 +236,11 @@ function PageLoadGateInner({
     <>
       {!entered && (
         <div
+          ref={overlayRef}
           data-page-load-gate
           data-progress={Math.round(progress * 100)}
           data-ready={allRegisteredReady ? "1" : "0"}
-          className="fixed inset-0 z-[9998] bg-white dark:bg-[#1C1C1E] flex flex-col items-center justify-center gap-4"
+          className="fixed inset-0 z-[9998] bg-white dark:bg-[#1C1C1E] flex flex-col items-center justify-center gap-4 touch-none overscroll-none"
           style={{ opacity: closing ? 0 : 1, transition: `opacity ${EXIT_MS}ms ease` }}
         >
           <div className="w-40 h-[3px] bg-black/10 dark:bg-white/15 rounded-full overflow-hidden">

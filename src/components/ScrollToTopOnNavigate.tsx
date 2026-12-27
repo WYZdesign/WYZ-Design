@@ -17,8 +17,21 @@ export default function ScrollToTopOnNavigate() {
 
   useEffect(() => {
     if ("scrollRestoration" in history) history.scrollRestoration = "manual";
-    window.scrollTo(0, 0);
-    lenis?.scrollTo(0, { immediate: true });
+    const toTop = () => {
+      window.scrollTo(0, 0);
+      document.documentElement.scrollTop = 0;
+      document.body.scrollTop = 0;
+      lenis?.scrollTo(0, { immediate: true });
+    };
+    toTop();
+    // Re-assert after hydration/layout settles so lazy content can never leave
+    // a newly opened page part-way down.
+    const raf = requestAnimationFrame(toTop);
+    const t = window.setTimeout(toTop, 80);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.clearTimeout(t);
+    };
   }, [pathname, lenis]);
 
   return null;

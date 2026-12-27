@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, createContext, useContext, ReactNode } from "react";
+import { useEffect, useRef, useState, createContext, useContext, ReactNode } from "react";
 import Lenis from "lenis";
 import { prefersReducedMotion } from "@/lib/utils";
 
@@ -9,6 +9,11 @@ export const useLenis = () => useContext(LenisContext);
 
 export default function SmoothScrollProvider({ children }: { children: ReactNode }) {
   const lenisRef = useRef<Lenis | null>(null);
+  // The context value must be state, not lenisRef.current read during render:
+  // the ref is still null on first render and the provider never re-renders
+  // otherwise, so consumers (ScrollToTopOnNavigate, PageTransition) always
+  // got null and could never sync Lenis's internal position on navigation.
+  const [lenis, setLenis] = useState<Lenis | null>(null);
 
   useEffect(() => {
     if (prefersReducedMotion()) return;
@@ -23,9 +28,11 @@ export default function SmoothScrollProvider({ children }: { children: ReactNode
       syncTouchLerp: isTouch ? 0.28 : 0.1,
       touchMultiplier: isTouch ? 1.1 : 1.5,
       wheelMultiplier: 1.15,
+      autoResize: true,
     });
 
     lenisRef.current = lenis;
+    setLenis(lenis);
 
     const onSplashLock = (event: Event) => {
       const locked = (event as CustomEvent<boolean>).detail;
@@ -78,11 +85,13 @@ export default function SmoothScrollProvider({ children }: { children: ReactNode
       window.removeEventListener("resize", scheduleResize);
       window.removeEventListener("wyz:splash-lock", onSplashLock);
       lenis.destroy();
+      lenisRef.current = null;
+      setLenis(null);
     };
   }, []);
 
   return (
-    <LenisContext.Provider value={lenisRef.current}>
+    <LenisContext.Provider value={lenis}>
       {children}
     </LenisContext.Provider>
   );
