@@ -186,6 +186,20 @@ const nextConfig: NextConfig = {
       { source: "/my-profile", destination: "/account/my-account", permanent: true },
       { source: "/model-archive/gallery", destination: "/model-archive", permanent: true },
       { source: "/model-archive/gallery/:model", destination: "/model-archive", permanent: true },
+      // Old blog slugs (pre-timeline rewrite) -> closest new post, so previously
+      // shared or indexed links never 404.
+      { source: "/blog/behind-the-scenes-fd-mixer-vol-6", destination: "/blog/fall-2026-event-season", permanent: true },
+      { source: "/blog/logo-design-trends-2026", destination: "/blog/2019-year-of-the-flyer", permanent: true },
+      { source: "/blog/how-to-prepare-for-your-photoshoot", destination: "/blog/los-angeles-spring-2025", permanent: true },
+      { source: "/blog/why-your-brand-needs-a-style-guide", destination: "/blog/2024-brands-and-29147-photos", permanent: true },
+      { source: "/blog/event-photography-capturing-the-moment", destination: "/blog/2018-chicago-show-circuit", permanent: true },
+      { source: "/blog/the-power-of-retouching", destination: "/blog/2021-archive-and-delivery", permanent: true },
+      { source: "/blog/top-10-branding-trends-2026", destination: "/blog/2024-brands-and-29147-photos", permanent: true },
+      { source: "/blog/why-your-business-needs-a-professional-website", destination: "/blog/inside-2026-wyz-design-rebuild", permanent: true },
+      { source: "/blog/the-art-of-event-photography", destination: "/blog/fall-2026-event-season", permanent: true },
+      { source: "/blog/custom-printing-from-concept-to-creation", destination: "/blog/2019-year-of-the-flyer", permanent: true },
+      { source: "/blog/how-to-build-a-strong-social-media-presence", destination: "/blog/2026-year-in-review", permanent: true },
+      { source: "/blog/freelance-designers-guide-to-client-management", destination: "/blog/wyz-design-founded-2022", permanent: true },
     ];
   },
 
