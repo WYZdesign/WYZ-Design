@@ -11,10 +11,7 @@ import { DIY_SHOWS_RAW, DIY_HERO_CLIPS } from "@/lib/data/events";
 import { shuffleArray } from "@/lib/utils";
 import PageLoadGate from "@/components/PageLoadGate";
 
-const ITEMS_PER_PAGE = 12;
-
 export default function DIYShowsPage() {
-  const [visibleCount, setVisibleCount] = useState(ITEMS_PER_PAGE);
   const [modalVideo, setModalVideo] = useState<{ video: string; title: string } | null>(null);
   const [shuffled, setShuffled] = useState(DIY_SHOWS_RAW);
   const [heroVideo, setHeroVideo] = useState<string | null>(null);
@@ -34,8 +31,14 @@ export default function DIYShowsPage() {
   // already starts loading as soon as it mounts; heroReady (used for the
   // fade-in below) comes from its onCanPlay handler, not from this.
 
-  const visibleEvents = shuffled.slice(0, visibleCount);
-  const hasMore = visibleCount < shuffled.length;
+  // 2026-12-27 (Claude): removed dead `visibleCount`/`visibleEvents`/
+  // `hasMore` pagination scaffolding here -- the grid below has always
+  // rendered straight from DIY_SHOWS_RAW (all of it), never from the old
+  // `visibleEvents`, so it was fully inert (eslint already flagged all
+  // three as unused). Left in place, it was a latent trap: if this list
+  // ever grows past 12 and someone later wires the grid to a sliced list
+  // instead of the full one without also adding real pagination, items
+  // past #12 would silently stop appearing with nothing erroring.
 
   return (
   <VideoMuteProvider>
