@@ -311,3 +311,22 @@ python W:\WYZ_Command_Center\wyz_deploy_check.py <NEW_FULL_SHA> --project wyzdes
 | `src/lib/data/photography-carousels.ts` | Explicit image exclusion |
 | `src/app/blog/page.tsx` | Featured tag width |
 | `src/lib/carousel-rules.test.ts` | Test updates |
+
+---
+
+## Dec 26-27 batch (live SHA 15b352f)
+
+- Home carousels: intro video every 3 photos (mixed-carousel.ts + carousel-rules test updated). Home speeds unchanged.
+- Speed +30%: photography AutoScrollRow rows (0.805 -> 1.0465) + photography client Logos (0.575 -> 0.7475), but NOT the mixer video carousels. Designs cover art / flyers / logos carousels (0.6325 -> 0.82225).
+- Events page: mt-16 sm:mt-24 added above Client Events and Photo Mixers heading blocks; Client Events VideoCarousel scrolls opposite direction (direction="right"; VideoCarousel gained optional direction prop).
+- Photography gear section: removed Behind the Lens tagline, heading changed from The Kit Behind the Shots to Behind the Lens, description stays under it.
+- Merch hero: 3 equal-width lines (LAST OF A / DYING BREED / DYING BUT NEVER DEAD) using cqw font sizes measured from Montserrat 900 widths (16.36 / 12.49 / 6.95 cqw) inside a container-type: inline-size wrapper; verified all 3 render 950px wide at 1440.
+- Merch product titles: 50% smaller (11/13/15/17px responsive), line-clamp removed; verified 17px at desktop (was 35.7px).
+- WYZMIND page hero: creative AI Brain -> your own Second Brain. Packages renamed Private Second Brain Starter/Full (checkout ids unchanged).
+- Home stats: added 369 Designs Shipped (86 cover art + 147 logos + 136 flyers) and 300+ Albums Delivered; grid now 6-up (2/3/6).
+- Blog: all 12 posts rewritten as a real 2017-2026 timeline (301 dated albums, Lightroom year counts, design counts, event galleries, owner-confirmed founding 2022 / FD Chicago 2023 / LA spring 2025). Local site images used.
+- Marquees: removed gradientFade on all 8 usages; lookbook strip full-bleed (px removed). Carousels were already full width.
+- Theme controls: global range slider styling (round thumb, 16px full-bleed gradient track, no border); removed borders/shadows from theme swatches, wheel, hex preview, customize icon.
+- Footer: added overflow-hidden to main footer so scale(1.18) video no longer bleeds over the black newsletter bar (gap fixed).
+- FIRSTSHOOT50: removed inline home hero line, added small non-blocking bottom-left popup card (FirstShootPromo) on home + photography, once per session, dismissible.
+- Verification: tsc clean, copy-lint clean, vitest 167/167, build clean, live deploy READY, site-gate clean (all 11 routes axe + 320px overflow), CI/CD + Copy lint green.
