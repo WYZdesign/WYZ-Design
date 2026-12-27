@@ -25,7 +25,9 @@ const PROMO_CODE = "FIRSTSHOOT50";
 export default function FirstShootPromo() {
   const [show, setShow] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [consented, setConsented] = useState(false);
 
+  // Cookie consent gate: never overlap the cookie banner.
   useEffect(() => {
     let dismissed = false;
     try {
@@ -35,28 +37,46 @@ export default function FirstShootPromo() {
     }
     if (dismissed) return;
 
-    let timer: number | undefined;
     let hasConsent = false;
     try {
       hasConsent = !!localStorage.getItem(CONSENT_KEY);
     } catch {
       hasConsent = false;
     }
-
-    const schedule = () => {
-      if (timer !== undefined) return;
-      timer = window.setTimeout(() => setShow(true), 900);
-    };
-
-    if (hasConsent) schedule();
-
-    const onConsent = () => schedule();
+    if (hasConsent) {
+      setConsented(true);
+      return;
+    }
+    const onConsent = () => setConsented(true);
     window.addEventListener("wyz:consent-changed", onConsent);
+    return () => window.removeEventListener("wyz:consent-changed", onConsent);
+  }, []);
+
+  // Wait until the page has actually finished loading AND the splash / page
+  // loading gate has fully lifted, then hold a beat more so the toast slides
+  // in after the page's own reveal instead of already sitting there.
+  useEffect(() => {
+    if (!consented) return;
+    let cancelled = false;
+    let timer: number | undefined;
+    const check = () => {
+      if (cancelled) return;
+      const loadDone = document.readyState === "complete";
+      const overlay = document.querySelector("[data-splash-overlay], [data-page-load-gate]");
+      if (loadDone && !overlay) {
+        timer = window.setTimeout(() => {
+          if (!cancelled) setShow(true);
+        }, 650);
+        return;
+      }
+      timer = window.setTimeout(check, 180);
+    };
+    check();
     return () => {
-      window.removeEventListener("wyz:consent-changed", onConsent);
+      cancelled = true;
       if (timer !== undefined) window.clearTimeout(timer);
     };
-  }, []);
+  }, [consented]);
 
   useEffect(() => {
     if (!show) return;

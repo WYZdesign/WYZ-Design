@@ -100,14 +100,18 @@ export function ThemeCustomizer() {
           {slider("Tint (lighter)", "tint", 60, `linear-gradient(90deg,hsl(${custom.hue},${custom.saturation}%,50%),#fff)`)}
 
           <div className="flex items-center gap-2">
-            <span className="w-8 h-8 rounded-md flex-shrink-0" style={{ background: hex }} aria-hidden="true" />
+            <span className="w-10 h-10 rounded-md flex-shrink-0" style={{ background: hex }} aria-hidden="true" />
             <input
               value={hexDraft || hex}
               onChange={(e) => applyHex(e.target.value)}
               onBlur={() => setHexDraft("")}
               aria-label="Hex color"
               maxLength={7}
-              className="flex-1 min-w-0 px-2 py-2 text-[12px] font-mono rounded-md border border-[#E2E2E2] dark:border-[#444] bg-white dark:bg-[#1C1C1E] text-[#333] dark:text-white"
+              inputMode="text"
+              autoCapitalize="characters"
+              autoCorrect="off"
+              spellCheck={false}
+              className="flex-1 min-w-0 min-h-[44px] px-3 py-2.5 text-[16px] leading-none font-mono tracking-[0.04em] rounded-md border border-[#E2E2E2] dark:border-[#444] bg-white dark:bg-[#1C1C1E] text-[#333] dark:text-white"
             />
             <button
               type="button"
