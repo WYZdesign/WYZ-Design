@@ -160,7 +160,7 @@ export default function MerchPage() {
           </div>
           <div
             ref={dbcTrackRef}
-            className="flex gap-4 overflow-x-auto no-scrollbar px-6 lg:px-12 pb-2"
+            className="flex gap-4 overflow-x-auto no-scrollbar pb-2"
             tabIndex={0}
             role="region"
             aria-label="Dying Breed Crew lookbook"

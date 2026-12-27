@@ -73,7 +73,10 @@ return (
   );
 }
 
-export function AutoScrollRow({ items, speed = 0.805, className = "", shuffleOnMount = false, readinessId }: { items: CarouselItem[]; speed?: number; className?: string; shuffleOnMount?: boolean; readinessId?: string }) {
+// 2026-12-26: photography-page carousel speed +30% (0.805 -> 1.0465) per
+// Torree's request (all photography-page carousels except the mixer video
+// rows).
+export function AutoScrollRow({ items, speed = 1.0465, className = "", shuffleOnMount = false, readinessId }: { items: CarouselItem[]; speed?: number; className?: string; shuffleOnMount?: boolean; readinessId?: string }) {
   // Shared engine: uniform height, natural width, fully preloaded before it shows, seamless loop.
   return <SmoothCarousel items={items} speed={speed} className={className} shuffleOnMount={shuffleOnMount} readinessId={readinessId} />;
 }

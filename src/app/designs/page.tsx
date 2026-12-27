@@ -25,7 +25,8 @@ import PageLoadGate from "@/components/PageLoadGate";
 
 function Carousel({ images, direction = "left", onOpen }: { images: string[]; direction?: "left" | "right"; scrollRef?: React.RefObject<HTMLDivElement | null>; onOpen?: (src: string) => void }) {
   // Shared carousel: uniform height, natural width, preloaded before it shows, seamless loop.
-  return <SmoothCarousel items={images} direction={direction} speed={0.6325} onItemClick={onOpen} />;
+  // 2026-12-26: cover art, flyers and logos carousels +30% speed (0.6325 -> 0.82225)
+  return <SmoothCarousel items={images} direction={direction} speed={0.82225} onItemClick={onOpen} />;
 }
 
 export default function DesignsPage() {
@@ -154,7 +155,7 @@ export default function DesignsPage() {
 
  {/* ═══ DESIGNS MARQUEE ═══ */}
    <section className="py-3 sm:py-6">
-   <EnhancedMarquee speed="semislow" pauseOnHover gradientFade className="bg-white dark:bg-[#1C1C1E]">
+   <EnhancedMarquee speed="semislow" pauseOnHover className="bg-white dark:bg-[#1C1C1E]">
      {(["COVER ART","LOGOS","FLYERS","WEB DESIGN","BRANDING","MERCH"] as const).map((word, i) => {
        const M = ["text-[#DF3131]", "text-[#111] dark:text-white", "marquee-outline", "text-[#6E6E6E] dark:text-[#666]"];
        return (

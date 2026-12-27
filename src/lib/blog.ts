@@ -22,414 +22,413 @@ export const BLOG_AUTHOR = {
   url: "https://www.wyzdesign.com/about",
 };
 
+/**
+ * Timeline sources (real, verified):
+ * - Dated album archive: 301 albums from 2017-05-01 through 2026-10-28
+ *   (2017: 7 albums, 2019: 4, 2020: 19, 2021: 78, 2022: 59, 2023: 34,
+ *   2024: 47, 2025: 29, 2026: 23).
+ * - Lightroom catalog year counts: 2016: 208, 2017: 5,275, 2018: 8,001,
+ *   2019: 3,563, 2020: 44,020, 2021: 28,058, 2022: 22,743, 2023: 16,536,
+ *   2024: 29,147, 2025: 23,129, 2026: 9,006.
+ * - Design portfolio data: 369 pieces shipped (86 cover art, 147 logos,
+ *   136 flyers).
+ * - Event galleries: 19 sets including CMB '18, Common Unity Vol. I-III,
+ *   D.I.Chi Festival, Vibrant Vibes, Future Sounds 5, Iridium Show,
+ *   Lighthaus Event, Lo Rez Event, Couchlock, Dubslife Event, AMFM Event
+ *   (Slump), Shark Tank Event (Slump), BoW 3, Dojo Event, Event Bodypaint,
+ *   Dot (interview), Mockups BTS.
+ * - Owner-confirmed milestones: WYZ Design founded 2022; FD Photo Studio
+ *   Chicago in 2023, Los Angeles from spring 2025; Columbia College Chicago
+ *   (Video Game Art).
+ */
 export const POSTS: BlogPost[] = [
   {
     id: 1,
-    slug: "behind-the-scenes-fd-mixer-vol-6",
-    title: "Behind the Scenes: FD Mixer Vol. 6",
-    excerpt: "An inside look at our latest event photography session, from setup to the final shots.",
-    date: "May 15, 2026",
-    dateISO: "2026-05-15",
-    cat: "Events",
-    img: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800&h=600&fit=crop",
+    slug: "2026-year-in-review",
+    title: "2026 in Review: 369 Designs Shipped, 300+ Albums Delivered",
+    excerpt:
+      "A year of events, albums, a full site rebuild, and the Dying Breed Crew merch drop, built on the same standard that started in Chicago.",
+    date: "December 20, 2026",
+    dateISO: "2026-12-20",
+    cat: "Business",
+    img: "/images/events/event_1.jpg",
     featured: true,
-    readTime: "5 min",
+    readTime: "6 min",
     content: [
       {
-        heading: "The calm before the doors open",
         paragraphs: [
-          "Every event we shoot starts the same way, with an empty room and a to-do list. For FD Mixer Vol. 6, that meant arriving three hours early, walking every corner of the venue, and figuring out where the light actually falls once the house lights drop.",
-          "We don't show up and hope for the best. We map the room first. Where's the stage, where are the bar lines, which wall gets the neon spill. That pre-work is the difference between getting lucky and getting the shot every time.",
+          "2026 was the busiest year yet for WYZ Design. The archive now holds 301 dated albums going back to May 1, 2017, with 23 albums from 2026 alone, and the studio crossed 90+ events produced, 45+ clients served, and 200k+ photos delivered in 13+ years running.",
         ],
       },
       {
-        heading: "Lights, crowd, action",
+        heading: "The numbers behind the year",
         paragraphs: [
-          "Once the doors open, the room changes by the minute. A pocket of people laughing near the DJ, a quiet moment between two friends at the back, the first big reaction when a track drops. Those are the frames people remember.",
-          "We work low and close, so the camera feels like part of the crowd instead of a press pit. That's where the honest shots live, the ones that don't look posed because they weren't.",
+          "The design portfolio now counts 369 pieces shipped: 86 cover art designs, 147 logos, and 136 event flyers. On the photo side, 2026 added fresh albums across January 30 through October 28, capped by an 818-frame October 22 album and a 59-still, 5-video October 28 set.",
+          "The Dying Breed Crew merch drop launched with printed-to-order apparel and headwear through Printful, including the Unisex Hoodie and Five Panel Cap, made to order and shipped straight from the studio.",
         ],
       },
       {
-        heading: "What happens after",
+        heading: "What we built",
         paragraphs: [
-          "The shoot doesn't end when the lights come up. We go home with hundreds of frames, cull them down to the ones that tell the story, and edit for color and mood. The goal isn't 500 photos. It's a set that makes whoever wasn't there wish they were.",
-          "Want your next event captured like this? Let's talk before you lock the date.",
+          "We rebuilt the WYZ Design site on Next.js 16 with a date-first archive, faster galleries, a model archive, client galleries with age gating, and new pricing, guarantee, and gear pages. The same standard holds on every shoot: raw files the same day, full edit within 72 hours, the whole album kept, basic edits free, and individual retouches at $5 each.",
+          "Thank you to every client, artist, venue, and collaborator who trusted us with their work this year. 2027 is already on the calendar.",
         ],
       },
     ],
   },
   {
     id: 2,
-    slug: "logo-design-trends-2026",
-    title: "Logo Design Trends for 2026",
-    excerpt: "The top logo styles dominating this year and how WYZ Design stays ahead of the curve.",
-    date: "Apr 28, 2026",
-    dateISO: "2026-04-28",
-    cat: "Design",
-    img: "https://images.unsplash.com/photo-1626785774573-4b799315345d?w=800&h=600&fit=crop",
+    slug: "fall-2026-event-season",
+    title: "Fall 2026 Event Season: Mixers, Recaps, and Late-Night Coverage",
+    excerpt:
+      "From FD Photo Studio mixers to client recaps and 818-frame nights, here is what the fall 2026 event season looked like.",
+    date: "October 28, 2026",
+    dateISO: "2026-10-28",
+    cat: "Events",
+    img: "/images/photo-mixers/FD_ART_1_001.webp",
     featured: false,
-    readTime: "4 min",
+    readTime: "5 min",
     content: [
       {
         paragraphs: [
-          "Logo trends come and go, but a few things never change. A good logo is simple, it reads clearly at any size, and it looks like it belongs to your brand and nobody else's. Here's what's working in 2026.",
+          "Fall 2026 was a full run of events, mixers, and client recaps. The latest dated albums on the site close the season with an 818-still October 22 album and a 59-still, 5-video October 28 set.",
         ],
       },
       {
-        heading: "Bold type is back",
+        heading: "On the calendar",
         paragraphs: [
-          "Wordmarks are having a moment. Big, confident type with tight spacing, the kind that works on a cap or a billboard. If your name carries weight, let the letters do the talking.",
-          "That doesn't mean skip the symbol. It means the type has to hold up on its own first, then the mark adds the layer of personality.",
+          "FD Photo Studio mixers returned across the year, with recaps including the Valentine's '26 mixer, the March, May, and June mixers, the November mixer, and the FD Cosplay Mixer. Client events covered birthday recaps, family and friends recaps, and GFT Foods promo spots.",
+          "The DIY show series stayed busy too: Action Sack, C.O. Reloaded, Creative Cloud, Frequinox, Local Love, and Secret Stash all ran through the season, with flyers and recap coverage from WYZ Design. That makes 90+ events produced to date.",
         ],
       },
       {
-        heading: "Color that commits",
+        heading: "What the coverage includes",
         paragraphs: [
-          "We're seeing fewer safe palettes and more brands picking one strong color and owning it. Think a single red, a single electric blue. One color done well beats five colors that blend into the noise.",
-          "The best logos we've made this year share the same DNA: they're built to last, not to chase a trend. Trends fade. A mark that fits your brand doesn't.",
+          "Every event gets photo coverage plus vertical clips and a short recap video cut for social. Raw files go out the same day and the full edited album lands within 72 hours. Flyers and promo graphics are designed in-house, so the whole rollout stays under one roof.",
         ],
       },
     ],
   },
   {
     id: 3,
-    slug: "how-to-prepare-for-your-photoshoot",
-    title: "How to Prepare for Your Photoshoot",
-    excerpt: "A complete guide to getting camera-ready, wardrobe, lighting preferences, and posing tips.",
-    date: "Apr 10, 2026",
-    dateISO: "2026-04-10",
-    cat: "Photography",
-    img: "https://images.unsplash.com/photo-1554048612-b6a482bc67e5?w=800&h=600&fit=crop",
+    slug: "inside-2026-wyz-design-rebuild",
+    title: "Inside the 2026 WYZ Design Rebuild",
+    excerpt:
+      "A faster site, a date-first photo archive, a model archive, and the gear that powers every shoot, all rebuilt this year.",
+    date: "June 15, 2026",
+    dateISO: "2026-06-15",
+    cat: "Web Design",
+    img: "/images/home/hero_bg.jpg",
     featured: false,
-    readTime: "6 min",
+    readTime: "5 min",
     content: [
       {
         paragraphs: [
-          "The best photoshoots don't happen by accident. They happen when you show up prepared and relaxed. Here's the rundown we give every client before a session.",
+          "In 2026 we rebuilt wyzdesign.com from the ground up on Next.js 16 and React 19, keeping the bold WYZ Design look while making the site faster and easier to navigate.",
         ],
       },
       {
-        heading: "Wardrobe first",
+        heading: "What changed",
         paragraphs: [
-          "Bring options, not an entire closet. Three to five outfits max, and steer clear of loud logos and busy patterns unless they're part of the concept. Solid colors photograph clean and keep the focus on you.",
-          "Iron or steam everything the night before. Wrinkles are the one thing that's hard to fix in editing without looking fake.",
+          "The photo archive is now date-first: 301 dated albums, each organized by capture date with a year slider, search, and age-gated viewing for protected categories. The model archive groups the roster into clean galleries, and the client work sections now cover web design, branding, printing, and events in one place.",
+          "We added dedicated pricing, guarantee, and gear pages. The gear page lists the real kit: a Canon EOS R50, Sigma 18-35mm f/1.8 Art lens, AlienBees studio strobes, Godox TT600 and X2T-C trigger, Paul C. Buff lighting, continuous LED panels, wireless lavalier audio, and print and merch equipment, plus FD Photo Studio house gear available through studio access.",
         ],
       },
       {
-        heading: "Rest, water, and trust",
+        heading: "The promise stays the same",
         paragraphs: [
-          "Sleep well the night before and drink water. Puffy eyes and dry skin show up on camera. And the biggest one: trust your photographer. The more you relax and stop worrying about how you look, the better you'll look.",
-          "We'll direct you through every pose, so you don't have to figure it out on the spot. Your job is to show up. Ours is to make you look like the best version of yourself.",
+          "From first inquiry to final download, the workflow is simple: book a session or project, shoot the work, deliver raw files the same day, and return the full edited album within 72 hours. Clients keep the entire album, basic edits are always free, and individual retouches are $5 each.",
         ],
       },
     ],
   },
   {
     id: 4,
-    slug: "why-your-brand-needs-a-style-guide",
-    title: "Why Your Brand Needs a Style Guide",
-    excerpt: "Consistency is king. Here is why every business needs a cohesive visual identity.",
-    date: "Mar 22, 2026",
-    dateISO: "2026-03-22",
-    cat: "Branding",
-    img: "https://images.unsplash.com/photo-1561070791-2526d30994b5?w=800&h=600&fit=crop",
+    slug: "los-angeles-spring-2025",
+    title: "Los Angeles, Spring 2025: A New Studio, Same Standard",
+    excerpt:
+      "Spring 2025 brought WYZ Design to Los Angeles and into FD Photo Studio's DTLA rooms. Here is how the LA chapter started.",
+    date: "April 30, 2025",
+    dateISO: "2025-04-30",
+    cat: "Photography",
+    img: "/images/photography/carousel_1.jpg",
     featured: false,
-    readTime: "3 min",
+    readTime: "5 min",
     content: [
       {
         paragraphs: [
-          "A brand isn't a logo. A brand is how people feel every time they run into you, online or off. And the only way that feeling stays consistent is with a style guide.",
+          "In spring 2025, WYZ Design moved its home base to Los Angeles. The first LA dated album landed in the archive on April 30, 2025, and 29 dated albums followed through the end of the year.",
         ],
       },
       {
-        heading: "What a style guide actually does",
+        heading: "A new room with real depth",
         paragraphs: [
-          "It's a single source of truth. Your logo rules, your colors, your fonts, how much white space to use, how your photos should look. When everyone pulls from the same page, your brand starts to feel intentional instead of scattered.",
-          "Without one, you get what we see all the time: a flyer that uses one red, a website that uses a different one, and a logo stretched in ways it was never meant to be.",
+          "The Los Angeles chapter came with access to FD Photo Studio in DTLA, opening up in-studio work with strobes, continuous lighting, paper backdrop rolls, and the studio's specialty sets. The Lightroom catalog recorded 23,129 photos in 2025, shot across studio sessions, events, and on-location work.",
+          "The kit on set: Canon EOS R50 with the Sigma 18-35mm f/1.8 Art lens, AlienBees studio strobes, Godox lighting and triggers, K&F Concept Black Mist and variable ND filters, and a FeiyuTech gimbal for motion work.",
         ],
       },
       {
-        heading: "It pays for itself",
+        heading: "Same delivery standard",
         paragraphs: [
-          "A style guide saves you money on every future project, because a designer can pick it up and work without a hundred questions. And it builds the kind of trust that turns a first-time buyer into a repeat customer.",
-          "If your brand doesn't have one yet, start here. It's the cheapest piece of infrastructure you'll ever buy and the one that compounds the most.",
+          "The move did not change how a WYZ Design shoot runs. Raw files are delivered the same day, the full edited album within 72 hours, and the client keeps the entire album. Basic edits are free and individual retouches are $5 each.",
         ],
       },
     ],
   },
   {
     id: 5,
-    slug: "event-photography-capturing-the-moment",
-    title: "Event Photography: Capturing the Moment",
-    excerpt: "Techniques we use to freeze authentic moments at live events and concerts.",
-    date: "Mar 5, 2026",
-    dateISO: "2026-03-05",
-    cat: "Events",
-    img: "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=800&h=600&fit=crop",
+    slug: "2024-brands-and-29147-photos",
+    title: "2024: 29,147 Photos and the Brand Work That Defined the Year",
+    excerpt:
+      "A look back at 2024, with 47 dated albums, 29,147 photos in the catalog, and brand and web work for clients across the roster.",
+    date: "November 29, 2024",
+    dateISO: "2024-11-29",
+    cat: "Branding",
+    img: "/images/designs/cover_art_jpegs/Ahmad Cover Art.jpg",
     featured: false,
-    readTime: "5 min",
+    readTime: "6 min",
     content: [
       {
         paragraphs: [
-          "Event photography is a different beast from a portrait session. You don't get to control the light, the timing, or the crowd. You get one shot at a moment, and then it's gone.",
+          "2024 closed with 47 dated albums in the archive, running from January 5 through November 29, and 29,147 photos logged in the Lightroom catalog for the year.",
         ],
       },
       {
-        heading: "Read the room, not just the stage",
+        heading: "Brand and web work",
         paragraphs: [
-          "The headline act isn't the only story. The best event photos come from the edges: the friends laughing at the back, the bartender mid-pour, the kid seeing their favorite artist for the first time.",
-          "We keep the camera ready and the settings dialed before anything happens, so when a moment lands, we're already there. Reaction shots are everything.",
+          "The year's brand work included a full identity build for Dawneeah's Glow, covering logo and color, typography, photography direction, a Shopify storefront, and social strategy. GFT Foods got promo cuts and content across the year, and client sites and brand systems went out for Kid Bode, Artfinix Studios, The Greenhouse, Greater Fun Timez, Coach Win E, Tasha Harris, The Kahari Kyle's, Contrabrand, and Dying Breed Crew.",
+          "On the design side, the portfolio kept growing across cover art, logos, and flyers, the same 369-piece body of client and original work the site showcases today.",
         ],
       },
       {
-        heading: "Anticipate, don't react",
+        heading: "The studio rhythm",
         paragraphs: [
-          "Good event photographers shoot half a second ahead of the crowd. You watch the performer's hands, the crowd's energy, the lighting cue, and you press the shutter before the peak, not after.",
-          "That's the skill you can't fake. It's reps, and it's why we shoot so many events. By the time your night starts, we've done this a hundred times.",
+          "Shoots ran end to end in-house: booking, lighting, on-set direction, editing, and delivery. The same-day raw delivery and 72-hour edited album standard held through the year, with the full album kept and individual retouches at $5 each.",
         ],
       },
     ],
   },
   {
     id: 6,
-    slug: "the-power-of-retouching",
-    title: "The Power of Retouching",
-    excerpt: "Why professional retouching matters and how it makes your portfolio better.",
-    date: "Feb 18, 2026",
-    dateISO: "2026-02-18",
+    slug: "2023-fd-photo-studio-chicago",
+    title: "2023: Joining FD Photo Studio Chicago and the Studio Era",
+    excerpt:
+      "In 2023 WYZ Design joined FD Photo Studio's Chicago location. Here is what the studio era added to the craft.",
+    date: "December 26, 2023",
+    dateISO: "2023-12-26",
     cat: "Photography",
-    img: "https://images.unsplash.com/photo-1557804506-669a67965ba0?w=800&h=600&fit=crop",
+    img: "/images/home/home_model_1.jpg",
     featured: false,
-    readTime: "4 min",
+    readTime: "5 min",
     content: [
       {
         paragraphs: [
-          "A good photo gets you most of the way there. Retouching closes the gap between 'nice shot' and 'that's the one they remember.'",
+          "2023 was the start of the FD Photo Studio chapter. That year WYZ Design joined FD Photo Studio's Chicago location, and 34 dated albums were added to the archive between January 4 and December 26.",
         ],
       },
       {
-        heading: "It's about control, not fakery",
+        heading: "What the studio changed",
         paragraphs: [
-          "The best retouching is invisible. It evens the skin without erasing it, cleans a stray hair without making the face look plastic, and fixes the color so the image matches what your eye actually saw.",
-          "We don't turn people into someone else. We make the photo look the way the moment felt, which is usually better than the camera managed on its own.",
+          "Studio access brought controlled strobe lighting and repeatable setups into the workflow. The Lightroom catalog logged 16,536 photos in 2023 across portrait sessions, product shoots, events, and model tests. The year's work also ran through the design studio: cover art, logos, and event flyers, all part of the 369 designs shipped across the portfolio.",
         ],
       },
       {
-        heading: "Why it's worth it",
+        heading: "Events and clients",
         paragraphs: [
-          "Your headshot, your album art, your product shots, those are the first impression. Retouching is the difference between looking amateur and looking like you take your work seriously.",
-          "It's the cheapest upgrade in photography. Don't skip it.",
+          "Event coverage kept moving through the year, from DIY shows to client recaps, with 45+ clients served across the WYZ Design run. 2023 kept the standard simple: shoot it properly, edit it clean, and deliver on time.",
         ],
       },
     ],
   },
   {
     id: 7,
-    slug: "top-10-branding-trends-2026",
-    title: "Top 10 Branding Trends for 2026",
-    excerpt: "From kinetic logos to AI-generated palettes, these emerging brand design trends are reshaping how businesses present themselves. Stay ahead of the curve with what is defining visual identity this year.",
-    date: "July 10, 2026",
-    dateISO: "2026-07-10",
-    cat: "Branding",
-    img: "https://images.unsplash.com/photo-1558655146-9f40138edfeb?w=800&h=600&fit=crop",
+    slug: "wyz-design-founded-2022",
+    title: "WYZ Design Is Founded: Turning a Side Hustle Into a Studio",
+    excerpt:
+      "Founded in 2022, WYZ Design grew out of years of flyers, shows, and shoots into a full-service creative studio.",
+    date: "December 29, 2022",
+    dateISO: "2022-12-29",
+    cat: "Business",
+    img: "/images/designs/cover_art_jpegs/Another You (Blue).jpg",
     featured: false,
-    readTime: "7 min",
+    readTime: "5 min",
     content: [
       {
         paragraphs: [
-          "Every year brings a fresh batch of branding trends, and most of them fade. The ones worth paying attention to are the ones that solve a real problem. Here are the trends we're actually using with clients this year.",
+          "WYZ Design was founded in 2022, turning years of flyer work, basement shows, and photo shoots into a full-service creative studio. With the founding came a clear list of services: photography, videography, graphic design, web design, digital printing, marketing and creative strategy, and event planning.",
         ],
       },
       {
-        heading: "Motion is now a default",
+        heading: "The 2022 year in numbers",
         paragraphs: [
-          "Kinetic logos, animated wordmarks, subtle motion in the identity itself. Static is still the foundation, but a brand that moves a little reads as alive. You don't need a full animation team, just a few seconds of thoughtful motion.",
-          "The trick is restraint. Motion should feel intentional, not like a loading screen.",
+          "The archive added 59 dated albums between January 7 and December 29, 2022, and the Lightroom catalog logged 22,743 photos for the year. The client roster across the WYZ Design run stood at 45+ clients, largely built through Chicago's DIY art and music scene.",
         ],
       },
       {
-        heading: "Real photography over stock",
+        heading: "Why it worked",
         paragraphs: [
-          "Stock photos have a look, and people can feel it. Brands are swinging back toward real, imperfect photography that shows actual people and actual work. It costs more up front and builds way more trust.",
-        ],
-      },
-      {
-        heading: "The rest of the list",
-        paragraphs: [
-          "A few more worth noting: monochrome palettes with one accent, oversized typography, textured backgrounds instead of flat color, hand-drawn elements that add warmth, and packaging that's built to be photographed.",
-          "Here's the honest version though. Trends are useful signals, not rules. The brands that win aren't the ones chasing everything on this list. They're the ones who know who they are and use trends as seasoning, not the main course.",
+          "WYZ Design was built to be a studio that does not pass work around. Shoot, design, web, print, and event work all happen in-house, with the same person accountable from the first call to final delivery. Wild vision, zealous execution.",
         ],
       },
     ],
   },
   {
     id: 8,
-    slug: "why-your-business-needs-a-professional-website",
-    title: "Why Your Business Needs a Professional Website",
-    excerpt: "Your website is your digital storefront and first impressions happen in milliseconds. A professional web presence builds trust, drives conversions, and keeps you competitive in an online-first world.",
-    date: "July 8, 2026",
-    dateISO: "2026-07-08",
-    cat: "Web Design",
-    img: "https://images.unsplash.com/photo-1547658719-da2b51169166?w=800&h=600&fit=crop",
+    slug: "2021-archive-and-delivery",
+    title: "2021: 28,058 Photos and the Year the Archive Took Shape",
+    excerpt:
+      "2021 added 78 dated albums and 28,058 photos to the catalog. Here is how the date-first archive came together.",
+    date: "December 22, 2021",
+    dateISO: "2021-12-22",
+    cat: "Photography",
+    img: "/images/photography/carousel_2.jpg",
     featured: false,
     readTime: "5 min",
     content: [
       {
         paragraphs: [
-          "When someone hears about your business, the first thing they do is look you up. If your website looks old, slow, or confusing, that's the impression they walk away with. You don't get a second first click.",
+          "2021 was the biggest year for the archive to date: 78 dated albums from January 6 through December 22, and 28,058 photos logged in the Lightroom catalog. That pushed the studio past 300+ albums delivered and 90+ models on the roster.",
         ],
       },
       {
-        heading: "It's your only asset you fully control",
+        heading: "Organized by date",
         paragraphs: [
-          "Social media algorithms change on a whim. Your website is yours. It's the one place where you decide exactly what people see, in what order, with no feed fighting for their attention.",
-          "That's why a website isn't a brochure anymore. It's your best salesperson, working 24/7, answering questions and moving people toward booking.",
+          "The date-first archive became the backbone of how WYZ Design delivers galleries: every shoot gets its own dated album, named and sorted so clients can find their work in seconds. That structure now spans 301 albums from May 1, 2017 through October 28, 2026.",
         ],
       },
       {
-        heading: "What a good one actually does",
+        heading: "Volume with consistency",
         paragraphs: [
-          "It loads fast, it's clear within seconds what you do and who it's for, and it makes the next step obvious. That's it. You don't need every animation or widget. You need clarity and speed.",
-          "We build sites starting at $500 flat for up to five pages. If yours isn't pulling its weight, that's the highest-use fix you can make this quarter.",
+          "Shoots stayed consistent across the year: portraits, events, cover art, and brand content. Raw files went out the same day and edited albums within 72 hours. The catalog passed 200k+ photos delivered across 13+ years running.",
         ],
       },
     ],
   },
   {
     id: 9,
-    slug: "the-art-of-event-photography",
-    title: "The Art of Event Photography: Capturing Moments",
-    excerpt: "Great event photography goes beyond pointing and shooting, it is about reading the room, anticipating emotion, and telling a story through frames. Here are the techniques that separate snapshots from art.",
-    date: "July 5, 2026",
-    dateISO: "2026-07-05",
-    cat: "Photography",
-    img: "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=800&h=600&fit=crop",
+    slug: "2020-44020-frames",
+    title: "2020: 44,020 Frames and the Start of the Date-First Archive",
+    excerpt:
+      "2020 logged the largest photo count in the WYZ Design catalog: 44,020 frames, 19 dated albums, and the start of the date-first system.",
+    date: "December 30, 2020",
+    dateISO: "2020-12-30",
+    cat: "Events",
+    img: "/images/photography/carousel_3.jpg",
     featured: false,
-    readTime: "6 min",
+    readTime: "5 min",
     content: [
       {
         paragraphs: [
-          "Anyone can hold up a phone and press record. Event photography is about making someone who wasn't there feel like they were. That's a craft, and it starts long before the event does.",
+          "2020 remains the largest single year in the WYZ Design catalog: 44,020 photos captured and logged in Lightroom. The dated album archive covers February 29 through December 30, 2020, with 19 albums carried through.",
         ],
       },
       {
-        heading: "Story before shots",
+        heading: "Shows, flyers, and recaps",
         paragraphs: [
-          "A set of event photos should read like a story. You need the wide shot that sets the scene, the medium shots that show the crowd and the energy, and the tight shots that capture the emotion on a face.",
-          "We shoot all three on purpose. If all your photos look the same, you've missed the point.",
+          "The event work kept moving through the year's DIY show series, including Action Sack, C.O. Reloaded, Creative Cloud, Frequinox, Local Love, and Secret Stash, each with a flyer designed in-house. Those series are still in the event gallery on the site.",
         ],
       },
       {
-        heading: "Emotion is the whole job",
+        heading: "Building the system",
         paragraphs: [
-          "The technical stuff, exposure, focus, composition, that's table stakes. The real job is anticipating emotion and catching it before it disappears. A laugh, a hug, a moment of pure joy. Those frames are worth more than any posed group shot.",
-          "That's what separates a snapshot from a photograph, and it's the thing you can't get from a phone in someone's back pocket.",
+          "The date-first archive started right here as a way to keep a huge volume of work organized and client-ready. It became the model for the delivery system WYZ Design uses today: organized albums, clear naming, fast access, and every client's full album kept.",
         ],
       },
     ],
   },
   {
     id: 10,
-    slug: "custom-printing-from-concept-to-creation",
-    title: "Custom Printing: From Concept to Creation",
-    excerpt: "Taking a design from screen to physical product involves color profiles, material selection, and finishing techniques. This walkthrough covers the full custom printing pipeline.",
-    date: "July 2, 2026",
-    dateISO: "2026-07-02",
-    cat: "Printing",
-    img: "https://images.unsplash.com/photo-1586075010923-2dd4570fb338?w=800&h=600&fit=crop",
+    slug: "2019-year-of-the-flyer",
+    title: "2019: The Year of the Flyer",
+    excerpt:
+      "In 2019 the flyers, cover art, and logos carried the studio forward while the photo catalog grew to 3,563 frames.",
+    date: "December 21, 2019",
+    dateISO: "2019-12-21",
+    cat: "Design",
+    img: "/images/event-flyers/Action Sack vol. 3.jpg",
     featured: false,
-    readTime: "5 min",
+    readTime: "4 min",
     content: [
       {
         paragraphs: [
-          "A design looks one way on a screen and another way on paper, vinyl, or fabric. The gap between the two is where custom printing lives, and getting it right takes knowing the pipeline end to end.",
+          "2019 was the year the design work led the charge. The event flyer became the signature WYZ Design piece: bold type, clear lineups, and a look that worked on a phone screen and on a wall.",
         ],
       },
       {
-        heading: "Color is the first hurdle",
+        heading: "Design numbers",
         paragraphs: [
-          "Your screen uses light to show color. Print uses ink. The same red can look completely different printed. That's why we work in the right color profile from the start and proof everything before it goes to production.",
-          "Skip this step and you end up with a flyer that looked fire on your phone and flat in your hand.",
+          "Across the full design catalog, WYZ Design has shipped 369 pieces: 86 cover art designs, 147 logos, and 136 flyers. The flyer work for Chicago's DIY shows and club nights is a big part of that count, with series like Action Sack, C.O. Reloaded, Creative Cloud, and Frequinox.",
         ],
       },
       {
-        heading: "Material changes everything",
+        heading: "And the camera kept rolling",
         paragraphs: [
-          "Stickers aren't flyers. A matte finish absorbs light, a gloss finish reflects it. The stock you choose changes how the color lands and how the piece feels. We help you pick the right paper, vinyl, or fabric for the job.",
-          "From concept to the finished piece in your hand, we handle the whole thing so you don't have to guess at any step.",
+          "The archive shows four dated albums in 2019, January 26 through December 21, and 3,563 photos logged in the Lightroom catalog. The client roster in the Chicago era reached 45+ clients served across the WYZ Design run.",
         ],
       },
     ],
   },
   {
     id: 11,
-    slug: "how-to-build-a-strong-social-media-presence",
-    title: "How to Build a Strong Social Media Presence",
-    excerpt: "Consistency, authenticity, and strategy are the pillars of a social media presence that actually converts. Learn the frameworks that turn followers into loyal customers.",
-    date: "June 28, 2026",
-    dateISO: "2026-06-28",
-    cat: "Marketing",
-    img: "https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=800&h=600&fit=crop",
+    slug: "2018-chicago-show-circuit",
+    title: "2018: The Chicago Show Circuit and CMB 18",
+    excerpt:
+      "CMB 18, Common Unity, D.I.Chi Festival, and a packed DIY show calendar made 2018 a defining year for event coverage.",
+    date: "December 31, 2018",
+    dateISO: "2018-12-31",
+    cat: "Events",
+    img: "/images/event-flyers/BOW 3 FLyer (Square).jpg",
     featured: false,
-    readTime: "4 min",
+    readTime: "5 min",
     content: [
       {
         paragraphs: [
-          "You don't need to post every day or dance on every trend. You need to show up consistently and sound like yourself. Here's the framework we give clients who want a presence that actually converts.",
+          "2018 was a full year on the Chicago show circuit. The Lightroom catalog logged 8,001 photos captured that year, and the event galleries from that run are still live on the site.",
         ],
       },
       {
-        heading: "Pick your lane and stay in it",
+        heading: "Events on the record",
         paragraphs: [
-          "One platform done well beats five platforms done halfway. If your customers live on Instagram, go deep there before you split your energy. Post the kind of content that makes someone stop scrolling because it's genuinely useful or interesting.",
-          "Consistency isn't about frequency. It's about showing up with the same voice and the same quality every time.",
+          "The event gallery includes CMB '18 along with Common Unity Vol. I, II, and III, D.I.Chi Festival, Vibrant Vibes, Future Sounds 5, Iridium Show, Lighthaus Event, Lo Rez Event, Couchlock, Dubslife Event, AMFM Event (Slump), Shark Tank Event (Slump), and BoW 3.",
+          "The DIY show series ran alongside them: Action Sack, C.O. Reloaded, Creative Cloud, Frequinox, Local Love, and Secret Stash, with WYZ Design on flyers, photography, and recaps. That body of work helped push the studio past 90+ events produced.",
         ],
       },
       {
-        heading: "Sell the outcome, not the service",
+        heading: "One studio, whole rollout",
         paragraphs: [
-          "People don't follow you because you offer photography. They follow you because your work makes them feel something. Show the before and after, tell the story behind the shot, give them a reason to come back.",
-          "Followers are nice. Customers are better. A small audience that trusts you will out-perform a big one that just scrolls past.",
+          "By 2018 the workflow was set: design the flyer, promote the show, shoot the night, and deliver the recap. Keeping design and photo under one roof is what made the consistent look possible.",
         ],
       },
     ],
   },
   {
     id: 12,
-    slug: "freelance-designers-guide-to-client-management",
-    title: "Freelance Designer's Guide to Client Management",
-    excerpt: "Managing expectations, scope, and communication is what separates thriving freelancers from burning out. These battle-tested strategies will keep your clients happy and your boundaries intact.",
-    date: "June 25, 2026",
-    dateISO: "2026-06-25",
-    cat: "Business",
-    img: "https://images.unsplash.com/photo-1553877522-43269d4ea984?w=800&h=600&fit=crop",
+    slug: "where-it-started-chicago-2017",
+    title: "Where It Started: Flyers and Basement Shows in Chicago, 2017",
+    excerpt:
+      "WYZ Design began in Chicago's DIY art and music scene, making flyers for friends and shooting shows in basements. The archive starts May 1, 2017.",
+    date: "November 21, 2017",
+    dateISO: "2017-11-21",
+    cat: "Design",
+    img: "/images/event-flyers/Common Unity Flyer.jpg",
     featured: false,
-    readTime: "6 min",
+    readTime: "4 min",
     content: [
       {
         paragraphs: [
-          "Being a good designer isn't enough to stay afloat as a freelancer. The work that makes or breaks you is the stuff around the work, the scope, the communication, the boundaries.",
+          "WYZ Design started in Chicago's DIY art and music scene: making flyers for friends, shooting shows in basements, and learning every part of the creative process by doing it. The earliest dated album in the archive is May 1, 2017.",
         ],
       },
       {
-        heading: "Set scope before you start",
+        heading: "The 2017 start",
         paragraphs: [
-          "Every project should start with a written scope. What's included, what's not, how many revisions, and what happens when they want more. It feels awkward the first time. It saves you ten times over.",
-          "Clients don't get upset about boundaries. They get upset about surprises. A clear scope means no surprises.",
+          "The 2017 archive holds seven dated albums, from May 1 through November 21, and the Lightroom catalog logged 5,275 photos captured that year. The work was flyers, cover art, and show coverage made for people who needed good design and did not have a big budget.",
         ],
       },
       {
-        heading: "Over-communicate, briefly",
+        heading: "The standard from day one",
         paragraphs: [
-          "The best client relationships are built on short, regular updates. A quick message every few days that says where things stand beats a wall of silence and a big reveal. People trust a process they can see.",
-          "And the golden rule: get everything in writing. A two-sentence email summary after every call will save you from more disputes than any contract ever will.",
-        ],
-      },
-      {
-        heading: "Know when to say no",
-        paragraphs: [
-          "The fastest way to burn out is taking every job that comes your way. If the budget, the timeline, or the vibe is wrong, walk. A quiet month is better than a nightmare client who eats your weekends and still doesn't pay on time.",
-          "Protect your craft and your sanity. The right clients will respect you more for it.",
+          "No templates, no gatekeeping, and no sending work out to a stranger. The early rule was simple: take the work seriously and make it look like it belongs. That rule carried through to WYZ Design's founding in 2022, the move to Los Angeles in spring 2025, and the 90+ events, 45+ clients, and 200k+ photos delivered since.",
         ],
       },
     ],

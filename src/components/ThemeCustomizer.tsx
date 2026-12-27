@@ -48,7 +48,7 @@ export function ThemeCustomizer() {
         type="range" min={0} max={max} step={1} value={custom[key]}
         onChange={(e) => setCustom({ [key]: Number(e.target.value) })}
         aria-label={label}
-        className="w-full h-3 rounded-full appearance-none cursor-pointer border border-black/10 dark:border-white/15 accent-[var(--wyz-primary,#DF3131)]"
+        className="w-full h-4 rounded-full appearance-none cursor-pointer accent-[var(--wyz-primary,#DF3131)]"
         style={{ background: track }}
       />
     </label>
@@ -63,7 +63,7 @@ export function ThemeCustomizer() {
         className="w-full flex items-center justify-between gap-2 px-4 py-3 min-h-[44px] text-left text-[12px] font-bold tracking-[0.04em] text-[#333] dark:text-white hover:bg-[#F5F5F3] dark:hover:bg-[#2a2a2a]"
       >
         <span className="flex items-center gap-2">
-          <span className="relative w-5 h-5 rounded-full overflow-hidden border border-black/10 dark:border-white/20" aria-hidden="true">
+          <span className="relative w-5 h-5 rounded-full overflow-hidden" aria-hidden="true">
             <span className="absolute -inset-[30%]" style={{ background: "conic-gradient(red,yellow,lime,cyan,blue,magenta,red)" }} />
           </span>
           Customize colors{active ? " (active)" : ""}
@@ -85,7 +85,7 @@ export function ThemeCustomizer() {
               if (e.key === "ArrowRight" || e.key === "ArrowUp") setCustom({ hue: (custom.hue + 5) % 360 });
               if (e.key === "ArrowLeft" || e.key === "ArrowDown") setCustom({ hue: (custom.hue + 355) % 360 });
             }}
-            className="relative mx-auto w-40 h-40 rounded-full cursor-crosshair touch-none border border-black/10 dark:border-white/15"
+            className="relative mx-auto w-40 h-40 rounded-full cursor-crosshair touch-none"
             style={{ background: "radial-gradient(circle, #808080 0%, rgba(128,128,128,0) 70%), conic-gradient(from 0deg, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00)" }}
           >
             <span
@@ -100,7 +100,7 @@ export function ThemeCustomizer() {
           {slider("Tint (lighter)", "tint", 60, `linear-gradient(90deg,hsl(${custom.hue},${custom.saturation}%,50%),#fff)`)}
 
           <div className="flex items-center gap-2">
-            <span className="w-8 h-8 rounded-md border border-black/10 dark:border-white/20 flex-shrink-0" style={{ background: hex }} aria-hidden="true" />
+            <span className="w-8 h-8 rounded-md flex-shrink-0" style={{ background: hex }} aria-hidden="true" />
             <input
               value={hexDraft || hex}
               onChange={(e) => applyHex(e.target.value)}

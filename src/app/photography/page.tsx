@@ -28,6 +28,7 @@ import { VideoCarousel, VideoModal } from "@/components/events/EventsVideo";
 import { PHOTO_MIXERS_RAW } from "@/lib/data/events";
 import { themeColor } from "@/lib/theme-colors";
 import PageLoadGate from "@/components/PageLoadGate";
+import FirstShootPromo from "@/components/FirstShootPromo";
 import { FEATURED_MODEL_COVERS, PHOTOGRAPHY_CAROUSEL_1, PHOTOGRAPHY_CAROUSEL_2, PHOTOGRAPHY_CAROUSEL_3 } from "@/lib/data/photography-carousels";
 
 const MODEL_SLIDES = [
@@ -107,6 +108,7 @@ useEffect(() => {
 return (
   <PageLoadGate label="Loading photography">
   <main className="pb-0 bg-white dark:bg-[#111]">
+  <FirstShootPromo />
   {/* Structured data for this route now lives in layout.tsx, merged with
       the offer catalog that used to be duplicated here as a second,
       conflicting Service schema (different name, different areaServed
@@ -210,7 +212,7 @@ return (
 
 {/* ═══ BRAND MARQUEE ═══ */}
   <section className="py-3 sm:py-6">
-  <EnhancedMarquee speed="semislow" pauseOnHover gradientFade className="bg-white dark:bg-[#1C1C1E]">
+  <EnhancedMarquee speed="semislow" pauseOnHover className="bg-white dark:bg-[#1C1C1E]">
     {/* 2026-12-19 (Claude): was missing BOUDOIR (had the stale "INTIMATE"
         name instead -- see ALBUMS in src/lib/data/photography.ts for the
         same bug) and 5 whole categories (PORTRAITS, CONCERTS, STREET,
@@ -557,7 +559,7 @@ return (
   <div className="max-w-6xl mx-auto px-6 text-center mb-4">
    <h2 className="text-[1.5rem] sm:text-[1.75rem] md:text-[2rem] lg:text-[2.5rem] font-heading font-black text-[#333] dark:text-white tracking-[0.1em] uppercase mb-4">Clients</h2>
   </div>
-  <LogoCarousel items={CLIENT_LOGOS_RAW} speed={0.575} />
+  <LogoCarousel items={CLIENT_LOGOS_RAW} speed={0.7475} />
  </section>
  </ScrollReveal>
 
@@ -565,8 +567,7 @@ return (
  <ScrollReveal animation="fadeUp" delay={0.05}>
  <section className="py-12 lg:py-16 bg-[#F5F5F3] dark:bg-[#252528]">
   <div className="max-w-3xl mx-auto px-6 text-center">
-   <p className="text-[#DF3131] text-[12px] font-heading font-bold tracking-[0.18em] uppercase mb-2">Behind the Lens</p>
-   <h2 className="text-[1.5rem] sm:text-[1.75rem] md:text-[2rem] lg:text-[2.5rem] font-heading font-black text-[#333] dark:text-[#e0e0e0] tracking-[0.08em] uppercase mb-3">The Kit Behind the Shots</h2>
+   <h2 className="text-[1.5rem] sm:text-[1.75rem] md:text-[2rem] lg:text-[2.5rem] font-heading font-black text-[#333] dark:text-[#e0e0e0] tracking-[0.08em] uppercase mb-3">Behind the Lens</h2>
    <p className="text-[15px] sm:text-[16px] text-[#666] dark:text-white/60 leading-relaxed max-w-xl mx-auto mb-6">
      Camera, lighting, audio, and print gear, plus studio access through FD Photo Studio for bigger productions.
    </p>

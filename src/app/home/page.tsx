@@ -17,6 +17,7 @@ import TextMaskReveal from "@/components/TextMaskReveal";
 import MagneticElement from "@/components/MagneticElement";
 import EnhancedMarquee from "@/components/EnhancedMarquee";
 import CountUp from "@/components/CountUp";
+import FirstShootPromo from "@/components/FirstShootPromo";
 
 import TextSplit from "@/components/TextSplit";
 import ImageReveal from "@/components/ImageReveal";
@@ -68,6 +69,7 @@ export default function HomePage() {
   return (
   <main className="pt-0">
   <HomeVideoReadiness items={ALL_HOME_CAROUSEL_ITEMS} readinessId="home-carousel-videos" />
+  <FirstShootPromo />
   <script
    type="application/ld+json"
    dangerouslySetInnerHTML={{
@@ -146,10 +148,6 @@ export default function HomePage() {
          <p className="text-white/70 text-[14px] sm:text-lg leading-relaxed mb-8 sm:mb-10 max-w-xs sm:max-w-sm mx-auto text-center">
        Photography and brand design in Los Angeles. Book a session or a project.
        </p>
-       <p className="text-white/75 text-[12px] sm:text-[13px] mb-6 sm:mb-8 -mt-4 sm:-mt-6 text-center">
-       New clients: first shoot 50% off with code{" "}
-       <Link href="/booking?promo=FIRSTSHOOT50" className="text-[#DF3131] font-bold underline underline-offset-2">FIRSTSHOOT50</Link>
-       </p>
        </GyroTilt>
 <div className="flex flex-wrap gap-3 justify-center w-full px-2">
       <MagneticElement tag="div" strength={0.25}>
@@ -175,12 +173,14 @@ export default function HomePage() {
         page's own stat block said 11,000+ for the same catalog -- a lead
         comparing the two pages would notice they don't agree. Matched to the
         photography page's number since that's the dedicated source for it. */}
-    <ul className="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-2 sm:grid-cols-4 gap-6 sm:gap-4 text-center list-none">
+    <ul className="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-6 sm:gap-4 text-center list-none">
       {[
         { stat: "90+", label: "Events Produced" },
         { stat: "45+", label: "Clients Served" },
         { stat: "200k+", label: "Photos Delivered" },
         { stat: "13+", label: "Years Running" },
+        { stat: "369", label: "Designs Shipped" },
+        { stat: "300+", label: "Albums Delivered" },
       ].map((t) => (
         <li key={t.label} className="flex flex-col items-center">
           <CountUp value={t.stat} className="text-[#C9A227] font-heading font-black text-[26px] sm:text-[32px] leading-none" />
@@ -192,7 +192,7 @@ export default function HomePage() {
 
 {/* ═══ BRAND MARQUEE ═══ */}
   <section className="py-3 sm:py-6">
-  <EnhancedMarquee speed="semislow" pauseOnHover gradientFade className="bg-white dark:bg-[#1C1C1E]">
+  <EnhancedMarquee speed="semislow" pauseOnHover className="bg-white dark:bg-[#1C1C1E]">
     {(["PHOTOGRAPHY","DESIGN","PRINT","WEB","VIDEO","EVENTS","BRANDING"] as const).map((word, i) => {
       const M = ["text-[#DF3131]", "text-[#111] dark:text-white", "marquee-outline", "text-[#6E6E6E] dark:text-[#666]"];
       return (

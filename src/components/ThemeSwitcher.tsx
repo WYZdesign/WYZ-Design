@@ -49,7 +49,7 @@ export function ThemeSwitcher({ compact = false, stretch = false }: { compact?: 
         aria-expanded={open}
       >
         <span
-          className={`relative h-5 rounded-full overflow-hidden border border-black/10 dark:border-white/15 shadow-sm ${stretch ? "flex-1 w-full" : "w-8 flex-shrink-0"}`}
+          className={`relative h-5 rounded-full overflow-hidden ${stretch ? "flex-1 w-full" : "w-8 flex-shrink-0"}`}
           aria-hidden="true"
         >
           <span
@@ -92,7 +92,7 @@ export function ThemeSwitcher({ compact = false, stretch = false }: { compact?: 
                   }`}
                 >
                   <span className="relative block w-full h-5">
-                    <span className="absolute inset-0 rounded-full overflow-hidden border border-black/10 dark:border-white/15 shadow-sm">
+                    <span className="absolute inset-0 rounded-full overflow-hidden">
                       <span
                         className="absolute -inset-[35%]"
                         style={{ background: `linear-gradient(90deg, ${pair.primary} 50%, ${t.swatch} 50%)` }}

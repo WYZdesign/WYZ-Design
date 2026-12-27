@@ -99,7 +99,7 @@ export function VideoModal({ video, title, onClose }: { video: string; title: st
   );
 }
 
-export function VideoCarousel({ items, onPlay }: { items: { title: string; video: string }[]; onPlay?: (item: { title: string; video: string }) => void }) {
+export function VideoCarousel({ items, onPlay, direction = "left" }: { items: { title: string; video: string }[]; onPlay?: (item: { title: string; video: string }) => void; direction?: "left" | "right" }) {
   const trackRef = useRef<HTMLDivElement>(null);
   const wrapRef = useRef<HTMLDivElement>(null);
   const offsetRef = useRef(0);
@@ -152,7 +152,7 @@ export function VideoCarousel({ items, onPlay }: { items: { title: string; video
      periodRef.current = period;
    }
    if (period > 0) {
-     offsetRef.current = wrapLoopOffset(offsetRef.current - 0.575, period);
+     offsetRef.current = wrapLoopOffset(offsetRef.current + (direction === "right" ? 0.575 : -0.575), period);
      el.style.transform = `translateX(${offsetRef.current}px)`;
    }
   }
@@ -160,7 +160,7 @@ export function VideoCarousel({ items, onPlay }: { items: { title: string; video
   };
   raf = requestAnimationFrame(tick);
   return () => cancelAnimationFrame(raf);
-  }, [copies, items.length]);
+  }, [copies, items.length, direction]);
 
   useEffect(() => {
     const wrap = wrapRef.current;

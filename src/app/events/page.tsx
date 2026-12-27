@@ -173,7 +173,7 @@ const [heroVideo, setHeroVideo] = useState<string | null>(null);
 
 {/* ═══ EVENTS MARQUEE ═══ */}
   <section className="py-3 sm:py-6">
-  <EnhancedMarquee speed="semislow" pauseOnHover gradientFade className="bg-white dark:bg-[#1C1C1E]">
+  <EnhancedMarquee speed="semislow" pauseOnHover className="bg-white dark:bg-[#1C1C1E]">
     {(["CONCERTS","DIY SHOWS","MIXERS","ART SHOWS","RECAPS","LIVE COVERAGE"] as const).map((word, i) => {
       const M = ["text-[#DF3131]", "text-[#111] dark:text-white", "marquee-outline", "text-[#6E6E6E] dark:text-[#666]"];
       return (
@@ -224,7 +224,7 @@ const [heroVideo, setHeroVideo] = useState<string | null>(null);
 
   {/* ═══ 5. Client Events Carousel ═══ */}
   <ScrollReveal animation="fadeUp" delay={0.1}>
-  <div className="mb-12 max-w-[130rem] mx-auto px-6 lg:px-12">
+  <div className="mt-16 sm:mt-24 mb-12 max-w-[130rem] mx-auto px-6 lg:px-12">
   <div className="text-center mb-4">
    <h2 className="text-[1.5rem] sm:text-[1.75rem] md:text-[2rem] lg:text-[2.5rem] font-heading font-black text-[#333] dark:text-[#e0e0e0] tracking-[0.08em] mb-2">CLIENT EVENTS</h2>
    <Link href="/events/client-events" className="inline-block text-[11px] sm:text-[12px] font-bold tracking-[0.15em] uppercase text-[#DF3131] hover:underline mb-2">
@@ -232,13 +232,13 @@ const [heroVideo, setHeroVideo] = useState<string | null>(null);
    </Link>
   </div>
   </div>
-  <VideoCarousel items={shuffledClientEvents} onPlay={(v) => setModalVideo(v)} />
+  <VideoCarousel items={shuffledClientEvents} onPlay={(v) => setModalVideo(v)} direction="right" />
   </ScrollReveal>
 
   {/* ═══ 5b. Photo Mixers Carousel (renders once PHOTO_MIXERS_RAW has entries) ═══ */}
   {shuffledMixers.length > 0 && (
   <ScrollReveal animation="fadeUp" delay={0.1}>
-  <div className="mb-12 max-w-[130rem] mx-auto px-6 lg:px-12">
+  <div className="mt-16 sm:mt-24 mb-12 max-w-[130rem] mx-auto px-6 lg:px-12">
   <div className="text-center mb-4">
    <h2 className="text-[1.5rem] sm:text-[1.75rem] md:text-[2rem] lg:text-[2.5rem] font-heading font-black text-[#333] dark:text-[#e0e0e0] tracking-[0.08em] mb-2">PHOTO MIXERS</h2>
    <Link href="/events/photo-mixers" className="inline-block text-[11px] sm:text-[12px] font-bold tracking-[0.15em] uppercase text-[#DF3131] hover:underline mb-2">

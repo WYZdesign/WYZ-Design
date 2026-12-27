@@ -1,20 +1,17 @@
 import { HERO_IMAGES_RAW, DESIGN_SHOWCASE_RAW, MODELS_RAW_RECORDS, CLIENT_LOGOS_RAW, LOGO_INTROS_RAW } from "./home";
 import { isNsfwPath } from "@/lib/nsfw-constants";
 
-// Gallery order: photography -> logo-intro video, repeating evenly on
-// every home-page carousel, starting with photography. Which photo/intro
-// lands in each slot of its type is shuffled (seeded here for SSR,
-// reshuffled per carousel on the client by SmoothCarousel's
-// shuffleOnMount), but the 2-way pattern never changes.
+// Gallery order: 3 photography tiles then 1 logo-intro video, repeating
+// evenly on every home-page carousel, starting with photography. Which
+// photo/intro lands in each slot of its type is shuffled (seeded here for
+// SSR, reshuffled per carousel on the client by SmoothCarousel's
+// shuffleOnMount), but the 3-photos-per-video pattern never changes.
 //
-// 2026-12-26 (Claude): per direct instruction (re-confirmed after a
-// WYZMiND follow-up briefly reintroduced a 3-way photo/design/video cycle,
-// and a prior Round 17 instruction had it as photo/design only with no
-// video) -- home carousels are photography + logo-intro video only now.
-// No design/graphic tiles. designPool/designSet are still computed below
-// purely so logoIntroPool keeps excluding anything that's also a design
-// asset used elsewhere (keeps the three pools disjoint); design tiles
-// themselves are no longer part of the carousel output.
+// 2026-12-26: per Torree's direct instruction, the intro videos now appear
+// every 3 photos. No design/graphic tiles. designPool/designSet are still
+// computed below purely so logoIntroPool keeps excluding anything that's
+// also a design asset used elsewhere (keeps the pools disjoint); design
+// tiles themselves are not part of the carousel output.
 //
 // 2026-12-24 (site session): the three home carousels used to build their
 // pools independently, so the same asset appeared in two or even all three
@@ -80,7 +77,7 @@ export const HOME_CAROUSEL_POOLS = {
 function buildHomeCarousels(): [MixedCarouselItem[], MixedCarouselItem[], MixedCarouselItem[]] {
   const photos = seededShuffle(photoPool, 101);
   const logoIntros = seededShuffle(logoIntroPool, 303);
-  const totalCycles = Math.min(photos.length, logoIntros.length);
+  const totalCycles = Math.min(Math.floor(photos.length / 3), logoIntros.length);
   const roundsPerCarousel = Math.floor(totalCycles / 3);
   const remainder = totalCycles % 3;
 
@@ -91,6 +88,8 @@ function buildHomeCarousels(): [MixedCarouselItem[], MixedCarouselItem[], MixedC
     const rounds = roundsPerCarousel + (c < remainder ? 1 : 0);
     const out: MixedCarouselItem[] = [];
     for (let i = 0; i < rounds; i++) {
+      out.push({ src: photos[p++], type: "photography" });
+      out.push({ src: photos[p++], type: "photography" });
       out.push({ src: photos[p++], type: "photography" });
       out.push({ src: logoIntros[v++], type: "logo-intro" });
     }

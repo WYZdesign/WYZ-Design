@@ -82,7 +82,9 @@ export default function Footer() {
     finally { setSubscribing(false); }
   };
 
-  const footerBg = "relative bg-[#111] dark:bg-[#111]";
+  // overflow-hidden keeps the scale(1.18) footer video clipped inside its own
+  // section so it can never bleed upward over the newsletter bar.
+  const footerBg = "relative overflow-hidden bg-[#111] dark:bg-[#111]";
   const videoBg = (
     <>
       <div className="absolute inset-0 wyz-red-gradient dark:wyz-red-gradient-light" />

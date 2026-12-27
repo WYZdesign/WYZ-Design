@@ -944,6 +944,43 @@ select:focus-visible {
   color: #FF8080 !important;
 }
 
+/* Range sliders (theme customizer + any others): clean full-bleed gradient
+   track, no visible border/edge, fully rounded custom thumb. */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 16px;
+  border: 0 !important;
+  border-radius: 9999px !important;
+  background-clip: padding-box;
+  cursor: pointer;
+  accent-color: var(--wyz-primary, #DF3131);
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #fff;
+  border: 2px solid var(--wyz-primary, #DF3131);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  cursor: pointer;
+}
+input[type="range"]::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #fff;
+  border: 2px solid var(--wyz-primary, #DF3131);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  cursor: pointer;
+}
+input[type="range"]::-moz-range-track {
+  background: transparent;
+  border: 0;
+}
+
 /* Direct var(--wyz-primary-hover) text is tuned for white (5.5:1) but drops to ~1.9:1 on dark
    surfaces — boost to the same var(--wyz-primary) used for DF3131 in dark mode. */
 .dark [class*="text-[#C00000]"] {

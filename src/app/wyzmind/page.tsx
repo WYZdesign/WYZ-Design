@@ -162,8 +162,8 @@ export default function WYZMiNDPage() {
     <div className="relative z-10 pt-32 lg:pt-40">
             <p className="text-[#DF3131] text-[13px] font-heading font-bold tracking-[0.2em] uppercase mb-2">WYZMiND</p>
  <h1 className="wz-stack text-[1.75rem] sm:text-[2.5rem] md:text-[3.5rem] font-heading font-black tracking-[0.05em] text-white mb-6 sm:mb-8" style={{ lineHeight: 0.9, overflowWrap: "break-word" }}>
-               creative<br />
-               <span className="text-[#DF3131]">AI Brain</span>
+               your own<br />
+               <span className="text-[#DF3131]">Second Brain</span>
              </h1>
             <p className="text-white/70 text-[16px] sm:text-lg max-w-md sm:max-w-xl mx-auto leading-relaxed">
               The behind-the-scenes system that keeps WYZ Design running, plus custom builds for studios, agencies, and small teams that need the same kind of setup.

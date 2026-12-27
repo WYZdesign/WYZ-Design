@@ -67,21 +67,18 @@ export function ParallaxHero() {
         <p className="wz-on-dark text-[#DF3131] text-[11px] sm:text-[13px] font-heading font-bold tracking-[0.3em] uppercase mb-2" style={{ opacity: Math.max(0, 1 - scrollY / 400) }}>
           Dying Breed Crew
         </p>
-        <div className="inline-block w-fit text-center">
-          <h1 className="text-center whitespace-nowrap text-[1.15rem] min-[400px]:text-[1.5rem] sm:text-[2.2rem] md:text-[3.2rem] lg:text-[3.5rem] xl:text-[4.2rem] font-heading font-black leading-[0.9] tracking-[0.05em] mb-2 sm:mb-3"
-          /* 2026-12-26 (Claude): the jump straight from md (3.2rem) to lg
-             (4.2rem) at exactly the 1024px breakpoint overflowed this
-             whitespace-nowrap line badly from ~1024px up to ~1150px --
-             real viewport widths (common laptop + OS scaling combos).
-             4.2rem only has room to breathe from ~1280px (xl) up; lg now
-             gets an intermediate step that fits. Same fix applied to the
-             subtitle below it, scaled by the same ratio. */ style={{ opacity: Math.max(0, 1 - scrollY / 500), transform: `translateY(${scrollY * 0.15}px)` }}>
-            <span className="text-white">LAST OF A </span>
-            <span className="text-[#DF3131]">DYING BREED</span>
+        {/* 2026-12-26: three-line hero, all lines stretched to the exact same
+            width by scaling each line's font-size against the container
+            (cqw). Ratios measured from the rendered Montserrat 900 glyph
+            widths at letter-spacing 0.05em: "LAST OF A" 608.2px,
+            "DYING BREED" 796.4px, "DYING BUT NEVER DEAD" 1430.7px at 100px.
+            No extra word spacing, no skew. */}
+        <div className="w-full max-w-[1000px] mx-auto text-center" style={{ containerType: "inline-size" }}>
+          <h1 className="text-center font-heading font-black leading-[0.9] mb-2 sm:mb-3" style={{ opacity: Math.max(0, 1 - scrollY / 500), transform: `translateY(${scrollY * 0.15}px)` }}>
+            <span className="block whitespace-nowrap text-white" style={{ fontSize: "16.36cqw", lineHeight: 0.9, letterSpacing: "0.05em" }}>LAST OF A</span>
+            <span className="block whitespace-nowrap text-[#DF3131]" style={{ fontSize: "12.49cqw", lineHeight: 0.9, letterSpacing: "0.05em" }}>DYING BREED</span>
+            <span className="block whitespace-nowrap text-white" style={{ fontSize: "6.95cqw", lineHeight: 0.9, letterSpacing: "0.05em" }}>DYING BUT NEVER DEAD</span>
           </h1>
-          <p className="w-full whitespace-nowrap text-center text-white text-[0.575rem] min-[400px]:text-[0.75rem] sm:text-[1.1rem] md:text-[1.6rem] lg:text-[1.75rem] xl:text-[2.1rem] font-heading font-black tracking-[0.05em] leading-[1] mb-3 sm:mb-6" style={{ textAlign: "justify", textAlignLast: "justify", opacity: Math.max(0, 1 - scrollY / 400) }}>
-            DYING BUT NEVER DEAD
-          </p>
         </div>
         <div className="text-white/50 text-[11px] sm:text-[13px] max-w-lg leading-relaxed min-h-[3em] mb-3" style={{ opacity: Math.max(0, 1 - scrollY / 300) }}>
            <TypewriterText text="Crew-made designs. Quality you can feel. Every piece carries the story." speed={30} />
@@ -300,7 +297,7 @@ export function ProductGrid({ products, onSelect }: { products: Product[]; onSel
           </div>
           <div className="text-center px-1">
             <p className="text-[11px] text-[#666] dark:text-[#aaa] font-bold tracking-[0.12em] uppercase mb-2">{product.category}</p>
-            <h3 className="text-size-9 font-heading font-bold tracking-[0.03em] uppercase text-[#333] dark:text-white leading-tight line-clamp-2 group-hover:text-[#DF3131] transition-colors mb-3">{product.name}</h3>
+            <h3 className="text-[11px] sm:text-[13px] md:text-[15px] lg:text-[17px] font-heading font-bold tracking-[0.03em] uppercase text-[#333] dark:text-white leading-tight group-hover:text-[#DF3131] transition-colors mb-3">{product.name}</h3>
             <p className="text-[#DF3131] font-black text-[11px] whitespace-nowrap">{fmt(product.price)}</p>
             <p className="text-[9px] uppercase tracking-[0.12em] text-[#6B6B6B] dark:text-[#A8A8A8] mt-1">Printed to order</p>
           </div>

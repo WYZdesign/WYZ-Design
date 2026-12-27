@@ -67,16 +67,16 @@ const PACKAGES: Pkg[] = [
   },
   {
     id: "ai_brain_starter",
-    name: "Private AI Brain - Starter",
+    name: "Private Second Brain - Starter",
     price: "$1,200",
-    desc: "A focused private AI setup trained on your core docs and brand assets, for solo practitioners and small teams.",
+    desc: "A focused personal knowledge system built around your core docs and brand assets, for solo practitioners and small teams.",
     href: "#",
   },
   {
     id: "ai_brain_full",
-    name: "Private AI Brain - Full",
+    name: "Private Second Brain - Full",
     price: "$7,500",
-    desc: "Complete private AI knowledge base built on your full body of work, team practices, and creative process.",
+    desc: "Complete private second brain built on your full body of work, team practices, and creative process.",
     href: "#",
   },
 ];
