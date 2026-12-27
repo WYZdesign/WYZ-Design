@@ -16,8 +16,9 @@
 //   incremental progress, and ignores the shared nav/footer chrome
 // - any extra descendants that call useRegisterReadiness(...) also join the
 //   same gate (e.g. a heavy carousel can opt in with readinessId)
-// - scroll is locked while the overlay is up, and a hard failsafe reveals
-//   the page anyway so one slow/broken asset can never trap a visitor.
+// - scroll gestures are blocked only on the overlay itself (never html/body
+//   globally), and a hard failsafe reveals the page anyway so one slow/broken
+//   asset can never trap a visitor.
 import { useEffect, useRef, useState } from "react";
 import { ReadinessProvider, usePageReadiness, useRegisterReadiness } from "@/hooks/usePageReadiness";
 

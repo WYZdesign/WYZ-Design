@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Photography",
-  description: "Professional photography for portraits, events, editorial, and commercial. High-resolution images with 24-hour turnaround. Book your session.",
+  description: "Professional photography for portraits, events, editorial, and commercial. Same-day raw files, full edited album within 72 hours. Book your session.",
   keywords: ["professional photography", "portrait photography", "event photography", "Los Angeles photographer"],
   alternates: { canonical: "https://www.wyzdesign.com/photography" },
   openGraph: {

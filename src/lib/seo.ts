@@ -64,7 +64,7 @@ export const PAGES: Record<string, PageSEO> = {
   },
   photography: {
     title: "Photography",
-    description: "Professional photography services for portraits, events, editorial, and commercial work. High-resolution images with 24-hour turnaround. Book your session now.",
+    description: "Professional photography services for portraits, events, editorial, and commercial work. Same-day raw files, full edited album within 72 hours. Book your session now.",
     path: "/photography",
     keywords: ["professional photography", "portrait photography", "event photography", "Los Angeles photographer", "editorial photography"],
     priority: 0.9,

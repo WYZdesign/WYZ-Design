@@ -25,7 +25,11 @@ describe("loading gates", () => {
     expect(gate).toMatch(/__page_gate_media/);
     expect(gate).toMatch(/querySelectorAll<HTMLElement>\("img, video"\)/);
     expect(gate).toMatch(/failsafeMs/);
-    expect(gate).toMatch(/useSplashScrollLock/);
+    // Scroll is blocked only on the loading overlay itself, never on html/body:
+    // a global lock could outlive the gate on mobile (stuck scroll).
+    expect(gate).not.toMatch(/useSplashScrollLock/);
+    expect(gate).toMatch(/touchmove/);
+    expect(gate).toMatch(/overlayRef/);
   });
 
   it("heavy media pages use the shared loading gate", () => {
