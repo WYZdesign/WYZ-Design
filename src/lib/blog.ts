@@ -51,7 +51,7 @@ export const POSTS: BlogPost[] = [
     date: "December 20, 2026",
     dateISO: "2026-12-20",
     cat: "Business",
-    img: "/images/events/event_1.jpg",
+    img: "/images/events/event_0003.jpg",
     featured: true,
     readTime: "6 min",
     content: [
@@ -85,7 +85,7 @@ export const POSTS: BlogPost[] = [
     date: "October 28, 2026",
     dateISO: "2026-10-28",
     cat: "Events",
-    img: "/images/photo-mixers/FD_ART_1_001.webp",
+    img: "/images/events/event_0002.jpg",
     featured: false,
     readTime: "5 min",
     content: [
@@ -118,7 +118,7 @@ export const POSTS: BlogPost[] = [
     date: "June 15, 2026",
     dateISO: "2026-06-15",
     cat: "Web Design",
-    img: "/images/home/hero_bg.jpg",
+    img: "/images/blog/site-rebuild-2026.jpg",
     featured: false,
     readTime: "5 min",
     content: [
@@ -151,7 +151,7 @@ export const POSTS: BlogPost[] = [
     date: "April 30, 2025",
     dateISO: "2025-04-30",
     cat: "Photography",
-    img: "/images/photography/carousel_1.jpg",
+    img: "/images/fd-studios/Hill/Hill_1.webp",
     featured: false,
     readTime: "5 min",
     content: [
@@ -184,7 +184,7 @@ export const POSTS: BlogPost[] = [
     date: "November 29, 2024",
     dateISO: "2024-11-29",
     cat: "Branding",
-    img: "/images/designs/cover_art_jpegs/Ahmad Cover Art.jpg",
+    img: "/images/home/home_model_1.jpg",
     featured: false,
     readTime: "6 min",
     content: [
@@ -217,7 +217,7 @@ export const POSTS: BlogPost[] = [
     date: "December 26, 2023",
     dateISO: "2023-12-26",
     cat: "Photography",
-    img: "/images/home/home_model_1.jpg",
+    img: "/images/event-flyers/BOW 3 FLyer (Square).jpg",
     featured: false,
     readTime: "5 min",
     content: [
@@ -313,7 +313,7 @@ export const POSTS: BlogPost[] = [
     date: "December 30, 2020",
     dateISO: "2020-12-30",
     cat: "Events",
-    img: "/images/photography/carousel_3.jpg",
+    img: "/images/event-thumbnails/Action_Sack_Vol__5.jpg",
     featured: false,
     readTime: "5 min",
     content: [
@@ -377,7 +377,7 @@ export const POSTS: BlogPost[] = [
     date: "December 31, 2018",
     dateISO: "2018-12-31",
     cat: "Events",
-    img: "/images/event-flyers/BOW 3 FLyer (Square).jpg",
+    img: "/images/event-flyers/Vibrant Vibes Vol. 2.jpg",
     featured: false,
     readTime: "5 min",
     content: [

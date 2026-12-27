@@ -97,8 +97,8 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           <SocialShare title={post.title} url={`${SITE}/blog/${post.slug}`} description={post.excerpt} />
         </div>
 
-        <div className="relative w-full h-[16rem] sm:h-[22rem] lg:h-[26rem] rounded-xl overflow-hidden mb-10">
-          <Image src={post.img} alt={post.title} fill className="object-cover" priority sizes="(max-width: 768px) 100vw, 52rem" />
+        <div className="relative w-full h-[16rem] sm:h-[22rem] lg:h-[26rem] rounded-xl overflow-hidden mb-10 bg-[#0a0a0a]">
+          <Image src={post.img} alt={post.title} fill className="object-contain" priority sizes="(max-width: 768px) 100vw, 52rem" />
           <span className="absolute top-3 right-3 px-3 py-1 bg-[#DF3131] text-white text-[11px] font-bold tracking-[0.1em] uppercase rounded z-10">{post.cat}</span>
         </div>
 

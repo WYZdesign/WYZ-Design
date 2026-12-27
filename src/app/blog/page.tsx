@@ -46,8 +46,8 @@ export default function BlogPage() {
  {/* Hero */}
  <ScrollReveal animation="fadeUp" duration={1}>
  <div className="relative overflow-hidden w-screen ml-[calc(50%-50vw)] mb-12">
-  <div className="grid grid-cols-1 lg:grid-cols-2 min-h-[80vh] max-h-[800px]">
-  <div className="relative overflow-hidden wz-grad-inline" style={{background:"linear-gradient(-45deg, var(--wyz-primary), var(--wyz-primary-hover), #1a1a1a, var(--wyz-primary-hover), var(--wyz-primary))",backgroundSize:"400% 400%",animation:"heroGradBlog 8s ease infinite"}}>
+  <div className="grid grid-cols-1 lg:grid-cols-2 h-[72vh] sm:h-[76vh] lg:h-[80vh] min-h-[480px] max-h-[800px]">
+  <div className="relative overflow-hidden wz-grad-inline" style={{background:"linear-gradient(-45deg, #DF3131, #c02020, #1a1a1a, #8B0000, #DF3131)",backgroundSize:"400% 400%",animation:"heroGradBlog 8s ease infinite"}}>
  <div className="absolute inset-0 opacity-20" style={{backgroundImage:"url(\"data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.3' fill-rule='evenodd'%3E%3Cpath d='M0 40L40 0H20L0 20M40 40V20L20 40'/%3E%3C/g%3E%3C/svg%3E\")"}} />
  <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-8">
  <div className="w-16 h-16 bg-white rounded-full flex items-center justify-center mb-6 shadow-lg">
@@ -58,8 +58,8 @@ export default function BlogPage() {
  </div>
  </div>
   {featured && (
-  <Link href={`/blog/${featured.slug}`} className="hidden lg:block relative overflow-hidden group">
-  <SafeImage src={featured.img} alt={featured.title} className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-700" priority />
+  <Link href={`/blog/${featured.slug}`} className="hidden lg:block relative overflow-hidden group h-full w-full bg-[#0a0a0a]">
+  <SafeImage src={featured.img} alt={featured.title} className="absolute inset-0 w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-700" priority />
   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
   <div className="absolute bottom-0 left-0 right-0 p-10 flex flex-col items-center text-center">
   <span className="inline-flex w-fit px-2 py-1 bg-[#DF3131] text-white text-[11px] font-bold tracking-[0.1em] uppercase mb-1 text-center">Featured</span>
@@ -114,8 +114,8 @@ export default function BlogPage() {
   {pageItems.map((p, i) => (
     <ScrollReveal key={p.id} animation="fadeUp" delay={0.08 * i}>
     <Link href={`/blog/${p.slug}`} className="blog-card group block bg-white dark:bg-[#252528] rounded-xl overflow-hidden border border-[#E2E2E2] dark:border-[#333]">
-      <div className="relative h-56 overflow-hidden">
-      <SafeImage src={p.img} alt={p.title} width={600} className="blog-img w-full h-full object-cover dark:brightness-110" loading="lazy" priority={false} />
+      <div className="relative aspect-[4/3] overflow-hidden bg-[#0a0a0a]">
+      <SafeImage src={p.img} alt={p.title} width={640} className="w-full h-full object-contain dark:brightness-110" loading="lazy" priority={false} />
       {/* 2026-10-10 (Claude, board K14): moved from top-left to top-right per request. */}
       <span className="absolute top-0 inset-x-0 px-3 py-1.5 bg-[#DF3131] text-white text-center text-[11px] font-bold tracking-[0.1em] uppercase z-10 opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 [@media(hover:none)]:opacity-100 transition-opacity duration-300">{p.cat}</span>
       </div>
