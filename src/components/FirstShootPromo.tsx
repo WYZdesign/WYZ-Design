@@ -104,8 +104,8 @@ export default function FirstShootPromo() {
     >
       <div className="relative overflow-hidden border border-white/10 bg-[#111] text-white shadow-[0_24px_60px_-20px_rgba(0,0,0,0.7)]">
         <div className="h-[3px] w-full bg-[#DF3131]" />
-        <div className="p-4 sm:p-5">
-          <div className="mb-3 flex items-start justify-between gap-2">
+        <div className="p-3.5 sm:p-5">
+          <div className="mb-2 sm:mb-3 flex items-start justify-between gap-2">
             <div className="flex min-w-0 items-center gap-2">
               <Image
                 src="/wyz-crown-square.png"
@@ -128,24 +128,24 @@ export default function FirstShootPromo() {
             </button>
           </div>
 
-          <p className="mb-1.5 font-heading text-[10px] font-bold uppercase tracking-[0.24em] text-[#FF6B6B]">
+          <p className="mb-1 font-heading text-[10px] font-bold uppercase tracking-[0.24em] text-[#FF6B6B] sm:mb-1.5">
             New Client Offer
           </p>
-          <p className="mb-2 font-heading text-[22px] font-black uppercase leading-[0.92] tracking-[0.02em] sm:text-[26px]">
+          <p className="mb-1.5 font-heading text-[20px] font-black uppercase leading-[0.92] tracking-[0.02em] sm:mb-2 sm:text-[26px]">
             50% Off Your
             <br />
             First Shoot
           </p>
-          <p className="mb-4 text-[13px] leading-snug text-white/65">
+          <p className="mb-3 text-[12px] leading-snug text-white/65 sm:mb-4 sm:text-[13px]">
             New clients get half off their first session. Apply the code at checkout.
           </p>
 
-          <div className="flex flex-col gap-2.5">
+          <div className="flex flex-col gap-2 sm:gap-2.5">
             <button
               type="button"
               onClick={copyCode}
               aria-label={`Copy promo code ${PROMO_CODE}`}
-              className="group flex w-full items-center justify-between gap-3 border border-dashed border-white/25 bg-white/[0.04] px-3.5 py-3 text-left transition-colors hover:border-[#FF6B6B]/60"
+              className="group flex w-full items-center justify-between gap-3 border border-dashed border-white/25 bg-white/[0.04] px-3.5 py-2.5 text-left transition-colors hover:border-[#FF6B6B]/60 sm:py-3"
             >
               <span className="font-mono text-[14px] font-bold tracking-[0.08em] text-white sm:text-[15px]">
                 {PROMO_CODE}
@@ -157,7 +157,7 @@ export default function FirstShootPromo() {
             <Link
               href="/booking?promo=FIRSTSHOOT50"
               onClick={dismiss}
-              className="flex w-full items-center justify-center gap-2 bg-[#DF3131] px-4 py-3.5 font-heading text-[12px] font-bold uppercase tracking-[0.12em] text-white transition-colors hover:bg-[#B82020]"
+              className="flex w-full items-center justify-center gap-2 bg-[#DF3131] px-4 py-3 font-heading text-[12px] font-bold uppercase tracking-[0.12em] text-white transition-colors hover:bg-[#B82020] sm:py-3.5"
             >
               Book a session <FiArrowRight className="h-3.5 w-3.5" />
             </Link>
