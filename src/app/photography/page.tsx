@@ -230,7 +230,7 @@ return (
   </EnhancedMarquee>
   </section>
   {/* IMAGE CAROUSEL 1 */}
- <section className="py-2">
+ <section className="py-2 wyz-carousel-bleed">
   <AutoScrollRow items={PHOTOGRAPHY_CAROUSEL_1} shuffleOnMount readinessId="photography-carousel-1" />
  </section>
 
@@ -538,7 +538,7 @@ return (
  </ScrollReveal>
 
  {/* IMAGE CAROUSEL 2 */}
- <section className="py-6">
+ <section className="py-6 wyz-carousel-bleed">
   <AutoScrollRow items={PHOTOGRAPHY_CAROUSEL_2} shuffleOnMount />
  </section>
 
@@ -549,7 +549,9 @@ return (
    <h2 className="text-[1.5rem] sm:text-[2.25rem] lg:text-[2.75rem] font-heading font-black text-[#333] dark:text-[#e0e0e0] tracking-[0.06em] uppercase mb-2">FD STUDIO PHOTO MIXERS</h2>
    <p className="text-[15px] text-[#666] dark:text-white/60">Event recaps and mixer highlights. Same-day photo, edits for video.</p>
   </div>
-  <VideoCarousel items={PHOTO_MIXERS_RAW} onPlay={(v) => setModalVideo(v)} />
+  <div className="wyz-carousel-bleed">
+   <VideoCarousel items={PHOTO_MIXERS_RAW} onPlay={(v) => setModalVideo(v)} />
+  </div>
  </section>
  </ScrollReveal>
 
@@ -559,7 +561,9 @@ return (
   <div className="max-w-6xl mx-auto px-6 text-center mb-4">
    <h2 className="text-[1.5rem] sm:text-[1.75rem] md:text-[2rem] lg:text-[2.5rem] font-heading font-black text-[#333] dark:text-white tracking-[0.1em] uppercase mb-4">Clients</h2>
   </div>
-  <LogoCarousel items={CLIENT_LOGOS_RAW} speed={0.7475} />
+  <div className="wyz-carousel-bleed">
+   <LogoCarousel items={CLIENT_LOGOS_RAW} speed={0.7475} />
+  </div>
  </section>
  </ScrollReveal>
 
@@ -597,7 +601,7 @@ return (
  </ScrollReveal>
 
  {/* IMAGE CAROUSEL 3 - bottom above footer */}
- <section className="py-6">
+ <section className="py-6 wyz-carousel-bleed">
    <AutoScrollRow items={PHOTOGRAPHY_CAROUSEL_3} shuffleOnMount />
  </section>
 

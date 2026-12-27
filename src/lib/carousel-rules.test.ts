@@ -6,7 +6,7 @@ import {
   PHOTOGRAPHY_CAROUSEL_2,
   PHOTOGRAPHY_CAROUSEL_3,
 } from "@/lib/data/photography-carousels";
-import { getLoopPeriod, requiredCopies, wrapLoopOffset } from "@/lib/carousel-loop";
+import { getLoopPeriod, requiredCopies, wrapLoopOffset, keepIntactCycles, dropCycleContaining } from "@/lib/carousel-loop";
 
 describe("home carousel rules", () => {
   const carousels = [MIXED_CAROUSEL_1, MIXED_CAROUSEL_2, MIXED_CAROUSEL_3];
@@ -70,6 +70,18 @@ describe("carousel loop math", () => {
     expect(requiredCopies(1440, 2000)).toBe(2);
     expect(requiredCopies(1440, 400)).toBe(5);
     expect(requiredCopies(1440, 0)).toBe(2);
+  });
+
+  it("keeps the 3+1 cycle intact when a tile fails or gets dropped", () => {
+    const cycle = ["p1", "p2", "p3", "v1", "p4", "p5", "p6", "v2"];
+    // One failed photo in the first cycle drops that whole cycle, leaves the second intact.
+    expect(keepIntactCycles(cycle, [true, false, true, true, true, true, true, true], 4)).toEqual(["p4", "p5", "p6", "v2"]);
+    // All good: unchanged.
+    expect(keepIntactCycles(cycle, cycle.map(() => true), 4)).toEqual(cycle);
+    // Dropping an NSFW photo removes its whole aligned cycle, not just the tile.
+    expect(dropCycleContaining(cycle, 1, 4)).toEqual(["p4", "p5", "p6", "v2"]);
+    // Dropping a single-cycle list falls back to removing just the tile rather than empty.
+    expect(dropCycleContaining(["p1", "p2", "p3", "v1"], 0, 4)).toEqual(["p2", "p3", "v1"]);
   });
 
   it("measures one copy from DOM offsets including gaps", () => {

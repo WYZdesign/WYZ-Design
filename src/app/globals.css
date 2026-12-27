@@ -1246,6 +1246,17 @@ a[href*="register"] {
   .hero-banner .absolute.inset-0 { bottom: -1.25rem !important; }
 }
 
+/* Full-bleed carousel strips: always edge to edge so tiles read as sliding in
+   from off the page, even when a carousel sits inside a padded/max-width
+   container. margin calc() breaks out of any centered parent. */
+.wyz-carousel-bleed {
+  width: 100vw !important;
+  max-width: 100vw !important;
+  margin-left: calc(50% - 50vw) !important;
+  margin-right: calc(50% - 50vw) !important;
+  overflow: hidden;
+}
+
 /* ParallaxVideo full width fix */
 .parallax-video-wrapper {
   width: 100vw !important;

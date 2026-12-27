@@ -8,7 +8,7 @@ import { staticSrc } from "@/lib/static-src";
 import NsfwImage from "@/components/NsfwImage";
 import { shuffleArray } from "@/lib/utils";
 import { useRegisterReadiness } from "@/hooks/usePageReadiness";
-import { getLoopPeriod, requiredCopies, wrapLoopOffset } from "@/lib/carousel-loop";
+import { getLoopPeriod, requiredCopies, wrapLoopOffset, keepIntactCycles, dropCycleContaining } from "@/lib/carousel-loop";
 
 const CAROUSEL_H = "h-[232px] sm:h-[338px] md:h-[423px]";
 
@@ -391,7 +391,12 @@ export function SmoothCarousel({ items, className = "", speed = 0.575, direction
       // file never shows up as a gap. Fall back to the full list in the
       // (extremely unlikely) case every single tile failed, so the strip
       // isn't left completely empty.
-      const survivors = finalList.filter((_, idx) => oks[idx]);
+      // Home mixed carousels must keep their 3-photos-then-video cycle: drop
+      // only whole 4-tile cycles when a tile fails so the rhythm never breaks.
+      const isMixedIntro = base.some((it) => typeof it !== "string" && it.type === "logo-intro");
+      const survivors = isMixedIntro
+        ? keepIntactCycles(finalList, oks, 4)
+        : finalList.filter((_, idx) => oks[idx]);
       setList(survivors.length > 0 ? survivors : finalList);
       setPreloadProgress(1);
       setReady(true);
@@ -539,7 +544,14 @@ export function SmoothCarousel({ items, className = "", speed = 0.575, direction
             shift once tiles do mount. */}
         {shouldLoad && repeated.map((item, i) => {
           const src = getSrc(item);
-          const drop = () => setList((prev) => prev.filter((entry) => getSrc(entry) !== src));
+          const drop = () => setList((prev) => {
+            const idx = prev.findIndex((entry) => getSrc(entry) === src);
+            if (idx < 0) return prev;
+            const isMixed = prev.some((it) => typeof it !== "string" && it.type === "logo-intro");
+            return isMixed
+              ? dropCycleContaining(prev, idx, 4)
+              : prev.filter((entry) => getSrc(entry) !== src);
+          });
           return (
             <div key={i} className="group flex-none h-full relative overflow-hidden rounded-sm" onClick={onItemClick && !isVideo(item) ? () => onItemClick(src) : undefined}>
               {isVideo(item) ? (

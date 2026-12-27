@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "https://www.wyzdesign.com/photography" },
   openGraph: {
     title: "Photography | WYZ Design",
-    description: "Professional photography for portraits, events, editorial. 24-hour turnaround.",
+    description: "Professional photography for portraits, events, editorial. Same-day raw files, edited album within 72 hours.",
     url: "https://www.wyzdesign.com/photography",
     siteName: "WYZ Design",
     type: "website",
@@ -27,7 +27,7 @@ export default function PhotographyLayout({ children }: { children: React.ReactN
             "@type": "Service",
             name: "Photography",
             serviceType: "Professional Photography",
-            description: "Professional photography for portraits, events, editorial, and commercial. High-resolution images with 24-hour turnaround.",
+            description: "Professional photography for portraits, events, editorial, and commercial. Same-day raw files, full edited album within 72 hours.",
             provider: { "@id": "https://www.wyzdesign.com/#organization" },
             areaServed: ["Los Angeles", "United States"],
             url: "https://www.wyzdesign.com/photography",
