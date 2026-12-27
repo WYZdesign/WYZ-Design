@@ -117,6 +117,7 @@ export default function PackagesPage() {
         <div className="text-center mb-12">
           <p className="text-[#DF3131] font-heading font-bold tracking-[0.25em] uppercase text-[11px] sm:text-[12px] mb-3">Work With WYZ Design</p>
           <h1 className="font-heading font-black uppercase tracking-[0.08em] text-[#333] dark:text-white text-[1.75rem] sm:text-[2.4rem] lg:text-[3rem] mb-4 leading-tight">Packages</h1>
+          <span className="wz-gold-rule mb-4" aria-hidden="true" />
           <p className="text-[15px] sm:text-base text-[#666] dark:text-white/60 max-w-2xl mx-auto leading-relaxed">
             Pick the package that fits where you are right now. Secure checkout through Stripe. Not sure which one? Book a free 30-minute consult.
           </p>

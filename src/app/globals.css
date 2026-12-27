@@ -956,6 +956,34 @@ select:focus-visible {
   .wyz-promo-in { animation: none; }
 }
 
+/* Subtle gold accents (site secondary color) */
+.wz-gold-rule {
+  display: block;
+  width: 56px;
+  height: 2px;
+  margin: 14px auto 0;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, transparent, var(--wyz-secondary, #C9A227) 30%, var(--wyz-secondary, #C9A227) 70%, transparent);
+  opacity: 0.85;
+}
+main p[class*="uppercase"][class*="tracking-[0.25em]"]::before,
+main p[class*="uppercase"][class*="tracking-[0.22em]"]::before,
+main p[class*="uppercase"][class*="tracking-[0.2em]"]::before,
+main p[class*="uppercase"][class*="tracking-[0.18em]"]::before,
+main span:not([class*="inline-flex"])[class*="uppercase"][class*="tracking-[0.25em]"]::before,
+main span:not([class*="inline-flex"])[class*="uppercase"][class*="tracking-[0.22em]"]::before,
+main span:not([class*="inline-flex"])[class*="uppercase"][class*="tracking-[0.2em]"]::before,
+main span:not([class*="inline-flex"])[class*="uppercase"][class*="tracking-[0.18em]"]::before {
+  content: "";
+  display: inline-block;
+  width: 16px;
+  height: 1px;
+  margin-right: 8px;
+  vertical-align: middle;
+  background: var(--wyz-secondary, #C9A227);
+  opacity: 0.9;
+}
+
 /* Range sliders (theme customizer + any others): clean full-bleed gradient
    track, no visible border/edge, fully rounded custom thumb. */
 input[type="range"] {

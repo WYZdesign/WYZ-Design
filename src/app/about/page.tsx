@@ -220,6 +220,7 @@ export default function AboutPage() {
 <h2 className="text-[2.28rem] sm:text-[2.622rem] lg:text-[3.42rem] font-heading font-black text-[#333] dark:text-white tracking-[0.08em] uppercase text-center mb-4">
                THE <span className="text-[#DF3131]">BRANDS</span>
 </h2>
+            <span className="wz-gold-rule" aria-hidden="true" />
             <p className="text-[#666] dark:text-white/70 text-[15px] text-center mb-12 max-w-2xl mx-auto">
               Under the WYZ Design umbrella, three distinct brands serve different parts of the creative ecosystem.
             </p>
@@ -246,6 +247,7 @@ export default function AboutPage() {
             <h2 className="text-[1.8rem] sm:text-[2.2rem] lg:text-[3rem] font-heading font-black text-white tracking-[0.08em] uppercase text-center mb-4">
               WHAT WE <span className="text-[#DF3131]">STAND FOR</span>
             </h2>
+            <span className="wz-gold-rule" aria-hidden="true" />
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
               {VALUES.map((v, i) => (
                 <div key={i} className="text-center p-6">

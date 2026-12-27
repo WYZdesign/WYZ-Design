@@ -254,13 +254,24 @@ export function VideoCarousel({ items, onPlay, direction = "left" }: { items: { 
    {list.map((v, i) => (
    <div key={i} className={`flex-none ${CAROUSEL_H} flex items-center justify-center bg-black group cursor-pointer hover-lift`} onClick={() => onPlay?.(v)} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onPlay?.(v); } }} role="group" tabIndex={0} aria-label={`Play ${v.title}`}>
 <div className="relative overflow-hidden h-full w-auto max-w-[80vw]">
+   {/* Natural-aspect poster image: gives the tile its exact dimensions from
+       the thumbnail itself, so the preview never renders stretched while the
+       video element has no metadata yet (preload="none"). The real video
+       fades in over it on hover when playback starts. */}
+   {/* eslint-disable-next-line @next/next/no-img-element */}
+   <img
+   src={videoThumb(v.video)}
+   alt=""
+   aria-hidden="true"
+   className="h-full w-auto max-w-[80vw] object-contain pointer-events-none select-none transition-opacity duration-200 group-hover:opacity-0"
+   onError={(e) => { e.currentTarget.style.setProperty("visibility", "hidden"); }}
+   />
    <video
    src={v.video}
-   poster={videoThumb(v.video)}
     muted
     preload="none"
     data-video-id={v.title}
-    className="h-full w-auto max-w-[80vw] object-contain group-hover:scale-[1.02] transition-transform duration-500"
+    className="absolute inset-0 w-full h-full object-contain opacity-0 group-hover:opacity-100 group-hover:scale-[1.02] transition-all duration-300"
    ref={(el) => { if (el) { el.volume = 0.3; } }}
    onLoadedMetadata={(e) => { e.currentTarget.currentTime = 6; }}
    onMouseEnter={(e) => {

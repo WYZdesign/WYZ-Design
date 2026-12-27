@@ -345,7 +345,8 @@ export default function HomePage() {
   {spTab === "plans" && (
   <div className="max-w-2xl mx-auto text-center animate-fadeIn">
     <h2 className="text-[1.5rem] sm:text-[2rem] font-heading font-black text-[#333] dark:text-white tracking-[0.1em] uppercase mb-4">Pricing Plans</h2>
-    <p className="text-[#666] dark:text-white/60 text-[15px] mb-8">Monthly plans from $250. Each plan includes design time, revisions, and priority booking.</p>
+    <span className="wz-gold-rule" aria-hidden="true" />
+    <p className="text-[#666] dark:text-white/60 text-[15px] mb-8 mt-4">Monthly plans from $250. Each plan includes design time, revisions, and priority booking.</p>
     <Link href="/services#plans" className="inline-block px-8 py-4 bg-[#DF3131] text-white font-heading font-bold tracking-[0.12em] uppercase text-[13px] hover:bg-[#B82020] transition-all ripple">See plans and prices</Link>
   </div>
   )}

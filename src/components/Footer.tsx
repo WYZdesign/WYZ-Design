@@ -108,6 +108,7 @@ export default function Footer() {
 
   return (
     <footer aria-label="Site footer" data-chat-avoid className="relative overflow-hidden bg-[#111] dark:bg-[#111]">
+      <div aria-hidden="true" className="h-px w-full bg-gradient-to-r from-transparent via-[#C9A227]/70 to-transparent" />
       {/* Newsletter banner */}
       <div className="bg-[#111] dark:bg-[#111]">
         <div className="max-w-[115rem] mx-auto px-6 lg:px-12 py-20 sm:py-24 lg:py-32 flex flex-col md:flex-row items-center justify-between gap-10 md:gap-16">

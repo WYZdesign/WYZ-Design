@@ -252,7 +252,7 @@ return (
    <Link href="/model-archive" className="inline-block px-8 py-4 border-2 border-[#333] text-[#333] text-[12px] font-bold tracking-[0.12em] text-center hover:bg-[#333] hover:text-white transition-all hover:scale-[1.02]">
   ARCHIVE
   </Link>
-   <Link href="/photography/archive" className="inline-block px-8 py-4 border-2 border-[#333] text-[#333] text-[12px] font-bold tracking-[0.12em] text-center hover:bg-[#333] hover:text-white transition-all hover:scale-[1.02]">
+   <Link href="/photography/archive" className="inline-block px-8 py-4 border-2 border-[#111] bg-[#111] text-white text-[12px] font-bold tracking-[0.12em] text-center hover:bg-[#333] hover:border-[#333] hover:text-white transition-all hover:scale-[1.02]">
   BY DATE
   </Link>
  <button
@@ -269,15 +269,15 @@ return (
 {/* Model Count Stats */}
   <div className="flex flex-wrap gap-x-5 sm:gap-x-8 gap-y-3 justify-center">
   <div className="text-center">
-  <p className="text-[2.5rem] font-heading font-black text-[#DF3131]">90+</p>
+  <p className="text-[2.5rem] font-heading font-black text-[#8C6A1D]">90+</p>
   <p className="text-[14px] text-[#666] tracking-[0.1em] uppercase">Models</p>
   </div>
   <div className="text-center">
-  <p className="text-[2.5rem] font-heading font-black text-[#DF3131]">300+</p>
+  <p className="text-[2.5rem] font-heading font-black text-[#8C6A1D]">300+</p>
   <p className="text-[14px] text-[#666] tracking-[0.1em] uppercase">Albums</p>
   </div>
   <div className="text-center">
-  <p className="text-[2.5rem] font-heading font-black text-[#DF3131]">200k+</p>
+  <p className="text-[2.5rem] font-heading font-black text-[#8C6A1D]">200k+</p>
   <p className="text-[14px] text-[#666] tracking-[0.1em] uppercase">Photos</p>
   </div>
   </div>
@@ -546,7 +546,7 @@ return (
  <ScrollReveal animation="fadeUp" delay={0.05}>
  <section className="py-12 lg:py-16 bg-[#F5F5F3] dark:bg-[#252528]">
   <div className="max-w-[130rem] mx-auto px-6 lg:px-12 text-center mb-6">
-   <h2 className="text-[1.75rem] sm:text-[2.25rem] lg:text-[2.75rem] font-heading font-black text-[#333] dark:text-[#e0e0e0] tracking-[0.08em] uppercase mb-2">VIDEO</h2>
+   <h2 className="text-[1.5rem] sm:text-[2.25rem] lg:text-[2.75rem] font-heading font-black text-[#333] dark:text-[#e0e0e0] tracking-[0.06em] uppercase mb-2">FD STUDIO PHOTO MIXERS</h2>
    <p className="text-[15px] text-[#666] dark:text-white/60">Event recaps and mixer highlights. Same-day photo, edits for video.</p>
   </div>
   <VideoCarousel items={PHOTO_MIXERS_RAW} onPlay={(v) => setModalVideo(v)} />
