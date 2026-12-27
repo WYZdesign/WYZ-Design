@@ -206,7 +206,22 @@ export default function PhotographyArchivePage() {
   }, [active, images.length, idx]);
 
   return (
-    <PageLoadGate label="Loading photo archive" waitForAllMedia mediaCapMs={45000} failsafeMs={45000}>
+    // 2026-12-27 (Claude): this was `waitForAllMedia mediaCapMs={45000}
+    // failsafeMs={45000}` -- the only page on the site with either prop
+    // set that high (every sibling gallery page -- /photography,
+    // /photography/[category], /merch, /designs, /events/* -- uses the
+    // plain default, which only waits on media already in the viewport).
+    // With 301 dated albums' worth of cover images + the NSFW-scan
+    // readiness below both gated behind it, this page was genuinely
+    // hitting close to the full 45-second ceiling on a fresh load,
+    // leaving visitors staring at a blank spinner for that long before
+    // anything appeared. The component's own blur-pending state is
+    // already a safe resting state for unscanned images (see
+    // PageLoadGate.tsx's media-readiness comment), so there's no safety
+    // reason to hold the reveal that long -- reverted to the default
+    // visible-media-only gating + the component's normal 4s/6s caps,
+    // matching every other gallery page.
+    <PageLoadGate label="Loading photo archive">
     <main className="min-h-screen bg-page text-heading">
       <ArchiveScanReadiness />
       <section className="relative overflow-hidden pt-28 pb-14 md:pt-36 md:pb-20">

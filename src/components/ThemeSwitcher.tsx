@@ -40,6 +40,90 @@ export function ThemeSwitcher({ compact = false, stretch = false }: { compact?: 
 
   const currentPair = mode === "dark" ? theme.dark : theme.light;
 
+  // 2026-12-27 (Claude): on the mobile side-panel instance (`stretch`),
+  // the dropdown used to be an `absolute` overlay that floated on top of
+  // the Rewards/Cart row and nav links below it -- Torree asked for the
+  // panel content to slide the rest of the menu down when it opens (and
+  // slide back up when it closes) instead of covering it. Swapped that
+  // one instance to an inline grid-rows height transition (same technique
+  // already used for the panel's own account-section collapse above in
+  // Navbar.tsx) so it participates in normal layout flow. The plain and
+  // `compact` instances (desktop header, mobile top bar) keep the
+  // original absolute dropdown -- those sit in a fixed-height bar where
+  // pushing content down isn't wanted, and weren't part of what was
+  // asked.
+  const panel = (
+    <>
+      <div className="p-4 border-b border-[#E2E2E2] dark:border-[#444] flex items-center justify-between">
+        <div>
+          <h3 className="font-heading font-black text-[#333] dark:text-white text-[14px] tracking-[0.04em] flex items-center gap-2">
+            <FiDroplet className="w-4 h-4 text-[#DF3131]" /> Site Theme
+          </h3>
+          <p className="text-[11px] text-[#888] dark:text-[#999] mt-0.5">
+            {mode === "dark" ? "Dark variant" : "Light variant"} &middot; follows the sun/moon toggle
+          </p>
+        </div>
+        <button onClick={() => setOpen(false)} className="text-[#666] dark:text-[#aaa] hover:text-[#DF3131] min-w-[36px] min-h-[36px] flex items-center justify-center" aria-label="Close">
+          <FiX className="w-4 h-4" />
+        </button>
+      </div>
+
+      <div className="p-3 grid grid-cols-3 gap-2 max-h-72 overflow-y-auto">
+        {availableThemes.map((t) => {
+          const pair = mode === "dark" ? t.dark : t.light;
+          const active = theme.name === t.name;
+          return (
+            <button
+              key={t.name}
+              onClick={() => setTheme(t.name)}
+              aria-pressed={active}
+              className={`flex flex-col items-center gap-1.5 rounded-lg p-2.5 text-center transition-all border ${
+                active
+                  ? "border-[#DF3131] bg-[#DF3131]/5"
+                  : "border-transparent hover:border-[#E2E2E2] dark:hover:border-[#444] hover:bg-[#F5F5F3] dark:hover:bg-[#2a2a2a]"
+              }`}
+            >
+              <span className="relative block w-full h-5">
+                <span className="absolute inset-0 rounded-full overflow-hidden">
+                  <span
+                    className="absolute -inset-[35%]"
+                    style={{ background: `linear-gradient(90deg, ${pair.primary} 50%, ${t.swatch} 50%)` }}
+                  />
+                </span>
+                {active && (
+                  <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-[#DF3131] text-white flex items-center justify-center">
+                    <FiCheck className="w-2.5 h-2.5" />
+                  </span>
+                )}
+              </span>
+              <span className="text-[11px] font-bold text-[#333] dark:text-white leading-tight">{t.label}</span>
+            </button>
+          );
+        })}
+      </div>
+
+      <ThemeCustomizer />
+
+      <div className="px-4 py-3 border-t border-[#E2E2E2] dark:border-[#444] flex items-start gap-2">
+        {isPersisted ? (
+          <>
+            <FiUser className="w-3.5 h-3.5 text-[#666] dark:text-[#aaa] mt-0.5 flex-shrink-0" />
+            <p className="text-[11px] text-[#666] dark:text-[#aaa] leading-snug">
+              Saved as your default -- it&apos;ll be here next time you&apos;re signed in.
+            </p>
+          </>
+        ) : (
+          <>
+            <FiLock className="w-3.5 h-3.5 text-[#666] dark:text-[#aaa] mt-0.5 flex-shrink-0" />
+            <p className="text-[11px] text-[#666] dark:text-[#aaa] leading-snug">
+              Just previewing -- this resets when you leave. Sign in and set it from your account to keep it.
+            </p>
+          </>
+        )}
+      </div>
+    </>
+  );
+
   return (
     <div className="relative" ref={dropdownRef}>
       <button
@@ -60,76 +144,20 @@ export function ThemeSwitcher({ compact = false, stretch = false }: { compact?: 
         {!compact && !stretch && <span className="hidden sm:inline">{theme.label}</span>}
       </button>
 
-      {open && (
-        <div className="absolute right-0 top-full mt-2 w-72 max-w-[calc(100vw-1.5rem)] max-h-[85vh] overflow-y-auto bg-white dark:bg-[#252528] border border-[#E2E2E2] dark:border-[#444] rounded-xl shadow-2xl z-50 animate-fadeIn">
-          <div className="p-4 border-b border-[#E2E2E2] dark:border-[#444] flex items-center justify-between">
-            <div>
-              <h3 className="font-heading font-black text-[#333] dark:text-white text-[14px] tracking-[0.04em] flex items-center gap-2">
-                <FiDroplet className="w-4 h-4 text-[#DF3131]" /> Site Theme
-              </h3>
-              <p className="text-[11px] text-[#888] dark:text-[#999] mt-0.5">
-                {mode === "dark" ? "Dark variant" : "Light variant"} &middot; follows the sun/moon toggle
-              </p>
+      {stretch ? (
+        <div className={`grid transition-[grid-template-rows] duration-300 ease-in-out ${open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}>
+          <div className="overflow-hidden">
+            <div className="mt-2 w-full bg-white dark:bg-[#252528] border border-[#E2E2E2] dark:border-[#444] rounded-xl shadow-lg">
+              {panel}
             </div>
-            <button onClick={() => setOpen(false)} className="text-[#666] dark:text-[#aaa] hover:text-[#DF3131] min-w-[36px] min-h-[36px] flex items-center justify-center" aria-label="Close">
-              <FiX className="w-4 h-4" />
-            </button>
-          </div>
-
-          <div className="p-3 grid grid-cols-3 gap-2 max-h-72 overflow-y-auto">
-            {availableThemes.map((t) => {
-              const pair = mode === "dark" ? t.dark : t.light;
-              const active = theme.name === t.name;
-              return (
-                <button
-                  key={t.name}
-                  onClick={() => setTheme(t.name)}
-                  aria-pressed={active}
-                  className={`flex flex-col items-center gap-1.5 rounded-lg p-2.5 text-center transition-all border ${
-                    active
-                      ? "border-[#DF3131] bg-[#DF3131]/5"
-                      : "border-transparent hover:border-[#E2E2E2] dark:hover:border-[#444] hover:bg-[#F5F5F3] dark:hover:bg-[#2a2a2a]"
-                  }`}
-                >
-                  <span className="relative block w-full h-5">
-                    <span className="absolute inset-0 rounded-full overflow-hidden">
-                      <span
-                        className="absolute -inset-[35%]"
-                        style={{ background: `linear-gradient(90deg, ${pair.primary} 50%, ${t.swatch} 50%)` }}
-                      />
-                    </span>
-                    {active && (
-                      <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-[#DF3131] text-white flex items-center justify-center">
-                        <FiCheck className="w-2.5 h-2.5" />
-                      </span>
-                    )}
-                  </span>
-                  <span className="text-[11px] font-bold text-[#333] dark:text-white leading-tight">{t.label}</span>
-                </button>
-              );
-            })}
-          </div>
-
-          <ThemeCustomizer />
-
-          <div className="px-4 py-3 border-t border-[#E2E2E2] dark:border-[#444] flex items-start gap-2">
-            {isPersisted ? (
-              <>
-                <FiUser className="w-3.5 h-3.5 text-[#666] dark:text-[#aaa] mt-0.5 flex-shrink-0" />
-                <p className="text-[11px] text-[#666] dark:text-[#aaa] leading-snug">
-                  Saved as your default -- it&apos;ll be here next time you&apos;re signed in.
-                </p>
-              </>
-            ) : (
-              <>
-                <FiLock className="w-3.5 h-3.5 text-[#666] dark:text-[#aaa] mt-0.5 flex-shrink-0" />
-                <p className="text-[11px] text-[#666] dark:text-[#aaa] leading-snug">
-                  Just previewing -- this resets when you leave. Sign in and set it from your account to keep it.
-                </p>
-              </>
-            )}
           </div>
         </div>
+      ) : (
+        open && (
+          <div className="absolute right-0 top-full mt-2 w-72 max-w-[calc(100vw-1.5rem)] max-h-[85vh] overflow-y-auto bg-white dark:bg-[#252528] border border-[#E2E2E2] dark:border-[#444] rounded-xl shadow-2xl z-50 animate-fadeIn">
+            {panel}
+          </div>
+        )
       )}
     </div>
   );

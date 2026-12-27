@@ -12,6 +12,8 @@ export interface BlogPost {
   dateISO: string;
   cat: string;
   img: string;
+  imgWidth?: number;
+  imgHeight?: number;
   featured: boolean;
   readTime: string;
   content: BlogSection[];
@@ -52,6 +54,8 @@ export const POSTS: BlogPost[] = [
     dateISO: "2026-12-20",
     cat: "Business",
     img: "/images/merch/merch_1.jpg",
+    imgWidth: 1400,
+    imgHeight: 931,
     featured: true,
     readTime: "6 min",
     content: [
@@ -86,6 +90,8 @@ export const POSTS: BlogPost[] = [
     dateISO: "2026-10-28",
     cat: "Events",
     img: "/images/events/event_0002.jpg",
+    imgWidth: 800,
+    imgHeight: 450,
     featured: false,
     readTime: "5 min",
     content: [
@@ -119,6 +125,8 @@ export const POSTS: BlogPost[] = [
     dateISO: "2026-06-15",
     cat: "Web Design",
     img: "/images/blog/site-rebuild-2026.jpg",
+    imgWidth: 1600,
+    imgHeight: 900,
     featured: false,
     readTime: "5 min",
     content: [
@@ -152,6 +160,8 @@ export const POSTS: BlogPost[] = [
     dateISO: "2025-04-30",
     cat: "Photography",
     img: "/images/fd-studios/Hill/Hill_1.webp",
+    imgWidth: 1400,
+    imgHeight: 934,
     featured: false,
     readTime: "5 min",
     content: [
@@ -185,6 +195,8 @@ export const POSTS: BlogPost[] = [
     dateISO: "2024-11-29",
     cat: "Branding",
     img: "/images/home/home_model_1.jpg",
+    imgWidth: 1200,
+    imgHeight: 797,
     featured: false,
     readTime: "6 min",
     content: [
@@ -218,6 +230,8 @@ export const POSTS: BlogPost[] = [
     dateISO: "2023-12-26",
     cat: "Photography",
     img: "/images/event-flyers/BOW 3 FLyer (Square).jpg",
+    imgWidth: 800,
+    imgHeight: 800,
     featured: false,
     readTime: "5 min",
     content: [
@@ -250,6 +264,8 @@ export const POSTS: BlogPost[] = [
     dateISO: "2022-12-29",
     cat: "Business",
     img: "/images/torre-marcel.jpg",
+    imgWidth: 1358,
+    imgHeight: 1358,
     featured: false,
     readTime: "5 min",
     content: [
@@ -282,6 +298,8 @@ export const POSTS: BlogPost[] = [
     dateISO: "2021-12-22",
     cat: "Photography",
     img: "/images/photography/carousel_2.jpg",
+    imgWidth: 1200,
+    imgHeight: 800,
     featured: false,
     readTime: "5 min",
     content: [
@@ -314,6 +332,8 @@ export const POSTS: BlogPost[] = [
     dateISO: "2020-12-30",
     cat: "Events",
     img: "/images/event-thumbnails/Action_Sack_Vol__5.jpg",
+    imgWidth: 854,
+    imgHeight: 480,
     featured: false,
     readTime: "5 min",
     content: [
@@ -346,6 +366,8 @@ export const POSTS: BlogPost[] = [
     dateISO: "2019-12-21",
     cat: "Design",
     img: "/images/event-flyers/Action Sack vol. 3.jpg",
+    imgWidth: 640,
+    imgHeight: 800,
     featured: false,
     readTime: "4 min",
     content: [
@@ -378,6 +400,8 @@ export const POSTS: BlogPost[] = [
     dateISO: "2018-12-31",
     cat: "Events",
     img: "/images/event-flyers/Vibrant Vibes Vol. 2.jpg",
+    imgWidth: 800,
+    imgHeight: 450,
     featured: false,
     readTime: "5 min",
     content: [
@@ -411,6 +435,8 @@ export const POSTS: BlogPost[] = [
     dateISO: "2017-11-21",
     cat: "Design",
     img: "/images/event-flyers/Common Unity Flyer.jpg",
+    imgWidth: 571,
+    imgHeight: 800,
     featured: false,
     readTime: "4 min",
     content: [

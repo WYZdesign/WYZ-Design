@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       url,
       siteName: "WYZ Design",
       type: "article",
-      images: [{ url: post.img, width: 800, height: 600, alt: post.title }],
+      images: [{ url: post.img, width: post.imgWidth ?? 1200, height: post.imgHeight ?? 630, alt: post.title }],
       publishedTime: post.dateISO,
       authors: [BLOG_AUTHOR.url],
     },
