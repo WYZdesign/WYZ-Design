@@ -3,7 +3,7 @@ import OutreachLanding from "@/components/OutreachLanding";
 
 export const metadata: Metadata = {
   title: "Event Coverage in Los Angeles",
-  description: "Show-night, party, and venue event photography in Los Angeles. $200 for up to 3 hours, 48-hour gallery delivery, first project 15% off.",
+  description: "Show-night, party, and venue event photography in Los Angeles. $200 for up to 3 hours, 72-hour gallery delivery, first project 15% off.",
   alternates: { canonical: "/event-coverage" },
   openGraph: {
     title: "Event Coverage in Los Angeles",
@@ -19,13 +19,13 @@ export default function EventCoveragePage() {
   return (
     <OutreachLanding
       eyebrow="Event Coverage - Los Angeles"
-      title="Show-night coverage, gallery in 48 hours"
-      intro="Photo and video coverage for shows, parties, pop-ups, and venue nights across LA. One photographer on site, a full gallery within 48 hours, and recap clips ready for socials."
+      title="Show-night coverage, gallery in 72 hours"
+      intro="Photo and video coverage for shows, parties, pop-ups, and venue nights across LA. One photographer on site, raw files the same day and a full gallery within 72 hours, and recap clips ready for socials."
       price="$200"
       priceNote="Up to 3 hours on site"
       details={[
         "Photo coverage of the whole night: performances, crowd, venue, and details.",
-        "Full edited gallery delivered within 48 hours.",
+        "Raw files delivered the same day, full edited gallery within 72 hours.",
         "Short vertical and horizontal recap clips available for socials.",
         "Second shooter and longer nights available at $350 for 4 to 8 hours.",
         "First project gets 15% off, and a free 30-minute consult to plan coverage.",

@@ -3,11 +3,11 @@ import OutreachLanding from "@/components/OutreachLanding";
 
 export const metadata: Metadata = {
   title: "Team Headshots in Los Angeles",
-  description: "Same-day team headshots for real estate, law, and corporate teams in Los Angeles. $100/hr, 48-hour delivery, first project 15% off.",
+  description: "Same-day team headshots for real estate, law, and corporate teams in Los Angeles. $100/hr, 72-hour edited delivery, first project 15% off.",
   alternates: { canonical: "/team-headshots" },
   openGraph: {
     title: "Team Headshots in Los Angeles",
-    description: "Same-day team headshots for LA teams. $100/hr, 48-hour delivery.",
+    description: "Same-day team headshots for LA teams. $100/hr, 72-hour edited delivery.",
     url: "https://www.wyzdesign.com/team-headshots",
     siteName: "WYZ Design",
     type: "website",
@@ -20,12 +20,12 @@ export default function TeamHeadshotsPage() {
     <OutreachLanding
       eyebrow="Team Headshots - Los Angeles"
       title="Team headshots, done in a day"
-      intro="Consistent, professional headshots for real estate, law, and corporate teams. We come to your office or shoot in studio, same-day sessions, edited set delivered within 48 hours."
+      intro="Consistent, professional headshots for real estate, law, and corporate teams. We come to your office or shoot in studio, same-day sessions, raw files the same day, edited set delivered within 72 hours."
       price="$100/hr"
       priceNote="1-hour minimum - 20 edited photos included"
       details={[
         "Same-day sessions on location at your LA office or in studio.",
-        "Edited, retouched set delivered within 48 hours.",
+        "Same-day raw files, then the edited, retouched set within 72 hours.",
         "Consistent lighting and framing across the whole team.",
         "One flat hourly rate, 50% deposit confirms your slot.",
         "First project gets 15% off, and a free 30-minute consult to plan the shoot.",
