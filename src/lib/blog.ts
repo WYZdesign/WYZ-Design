@@ -51,7 +51,7 @@ export const POSTS: BlogPost[] = [
     date: "December 20, 2026",
     dateISO: "2026-12-20",
     cat: "Business",
-    img: "/images/events/event_0003.jpg",
+    img: "/images/merch/merch_1.jpg",
     featured: true,
     readTime: "6 min",
     content: [
@@ -249,7 +249,7 @@ export const POSTS: BlogPost[] = [
     date: "December 29, 2022",
     dateISO: "2022-12-29",
     cat: "Business",
-    img: "/images/designs/cover_art_jpegs/Another You (Blue).jpg",
+    img: "/images/torre-marcel.jpg",
     featured: false,
     readTime: "5 min",
     content: [
