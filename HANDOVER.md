@@ -1,5 +1,17 @@
 # HANDOVER
 
+## 2026-12-30 (round 3) -- mobile side-panel polish + Site Theme module
+
+Direct instructions from Torree on the mobile side panel:
+- Login button and the Site Theme trigger bar end at the left edge of the top-right close X (side padding right, aligned at 320/390).
+- Top account/theme/rewards/cart section always loads collapsed when the menu opens (and resets collapsed on every reopen).
+- Removed the "Main" heading tag from the mobile nav list.
+- Mobile search box moved inside the top section directly under the Rewards / Cart modules; placeholder "Search WYZ Design LLC", centered.
+- Site Theme module: title + subtitle centered and stacked; title 15% larger (14px -> 16.1px); close X pinned to the top-right corner of the module (no longer vertically centered in the header); preview notice shortened to one line: "Preview only. Sign in to save." (works at 320px).
+- Rewards card shows "0 Zeal" when points are 0/unloaded instead of a dash line ("- Zeal"); fixed the mobile wrapper selector that made every nested button full-width (was stretching the Site Theme close X across the panel).
+
+**Verified:** `npx tsc --noEmit` clean, `npm run build` clean, `npm run test:run` 19 files / 168 tests pass, eslint 0 errors. Playwright at 320x740 and 390x844: collapsed on open, login/theme right edges align with close X left edge, search inside section, Site Theme centered/stacked, X 38x38 at top-right of module, preview one line, "0 Zeal", no horizontal overflow. Live check after deploy.
+
 ## 2026-12-30 (round 2) -- full responsive sweep + client-safe rate limits (post 3fb6e04)
 
 Continuation of the booking/payments audit commit `3fb6e04`. Two classes of problems found and fixed:

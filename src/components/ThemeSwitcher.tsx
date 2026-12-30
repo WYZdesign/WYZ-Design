@@ -54,16 +54,17 @@ export function ThemeSwitcher({ compact = false, stretch = false }: { compact?: 
   // asked.
   const panel = (
     <>
-      <div className="p-4 border-b border-[#E2E2E2] dark:border-[#444] flex items-center justify-between">
-        <div>
-          <h3 className="font-heading font-black text-[#333] dark:text-white text-[14px] tracking-[0.04em] flex items-center gap-2">
-            <FiDroplet className="w-4 h-4 text-[#DF3131]" /> Site Theme
-          </h3>
-          <p className="text-[11px] text-[#888] dark:text-[#999] mt-0.5">
-            {mode === "dark" ? "Dark variant" : "Light variant"} &middot; follows the sun/moon toggle
-          </p>
-        </div>
-        <button onClick={() => setOpen(false)} className="text-[#666] dark:text-[#aaa] hover:text-[#DF3131] min-w-[36px] min-h-[36px] flex items-center justify-center" aria-label="Close">
+      {/* 2026-12-30 (Torree): title + subtitle centered and stacked, title
+          15% larger (14px -> 16.1px), close X pinned to the top-right corner
+          of the module instead of vertically centered beside the title. */}
+      <div className="relative px-4 pt-5 pb-4 border-b border-[#E2E2E2] dark:border-[#444] flex flex-col items-center text-center">
+        <h3 className="font-heading font-black text-[#333] dark:text-white text-[16.1px] tracking-[0.04em] flex items-center justify-center gap-2">
+          <FiDroplet className="w-4 h-4 text-[#DF3131]" /> Site Theme
+        </h3>
+        <p className="text-[11px] text-[#888] dark:text-[#999] mt-1 text-center">
+          {mode === "dark" ? "Dark variant" : "Light variant"} &middot; follows the sun/moon toggle
+        </p>
+        <button onClick={() => setOpen(false)} className="absolute top-2 right-2 w-9 h-9 flex items-center justify-center text-[#666] dark:text-[#aaa] hover:text-[#DF3131]" aria-label="Close Site Theme">
           <FiX className="w-4 h-4" />
         </button>
       </div>
@@ -115,8 +116,8 @@ export function ThemeSwitcher({ compact = false, stretch = false }: { compact?: 
         ) : (
           <>
             <FiLock className="w-3.5 h-3.5 text-[#666] dark:text-[#aaa] mt-0.5 flex-shrink-0" />
-            <p className="text-[11px] text-[#666] dark:text-[#aaa] leading-snug">
-              Just previewing -- this resets when you leave. Sign in and set it from your account to keep it.
+            <p className="text-[11px] text-[#666] dark:text-[#aaa] leading-snug whitespace-nowrap">
+              Preview only. Sign in to save.
             </p>
           </>
         )}

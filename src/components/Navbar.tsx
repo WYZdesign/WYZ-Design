@@ -28,7 +28,7 @@ export default function Navbar() {
   const { earn, points } = useZeal();
  const { count: cartCount, setOpen: setCartOpen } = useCart();
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [acctPanelOpen, setAcctPanelOpen] = useState(true);
+  const [acctPanelOpen, setAcctPanelOpen] = useState(false);
   const [openCat, setOpenCat] = useState<string | null>(null);
   const [profileOpen, setProfileOpen] = useState(false);
   const [visible, setVisible] = useState(true);
@@ -42,6 +42,9 @@ export default function Navbar() {
 
   useEffect(() => { setTimeout(() => setVisible(true), 100); }, []);
   useEffect(() => { setMobileOpen(false); }, [pathname]);
+  // 2026-12-30 (Torree): the mobile side-panel top section always loads
+  // collapsed, never expanded, every time the menu opens.
+  useEffect(() => { if (mobileOpen) setAcctPanelOpen(false); }, [mobileOpen]);
   useEffect(() => {
     if (!mobileOpen) return;
     const handleEscape = (event: KeyboardEvent) => {
@@ -401,7 +404,7 @@ export default function Navbar() {
                 2026-12-09, Claude: the collapse itself is a tap on the
                 chevron handle below, via a CSS grid-row transition (no JS
                 height measuring needed); tapping it again brings it back. */}
-            <div className="px-6 pt-3 pb-1">
+            <div className="pl-6 pr-[3.25rem] pt-3 pb-1">
               {session?.user ? (
                 <div className="flex items-center gap-3 mb-3">
                   <div className="w-12 h-12 rounded-full overflow-hidden border-2 border-[#DF3131] flex items-center justify-center bg-[#DF3131]/10 shrink-0">
@@ -439,7 +442,7 @@ export default function Navbar() {
                     those -- this overrides just its rendered width/
                     alignment here via descendant selectors scoped to this
                     wrapper only. */}
-                <div className="mb-3 [&>div]:w-full [&_button]:w-full [&_button]:justify-center">
+                <div className="mb-3 pr-7 [&>div]:w-full [&>div>button]:w-full [&>div>button]:justify-center">
                   <ThemeSwitcher stretch />
                 </div>
 
@@ -450,7 +453,7 @@ export default function Navbar() {
                    <FiZap className="w-4 h-4 text-[#DF3131] shrink-0" />
                    <span className="flex flex-col leading-tight min-w-0">
                      <span className="text-[10px] uppercase tracking-[0.12em] text-[#999]">Rewards</span>
-                     <span className="text-[13px] font-bold text-[#333] dark:text-[#e0e0e0]">{session?.user && points !== null ? `${points} Zeal` : "\u2014 Zeal"}</span>
+                     <span className="text-[13px] font-bold text-[#333] dark:text-[#e0e0e0]">{`${points ?? 0} Zeal`}</span>
                    </span>
                  </Link>
                  <button onClick={() => { setCartOpen(true); setMobileOpen(false); }}
@@ -461,6 +464,14 @@ export default function Navbar() {
                      <span className="text-[13px] font-bold text-[#333] dark:text-[#e0e0e0]">{cartCount} item{cartCount === 1 ? "" : "s"}</span>
                    </span>
                  </button>
+               </div>
+
+               {/* Mobile search: inside the top section, directly under the
+                   Rewards / Cart modules. Placeholder centered. */}
+               <div className="mb-3">
+                 <input type="text" placeholder="Search WYZ Design LLC" aria-label="Search WYZ Design"
+                   className="w-full px-4 py-3 text-[14px] text-center placeholder:text-center border border-[#E2E2E2] dark:border-[#333] bg-white dark:bg-[#252528] text-[#333] dark:text-[#e0e0e0] placeholder:text-[#757575] focus:border-[#DF3131] outline-none"
+                   onKeyDown={(e) => { if (e.key === "Enter") { const q = (e.target as HTMLInputElement).value.trim(); if (q) { void earn("use-search"); window.location.href = `/search?q=${encodeURIComponent(q)}`; setMobileOpen(false); } } }} />
                </div>
 
                {session?.user && (
@@ -487,14 +498,7 @@ export default function Navbar() {
             >
               <IoChevronDown className={`w-4 h-4 transition-transform duration-300 ${acctPanelOpen ? "rotate-180" : ""}`} />
             </button>
-            {/* Mobile search */}
-            <div className="px-6 pt-3 pb-2">
-              <input type="text" placeholder="Search WYZ..." aria-label="Search WYZ Design"
-                className="w-full px-4 py-3 text-[14px] border border-[#E2E2E2] dark:border-[#333] bg-white dark:bg-[#252528] text-[#333] dark:text-[#e0e0e0] placeholder:text-[#757575] focus:border-[#DF3131] outline-none"
-                onKeyDown={(e) => { if (e.key === "Enter") { const q = (e.target as HTMLInputElement).value.trim(); if (q) { void earn("use-search"); window.location.href = `/search?q=${encodeURIComponent(q)}`; setMobileOpen(false); } } }} />
-            </div>
             <div className="flex-1 overflow-y-auto px-6 py-5 space-y-1">
-                            <p className="px-1 pt-1 pb-2 text-[10px] tracking-[0.25em] font-bold text-[#999] dark:text-white/40 uppercase">Main</p>
               {NAV_LINKS.map((l, i) => (
                 <motion.div key={l.href} initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.03 }}>
                   <Link href={l.href} onClick={() => setMobileOpen(false)}
