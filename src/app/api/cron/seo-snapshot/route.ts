@@ -1,14 +1,18 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 
-const supabase = createClient(
-  process.env.NEXT_PUBLIC_SUPABASE_URL!,
-  process.env.SUPABASE_SERVICE_ROLE_KEY!
-);
+// Lazy init: preview builds (e.g. Dependabot) don't have production env vars,
+// and a module-level createClient() throws during "collect page data".
+function getSupabase() {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  if (!url || !key) return null;
+  return createClient(url, key);
+}
 
-async function runSEOCheck(url: string) {
+async function runSEOCheck(url: string, siteUrl: string) {
   try {
-    const response = await fetch(`${process.env.NEXT_PUBLIC_SITE_URL}/api/analytics`, {
+    const response = await fetch(`${siteUrl}/api/analytics`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ type: "seo_check", url }),
@@ -24,6 +28,12 @@ export async function GET(request: NextRequest) {
   if (authHeader !== `Bearer ${process.env.CRON_SECRET}`) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
+
+  const supabase = getSupabase();
+  if (!supabase) {
+    return NextResponse.json({ error: "Supabase not configured" }, { status: 503 });
+  }
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.wyzdesign.com";
 
   try {
     // Get all public pages from sitemap or known routes
@@ -52,8 +62,8 @@ export async function GET(request: NextRequest) {
 
     const results = [];
     for (const page of pages) {
-      const url = `${process.env.NEXT_PUBLIC_SITE_URL}${page}`;
-      const result = await runSEOCheck(url);
+      const url = `${siteUrl}${page}`;
+      const result = await runSEOCheck(url, siteUrl);
       results.push({ page, url, ...result });
       // Small delay to avoid rate limiting
       await new Promise((resolve) => setTimeout(resolve, 100));
