@@ -1,5 +1,14 @@
 # HANDOVER
 
+## 2026-12-30 (round 5) -- service alias shadowing fix + merch metadata
+
+Found from metadata/SEO audit of 147 routes:
+- `src/lib/service-catalog.ts` `getService()`: exact slug now wins over name/alias matches. Before, `headshot-session` alias `team-headshots` and `event-photography` alias `event-coverage` shadowed the real `team-headshots` and `event-coverage` services: `/services/team-headshots` and `/services/event-coverage` rendered the wrong service with the wrong canonical, and booking preselect could resolve the wrong service. Fixed; verified `/services/team-headshots`, `/services/event-coverage` now show their own title/H1/canonical, and `/booking?service=team-headshots` / `?service=event-coverage` select the right service.
+- `/merch`: layout metadata now has `alternates.canonical` `https://www.wyzdesign.com/merch`.
+- `/merch/concepts`: its existing `metadata.ts` was never wired (page fell back to Merch Store metadata); added `merch/concepts/layout.tsx` exporting it and normalized og url to www. Page now serves "Merch Concepts - Dying Breed Crew Design Archive" with canonical `/merch/concepts`.
+
+Verified: tsc clean, build clean, 168 tests pass, eslint 0 errors. Deployed and live-checked.
+
 ## 2026-12-30 (round 4) -- full site QA sweep: links, sitemap, sample article pages
 
 Ran a full crawl of 148 internal routes (all static app routes + sitemap + service catalog + sample articles) and a Playwright resource/image audit.

@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Merch Concepts | WYZ Design",
     description: "18 design concepts with deep narratives. Arc, Crater, Era collections.",
-    url: "https://wyzdesign.com/merch/concepts",
+    url: "https://www.wyzdesign.com/merch/concepts",
     siteName: "WYZ Design",
     type: "website",
     images: [{ url: "/wyz-og-image.png", width: 1200, height: 630 }],

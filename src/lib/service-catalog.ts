@@ -813,11 +813,13 @@ export const SERVICES: ServiceDef[] = [
 export function getService(idOrName: string | null | undefined): ServiceDef | undefined {
   if (!idOrName) return undefined;
   const q = idOrName.trim().toLowerCase();
-  return SERVICES.find(
-    (s) =>
-      s.slug === q ||
-      s.name.toLowerCase() === q ||
-      (s.aliases || []).some((a) => a.toLowerCase() === q)
+  // Exact slug wins over name/alias matches. An earlier service's alias must
+  // never shadow another service's real slug (e.g. headshot-session aliasing
+  // "team-headshots", or event-photography aliasing "event-coverage").
+  return (
+    SERVICES.find((s) => s.slug === q) ||
+    SERVICES.find((s) => s.name.toLowerCase() === q) ||
+    SERVICES.find((s) => (s.aliases || []).some((a) => a.toLowerCase() === q))
   );
 }
 
