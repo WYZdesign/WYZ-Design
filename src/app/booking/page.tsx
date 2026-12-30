@@ -330,7 +330,7 @@ function BookingWizard() {
   }
 
   // ── Wizard ──────────────────────────────────────────────────────────────
-  const steps = ["Service", "Options & Details", "Contact & Pay"];
+  const steps = [{ full: "Service", short: "Service" }, { full: "Options & Details", short: "Details" }, { full: "Contact & Pay", short: "Pay" }];
 
   return (
     <main className="pb-16 bg-white dark:bg-[#1C1C1E]">
@@ -344,21 +344,20 @@ function BookingWizard() {
         </p>
 
         {/* Progress steps */}
-        <ol className="flex items-center justify-center gap-2 sm:gap-4 mb-10" aria-label="Booking steps">
+        <ol className="grid grid-cols-3 gap-2 sm:gap-4 max-w-2xl mx-auto mb-10" aria-label="Booking steps">
           {steps.map((label, i) => (
-            <li key={label} className="flex items-center gap-2">
+            <li key={label.full} className="min-w-0">
               <button
                 type="button"
                 onClick={() => { if (i === 0 || (i === 1 && service) || (i === 2 && service)) setStep(i); }}
                 disabled={(i > 0 && !service) || (i === 2 && !service)}
-                className={`flex items-center gap-2 px-3 py-2 text-[11px] sm:text-[12px] font-heading font-bold tracking-[0.08em] uppercase border transition-colors disabled:opacity-40 ${
+                className={`w-full h-full flex items-center justify-center gap-1.5 px-1.5 sm:px-3 py-2 text-[10px] sm:text-[12px] leading-tight text-center font-heading font-bold tracking-[0.04em] sm:tracking-[0.08em] uppercase border transition-colors disabled:opacity-40 ${
                   i === step ? "bg-[#DF3131] text-white border-[#DF3131]" : i < step ? "border-[#DF3131] text-[#DF3131]" : "border-[#E2E2E2] dark:border-[#444] text-[#777] dark:text-[#aaa]"
                 }`}
                 aria-current={i === step ? "step" : undefined}
               >
-                <span>{i + 1}</span><span>{label}</span>
+                <span className="shrink-0">{i + 1}</span><span className="hidden sm:inline">{label.full}</span><span className="sm:hidden">{label.short}</span>
               </button>
-              {i < steps.length - 1 && <span className="text-[#ccc]" aria-hidden="true">→</span>}
             </li>
           ))}
         </ol>
@@ -415,11 +414,11 @@ function BookingWizard() {
                 <p className="text-[11px] font-bold tracking-[0.15em] uppercase text-[#DF3131]">{service.category}</p>
                 <h2 className="font-heading font-black text-[24px] sm:text-[28px] text-[#333] dark:text-white uppercase tracking-[0.05em]">{service.name}</h2>
               </div>
-              <div className="flex gap-2">
-                <Link href={`/services/${service.slug}`} className="px-4 py-2 border border-[#E2E2E2] dark:border-[#444] text-[12px] font-bold uppercase tracking-[0.08em] text-[#555] dark:text-[#ddd] hover:border-[#DF3131]">
+              <div className="flex flex-wrap gap-2 w-full sm:w-auto">
+                <Link href={`/services/${service.slug}`} className="flex-1 sm:flex-none text-center px-3 sm:px-4 py-2 border border-[#E2E2E2] dark:border-[#444] text-[11px] sm:text-[12px] font-bold uppercase tracking-[0.06em] sm:tracking-[0.08em] text-[#555] dark:text-[#ddd] hover:border-[#DF3131]">
                   Info &amp; Pricing
                 </Link>
-                <button type="button" onClick={() => setStep(0)} className="px-4 py-2 border border-[#E2E2E2] dark:border-[#444] text-[12px] font-bold uppercase tracking-[0.08em] text-[#555] dark:text-[#ddd] hover:border-[#DF3131]">
+                <button type="button" onClick={() => setStep(0)} className="flex-1 sm:flex-none text-center px-3 sm:px-4 py-2 border border-[#E2E2E2] dark:border-[#444] text-[11px] sm:text-[12px] font-bold uppercase tracking-[0.06em] sm:tracking-[0.08em] text-[#555] dark:text-[#ddd] hover:border-[#DF3131] whitespace-nowrap">
                   Change Service
                 </button>
               </div>
@@ -482,10 +481,10 @@ function BookingWizard() {
               <button type="button" onClick={() => setStep(0)} className="flex items-center gap-2 px-6 py-3 border border-[#E2E2E2] dark:border-[#444] text-[13px] font-heading font-bold uppercase tracking-[0.08em] text-[#555] dark:text-[#ddd] hover:border-[#DF3131]">
                 <FiArrowLeft aria-hidden="true" /> Back
               </button>
-              <div className="flex items-center gap-4">
-                <span className="text-[14px] text-[#666] dark:text-[#aaa]">Estimated total</span>
-                <span className="font-heading font-black text-[24px] text-[#DF3131]">{formatPriceCents(totalCents)}</span>
-                <button type="button" onClick={() => { setError(""); setStep(2); }} className="px-8 py-3 bg-[#DF3131] text-white font-heading font-bold text-[13px] tracking-[0.1em] uppercase hover:bg-[#B82020] transition-colors">
+              <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-4 w-full sm:w-auto">
+                <span className="text-[13px] sm:text-[14px] text-[#666] dark:text-[#aaa]">Estimated total</span>
+                <span className="font-heading font-black text-[20px] sm:text-[24px] text-[#DF3131]">{formatPriceCents(totalCents)}</span>
+                <button type="button" onClick={() => { setError(""); setStep(2); }} className="px-5 sm:px-8 py-3 bg-[#DF3131] text-white font-heading font-bold text-[12px] sm:text-[13px] tracking-[0.06em] sm:tracking-[0.1em] uppercase whitespace-nowrap hover:bg-[#B82020] transition-colors">
                   Continue →
                 </button>
               </div>

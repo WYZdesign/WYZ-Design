@@ -61,7 +61,7 @@ export default function ArtfinixCaseStudy() {
             <p className="text-[#666] dark:text-[#666] text-[15px] italic mb-6 max-w-xl mx-auto leading-relaxed">
               This project shows WYZ Design is not just a content production shop. It is a strategic creative partner that translates mission into visual narrative.
             </p>
-            <Link href="/contact" className="inline-block border-2 border-[#333] dark:border-[#e0e0e0] text-[#333] dark:text-[#e0e0e0] px-8 py-4 font-heading font-bold tracking-[0.15em] uppercase text-[14px] hover:bg-[#333] hover:text-white dark:hover:bg-[#e0e0e0] dark:hover:text-[#111] transition-all">
+            <Link href="/contact" className="inline-block w-full sm:w-auto max-w-full whitespace-normal text-center border-2 border-[#333] dark:border-[#e0e0e0] text-[#333] dark:text-[#e0e0e0] px-5 sm:px-8 py-3.5 sm:py-4 font-heading font-bold tracking-[0.08em] sm:tracking-[0.15em] uppercase text-[12px] sm:text-[14px] leading-snug hover:bg-[#333] hover:text-white dark:hover:bg-[#e0e0e0] dark:hover:text-[#111] transition-all">
               Start Your Project
             </Link>
           </div>

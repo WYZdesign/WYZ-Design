@@ -50,7 +50,7 @@ export default function CreativeConsultation() {
 <main className="min-h-screen bg-white dark:bg-[#111] pb-20">
         <div className="max-w-4xl mx-auto px-6 text-center">
           <p className="text-[#DF3131] font-heading font-bold tracking-[0.15em] uppercase text-sm mb-2">Free Service</p>
-          <h1 className="text-[2rem] sm:text-[2.5rem] md:text-[3rem] lg:text-[4rem] font-heading font-bold tracking-[0.15em] uppercase text-[#333333] dark:text-[#e0e0e0] mb-6 sm:mb-8">
+          <h1 className="text-[clamp(1.5rem,7vw,4rem)] font-heading font-bold tracking-[0.06em] sm:tracking-[0.15em] uppercase text-[#333333] dark:text-[#e0e0e0] mb-6 sm:mb-8" style={{ overflowWrap: "anywhere" }}>
             Creative Consultation
           </h1>
           <p className="text-lg text-[#666665] dark:text-white/60 mb-12">A free 30-minute session to explore your vision, define your brand, and map out a creative strategy, no strings attached.</p>
@@ -128,7 +128,7 @@ export default function CreativeConsultation() {
                   <span className="font-semibold text-[#333333] dark:text-[#e0e0e0]">Mon - Sat, 10AM - 7PM PT</span>
                 </div>
               </div>
-              <Link href="/booking?service=consultation" className="mt-8 bg-[#DF3131] text-white px-8 py-3 font-heading font-bold tracking-[0.15em] uppercase hover:bg-[#B82020] transition-colors inline-block w-full text-center whitespace-normal">
+              <Link href="/booking?service=consultation" className="mt-8 bg-[#DF3131] text-white w-full max-w-full px-5 sm:px-8 py-3 text-[12px] sm:text-[15px] leading-snug font-heading font-bold tracking-[0.08em] sm:tracking-[0.15em] uppercase hover:bg-[#B82020] transition-colors inline-block text-center whitespace-normal">
                 Book Free Consultation
               </Link>
             </div>

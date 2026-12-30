@@ -74,7 +74,7 @@ onClick={() => {
       </div>
       <div className="relative z-10 flex-1 min-h-0 w-full flex flex-col items-center justify-center text-center overflow-hidden">
         <span className="text-[11px] font-bold tracking-[0.2em] uppercase text-white/90 mb-2 block shrink-0">{service.cat}</span>
-        <h3 className="font-heading font-black text-white text-[clamp(1.25rem,4.6vw,2rem)] tracking-[0.03em] leading-tight mb-3 shrink-0 line-clamp-2">{service.name}</h3>
+        <h3 className="font-heading font-black text-white text-[clamp(1rem,2.8vw,1.45rem)] tracking-[0.03em] leading-tight mb-3 shrink-0 line-clamp-2 break-words">{service.name}</h3>
         <p className="text-white/95 text-[14px] sm:text-[15px] leading-relaxed mb-4 max-w-[280px] line-clamp-3">{service.desc}</p>
         <div className="flex flex-col items-center justify-center gap-0 shrink-0">
           <span className="text-[40px] sm:text-[46px] font-black leading-none">{service.price}</span>

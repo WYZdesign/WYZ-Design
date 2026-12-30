@@ -523,11 +523,11 @@ return (
  { title: "PROFESSIONAL\nEQUIPMENT", desc: "All equipment used has been tested and approved for top-tier performance every time.", icon: "\u25C6", bg: "#333", href: "/gear" },
  { title: "TOP-QUALITY\nGUARANTEED", desc: "Satisfaction is 100% guaranteed no matter how big or small your project may be.", icon: "\u2605", bg: "#DF3131", href: "/guarantee" },
  ].map((b, i) => (
- <div key={b.title} className={`p-10 text-center group ${i === 1 ? "bg-white dark:bg-[#252528]" : "bg-[#F5F5F3] dark:bg-[#DF3131]"}`}>
+ <div key={b.title} className={`p-6 sm:p-10 text-center group ${i === 1 ? "bg-white dark:bg-[#252528]" : "bg-[#F5F5F3] dark:bg-[#DF3131]"}`}>
  <div className="w-16 h-16 mx-auto flex items-center justify-center text-white text-2xl font-bold mb-4" style={{ backgroundColor: themeColor(b.bg) }}>
  {b.icon}
  </div>
- <h3 className="font-heading font-black text-[#333] dark:text-white text-[22px] tracking-[0.06em] whitespace-pre-line leading-tight mb-3">{b.title}</h3>
+ <h3 className="font-heading font-black text-[#333] dark:text-white text-[clamp(16px,5vw,22px)] tracking-[0.06em] whitespace-pre-line leading-tight mb-3 break-words">{b.title}</h3>
    <p className="text-[15px] text-[#333] dark:text-[#aaa] leading-relaxed mb-4 text-center">{b.desc}</p>
    <Link href={b.href} className="inline-block text-[#B82020] text-[17px] font-bold tracking-[0.08em] hover:underline border-b-2 border-[#DF3131] pb-0.5 hover:text-[#B82020] transition-colors">READ MORE +</Link>
  </div>

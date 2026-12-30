@@ -66,7 +66,7 @@ export default async function ServiceDetailPage({ params }: Props) {
         <div className="max-w-5xl mx-auto px-6">
           <div className="text-center mb-10">
             <p className="text-[#DF3131] font-heading font-bold tracking-[0.15em] uppercase text-sm mb-2">{service.category}</p>
-            <h1 className="text-[2rem] sm:text-[2.5rem] md:text-[3rem] lg:text-[3.6rem] font-heading font-black tracking-[0.08em] uppercase text-[#333] dark:text-white leading-[1.02] mb-5">
+            <h1 className="text-[clamp(1.5rem,7vw,3.6rem)] font-heading font-black tracking-[0.06em] sm:tracking-[0.08em] uppercase text-[#333] dark:text-white leading-[1.04] mb-5 break-words" style={{ overflowWrap: "anywhere" }}>
               {service.name}
             </h1>
             <p className="text-lg text-[#666] dark:text-white/65 max-w-2xl mx-auto mb-6">{service.description}</p>

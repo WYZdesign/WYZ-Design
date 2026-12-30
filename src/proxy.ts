@@ -144,8 +144,11 @@ export async function proxy(req: NextRequest) {
       }
     }
 
+    // Generous limits: a real client sharing a NAT/office IP must never see a
+    // 429 while booking or paying. Abuse is handled by UA blocking, server-side
+    // validation, and the provider edge; these counters only stop runaways.
     const key = `${req.method}:${pathname}:${ip}`;
-    const limit = isAdmin ? 30 : req.method === "GET" ? 120 : 20;
+    const limit = isAdmin ? 60 : req.method === "GET" ? 300 : 300;
     const windowMs = 60_000;
     try {
       const result = await rateLimit(key, limit, windowMs);
@@ -184,19 +187,8 @@ export async function proxy(req: NextRequest) {
     }
   }
 
-  if (!isApi && !pathname.startsWith("/_next/") && !pathname.includes(".")) {
-    try {
-      const result = await rateLimit(`page:${ip}`, 600, 60_000);
-      if (!result.ok) {
-        return NextResponse.json({ error: "Too many requests", code: "RATE_LIMITED", timestamp: new Date().toISOString() }, {
-          status: 429,
-          headers: { "Retry-After": String(Math.ceil((result.resetAt - Date.now()) / 1000)) },
-        });
-      }
-    } catch {
-      /* fail open */
-    }
-  }
+  // Page GETs are never rate-limited here. Public booking/service/pricing
+  // links must always load, including from shared/client IPs.
 
   const res = NextResponse.next();
   res.headers.set("X-Request-Id", crypto.randomUUID());

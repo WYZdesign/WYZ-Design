@@ -269,7 +269,7 @@ export default function PhotographyArchivePage() {
                           <button
                             onClick={() => setYear(year === y ? "all" : y)}
                             aria-pressed={year === y}
-                            className={`w-full rounded-xl px-1 py-2.5 text-[12px] sm:text-[13px] font-bold tracking-[0.08em] border transition-all duration-300 ${
+                            className={`w-full rounded-xl px-0.5 sm:px-1 py-2.5 text-[10px] sm:text-[13px] font-bold tracking-[0.02em] sm:tracking-[0.08em] border transition-all duration-300 ${
                               year === y
                                 ? "bg-heading text-page border-heading shadow-sm"
                                 : "border-transparent bg-black/[0.04] dark:bg-white/[0.06] text-muted hover:text-heading hover:bg-black/[0.07] dark:hover:bg-white/[0.1]"
@@ -344,9 +344,9 @@ export default function PhotographyArchivePage() {
                     className="block w-full h-auto transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                   />
                 ) : (
-                  <div className="aspect-[4/5] w-full bg-gradient-to-br from-[#DF3131]/25 via-[#1C1C1E] to-[#C9A227]/25 flex flex-col items-center justify-center gap-1 px-4">
-                    <span className="font-heading font-black text-2xl text-white/90 leading-none">{fmtShortDate(album.date)}</span>
-                    <span className="text-[10px] tracking-[0.25em] uppercase text-white/60">{album.videos > 0 ? "Video inside" : "Coming soon"}</span>
+                  <div className="aspect-[4/5] w-full bg-gradient-to-br from-[#DF3131]/25 via-[#1C1C1E] to-[#C9A227]/25 flex flex-col items-center justify-center gap-1 px-1 sm:px-4 text-center">
+                    <span className="font-heading font-black text-[clamp(13px,4.4vw,24px)] text-white/90 leading-none">{fmtShortDate(album.date)}</span>
+                    <span className="text-[8px] sm:text-[10px] tracking-[0.06em] sm:tracking-[0.25em] uppercase text-white/60">{album.videos > 0 ? "Video inside" : "Coming soon"}</span>
                   </div>
                 )}
                 <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent sm:hidden" />

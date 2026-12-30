@@ -116,7 +116,7 @@ export default function MerchPage() {
                 <h2 className="text-[2rem] sm:text-[2.5rem] sm:whitespace-nowrap font-heading font-black tracking-[0.03em] text-[#333] dark:text-white text-center">Shop the collection</h2>
                 <p className="mt-3 max-w-xl mx-auto text-[15px] leading-relaxed text-[#666] dark:text-[#aaa] text-center">Crew-made pieces, printed to order. Pick a piece, choose your options, and check out securely.</p>
               </div>
-              <div className="wz-hscroll justify-center">
+              <div className="wz-hscroll w-full max-w-full justify-start sm:justify-center">
                 {CATEGORIES.map((category) => (
                   <button key={category} type="button" onClick={() => setActiveCategory(category)} aria-pressed={activeCategory === category}
                     className={`min-h-11 px-4 text-[11px] font-bold tracking-[0.08em] uppercase border transition-colors ${activeCategory === category ? "bg-[#333] text-white border-[#333] dark:bg-white dark:text-[#111] dark:border-white" : "bg-white text-[#333] border-[#d9d6d3] hover:border-[#DF3131] dark:bg-[#252528] dark:text-white dark:border-[#444]"}`}>
@@ -154,7 +154,7 @@ export default function MerchPage() {
           <div className="max-w-[82rem] mx-auto px-6 lg:px-12 mb-6 flex flex-col items-center justify-center gap-3 text-center">
             <div className="text-center">
               <p className="text-[11px] font-bold tracking-[0.22em] uppercase text-[#FF6B6B] mb-2 text-center">Lookbook</p>
-              <h2 className="whitespace-nowrap max-w-full text-[2rem] sm:text-[2.5rem] font-heading font-black text-white text-center">DBC in the wild</h2>
+              <h2 className="max-w-full text-[clamp(1.4rem,5vw,2.5rem)] font-heading font-black text-white text-center leading-tight">DBC in the wild</h2>
             </div>
             <p className="hidden sm:block text-white/50 text-[13px] max-w-xs text-center mx-auto">Crew shots from the archive. Swipe through the full set.</p>
           </div>

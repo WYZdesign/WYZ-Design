@@ -107,7 +107,8 @@ h1.text-left, h2.text-left, h3.text-left, h4.text-left, h5.text-left, h6.text-le
 }
 @media (max-width: 639px) {
   h1.wz-events-hero {
-    font-size: clamp(1.5rem, 8.3vw, 2.05rem) !important;
+    font-size: clamp(1.1rem, 7.2vw, 2.05rem) !important;
+    letter-spacing: 0.05em !important;
   }
 }
 @media (max-width: 359px) {
@@ -287,7 +288,7 @@ nav a, nav button { letter-spacing: 0.18em; font-size: 15px; }
      gets clipped by body's overflow-x:hidden instead of wrapping. */
   /* Do not split display words on phones. Headings may wrap at a real word
      boundary, but component layouts own their measure and type scale. */
-  h1 { font-size: 2.5rem !important; font-weight: 900 !important; letter-spacing: 0.03em !important; line-height: 0.9 !important; max-width: min(100%, calc(100vw - 3rem)) !important; overflow-wrap: normal !important; word-break: normal !important; }
+  h1 { font-size: clamp(1.35rem, 7.2vw, 2.5rem) !important; font-weight: 900 !important; letter-spacing: 0.03em !important; line-height: 0.95 !important; max-width: min(100%, calc(100vw - 2rem)) !important; overflow-wrap: break-word !important; word-break: normal !important; }
   /* 2026-10-25 (Claude): font-size no longer !important here -- h3/h4 are
      usually component-level subheadings (card titles, etc.), not page hero
      titles, so their own text-[...] utility should win when a component sets
@@ -1528,7 +1529,7 @@ h4 { font-size: clamp(0.875rem, 0.875rem + 0.75vw, 1.5rem); }
    Also wrapped in @layer base for the same reason as the block above. */
 @media (max-width: 380px) {
   @layer base {
-  h1 { font-size: clamp(2rem, 9vw, 2.55rem) !important; }
+  h1 { font-size: clamp(1.15rem, 7.2vw, 2.1rem) !important; }
   }
 }
 

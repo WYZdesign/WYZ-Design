@@ -15,7 +15,7 @@ function getIp(req: NextRequest): string {
  */
 export async function POST(req: NextRequest) {
   try {
-    const { ok } = await rateLimit(`gc-validate:${getIp(req)}`, 30, 60_000);
+    const { ok } = await rateLimit(`gc-validate:${getIp(req)}`, 240, 60_000);
     if (!ok) return NextResponse.json({ valid: false, message: "Too many attempts. Try again shortly." }, { status: 429 });
 
     const { code } = await req.json();

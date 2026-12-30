@@ -1,5 +1,25 @@
 # HANDOVER
 
+## 2026-12-30 (round 2) -- full responsive sweep + client-safe rate limits (post 3fb6e04)
+
+Continuation of the booking/payments audit commit `3fb6e04`. Two classes of problems found and fixed:
+
+**Rate limits that could block real clients behind a shared/NAT IP**
+- `src/proxy.ts`: removed the per-IP page-GET rate limiter entirely (public booking/service/pricing links must always load), raised API limiter from 120 GET / 20 write to 300/min (admin 60/min).
+- Raised public purchase/booking API limits from 20-30/min to 240/min: `/api/checkout`, `/api/checkout/session`, `/api/forms`, `/api/order-summary`, `/api/gift-card/lookup`, `/api/gift-card/validate`, `/api/printful-catalog`; billing portal 5 -> 60/min. Providers still validate everything server-side.
+
+**Horizontal overflow / clipped headings on small and tablet widths**
+- `globals.css`: the <=380px h1 rule was 34px after the 17px root (long hero words like PROFESSIONAL overflowed); stepped down to `clamp(1.15rem, 7.2vw, 2.1rem)`. Events hero override lowered to `clamp(1.1rem, 7.2vw, 2.05rem)` with 0.05em tracking. Mobile h1 clamp now `clamp(1.35rem, 7.2vw, 2.5rem)` with safe max-width.
+- Booking: stepper becomes a 3-column compact grid on mobile (no clipped labels); step-2 info/change-service buttons wrap; footer total + Continue wraps on 320.
+- Service detail pages (dynamic + 4 explicit): fluid H1 clamp with overflow-wrap, CTA buttons full-width/compact on mobile.
+- Services flip-card h3 cap reduced to `clamp(1rem, 2.8vw, 1.45rem)` (titles no longer clipped at 1024); benefit tiles on `/photography` use responsive padding and fluid h3; archive placeholder date/badge scale for 320 two-column cards.
+- `/designs` gallery CTA, `/3pointprogram` CTA/tabs, `/designs/artfinix` CTA, `/merch` DBC-in-the-wild heading, `/faq` heading, `/merch` hero h1 max-width, blog/merch filter rows (`justify-start sm:justify-center`), photography archive year buttons scaled down at 320 (smaller text/tracking).
+
+**Verified (Playwright, local production build `npm run start -p 3007`)**
+- 520 route x width checks at 320/390/768/1440, then 780 at 320/360/390/768/1024/1440: 0 horizontal overflow, 0 tiny (<=30px) submit/CTA buttons, 0 clipped headings/paragraphs other than known line-clamp false positives.
+- `npx tsc --noEmit` clean; `npm run test:run` 19 files / 168 tests pass; `npm run build` clean; eslint on touched files 0 errors.
+- Note: local `.env.local` PRINTFUL_API_KEY returns 401 (Printful store list); production `/api/printful-catalog` returns 200 with the live catalog, so prod merch is unaffected. Local key needs rotation separately.
+
 ## 2026-12-21 (part 4) -- made the $50 first-shoot offer real, as a promo code (not a standing price)
 
 Torree's call on the open question from part 3 below: don't add "$50"

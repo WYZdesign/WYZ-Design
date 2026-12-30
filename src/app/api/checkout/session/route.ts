@@ -8,7 +8,7 @@ const SESSION_RE = /^cs_[A-Za-z0-9_]{10,255}$/;
 /** Public read-only confirmation lookup by Stripe Checkout session id. */
 export async function GET(req: NextRequest) {
   const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
-  const rl = await rateLimit(`checkout-session:${ip}`, 30, 60_000);
+  const rl = await rateLimit(`checkout-session:${ip}`, 240, 60_000);
   if (!rl.ok) return NextResponse.json({ error: "Too many requests" }, { status: 429 });
   const id = req.nextUrl.searchParams.get("session_id") || "";
   if (!SESSION_RE.test(id)) return NextResponse.json({ error: "Invalid session" }, { status: 400 });

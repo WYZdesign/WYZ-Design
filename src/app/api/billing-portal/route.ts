@@ -34,7 +34,7 @@ export async function POST(req: NextRequest) {
     }
 
     const ip = getClientIp(req);
-    const { ok } = await rateLimit(`billing-portal:${hashIp(ip)}`, 5, 60_000);
+    const { ok } = await rateLimit(`billing-portal:${hashIp(ip)}`, 60, 60_000);
     if (!ok) {
       return NextResponse.json({ error: "Too many requests. Try again in a minute." }, { status: 429 });
     }

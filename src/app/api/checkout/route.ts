@@ -80,7 +80,7 @@ export async function POST(req: NextRequest) {
   }
 
   try {
-    const { ok } = await rateLimit(`checkout:${getIp(req)}`, 30, 60_000);
+    const { ok } = await rateLimit(`checkout:${getIp(req)}`, 240, 60_000);
     if (!ok) {
       return errorResponse("Too many requests. Please try again shortly.", 429, { code: "RATE_LIMITED" });
     }

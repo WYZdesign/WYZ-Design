@@ -211,7 +211,7 @@ export default function DesignsPage() {
   <div className="max-w-[130rem] mx-auto px-6 lg:px-12 py-8 flex justify-center">
     <Link
       href="/designs/gallery"
-      className="inline-flex items-center gap-2 px-7 py-3 bg-[#DF3131] text-white text-[13px] font-bold tracking-[0.1em] uppercase hover:bg-[#B82020] transition-colors"
+      className="inline-flex items-center justify-center gap-2 w-full sm:w-auto max-w-full whitespace-normal text-center px-5 sm:px-7 py-3 text-[11px] sm:text-[13px] leading-snug font-bold tracking-[0.06em] sm:tracking-[0.1em] uppercase bg-[#DF3131] text-white hover:bg-[#B82020] transition-colors"
     >
       Browse the Full Design Gallery <FiArrowRight className="w-4 h-4" />
     </Link>

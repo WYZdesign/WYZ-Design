@@ -74,7 +74,7 @@ export function ParallaxHero() {
             "DYING BREED" 796.4px, "DYING BUT NEVER DEAD" 1430.7px at 100px.
             No extra word spacing, no skew. */}
         <div className="w-full max-w-[1000px] mx-auto text-center" style={{ containerType: "inline-size" }}>
-          <h1 className="text-center font-heading font-black leading-[0.9] mb-2 sm:mb-3" style={{ opacity: Math.max(0, 1 - scrollY / 500), transform: `translateY(${scrollY * 0.15}px)` }}>
+          <h1 className="text-center font-heading font-black leading-[0.9] mb-2 sm:mb-3" style={{ opacity: Math.max(0, 1 - scrollY / 500), transform: `translateY(${scrollY * 0.15}px)`, maxWidth: "100%" }}>
             <span className="block whitespace-nowrap text-white" style={{ fontSize: "16.36cqw", lineHeight: 0.9, letterSpacing: "0.05em" }}>LAST OF A</span>
             <span className="block whitespace-nowrap text-[#DF3131]" style={{ fontSize: "12.49cqw", lineHeight: 0.9, letterSpacing: "0.05em" }}>DYING BREED</span>
             <span className="block whitespace-nowrap text-white" style={{ fontSize: "6.95cqw", lineHeight: 0.9, letterSpacing: "0.05em" }}>DYING BUT NEVER DEAD</span>
