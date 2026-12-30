@@ -39,6 +39,7 @@ export default function EventCoveragePage() {
       serviceName="Event Coverage"
       servicePrice="200"
       serviceUrl="https://www.wyzdesign.com/event-coverage"
+      serviceSlug="event-coverage"
     />
   );
 }

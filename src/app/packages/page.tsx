@@ -190,7 +190,7 @@ export default function PackagesPage() {
           </p>
           <div className="flex flex-wrap justify-center gap-3">
             <Link
-              href="/booking"
+              href="/booking?service=consultation"
               className="inline-block bg-[#DF3131] text-white px-6 py-3 font-heading font-bold tracking-[0.12em] uppercase text-[12px] hover:bg-[#B82020] transition-colors"
             >
               Book a free consult

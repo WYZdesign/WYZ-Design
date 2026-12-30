@@ -39,6 +39,7 @@ export default function FoodPhotographyPage() {
       serviceName="Food and Product Photography"
       servicePrice="120"
       serviceUrl="https://www.wyzdesign.com/food-photography"
+      serviceSlug="food-photography"
     />
   );
 }

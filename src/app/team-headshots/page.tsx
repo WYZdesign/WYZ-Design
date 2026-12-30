@@ -39,6 +39,7 @@ export default function TeamHeadshotsPage() {
       serviceName="Team Headshots"
       servicePrice="100"
       serviceUrl="https://www.wyzdesign.com/team-headshots"
+      serviceSlug="team-headshots"
     />
   );
 }

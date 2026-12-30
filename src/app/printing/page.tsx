@@ -68,7 +68,7 @@ export default function PrintingPage() {
     <div className="relative z-10 flex flex-col items-center justify-center h-full">
     <h1 className="wz-stack text-[2rem] sm:text-[2.5rem] md:text-[3rem] lg:text-[4rem] font-heading font-black tracking-[0.15em] uppercase text-white text-center mb-3 sm:mb-6">DIGITAL PRINTING</h1>
     <p className="text-white/70 text-[16px] sm:text-lg mb-6 max-w-sm text-center">Print your photos, flyers, posters, and stickers in LA. Prices run about 10% under standard industry rates.</p>
-    <Link href="/contact" className="inline-block px-6 sm:px-8 py-3 sm:py-4 bg-[#DF3131] text-white font-heading font-bold tracking-[0.15em] uppercase text-[12px] sm:text-sm text-center hover:bg-[#B82020] transition-all hover:scale-[1.02] hover:shadow-lg hover:shadow-[#DF3131]/30 mb-4">
+    <Link href="/booking?service=custom-printing" className="inline-block px-6 sm:px-8 py-3 sm:py-4 bg-[#DF3131] text-white font-heading font-bold tracking-[0.15em] uppercase text-[12px] sm:text-sm text-center hover:bg-[#B82020] transition-all hover:scale-[1.02] hover:shadow-lg hover:shadow-[#DF3131]/30 mb-4">
     GET A QUOTE
     </Link>
     </div>
@@ -90,7 +90,7 @@ export default function PrintingPage() {
     <div className="relative z-10 max-w-lg mx-auto px-6 sm:px-10 py-16 sm:py-20 pt-32 lg:pt-40 flex flex-col items-center justify-center h-full">
     <div className="text-[2rem] sm:text-[2.5rem] font-heading font-black tracking-[0.15em] uppercase text-white text-center mb-4 sm:mb-6">DIGITAL PRINTING</div>
     <p className="text-white/70 text-[16px] sm:text-lg mb-6 max-w-sm text-center">Print your photos, flyers, posters, and stickers in LA. Prices run about 10% under standard industry rates.</p>
-    <Link href="/contact" className="inline-block px-6 sm:px-8 py-3 sm:py-4 bg-[#DF3131] text-white font-heading font-bold tracking-[0.15em] uppercase text-[12px] sm:text-sm text-center hover:bg-[#B82020] transition-all hover:scale-[1.02] hover:shadow-lg hover:shadow-[#DF3131]/30 mb-4">
+    <Link href="/booking?service=custom-printing" className="inline-block px-6 sm:px-8 py-3 sm:py-4 bg-[#DF3131] text-white font-heading font-bold tracking-[0.15em] uppercase text-[12px] sm:text-sm text-center hover:bg-[#B82020] transition-all hover:scale-[1.02] hover:shadow-lg hover:shadow-[#DF3131]/30 mb-4">
     GET A QUOTE
     </Link>
    </div>
@@ -164,7 +164,7 @@ export default function PrintingPage() {
     }
     backNote="Bulk discounts · Custom shapes · Kiss or die cut"
     backBg="bg-[#DF3131]"
-    orderLink="/booking"
+    orderLink="/booking?service=custom-printing"
     orderLabel="ORDER NOW"
     orderClass="px-6 py-3 bg-white text-[#111] text-[13px] font-bold tracking-[0.08em] hover:bg-[#DF3131] hover:text-white transition-all"
   />
@@ -188,7 +188,7 @@ export default function PrintingPage() {
     }
     backNote="Premium paper · Bulk discounts · Frame-ready"
     backBg="bg-[#333]"
-    orderLink="/booking"
+    orderLink="/booking?service=custom-printing"
     orderLabel="ORDER NOW"
     orderClass="px-6 py-3 bg-[#DF3131] text-white text-[13px] font-bold tracking-[0.08em] hover:bg-white hover:text-[#DF3131] transition-all"
   />
@@ -213,7 +213,7 @@ export default function PrintingPage() {
     }
     backNote="Custom artwork · Pin-back clutch · Bulk discounts"
     backBg="bg-[#1a1a1a]"
-    orderLink="/booking"
+    orderLink="/booking?service=custom-printing"
     orderLabel="ORDER NOW"
     orderClass="px-6 py-3 bg-white text-[#1a1a1a] text-[13px] font-bold tracking-[0.08em] hover:bg-[#DF3131] hover:text-white transition-all"
   />

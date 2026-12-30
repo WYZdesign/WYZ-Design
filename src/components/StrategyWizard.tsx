@@ -255,9 +255,13 @@ export default function StrategyWizard() {
                       <button onClick={reset} className="flex items-center justify-center gap-2 px-4 py-2.5 border border-[#E2E2E2] dark:border-[#444] text-[13px] font-bold text-[#333] dark:text-white/70 hover:border-[#DF3131] hover:text-[#DF3131] transition-all text-center">
                         <FiRotateCcw className="w-3.5 h-3.5" /> Start Over
                       </button>
-                      <button onClick={() => setOpen(false)} className="flex-1 px-4 py-2.5 bg-[#DF3131] text-white text-[13px] font-bold tracking-[0.08em] hover:bg-[#B82020] transition-colors text-center">
+                      <Link
+                        href={`/booking?service=${answers[0] === "photo" ? "photoshoot" : answers[0] === "design" ? "graphic-design" : answers[0] === "video" ? "video-shoot" : answers[0] === "web" ? "website-design" : "consultation"}`}
+                        onClick={() => setOpen(false)}
+                        className="flex-1 px-4 py-2.5 bg-[#DF3131] text-white text-[13px] font-bold tracking-[0.08em] hover:bg-[#B82020] transition-colors text-center"
+                      >
                         Get Started
-                      </button>
+                      </Link>
                     </div>
                     <div className="flex flex-col sm:flex-row gap-3 pt-1">
                       <Link href="/services#web-design" className="flex-1 inline-flex items-center justify-center px-4 py-2.5 border border-[#E2E2E2] dark:border-[#444] text-[13px] font-bold text-[#333] dark:text-white/70 hover:border-[#DF3131] hover:text-[#DF3131] transition-all">

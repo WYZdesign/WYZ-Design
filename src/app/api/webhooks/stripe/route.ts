@@ -96,25 +96,24 @@ export async function POST(req: NextRequest) {
   const raw = Buffer.from(await req.arrayBuffer());
   const sig = req.headers.get("stripe-signature");
 
+  if (secrets.length === 0) {
+    return NextResponse.json({ error: "Webhook not configured" }, { status: 500 });
+  }
+  if (!sig) return NextResponse.json({ error: "Missing stripe-signature" }, { status: 400 });
   let event: Stripe.Event | null = null;
   try {
-    if (secrets.length > 0) {
-      if (!sig) return NextResponse.json({ error: "Missing stripe-signature" }, { status: 400 });
-      for (const secret of secrets) {
-        try {
-          event = stripe.webhooks.constructEvent(raw, sig, secret);
-          break;
-        } catch {
-          // try the next configured signing secret
-        }
+    for (const secret of secrets) {
+      try {
+        event = stripe.webhooks.constructEvent(raw, sig, secret);
+        break;
+      } catch {
+        // try the next configured signing secret
       }
-      if (!event) return NextResponse.json({ error: "Invalid webhook" }, { status: 400 });
-    } else {
-      event = JSON.parse(raw.toString("utf8")) as Stripe.Event;
     }
   } catch {
-    return NextResponse.json({ error: "Invalid webhook" }, { status: 400 });
+    event = null;
   }
+  if (!event) return NextResponse.json({ error: "Invalid webhook" }, { status: 400 });
   if (!event) return NextResponse.json({ error: "Invalid webhook" }, { status: 400 });
 
   if (event.type === "checkout.session.completed") {

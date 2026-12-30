@@ -48,6 +48,11 @@ export default function MerchOrderPage() {
         }
         if (!res.ok) throw new Error("not found");
         const data = await res.json();
+        if (data.order?.status !== "paid" && data.order?.status !== "fulfilled") {
+          if (tries++ < 10) timer = setTimeout(poll, 1500);
+          else setState("pending");
+          return;
+        }
         setOrder(data.order);
         setItems(data.items || []);
         setState("ready");

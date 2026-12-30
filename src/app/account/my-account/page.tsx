@@ -44,7 +44,7 @@ interface ProfileData {
 }
 
 const QUICK_LINKS = [
-  { href: "/booking-calendar/photoshoot", label: "Book a Shoot", icon: FiCamera },
+  { href: "/booking?service=photoshoot", label: "Book a Shoot", icon: FiCamera },
   { href: "/loyalty", label: "Rewards", icon: FiStar },
   { href: "/loyalty#gift-card", label: "Gift Cards", icon: FiGift },
   { href: "/loyalty#referral", label: "Referral Program", icon: FiUsers },
@@ -64,6 +64,13 @@ export default function MyAccountPage() {
   const [form, setForm] = useState({ name: "", bio: "", phone: "", website: "", instagram: "", facebook: "", avatarUrl: "" });
   const [saving, setSaving] = useState(false);
   const [billingLoading, setBillingLoading] = useState(false);
+  const [upgradedBanner, setUpgradedBanner] = useState("");
+
+  useEffect(() => {
+    const p = new URLSearchParams(window.location.search);
+    const up = p.get("upgraded");
+    if (up) setUpgradedBanner(`Payment confirmed. Your ${up} plan is now active.`);
+  }, []);
 
   async function openBillingPortal() {
     setBillingLoading(true);
@@ -199,6 +206,11 @@ export default function MyAccountPage() {
     <main className="min-h-screen bg-white dark:bg-[#1C1C1E] px-6 pt-32 pb-16">
       <FirstLoginTour />
       <div className="max-w-3xl mx-auto">
+        {upgradedBanner && (
+          <div className="mb-6 border border-[#DF3131] bg-[#fff5f5] dark:bg-[#3a1f1f] px-4 py-3 text-center text-[14px] font-semibold text-[#B82020] dark:text-[#ff9c9c]">
+            {upgradedBanner}
+          </div>
+        )}
         <p className="text-[12px] font-bold tracking-[0.25em] uppercase text-[#DF3131] mb-2">Welcome back</p>
         <h1 className="text-[2rem] sm:text-[2.75rem] font-heading font-black text-[#333] dark:text-[#e0e0e0] tracking-[0.06em] uppercase mb-10" style={{ lineHeight: 0.9 }}>
           Hey {firstName}
@@ -392,7 +404,7 @@ export default function MyAccountPage() {
 
         {/* Account actions */}
         <div className="flex flex-wrap gap-4 items-center">
-          <Link href="/booking-calendar/photoshoot" className="px-6 py-3 bg-[#DF3131] text-white font-heading font-bold tracking-[0.1em] uppercase text-[13px] hover:bg-[#B82020] transition-all">
+          <Link href="/booking?service=photoshoot" className="px-6 py-3 bg-[#DF3131] text-white font-heading font-bold tracking-[0.1em] uppercase text-[13px] hover:bg-[#B82020] transition-all">
             Book a shoot
           </Link>
           <Link href="/contact" className="px-6 py-3 border-2 border-[#333] dark:border-white text-[#333] dark:text-white font-heading font-bold tracking-[0.1em] uppercase text-[13px] hover:bg-[#DF3131] hover:border-[#DF3131] hover:text-white transition-all">

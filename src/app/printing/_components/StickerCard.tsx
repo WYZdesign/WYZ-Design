@@ -22,9 +22,9 @@ export default function StickerCard({ sticker }: { sticker: typeof STICKER_TYPES
  useEffect(() => { canHover.current = window.matchMedia("(hover: hover)").matches; }, []);
 
   return (
-  <div className="group relative cursor-pointer" style={{ perspective: "2200px", minHeight: "min(650px, 72vh)" }}
+  <div className="group relative cursor-pointer w-full h-[520px] sm:h-[560px] lg:h-[600px]" style={{ perspective: "2200px" }}
   tabIndex={0}
-  onFocus={() => { justFocusedRef.current = true; setFlipped(true); }}
+  onFocus={(e) => { if (e.target === e.currentTarget) { justFocusedRef.current = true; setFlipped(true); } }}
   onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node)) setFlipped(false); }}
   onMouseEnter={() => { if (canHover.current) setFlipped(true); }}
   onMouseLeave={() => { if (canHover.current) setFlipped(false); }}
@@ -67,7 +67,7 @@ export default function StickerCard({ sticker }: { sticker: typeof STICKER_TYPES
   </div>
    {/* Back */}
 <div className="absolute inset-0" style={{ transform: "rotateY(180deg)", backfaceVisibility: "hidden", WebkitBackfaceVisibility: "hidden" } as React.CSSProperties}>
-    <div className="w-full h-full bg-[#DF3131] text-white p-5 sm:p-6 lg:p-8 flex flex-col items-center justify-center gap-4 overflow-y-auto relative">
+    <div className="w-full h-full bg-[#DF3131] text-white p-5 sm:p-6 lg:p-8 flex flex-col items-center justify-between gap-3 overflow-hidden relative">
     <div className="absolute inset-0 opacity-10">
       <Image src={sticker.img} alt={sticker.name} fill sizes="100vw" className="w-full h-full object-cover" />
     </div>
@@ -84,7 +84,7 @@ export default function StickerCard({ sticker }: { sticker: typeof STICKER_TYPES
      </div>
     </div>
     <div className="relative z-10 flex gap-2 justify-center mt-5 w-full max-w-xs">
-     <Link href="/booking" className="flex-1 text-center py-3 px-4 bg-white text-[#111] text-[14px] font-bold tracking-[0.08em] hover:bg-[#DF3131] hover:text-white transition-all rounded-lg" onClick={(e) => e.stopPropagation()}>
+     <Link href="/booking?service=custom-printing" className="flex-1 text-center py-3 px-4 bg-white text-[#111] text-[14px] font-bold tracking-[0.08em] hover:bg-[#DF3131] hover:text-white transition-all rounded-lg" onClick={(e) => e.stopPropagation()}>
      GET A QUOTE
     </Link>
     <Link href="/services#plans" className="flex-1 text-center py-3 px-4 border-2 border-white text-white text-[14px] font-bold tracking-[0.08em] hover:bg-white hover:text-[#DF3131] transition-all rounded-lg" onClick={(e) => e.stopPropagation()}>

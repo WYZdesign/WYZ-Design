@@ -14,6 +14,7 @@ interface Props {
   serviceName: string;
   servicePrice: string;
   serviceUrl: string;
+  serviceSlug: string;
 }
 
 /**
@@ -33,6 +34,7 @@ export default function OutreachLanding({
   serviceName,
   servicePrice,
   serviceUrl,
+  serviceSlug,
 }: Props) {
   return (
     <>
@@ -99,13 +101,13 @@ export default function OutreachLanding({
             </div>
             <div className="border border-[#E2E2E2] dark:border-[#444] p-6 sm:p-8 text-center">
               <h2 className="font-heading font-black tracking-[0.1em] uppercase text-[#333] dark:text-white text-[1.25rem] sm:text-[1.5rem] mb-3">Book a session</h2>
-              <p className="text-[14px] text-[#666] dark:text-white/60 mb-6">50% deposit confirms the booking. We reply within 24 hours.</p>
+              <p className="text-[14px] text-[#666] dark:text-white/60 mb-6">Book and pay securely online. We reply within 24 hours.</p>
               <div className="flex flex-col gap-3">
                 <Link
-                  href="/booking"
+                  href={`/booking?service=${serviceSlug}`}
                   className="block w-full bg-[#DF3131] text-white text-center py-3 font-heading font-bold tracking-[0.14em] uppercase text-[13px] hover:bg-[#B82020] transition-colors"
                 >
-                  Book a session
+                  Book &amp; Pay
                 </Link>
                 <a
                   href="mailto:info@wyzdesign.com"

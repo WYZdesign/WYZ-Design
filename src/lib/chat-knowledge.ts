@@ -39,7 +39,7 @@ Branding Design: Graphic Design $150 (3 hr); Logo Design $100 (3 hr); Brand Iden
 Videography: Video Shoot $200 (3 hr); Video Editing $200 (4 hr); Motion Graphics $150 (2 hr); Music Video Production $500 flat ($250 shoot, $250 edit); Short Form Content $100 (1 hr); Event Recap Video $250 (4 hr).
 Consultation: Creative Consultation free (30 min); Logo Consultation $50 (2 hr); Marketing Consultation $50 (1 hr); Brand Strategy Session $75 (2 hr); Content Planning $50 (1 hr); Launch Strategy Session $75 (2 hr).
 Web Design: Website Design $500 (3 hr); SEO Audit $50 (1 hr); Landing Page $250 (2 hr); E-Commerce Setup $400 (4 hr); Website Redesign $350 (3 hr); Website Maintenance $75 (1 hr).
-Booking: /booking, quick links /booking-calendar/photoshoot, /booking-calendar/event-photography, /booking-calendar/photo-retouching, /booking-calendar/consultation.
+Booking: /booking, quick links /booking?service=photoshoot, /booking?service=event-photography, /booking?service=photo-retouching, /booking?service=consultation.
 
 ## MONTHLY PLANS (/plans, also on /services)
 Starter Pack $250/mo ($725 value): 1 two-hour photoshoot, 1 video promo with editing, 1 free graphic design, strategy consultations, Zeal perks.
@@ -158,7 +158,7 @@ const TOPICS: Topic[] = [
   {
     words: ["book", "booking", "schedule", "appointment", "consultation", "consult", "availability"],
     answer:
-      "You can book a free 30-minute creative consultation at /booking. Quick links: /booking-calendar/photoshoot and /booking-calendar/event-photography. I can't see live availability, so the calendar is the best source. Want a link for a specific service?",
+      "You can book a free 30-minute creative consultation at /booking. Quick links: /booking?service=photoshoot and /booking?service=event-photography. I can't see live availability, so the calendar is the best source. Want a link for a specific service?",
   },
   {
     words: ["zeal", "loyalty", "rewards", "reward", "points", "tier", "tiers", "redeem"],
@@ -178,7 +178,7 @@ const TOPICS: Topic[] = [
   {
     words: ["photo", "photos", "photography", "photoshoot", "shoot", "headshot", "headshots", "camera"],
     answer:
-      "Photography starts at $100/hr for a photoshoot, with headshots $100, product photography $120, and event photography $200 for 3 hr. See the work at /photography and book at /booking-calendar/photoshoot. What kind of shoot do you have in mind?",
+      "Photography starts at $100/hr for a photoshoot, with headshots $100, product photography $120, and event photography $200 for 3 hr. See the work at /photography and book at /booking?service=photoshoot. What kind of shoot do you have in mind?",
   },
   {
     words: ["web", "website", "websites", "site", "seo", "landing", "ecommerce", "shopify"],

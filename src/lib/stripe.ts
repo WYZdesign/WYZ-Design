@@ -1,5 +1,5 @@
 import Stripe from "stripe";
-import { createHmac } from "crypto";
+import { createHmac, randomUUID } from "crypto";
 import { getSiteUrl } from "@/lib/site-url";
 import { SHIPPING_OPTIONS, shippingCentsFor, type CartLine } from "@/lib/merch";
 
@@ -29,10 +29,24 @@ export function isValidPlan(plan: string): boolean {
 }
 
 function generateIdempotencyKey(prefix: string, id: string): string {
+  // Unique per checkout attempt: avoids two different buyers (or two gifts to
+  // different recipients) in the same minute colliding on one Stripe session.
   return createHmac("sha256", process.env.STRIPE_SECRET_KEY || "")
-    .update(`${prefix}:${id}:${Math.floor(Date.now() / 60_000)}`)
+    .update(`${prefix}:${id}:${Date.now()}:${randomUUID()}`)
     .digest("hex")
     .slice(0, 32);
+}
+
+function cleanMetadata(md: Record<string, string> | undefined): Record<string, string> {
+  const out: Record<string, string> = {};
+  if (!md) return out;
+  for (const [k, v] of Object.entries(md)) {
+    if (v === undefined || v === null) continue;
+    const key = k.slice(0, 40);
+    const val = String(v).slice(0, 500);
+    if (val.trim()) out[key] = val;
+  }
+  return out;
 }
 
 export function getMissingPriceIds(): string[] {
@@ -68,8 +82,7 @@ export async function createCheckoutSession(plan: string, email?: string, userId
     allow_promotion_codes: true,
     metadata: { plan, userId: userId || "", priceId: planConfig.priceId, ...(referralCode ? { referralCode } : {}) },
     subscription_data: {
-      metadata: { plan, userId: userId || "" },
-      trial_period_days: 14,
+      metadata: { plan, userId: userId || "", email: email || "" },
     },
   }, { idempotencyKey: idKey });
 
@@ -144,32 +157,53 @@ async function createAmountCoupon(appliedCents: number, name: string): Promise<s
   return coupon.id;
 }
 
-export async function createServiceCheckout(serviceName: string, servicePrice: number, email?: string, referralCode?: string, giftCard?: { id: number; appliedCents: number; ref: string }) {
+export async function createServiceCheckout(
+  serviceName: string,
+  servicePrice: number,
+  email?: string,
+  referralCode?: string,
+  giftCard?: { id: number; appliedCents: number; ref: string },
+  opts?: {
+    productName?: string;
+    description?: string;
+    metadata?: Record<string, string>;
+    successPath?: string;
+    cancelPath?: string;
+  }
+) {
   const stripe = getStripe();
   const idKey = generateIdempotencyKey("svc", `${serviceName}:${email || "guest"}`);
   const discounts = giftCard && giftCard.appliedCents > 0
     ? [{ coupon: await createAmountCoupon(giftCard.appliedCents, "Gift card") }]
     : undefined;
+  const slug = opts?.metadata?.serviceId || "";
+  const successPath = opts?.successPath || `/booking?success=true${slug ? `&service=${encodeURIComponent(slug)}` : ""}&session_id={CHECKOUT_SESSION_ID}`;
+  const cancelPath = opts?.cancelPath || `/booking${slug ? `?service=${encodeURIComponent(slug)}` : ""}`;
   const session = await stripe.checkout.sessions.create({
     mode: "payment",
     customer_email: email,
     line_items: [{
       price_data: {
         currency: "usd",
-        product_data: { name: serviceName, description: `WYZ Design - ${serviceName}` },
+        product_data: {
+          name: opts?.productName || serviceName,
+          description: opts?.description || `WYZ Design - ${serviceName}`,
+        },
         unit_amount: Math.round(servicePrice * 100),
       },
       quantity: 1,
     }],
-    success_url: `${getSiteUrl()}/booking?success=true&session_id={CHECKOUT_SESSION_ID}`,
-    cancel_url: `${getSiteUrl()}/booking`,
+    success_url: `${getSiteUrl()}${successPath}`,
+    cancel_url: `${getSiteUrl()}${cancelPath}`,
     ...(discounts ? { discounts } : { allow_promotion_codes: true }),
     metadata: {
       type: "service",
       name: serviceName,
+      serviceName,
       price: String(servicePrice),
+      ...cleanMetadata(opts?.metadata),
       ...(giftCard ? { giftCardId: String(giftCard.id), giftCardAppliedCents: String(giftCard.appliedCents), giftCardRef: giftCard.ref } : {}),
-     ...(referralCode ? { referralCode } : {}),
+      ...(referralCode ? { referralCode } : {}),
     },
     client_reference_id: email || undefined,
   }, { idempotencyKey: idKey });

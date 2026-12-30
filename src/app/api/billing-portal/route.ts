@@ -4,6 +4,7 @@ import { getStripe } from "@/lib/stripe";
 import { getSiteUrl } from "@/lib/site-url";
 import { rateLimit } from "@/lib/rate-limit";
 import { getClientIp, hashIp } from "@/lib/api-utils";
+import { validateCsrf } from "@/lib/csrf";
 import { logger } from "@/lib/logger";
 
 export const runtime = "nodejs";
@@ -22,6 +23,9 @@ export const runtime = "nodejs";
  * @auth Required (must be signed in)
  */
 export async function POST(req: NextRequest) {
+  if (!validateCsrf(req)) {
+    return NextResponse.json({ error: "Invalid origin" }, { status: 403 });
+  }
   try {
     const session = await auth();
     const email = session?.user?.email;

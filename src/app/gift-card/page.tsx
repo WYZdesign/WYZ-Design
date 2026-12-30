@@ -199,7 +199,7 @@ export default function GiftCardPage() {
 
         <div className="text-center">
           <p className="text-[#666666] dark:text-[#b0b0b0] mb-4">Need a custom amount or have questions?</p>
-          <Link href="/booking" className="bg-[#DF3131] text-white px-8 py-3 min-h-[44px] font-heading font-bold tracking-[0.15em] uppercase hover:bg-[#B82020] transition-colors inline-flex items-center justify-center">
+          <Link href="/contact" className="bg-[#DF3131] text-white px-8 py-3 min-h-[44px] font-heading font-bold tracking-[0.15em] uppercase hover:bg-[#B82020] transition-colors inline-flex items-center justify-center">
             Contact Us
           </Link>
         </div>

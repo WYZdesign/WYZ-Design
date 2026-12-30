@@ -151,7 +151,7 @@ export default function HomePage() {
        </GyroTilt>
 <div className="flex flex-wrap gap-3 justify-center w-full px-2">
       <MagneticElement tag="div" strength={0.25}>
-      <Link href="/booking"
+      <Link href="/booking?service=consultation"
        className="inline-block bg-[#DF3131] text-white border-2 border-[#DF3131] px-6 py-3 font-heading font-bold tracking-[0.15em] uppercase text-[12px] sm:text-[15px] text-center hover:bg-[#B82020] hover:border-[#B82020] transition-all ripple">
       BOOK A FREE CALL
       </Link>

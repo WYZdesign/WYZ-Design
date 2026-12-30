@@ -86,12 +86,12 @@ export const CLIENT_LOGOS_RAW = [
 ];
 
 export const SERVICE_LIST = [
-  { cat: "Photography", name: "Photoshoot", desc: "Capture authentic moments with sleek, professional photography.", dur: "1 hr", price: "$100", href: "/booking-calendar/photoshoot", img: "/images/services/Photography.webp" },
+  { cat: "Photography", name: "Photoshoot", desc: "Capture authentic moments with sleek, professional photography.", dur: "1 hr", price: "$100", href: "/booking?service=photoshoot", img: "/images/services/Photography.webp" },
   { cat: "Photography", name: "Event Photography", desc: "Capturing every moment, from public showcases to private events.", dur: "3 hr", price: "$200", href: "/services/event-photography", img: "/images/services/Event Photography.jpg" },
-  { cat: "Branding Design", name: "Logo Design", desc: "Custom logos designed to represent who you are.", dur: "3 hr", price: "$100", href: "/booking", img: "/images/services/Logo Design.jpg" },
-  { cat: "Web Design", name: "Website Design", desc: "Professional website design to help your business thrive online.", dur: "3 hr", price: "$500", href: "/booking", img: "/images/services/Website Design.jpg" },
+  { cat: "Branding Design", name: "Logo Design", desc: "Custom logos designed to represent who you are.", dur: "3 hr", price: "$100", href: "/booking?service=logo-design", img: "/images/services/Logo Design.jpg" },
+  { cat: "Web Design", name: "Website Design", desc: "Professional website design to help your business thrive online.", dur: "3 hr", price: "$500", href: "/booking?service=website-design", img: "/images/services/Website Design.jpg" },
   { cat: "Photography", name: "Photo Retouching", desc: "Individual retouches $5 each. Basic edits across the whole album are free.", dur: "per photo", price: "from $5", href: "/services/photo-retouching", img: "/images/services/Photo Retouching.jpg" },
-  { cat: "Videography", name: "Video Shoot", desc: "Make an unforgettable impression with professional video production.", dur: "3 hr", price: "$200", href: "/booking", img: "/images/services/Video Shoot.jpg" },
+  { cat: "Videography", name: "Video Shoot", desc: "Make an unforgettable impression with professional video production.", dur: "3 hr", price: "$200", href: "/booking?service=video-shoot", img: "/images/services/Video Shoot.jpg" },
 ];
 
 export const PRICING_PLANS = [

@@ -276,7 +276,7 @@ export default function PlansPage() {
               </div>
             </div>
             <div className="text-center mt-5">
-              <Link href="/booking" className="inline-block bg-[#DF3131] text-white px-6 py-3 font-heading font-bold tracking-[0.12em] uppercase text-[12px] hover:bg-[#B82020] transition-colors">
+              <Link href="/booking?service=consultation" className="inline-block bg-[#DF3131] text-white px-6 py-3 font-heading font-bold tracking-[0.12em] uppercase text-[12px] hover:bg-[#B82020] transition-colors">
                 ASK ABOUT A RETAINER
               </Link>
             </div>

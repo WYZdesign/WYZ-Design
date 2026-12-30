@@ -157,7 +157,7 @@ return (
     <div className="relative z-10 text-center px-4 sm:px-10 lg:px-16 pt-32 lg:pt-40 pb-16 lg:pb-20">
     <h1 className="wz-stack text-[2rem] sm:text-[2.5rem] md:text-[3rem] lg:text-[4rem] font-heading font-black text-white tracking-[0.08em] mb-6 sm:mb-10 max-w-lg mx-auto" style={{ lineHeight: 0.9 }}><TextSplit stagger={0.03} direction="up">CAPTURING</TextSplit> <span className="text-[#DF3131]"><TextSplit stagger={0.03} direction="up">MOMENTS</TextSplit></span></h1>
      <p className="text-white/80 text-[16px] sm:text-[17px] leading-relaxed mb-8 sm:mb-10 mx-auto max-w-lg">Our custom photography services bring your vision to life. We specialize in creative, brand-focused images.</p>
-      <Link href="/booking-calendar/photoshoot" className="inline-block px-6 md:px-10 py-3 md:py-4 bg-[#DF3131] text-white text-[12px] md:text-[15px] font-bold tracking-[0.12em] text-center hover:bg-[#B82020] transition-all mt-4 md:mt-8">BOOK A SHOOT</Link>
+      <Link href="/booking?service=photoshoot" className="inline-block px-6 md:px-10 py-3 md:py-4 bg-[#DF3131] text-white text-[12px] md:text-[15px] font-bold tracking-[0.12em] text-center hover:bg-[#B82020] transition-all mt-4 md:mt-8">BOOK A SHOOT</Link>
 </div>
     </div>
     {/* Right half: video */}
@@ -203,7 +203,7 @@ return (
       <p className="text-[16px] sm:text-[16px] text-white/70 max-w-sm leading-relaxed mb-6 sm:mb-9 mx-auto">
        Our custom photography services bring your vision to life. We specialize in creative, brand-focused images.
        </p>
-       <Link href="/booking-calendar/photoshoot" className="inline-block px-6 md:px-10 py-3 md:py-4 bg-white text-[#111] border-2 border-white text-[12px] font-bold tracking-[0.12em] text-center hover:bg-[#DF3131] hover:text-white hover:border-[#DF3131] transition-all">
+       <Link href="/booking?service=photoshoot" className="inline-block px-6 md:px-10 py-3 md:py-4 bg-white text-[#111] border-2 border-white text-[12px] font-bold tracking-[0.12em] text-center hover:bg-[#DF3131] hover:text-white hover:border-[#DF3131] transition-all">
         BOOK A SHOOT
         </Link>
     </div>
@@ -589,9 +589,9 @@ return (
  <h2 className="text-[2.25rem] sm:text-[2rem] md:text-[2.5rem] lg:text-[3rem] xl:text-[3.5rem] font-heading font-black text-[#333] tracking-[0.1em] text-center mb-8">BOOK TODAY</h2>
  <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
  {[
- { name: "PHOTOSHOOT", price: "$100", dur: "1 HR", cat: "Photography", desc: "Capture authentic moments with sleek, professional photography.", bookLink: "/booking-calendar/photoshoot", img: "/images/photography/photoshoot_camera.jpg" },
- { name: "PHOTO RETOUCHING", price: "from $5", dur: "PER PHOTO", cat: "Photography", desc: "Individual retouches $5 each. Basic edits across the whole album are free.", bookLink: "/booking", img: "/images/photography/retouching_camera.jpg" },
- { name: "EVENT PHOTOGRAPHY", price: "$200", dur: "3 HR", cat: "Photography", desc: "Expertly capturing every moment, from public showcases to private events.", bookLink: "/booking-calendar/event-photography", img: "/images/events/event_0002.jpg" },
+ { name: "PHOTOSHOOT", price: "$100", dur: "1 HR", cat: "Photography", desc: "Capture authentic moments with sleek, professional photography.", bookLink: "/booking?service=photoshoot", detailLink: "/services/photoshoot", img: "/images/photography/photoshoot_camera.jpg" },
+ { name: "PHOTO RETOUCHING", price: "from $5", dur: "PER PHOTO", cat: "Photography", desc: "Individual retouches $5 each. Basic edits across the whole album are free.", bookLink: "/booking?service=photo-retouching", detailLink: "/services/photo-retouching", img: "/images/photography/retouching_camera.jpg" },
+ { name: "EVENT PHOTOGRAPHY", price: "$200", dur: "3 HR", cat: "Photography", desc: "Expertly capturing every moment, from public showcases to private events.", bookLink: "/booking?service=event-photography", detailLink: "/services/event-photography", img: "/images/events/event_0002.jpg" },
  ].map((s) => (
  <PhotoFlipCard key={s.name} s={s} />
  ))}

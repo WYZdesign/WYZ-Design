@@ -37,7 +37,7 @@ export default function AccordionServiceCard({ img, title, desc, accent = "#DF31
    </div>
   <div className="w-full sm:w-[55%] px-6 lg:px-10 py-6 flex flex-col items-center justify-center text-center">
   <p className="text-[17px] text-[#666] dark:text-[#b0b0b0] leading-[1.7] mb-5 text-center">{desc}</p>
-  <Link href="/booking" className="inline-flex items-center justify-center gap-2 px-6 py-3 text-[12px] sm:text-[15px] font-bold tracking-[0.08em] text-white text-center transition-all hover:scale-[1.02] mx-auto" style={{ background: themeColor(accent), color: themeOn(accent) }}>
+  <Link href="/booking?service=graphic-design" className="inline-flex items-center justify-center gap-2 px-6 py-3 text-[12px] sm:text-[15px] font-bold tracking-[0.08em] text-white text-center transition-all hover:scale-[1.02] mx-auto" style={{ background: themeColor(accent), color: themeOn(accent) }}>
   GET A QUOTE <FiArrowRight className="w-4 h-4" />
   </Link>
  </div>

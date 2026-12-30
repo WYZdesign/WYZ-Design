@@ -16,9 +16,9 @@ export default function FlipCardInline({ title, subtitle, img, backTitle, backCo
   useEffect(() => { canHover.current = window.matchMedia("(hover: hover)").matches; }, []);
 
   return (
-    <div className="group relative cursor-pointer" style={{ perspective: "2200px", minHeight: "min(560px, 82vh)" }}
+    <div className="group relative cursor-pointer w-full h-[520px] sm:h-[560px] lg:h-[600px]" style={{ perspective: "2200px" }}
       tabIndex={0}
-      onFocus={() => { justFocusedRef.current = true; setFlipped(true); }}
+      onFocus={(e) => { if (e.target === e.currentTarget) { justFocusedRef.current = true; setFlipped(true); } }}
       onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node)) setFlipped(false); }}
       onMouseEnter={() => { if (canHover.current) setFlipped(true); }}
       onMouseLeave={() => { if (canHover.current) setFlipped(false); }}
@@ -58,7 +58,7 @@ export default function FlipCardInline({ title, subtitle, img, backTitle, backCo
       </div>
       {/* Back */}
       <div className="absolute inset-0" style={{ transform: "rotateY(180deg)", backfaceVisibility: "hidden", WebkitBackfaceVisibility: "hidden" } as React.CSSProperties}>
-        <div className={`w-full h-full ${backBg} text-white p-5 sm:p-8 lg:p-12 flex flex-col justify-between overflow-y-auto relative`}>
+        <div className={`w-full h-full ${backBg} text-white p-5 sm:p-8 lg:p-12 flex flex-col justify-between overflow-hidden relative`}>
           <div className="relative z-10 text-center">
             <h2 className="w-full text-center mb-4"><AutoFitText min={14} className="font-heading font-black text-white text-[1.5rem] tracking-[0.1em] uppercase">{backTitle}</AutoFitText></h2>
             {backContent}

@@ -125,7 +125,7 @@ export default function ThreePointProgramPage() {
           <div className="bg-white dark:bg-[#111] p-10 text-center">
 <h2 className="text-[1.5rem] sm:text-[1.75rem] font-heading font-bold text-[#333] dark:text-white tracking-[0.1em] mb-4">Ready to Build Your Brand?</h2>
  <p className="text-[#666] dark:text-white/50 text-[16px] mb-6 max-w-lg mx-auto">Start with a free consultation. We'll assess where you are and map out your 3-Point journey, no commitment, no pressure.</p>
-            <Link href="/booking" className="inline-flex items-center gap-2 px-10 py-4 bg-[#DF3131] text-white font-heading font-bold tracking-[0.1em] uppercase text-[14px] hover:bg-[#B82020] transition-colors">
+            <Link href="/booking?service=consultation" className="inline-flex items-center gap-2 px-10 py-4 bg-[#DF3131] text-white font-heading font-bold tracking-[0.1em] uppercase text-[14px] hover:bg-[#B82020] transition-colors">
               Book Free Consultation <FiArrowRight className="w-4 h-4" />
             </Link>
           </div>

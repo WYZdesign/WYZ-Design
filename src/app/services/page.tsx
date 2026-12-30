@@ -13,65 +13,36 @@ import PlansPage from "@/app/plans/page";
 import WebDesignPage, { FlipCard } from "@/app/web-design/page";
 import ServiceForm from "@/components/ServiceForm";
 import PageLoadGate from "@/components/PageLoadGate";
+import { SERVICES } from "@/lib/service-catalog";
 
-const CATEGORIES = ["All Services", "Branding Design", "Photography", "Videography", "Consultation", "Web Design"];
+const CATEGORIES = ["All Services", "Branding Design", "Photography", "Videography", "Consultation", "Web Design", "Printing"];
 
-const ALL_SERVICES_RAW = [
- { cat: "Photography", name: "Photoshoot", price: "$100", dur: "1 HR", desc: "Capture authentic moments with sleek, professional photography.", img: "/images/services/Photography.webp", bookLink: "/booking-calendar/photoshoot" },
-  { cat: "Photography", name: "Photo Retouching", price: "from $5", dur: "PER PHOTO", desc: "Individual retouches $5 each. Basic edits across the whole album are free.", img: "/images/services/Photo Retouching.jpg", bookLink: "/booking" },
- { cat: "Photography", name: "Event Photography", price: "$200", dur: "3 HR", desc: "Expertly capturing every moment, from public showcases to private events.", img: "/images/services/Event Photography.jpg", bookLink: "/booking-calendar/event-photography" },
- { cat: "Photography", name: "Product Photography", price: "$120", dur: "2 HR", desc: "Professional product photography with clean backgrounds and multiple angles.", img: "/images/photography-categories/Products.jpg", bookLink: "/booking" },
- { cat: "Photography", name: "Headshot Session", price: "$100", dur: "1 HR", desc: "Professional headshots for profiles, portfolios, and casting calls.", img: "/images/services/Photography.webp", bookLink: "/booking-calendar/photoshoot" },
- { cat: "Photography", name: "Behind the Scenes", price: "$150", dur: "2 HR", desc: "Document your creative process with candid behind-the-scenes content.", img: "/images/photography-categories/URBEX.jpg", bookLink: "/booking" },
-  { cat: "Branding Design", name: "Graphic Design", price: "$150", dur: "3 HR", desc: "Bring your vision to life with graphic design that hits.", img: "/images/services/Graphic Design.jpg", bookLink: "/booking" },
- { cat: "Branding Design", name: "Logo Design", price: "$100", dur: "3 HR", desc: "Custom logos designed to represent who you are.", img: "/images/services/Logo Design.jpg", bookLink: "/booking" },
- { cat: "Branding Design", name: "Brand Identity Package", price: "$300", dur: "6 HR", desc: "Complete brand identity system with logo, color palette, typography, and brand guidelines.", img: "/images/services/Graphic Design.jpg", bookLink: "/booking" },
- { cat: "Branding Design", name: "Social Media Kit", price: "$200", dur: "4 HR", desc: "Cohesive social media templates and brand assets for consistent posting.", img: "/images/services/Graphic Design.jpg", bookLink: "/booking" },
- { cat: "Branding Design", name: "Business Card Design", price: "$75", dur: "1 HR", desc: "Custom business cards that leave a lasting impression.", img: "/images/services/Logo Design.jpg", bookLink: "/booking" },
- { cat: "Branding Design", name: "Flyer Design", price: "$75", dur: "1 HR", desc: "Eye-catching flyers for events, promotions, and marketing campaigns.", img: "/images/services/Graphic Design.jpg", bookLink: "/booking" },
- { cat: "Videography", name: "Video Shoot", price: "$200", dur: "3 HR", desc: "Make an unforgettable impression with our visual storytelling and professional video production.", img: "/images/services/Video Shoot.jpg", bookLink: "/booking" },
- { cat: "Videography", name: "Video Editing", price: "$200", dur: "4 HR", desc: "Premium video editing with the latest software to bring your footage to life.", img: "/images/services/Video Editing.jpg", bookLink: "/booking" },
- { cat: "Videography", name: "Motion Graphics", price: "$150", dur: "2 HR", desc: "Custom animated graphics and motion design for your promotional videos.", img: "/images/services/Video Editing.jpg", bookLink: "/booking" },
- { cat: "Videography", name: "Music Video Production", price: "$500", dur: "FLAT", desc: "Full music video production from concept to final cut. Flat rate: $250 shoot, $250 edit.", img: "/images/services/Video Shoot.jpg", bookLink: "/booking" },
- { cat: "Videography", name: "Short Form Content", price: "$100", dur: "1 HR", desc: "Reels, TikToks, and shorts edited for maximum engagement.", img: "/images/services/Video Editing.jpg", bookLink: "/booking" },
- // 2026-10-10 (Claude, board K7): added so Videography/Consultation/Web
- // Design each reach 6 items, matching Photography and Branding Design
- // (both already 6) for an even category grid.
- { cat: "Videography", name: "Event Recap Video", price: "$250", dur: "4 HR", desc: "Highlight-reel recap video for your event, show, or activation, shot and edited for fast turnaround.", img: "/images/services/Video Shoot.jpg", bookLink: "/booking" },
- { cat: "Consultation", name: "Creative Consultation", price: "Free", dur: "30 MIN", desc: "Get a clear game plan for your brand in a free, no-pressure session.", img: "/images/services/Creative Consultation.avif", bookLink: "/booking" },
- { cat: "Consultation", name: "Logo Consultation", price: "$50", dur: "2 HR", desc: "Creating captivating logos through in-depth research and collaborative brainstorming.", img: "/images/services/Logo Consultation.jpg", bookLink: "/booking" },
- { cat: "Consultation", name: "Marketing Consultation", price: "$50", dur: "1 HR", desc: "Straightforward marketing advice to help more people find your brand.", img: "/images/services/Marketing Consultation.jpg", bookLink: "/booking" },
- { cat: "Consultation", name: "Brand Strategy Session", price: "$75", dur: "2 HR", desc: "Deep dive into your brand positioning, audience, and growth roadmap.", img: "/images/services/Creative Consultation.avif", bookLink: "/booking" },
- { cat: "Consultation", name: "Content Planning", price: "$50", dur: "1 HR", desc: "Strategic content calendar and posting plan tailored to your audience.", img: "/images/services/Marketing Consultation.jpg", bookLink: "/booking" },
- { cat: "Consultation", name: "Launch Strategy Session", price: "$75", dur: "2 HR", desc: "Plan a product, event, or brand launch from timeline to rollout, start to finish.", img: "/images/services/Creative Consultation.avif", bookLink: "/booking" },
- { cat: "Web Design", name: "Website Design", price: "$500", dur: "3 HR", desc: "Professional website design and organization to help your business thrive online.", img: "/images/services/Website Design.jpg", bookLink: "/booking" },
- { cat: "Web Design", name: "SEO Audit", price: "$50", dur: "1 HR", desc: "In-depth website audit for a targeted growth strategy and improved search visibility.", img: "/images/services/SEO.jpg", bookLink: "/booking" },
- { cat: "Web Design", name: "Landing Page", price: "$250", dur: "2 HR", desc: "High-converting single-page website for campaigns and product launches.", img: "/images/services/Website Design.jpg", bookLink: "/booking" },
- { cat: "Web Design", name: "E-Commerce Setup", price: "$400", dur: "4 HR", desc: "Full online store setup with product listings, payments, and shipping.", img: "/images/services/Website Design.jpg", bookLink: "/booking" },
- { cat: "Web Design", name: "Website Redesign", price: "$350", dur: "3 HR", desc: "Modernize your existing site with fresh design and improved performance.", img: "/images/services/SEO.jpg", bookLink: "/booking" },
- { cat: "Web Design", name: "Website Maintenance", price: "$75", dur: "1 HR", desc: "Monthly updates, content changes, and performance checks so your site stays current.", img: "/images/services/SEO.jpg", bookLink: "/booking" },
-];
+const ALL_SERVICES_RAW = SERVICES.map((s) => ({
+  cat: s.category,
+  name: s.name,
+  price: s.priceLabel,
+  dur: s.duration.toUpperCase(),
+  desc: s.description,
+  img: s.image,
+  bookLink: `/booking?service=${encodeURIComponent(s.slug)}`,
+  detailLink: `/services/${s.slug}`,
+  slug: s.slug,
+}));
 
 function ServiceCard({ service }: { service: typeof ALL_SERVICES_RAW[0] }) {
  const [flipped, setFlipped] = useState(false);
  const canHover = useRef(false);
- // 2026-10-10 (Claude, full-site audit): a tap on a touch device fires
- // focus then click in the same interaction. onFocus used to unconditionally
- // flip true and onClick unconditionally toggled, so the toggle immediately
- // cancelled the flip the focus had just set -- the card never visibly
- // flipped on the first tap (this is the "STARTER card doesn't flip on tap"
- // behavior). justFocusedRef lets onClick skip its toggle when it's the
- // same interaction that just focused the card, so one tap flips to the
- // back and a second tap (no intervening focus event) flips it back.
  const justFocusedRef = useRef(false);
  useEffect(() => { canHover.current = window.matchMedia("(hover: hover)").matches; }, []);
 
  return (
 <div
-className="group relative cursor-pointer"
+className="group relative cursor-pointer w-full h-[500px] sm:h-[540px] lg:h-[600px]"
 style={{ perspective: "2200px" }}
 tabIndex={0}
-onFocus={() => { justFocusedRef.current = true; setFlipped(true); }}
+role="group"
+aria-label={`${service.name} service`}
+onFocus={(e) => { if (e.target === e.currentTarget) { justFocusedRef.current = true; setFlipped(true); } }}
 onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node)) setFlipped(false); }}
 onMouseEnter={() => { if (canHover.current) setFlipped(true); }}
 onMouseLeave={() => { if (canHover.current) setFlipped(false); }}
@@ -80,60 +51,47 @@ onClick={() => {
   setFlipped(f => !f);
 }}
 >
-  <div className="relative w-full" style={{ minHeight: "clamp(460px, 58vw, 540px)", transformStyle: "preserve-3d", WebkitTransformStyle: "preserve-3d" } as React.CSSProperties}>
- {/* Front - full image + 60% overlay + title.
-     2026-10-10 (Claude, full-site audit, board K5): this wrapper had no
-     transform-style:preserve-3d at all, so the front/back faces' opposing
-     rotateY transforms were flattened into the parent's 2D plane instead of
-     staying in their own 3D space -- on mobile Safari this breaks backface
-     culling and the front face's text renders bleeding through the back
-     face (and vice versa) mid-flip and at rest. Also added the
-     -webkit-prefixed versions of transform-style/backface-visibility, which
-     iOS Safari requires in addition to the unprefixed property for the
-     hidden face to actually stay hidden. */}
- <div
+  <div
     className="absolute inset-0 transition-all duration-700 ease-in-out"
-    style={{ backfaceVisibility: "hidden", WebkitBackfaceVisibility: "hidden", transform: flipped ? "rotateY(-180deg)" : "rotateY(0deg)" } as React.CSSProperties}
+    style={{ backfaceVisibility: "hidden", WebkitBackfaceVisibility: "hidden", transformStyle: "preserve-3d", WebkitTransformStyle: "preserve-3d", transform: flipped ? "rotateY(-180deg)" : "rotateY(0deg)" } as React.CSSProperties}
   >
-   <div className="relative w-full h-full overflow-hidden border border-[#E2E2E2] dark:border-[#444] hover:border-[#DF3131] transition-all duration-300 shadow-sm hover:shadow-xl hover:shadow-[#DF3131]/10">
-   <Image src={service.img} alt={service.name} fill sizes="(max-width:640px) 50vw, (max-width:768px) 33vw, 25vw" className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-700" />
-  <div className="absolute inset-0 bg-black/80" />
-  <div className="absolute inset-0 flex items-center justify-center z-10">
-  <h3 className="font-heading font-black text-white text-[clamp(1.35rem,6.2vw,2.5rem)] sm:text-[clamp(1.5rem,6.5vw,2.75rem)] md:text-[clamp(2rem,7vw,3.25rem)] tracking-[0.06em] text-center drop-shadow-lg px-4">{service.name}</h3>
+    <div className="relative w-full h-full overflow-hidden border border-[#E2E2E2] dark:border-[#444] hover:border-[#DF3131] transition-all duration-300 shadow-sm hover:shadow-xl hover:shadow-[#DF3131]/10 bg-white dark:bg-[#252528]">
+      <Image src={service.img} alt={service.name} fill sizes="(max-width:640px) 100vw, (max-width:1024px) 50vw, 33vw" className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-700" />
+      <div className="absolute inset-0 bg-black/80" />
+      <div className="absolute inset-0 flex items-center justify-center z-10 px-5">
+        <h3 className="font-heading font-black text-white text-[clamp(1.35rem,5.2vw,2.4rem)] tracking-[0.06em] text-center drop-shadow-lg">{service.name}</h3>
+      </div>
+    </div>
   </div>
- </div>
- </div>
 
- {/* Back - info, details, price, button (centered) */}
- <div
+  <div
     className="absolute inset-0 transition-all duration-700 ease-in-out"
-    style={{ backfaceVisibility: "hidden", WebkitBackfaceVisibility: "hidden", transform: flipped ? "rotateY(0deg)" : "rotateY(180deg)" } as React.CSSProperties}
+    style={{ backfaceVisibility: "hidden", WebkitBackfaceVisibility: "hidden", transformStyle: "preserve-3d", WebkitTransformStyle: "preserve-3d", transform: flipped ? "rotateY(0deg)" : "rotateY(180deg)" } as React.CSSProperties}
   >
-<div className="w-full h-full bg-[#DF3131] text-white p-5 sm:p-6 flex flex-col items-center justify-center gap-4 overflow-y-auto relative">
-  <div className="absolute inset-0 opacity-10">
-   <Image src={service.img} alt={service.name} fill sizes="(max-width:1024px) 100vw, 33vw" className="w-full h-full object-cover" />
-   </div>
-   <div className="relative z-10 text-center flex flex-col items-center justify-center w-full">
- <span className="text-[11px] font-bold tracking-[0.2em] uppercase text-white mb-2 block">{service.cat}</span>
- <h3 className="font-heading font-black text-white text-[clamp(1.35rem,6.2vw,2.5rem)] sm:text-[clamp(1.5rem,6.5vw,2.75rem)] md:text-[clamp(2rem,7vw,3.25rem)] tracking-[0.03em] mb-3">{service.name}</h3>
- <p className="text-white text-[15px] leading-relaxed mb-5 max-w-xs">{service.desc}</p>
- <div className="flex flex-col items-center justify-center gap-0">
- <span className="text-[46px] sm:text-[52px] font-black leading-none">{service.price}</span>
- <span className="text-white text-[15px] mt-1">· {service.dur}</span>
- </div>
- </div>
- <div className="relative z-10 flex gap-2 w-full max-w-xs shrink-0">
-<Link href={service.bookLink} className="flex-1 text-center py-3 bg-white text-[#111] text-[clamp(0.875rem,6vw,1rem)] font-bold tracking-[0.08em] hover:bg-[#DF3131] hover:text-white transition-all" onClick={(e) => e.stopPropagation()}>
-  BOOK NOW
-</Link>
-  <Link href="#plans" className="flex-1 text-center py-3 border-2 border-white text-white text-[clamp(0.875rem,6vw,1rem)] font-bold tracking-[0.08em] hover:bg-white hover:text-[#DF3131] transition-all" onClick={(e) => e.stopPropagation()}>
-  VIEW PLANS
-</Link>
- </div>
- </div>
- </div>
- </div>
- </div>
+    <div className="relative w-full h-full bg-[#DF3131] text-white p-5 sm:p-6 flex flex-col items-center justify-between gap-3 overflow-hidden">
+      <div className="absolute inset-0 opacity-10 pointer-events-none">
+        <Image src={service.img} alt="" fill sizes="(max-width:1024px) 100vw, 33vw" className="w-full h-full object-cover" />
+      </div>
+      <div className="relative z-10 flex-1 min-h-0 w-full flex flex-col items-center justify-center text-center overflow-hidden">
+        <span className="text-[11px] font-bold tracking-[0.2em] uppercase text-white/90 mb-2 block shrink-0">{service.cat}</span>
+        <h3 className="font-heading font-black text-white text-[clamp(1.25rem,4.6vw,2rem)] tracking-[0.03em] leading-tight mb-3 shrink-0 line-clamp-2">{service.name}</h3>
+        <p className="text-white/95 text-[14px] sm:text-[15px] leading-relaxed mb-4 max-w-[280px] line-clamp-3">{service.desc}</p>
+        <div className="flex flex-col items-center justify-center gap-0 shrink-0">
+          <span className="text-[40px] sm:text-[46px] font-black leading-none">{service.price}</span>
+          <span className="text-white/90 text-[14px] mt-1">· {service.dur}</span>
+        </div>
+      </div>
+      <div className="relative z-10 w-full max-w-[300px] shrink-0 grid grid-cols-2 gap-2">
+        <Link href={service.bookLink} className="text-center py-3 px-2 bg-white text-[#111] text-[14px] font-bold tracking-[0.08em] hover:bg-[#111] hover:text-white transition-all" onClick={(e) => e.stopPropagation()}>
+          BOOK NOW
+        </Link>
+        <Link href={service.detailLink} className="text-center py-3 px-2 border-2 border-white text-white text-[14px] font-bold tracking-[0.08em] hover:bg-white hover:text-[#DF3131] transition-all" onClick={(e) => e.stopPropagation()}>
+          DETAILS
+        </Link>
+      </div>
+    </div>
+  </div>
+</div>
  );
 }
 
@@ -282,7 +240,7 @@ return (
         <div key={cat} className="text-center">
           <h2 className="font-heading font-black text-[1.4rem] sm:text-[1.8rem] tracking-[0.08em] uppercase text-[#333] dark:text-white mb-2 text-center">{cat}</h2>
           <p className="text-[#DF3131] font-bold tracking-[0.06em] text-[14px] mb-5 text-center">{isFinite(min) ? `From $${min}` : "Free consult available"}</p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 lg:gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6 items-stretch">
             {group.map((s) => (
               <ServiceCard key={s.name} service={s} />
             ))}
@@ -294,7 +252,7 @@ return (
   ) : filtered.length === 0 ? (
     <p className="py-16 text-center text-[15px] text-[#666] dark:text-[#b0b0b0]">No services in this category yet. Pick All Services to see everything.</p>
   ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-4 sm:gap-5 lg:gap-6 lg:mb-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6 mb-6 items-stretch">
       {filtered.map((s) => (
         <ServiceCard key={s.name} service={s} />
       ))}
@@ -315,9 +273,9 @@ return (
       </div>
       <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-7xl mx-auto" style={{ perspective: "2200px" }}>
         {[
-          { name: "Starter", price: "$499", features: ["1-page landing", "Mobile responsive", "Contact form", "Basic SEO", "7-day delivery"], accent: false, img: "/images/web-design/site_1.jpg" },
-          { name: "Business", price: "$1,299", features: ["Up to 5 pages", "Custom design", "CMS integration", "Advanced SEO", "Analytics setup", "14-day delivery"], accent: true, img: "/images/web-design/site_2.jpg" },
-          { name: "E-Commerce", price: "$2,499", features: ["Unlimited products", "Payment processing", "Inventory management", "Custom checkout", "Full SEO suite", "30-day delivery"], accent: false, img: "/images/web-design/site_3.jpg" },
+          { name: "Starter", optionId: "starter", price: "$499", features: ["1-page landing", "Mobile responsive", "Contact form", "Basic SEO", "7-day delivery"], accent: false, img: "/images/web-design/site_1.jpg" },
+          { name: "Business", optionId: "business", price: "$1,299", features: ["Up to 5 pages", "Custom design", "CMS integration", "Advanced SEO", "Analytics setup", "14-day delivery"], accent: true, img: "/images/web-design/site_2.jpg" },
+          { name: "E-Commerce", optionId: "ecommerce", price: "$2,499", features: ["Unlimited products", "Payment processing", "Inventory management", "Custom checkout", "Full SEO suite", "30-day delivery"], accent: false, img: "/images/web-design/site_3.jpg" },
         ].map((plan) => (
           <FlipCard key={plan.name} plan={plan} />
         ))}
@@ -349,7 +307,7 @@ return (
       {/* merged from /web-design: owner confirmed Web Design content stays. */}
       <WebDesignPage embedded />
       <ServiceForm
-        services={ALL_SERVICES_RAW.map((s) => s.name)}
+        services={SERVICES.map((s) => s.name)}
         formType="booking"
         title="Book a Service"
         subtitle="Pick what you need, a shoot, a design project, or a website, and tell us the details. We will come back with a plan and a price."

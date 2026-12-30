@@ -178,7 +178,7 @@ export default function GearPage() {
               Curious what the kit can do for your shoot?
             </p>
             <Link
-              href="/booking"
+              href="/booking?service=photoshoot"
               className="inline-block px-8 py-3 bg-[#DF3131] text-white text-[13px] font-heading font-bold tracking-[0.14em] uppercase hover:bg-[#c52828] transition-colors"
             >
               Book a Shoot

@@ -11,13 +11,13 @@ import ScrollReveal from "@/components/ScrollReveal";
 import EnhancedMarquee from "@/components/EnhancedMarquee";
 
 import { CheckIcon, StarIcon } from "@/components/icons";
-export function FlipCard({ plan }: { plan: { name: string; price: string; features: string[]; accent: boolean; img: string } }) {
+export function FlipCard({ plan }: { plan: { name: string; price: string; features: string[]; accent: boolean; img: string; optionId?: string } }) {
   const [flipped, setFlipped] = useState(false);
 
   return (
     <div
-      className="relative w-full cursor-pointer"
-      style={{ perspective: "2200px", minHeight: "clamp(520px, 58vw, 600px)" }}
+      className="relative w-full cursor-pointer h-[520px] sm:h-[560px] lg:h-[600px]"
+      style={{ perspective: "2200px" }}
       onClick={() => setFlipped(f => !f)}
       onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setFlipped(f => !f); } }}
       tabIndex={0}
@@ -40,8 +40,8 @@ export function FlipCard({ plan }: { plan: { name: string; price: string; featur
       </div>
       {/* Back */}
       <div className="absolute inset-0" style={{ transform: "rotateY(180deg)", backfaceVisibility: "hidden", WebkitBackfaceVisibility: "hidden" }}>
-        <div className={`w-full h-full p-8 flex flex-col items-center justify-center gap-4 overflow-y-auto ${plan.accent ? "bg-[#DF3131] text-white border-4 border-[#DF3131]" : "bg-[#333] dark:bg-[#111] text-white border border-[#444] dark:border-[#333]"}`}>
-          <div className="text-center">
+        <div className={`w-full h-full p-6 sm:p-8 flex flex-col items-center justify-between gap-4 overflow-hidden ${plan.accent ? "bg-[#DF3131] text-white border-4 border-[#DF3131]" : "bg-[#333] dark:bg-[#111] text-white border border-[#444] dark:border-[#333]"}`}>
+          <div className="text-center flex-1 min-h-0 flex flex-col items-center justify-center w-full overflow-hidden">
             {plan.accent && <span className="inline-block bg-white text-[#DF3131] text-[11px] font-bold tracking-[0.1em] px-4 py-1 uppercase mb-2"><StarIcon className="inline w-[1em] h-[1em] -mt-0.5 mr-1" /> Most Popular</span>}
             <h3 className={`font-heading font-bold text-[16px] tracking-[0.1em] uppercase mb-1 ${plan.accent ? "text-white" : "text-[#DF3131]"}`}>{plan.name}</h3>
             <p className={`font-heading font-black text-[1.8rem] mb-4 ${plan.accent ? "text-white" : "text-[#DF3131]"}`}>{plan.price}</p>
@@ -54,10 +54,10 @@ export function FlipCard({ plan }: { plan: { name: string; price: string; featur
               ))}
             </ul>
           </div>
-          <div className="text-center mt-4">
-            <p className="text-[11px] tracking-[0.15em] uppercase text-white/50 mb-3">Tap to flip back</p>
-            <Link href="/booking" onClick={(e) => e.stopPropagation()} className="inline-block w-full max-w-[200px] py-3 font-heading font-bold tracking-[0.12em] uppercase text-[13px] text-center bg-[#DF3131] text-white hover:bg-[#B82020] transition-all">
-              Get Started
+          <div className="text-center w-full shrink-0">
+            <p className="text-[11px] tracking-[0.15em] uppercase text-white/50 mb-2">Tap to flip back</p>
+            <Link href={`/booking?service=website-design&option=${plan.optionId || "starter"}`} onClick={(e) => e.stopPropagation()} className="inline-block w-full max-w-[200px] py-3 font-heading font-bold tracking-[0.12em] uppercase text-[13px] text-center bg-[#DF3131] text-white hover:bg-[#B82020] transition-all">
+              Book &amp; Pay
             </Link>
           </div>
         </div>
@@ -283,9 +283,9 @@ return (
               </div>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-7xl mx-auto" style={{ perspective: "2200px" }}>
                 {[
-                  { name: "Starter", price: "$499", features: ["1-page landing", "Mobile responsive", "Contact form", "Basic SEO", "7-day delivery"], accent: false, img: "/images/web-design/site_1.jpg" },
-                  { name: "Business", price: "$1,299", features: ["Up to 5 pages", "Custom design", "CMS integration", "Advanced SEO", "Analytics setup", "14-day delivery"], accent: true, img: "/images/web-design/site_2.jpg" },
-                  { name: "E-Commerce", price: "$2,499", features: ["Unlimited products", "Payment processing", "Inventory management", "Custom checkout", "Full SEO suite", "30-day delivery"], accent: false, img: "/images/web-design/site_3.jpg" },
+                  { name: "Starter", optionId: "starter", price: "$499", features: ["1-page landing", "Mobile responsive", "Contact form", "Basic SEO", "7-day delivery"], accent: false, img: "/images/web-design/site_1.jpg" },
+                  { name: "Business", optionId: "business", price: "$1,299", features: ["Up to 5 pages", "Custom design", "CMS integration", "Advanced SEO", "Analytics setup", "14-day delivery"], accent: true, img: "/images/web-design/site_2.jpg" },
+                  { name: "E-Commerce", optionId: "ecommerce", price: "$2,499", features: ["Unlimited products", "Payment processing", "Inventory management", "Custom checkout", "Full SEO suite", "30-day delivery"], accent: false, img: "/images/web-design/site_3.jpg" },
                 ].map((plan) => (
                   <FlipCard key={plan.name} plan={plan} />
                 ))}
@@ -301,7 +301,7 @@ return (
             <div className="max-w-3xl mx-auto px-6">
 <h2 className="text-[1.5rem] sm:text-[1.75rem] md:text-[2rem] lg:text-[2.5rem] font-heading font-black tracking-[0.08em] uppercase text-[#333] dark:text-white mb-4">READY TO BUILD?</h2>
  <p className="text-[#666] dark:text-white/50 text-[15px] mb-8 max-w-lg mx-auto">Book a free 30-minute call. We will tell you what your site needs and what it costs.</p>
-              <Link href="/booking" className="inline-block px-8 sm:px-12 py-4 text-center bg-[#DF3131] text-white font-heading font-bold tracking-[0.15em] uppercase text-[15px] hover:bg-[#B82020] transition-all hover:scale-[1.02] hover:shadow-lg hover:shadow-[#DF3131]/30">
+              <Link href="/booking?service=consultation" className="inline-block px-8 sm:px-12 py-4 text-center bg-[#DF3131] text-white font-heading font-bold tracking-[0.15em] uppercase text-[15px] hover:bg-[#B82020] transition-all hover:scale-[1.02] hover:shadow-lg hover:shadow-[#DF3131]/30">
                 BOOK CONSULTATION
               </Link>
             </div>

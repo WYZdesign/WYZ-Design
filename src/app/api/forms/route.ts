@@ -95,7 +95,7 @@ async function sendAdminNotification(formType: string, data: Record<string, unkn
     const details = formatEntry(data);
     await resend.emails.send({
       from: "WYZ Design <notifications@wyzdesign.com>",
-      to: process.env.ADMIN_EMAIL || "",
+      to: process.env.ADMIN_EMAIL || "info@wyzdesign.com",
       subject: `New ${formType} Submission`,
       text: `New form submission received:\n\nType: ${formType}\n\n${details}\n\nView all: https://www.wyzdesign.com/admin`,
     });
@@ -121,6 +121,12 @@ async function sendCustomerConfirmation(formType: string, data: Record<string, u
   } else if (formType === "consultation-booking") {
     subject = "Consultation Confirmed - WYZ Design";
     body = `<p>Hi ${name},</p><p>Your free consultation is scheduled for <strong>${escapeHtml(String(data.date || ""))}</strong> at <strong>${escapeHtml(String(data.time || ""))}</strong>.</p><p>Topic: ${escapeHtml(String(data.topic || ""))}</p><p>${ics ? "A calendar invite is attached - add it so you don't miss it." : "We'll reach out with a calendar invite shortly."}</p>`;
+  } else if (formType === "booking") {
+    const svc = escapeHtml(String(data.service || "service"));
+    const opt = data.option ? ` — ${escapeHtml(String(data.option))}` : "";
+    const price = data.price ? ` ($${escapeHtml(String(data.price))})` : "";
+    subject = `Booking request received: ${svc} - WYZ Design`;
+    body = `<p>Hi ${name},</p><p>We received your booking request for <strong>${svc}${opt}</strong>${price}. We'll reply within 24 hours to confirm details.</p>${ics ? "<p>A calendar invite for your requested date is attached.</p>" : ""}`;
   } else if (ics) {
     body += `<p>A calendar invite for your requested date is attached.</p>`;
   }

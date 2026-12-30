@@ -386,9 +386,10 @@ describe("pricing canon", () => {
   });
 
   it("services + booking carry the canon graphic-design and retouching prices", () => {
-    const svc = read("app", "services", "page.tsx");
-    expect(svc).toMatch(/name: "Graphic Design", price: "\$150"/);
-    expect(svc).toMatch(/name: "Photo Retouching", price: "from \$5"/);
-    expect(readRoute("booking"), "canon price must stay in the booking route").toMatch(/"Graphic Design": "\$150"/);
+    const catalog = read("lib", "service-catalog.ts");
+    expect(catalog).toMatch(/name: "Graphic Design"[\s\S]*?priceLabel: "\$150"/);
+    expect(catalog).toMatch(/name: "Photo Retouching"[\s\S]*?priceLabel: "from \$5"/);
+    expect(read("app", "services", "page.tsx")).toContain("SERVICES.map");
+    expect(readRoute("booking"), "booking must use the shared service catalog").toContain("service-catalog");
   });
 });

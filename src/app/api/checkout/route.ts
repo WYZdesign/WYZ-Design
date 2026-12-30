@@ -12,18 +12,22 @@ import { sanitizeCartLine, cartSubtotalCents, shippingCentsFor, SHIPPING_OPTIONS
 import { hashGiftCardCode } from "@/lib/gift-cards";
 import { getActivePromo } from "@/lib/promo-codes";
 import { randomUUID } from "crypto";
+import {
+  getService,
+  getServiceOption,
+  getServiceAddons,
+  formatPriceCents,
+} from "@/lib/service-catalog";
 
-// These are the approved standing prices per PRICING_CANON_DECISION.md.
-// A promo code (src/lib/promo-codes.ts) can temporarily discount one of
-// these for checkout; it never changes what's listed here.
-const SERVICE_PRICES: Record<string, number> = {
-  "Photoshoot": 100,
-  "Event Photography": 200,
-  "Logo Consultation": 50,
-  "Marketing Consultation": 50,
-  "SEO Audit": 50,
-  "ai_brain_starter": 1200,
-  "ai_brain_full": 7500,
+// Legacy fixed-price package services that are not in the public service
+// catalog (packages page "Private Second Brain" buttons).
+const LEGACY_SERVICE_PRICES: Record<string, number> = {
+  ai_brain_starter: 1200,
+  ai_brain_full: 7500,
+};
+const LEGACY_SERVICE_NAMES: Record<string, string> = {
+  ai_brain_starter: "Private Second Brain — Starter",
+  ai_brain_full: "Private Second Brain — Full",
 };
 
 function getIp(req: NextRequest): string {
@@ -80,7 +84,7 @@ export async function POST(req: NextRequest) {
     if (!ok) {
       return errorResponse("Too many requests. Please try again shortly.", 429, { code: "RATE_LIMITED" });
     }
-    const { type, plan, amount, email, serviceName, servicePrice, ref, items, shipping, giftCardCode, recipientEmail, promoCode } = await req.json();
+    const { type, plan, amount, email, serviceName, servicePrice, serviceId, optionId, addonIds, quantity, booking, ref, items, shipping, giftCardCode, recipientEmail, promoCode } = await req.json();
 
     // Server-derived identity only. Client-sent userId is ignored so a
     // forged body cannot write a muse tier to someone else's account.
@@ -135,27 +139,88 @@ export async function POST(req: NextRequest) {
     }
 
     if (type === "service") {
-      if (!serviceName || !servicePrice) return NextResponse.json({ error: "Service name and price required" }, { status: 400 });
-      const standingPrice = SERVICE_PRICES[serviceName];
+      const catalogService = getService(serviceId) || getService(serviceName);
+      const bk = booking && typeof booking === "object" && !Array.isArray(booking) ? (booking as Record<string, unknown>) : {};
+      const bookingMeta: Record<string, string> = {};
+      for (const k of ["name", "phone", "date", "time", "location", "notes"]) {
+        const v = bk[k];
+        if (typeof v === "string" && v.trim()) bookingMeta[k === "name" ? "customerName" : `booking_${k}`] = v.trim().slice(0, 400);
+      }
+
+      if (catalogService) {
+        const opt = getServiceOption(catalogService, typeof optionId === "string" ? optionId : undefined);
+        const addons = getServiceAddons(catalogService, Array.isArray(addonIds) ? addonIds.filter((x): x is string => typeof x === "string") : []);
+        const qty = catalogService.allowQuantity ? Math.max(1, Math.min(100, Math.floor(Number(quantity) || 1))) : 1;
+        const promo = getActivePromo(typeof promoCode === "string" ? promoCode : null);
+        const promoApplies = !!promo && promo.service === catalogService.name && opt.id === "1hr";
+        const baseCents = promoApplies ? promo.price * 100 : opt.priceCents;
+        const addonCents = addons.reduce((n, a) => n + a.priceCents, 0);
+        const expectedCents = (baseCents + addonCents) * qty;
+        if (expectedCents <= 0) {
+          return NextResponse.json({ error: "No payment is required for this service. Please submit the booking request instead." }, { status: 400 });
+        }
+        const sentCents = typeof servicePrice === "number" ? Math.round(servicePrice * 100) : expectedCents;
+        if (sentCents !== expectedCents) {
+          return NextResponse.json({ error: "Invalid service price" }, { status: 400 });
+        }
+        let giftCard: { id: number; appliedCents: number; ref: string } | null = null;
+        if (giftCardCode) {
+          giftCard = await reserveGiftCard(giftCardCode, expectedCents, `service:${randomUUID()}`);
+          if (!giftCard) return NextResponse.json({ error: "That gift card could not be applied. Check the code or its balance." }, { status: 409 });
+        }
+        const productName = `${catalogService.name}: ${opt.name}${addons.length ? ` + ${addons.map((a) => a.name).join(", ")}` : ""}${qty > 1 ? ` × ${qty}` : ""}`;
+        const session = await createServiceCheckout(
+          catalogService.name,
+          expectedCents / 100,
+          typeof email === "string" ? email : undefined,
+          referralCode,
+          giftCard || undefined,
+          {
+            productName: productName.slice(0, 120),
+            description: `${catalogService.name} - ${opt.name}${addons.length ? ` (+ ${addons.map((a) => a.name).join(", ")})` : ""}${promoApplies ? ` [${promo!.label}]` : ""}`,
+            metadata: {
+              serviceId: catalogService.slug,
+              optionId: opt.id,
+              optionName: opt.name,
+              addons: addons.map((a) => a.name).join(", "),
+              quantity: String(qty),
+              promoCode: promoApplies ? String(promoCode || "").trim().toUpperCase() : "",
+              ...bookingMeta,
+            },
+          }
+        );
+        return NextResponse.json({ url: session.url });
+      }
+
+      // Legacy packages (AI brain starter/full) keep their exact fixed prices.
+      if (!serviceName || typeof servicePrice !== "number") {
+        return NextResponse.json({ error: "Unknown service" }, { status: 400 });
+      }
+      const standingPrice = LEGACY_SERVICE_PRICES[serviceName];
       if (standingPrice === undefined) {
         return NextResponse.json({ error: "Unknown service" }, { status: 400 });
       }
-      // A promo code only ever lowers the standing price for the one
-      // service it's configured for, and only while it hasn't expired --
-      // getActivePromo already checks the expiry date. Anything else
-      // (wrong service, unknown/expired code) just falls through to the
-      // normal standing-price check below, same as if no code were sent.
-      const promo = getActivePromo(promoCode);
-      const expectedPrice = promo && promo.service === serviceName ? promo.price : standingPrice;
-      if (servicePrice !== expectedPrice) {
+      if (servicePrice !== standingPrice) {
         return NextResponse.json({ error: "Invalid service price" }, { status: 400 });
       }
+      const expectedCents = standingPrice * 100;
       let giftCard: { id: number; appliedCents: number; ref: string } | null = null;
       if (giftCardCode) {
-        giftCard = await reserveGiftCard(giftCardCode, Math.round(expectedPrice * 100), `service:${randomUUID()}`);
+        giftCard = await reserveGiftCard(giftCardCode, expectedCents, `service:${randomUUID()}`);
         if (!giftCard) return NextResponse.json({ error: "That gift card could not be applied. Check the code or its balance." }, { status: 409 });
       }
-      const session = await createServiceCheckout(serviceName, servicePrice, email, referralCode, giftCard || undefined);
+      const session = await createServiceCheckout(
+        serviceName,
+        standingPrice,
+        email,
+        referralCode,
+        giftCard || undefined,
+        {
+          productName: LEGACY_SERVICE_NAMES[serviceName] || serviceName,
+          description: `WYZ Design - ${LEGACY_SERVICE_NAMES[serviceName] || serviceName} (${formatPriceCents(expectedCents)})`,
+          metadata: { serviceId: serviceName, ...bookingMeta },
+        }
+      );
       return NextResponse.json({ url: session.url });
     }
 
@@ -203,11 +268,13 @@ export async function POST(req: NextRequest) {
       const bundleDiscount = bundleDiscountCents(lines);
       const shipCents = shippingCentsFor(subtotal, shippingId);
 
-      // Reserve the gift-card amount atomically before creating anything, so a
-      // failed/insufficient card does not leave a pending order behind.
+      // Reserve only the amount the gift card can actually reduce (merch
+      // subtotal after any bundle discount; shipping is never gift-card
+      // eligible). This prevents over-reserving shipping/discount dollars.
       let giftCard: { id: number; appliedCents: number; ref: string } | null = null;
       if (giftCardCode) {
-        giftCard = await reserveGiftCard(giftCardCode, subtotal + shipCents, `merch:${randomUUID()}`);
+        const maxGiftCents = Math.max(0, subtotal - bundleDiscount);
+        giftCard = await reserveGiftCard(giftCardCode, maxGiftCents, `merch:${randomUUID()}`);
         if (!giftCard) return NextResponse.json({ error: "That gift card could not be applied. Check the code or its balance." }, { status: 409 });
       }
 

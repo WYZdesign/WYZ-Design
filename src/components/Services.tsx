@@ -13,9 +13,9 @@ const SERVICE_CATEGORIES = [
 ];
 
 const BOOKINGS = [
-  { name: "Photoshoot", price: "$100", duration: "1 hr", desc: "Capture authentic moments with sleek, professional photography.", href: "/booking-calendar/photoshoot" },
-  { name: "Photo Retouching", price: "from $5", duration: "per photo", desc: "Individual retouches $5 each. Basic edits across the whole album are free.", href: "/booking-calendar/photo-retouching" },
-  { name: "Event Photography", price: "$200", duration: "3 hr", desc: "Expertly capturing every moment, from public showcases to private events and behind-the-scenes.", href: "/booking-calendar/event-photography" },
+  { name: "Photoshoot", price: "$100", duration: "1 hr", desc: "Capture authentic moments with sleek, professional photography.", href: "/booking?service=photoshoot" },
+  { name: "Photo Retouching", price: "from $5", duration: "per photo", desc: "Individual retouches $5 each. Basic edits across the whole album are free.", href: "/booking?service=photo-retouching" },
+  { name: "Event Photography", price: "$200", duration: "3 hr", desc: "Expertly capturing every moment, from public showcases to private events and behind-the-scenes.", href: "/booking?service=event-photography" },
 ];
 
 export default function Services() {

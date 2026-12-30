@@ -747,37 +747,35 @@ export function LogoCarousel({ items, speed = 0.575 }: { items: { name: string; 
  const repeated: { name: string; img: string }[] = [];
  for (let c = 0; c < copies; c++) repeated.push(...uniqueLogos);
 
+ const logoH = "clamp(52px, 7vw, 84px)";
+ const logoMaxW = "clamp(150px, 24vw, 260px)";
+ const logoGap = "clamp(20px, 2.4vw, 44px)";
+ const trackPad = "clamp(10px, 1.2vw, 16px)";
  return (
- // 2026-12-20 (Claude): min-h matches the logos' own h-10/sm:h-12 (plus the
- // track's py-3) so reserving the space while shouldLoad is still false
- // (no tiles mounted yet) causes no layout shift once they do mount.
- <div ref={sectionRef} className="overflow-hidden min-h-[64px] sm:min-h-[72px]" onClick={handleClick} onTouchStart={handleTouchStart} onTouchEnd={handleTouchEnd}>
+ // min-height tracks the clamp'd logo height + vertical padding so the strip
+ // reserves exactly the right space while shouldLoad is false (no layout shift).
+ <div ref={sectionRef} className="overflow-hidden" style={{ minHeight: "clamp(72px, 9.4vw, 116px)" }} onClick={handleClick} onTouchStart={handleTouchStart} onTouchEnd={handleTouchEnd}>
   <div
-    ref={trackRef}
-    className="flex gap-8 sm:gap-12 lg:gap-16 items-center py-3 will-change-transform cursor-pointer transition-opacity duration-500"
-    style={{ opacity: ready ? 1 : 0 }}
+   ref={trackRef}
+   className="flex items-center will-change-transform cursor-pointer transition-opacity duration-500"
+   style={{ opacity: ready ? 1 : 0, gap: logoGap, paddingTop: trackPad, paddingBottom: trackPad }}
   >
   {shouldLoad && repeated.map((logo, i) => (
-  <div key={i} className="flex-none flex items-center justify-center opacity-70 hover:opacity-100 transition-all duration-300 hover:scale-[1.02]">
-    {/* 2026-10-30 (Claude): grayscale-by-default, full color on hover -- a
-       small, common agency-site touch that makes an otherwise-static logo
-       strip feel alive without adding any new motion for folks with
-       prefers-reduced-motion (the color transition still respects that,
-       since it's just a filter/opacity tween, not movement).
-       2026-12-19 (Claude): plain eager <img> instead of next/image -- see
-       the ready-gating note above for why. */}
+  <div key={i} className="flex items-center justify-center opacity-70 hover:opacity-100 transition-all duration-300 hover:scale-[1.02]" style={{ flex: "0 0 auto" }}>
+    {/* grayscale-by-default, full color on hover; plain eager img for ready-gating */}
     {/* eslint-disable-next-line @next/next/no-img-element */}
     <img
       src={staticSrc(logo.img)}
       alt={logo.name}
       draggable={false}
-      className="wyz-client-logo h-10 sm:h-12 max-w-[110px] sm:max-w-[150px] w-auto object-contain grayscale hover:grayscale-0 dark:invert dark:hover:invert-0 transition-all duration-300"
+      className="wyz-client-logo w-auto object-contain grayscale hover:grayscale-0 dark:invert dark:hover:invert-0 transition-all duration-300"
+      style={{ height: logoH, maxWidth: logoMaxW }}
       onError={(e) => { e.currentTarget.style.visibility = "hidden"; }}
     />
- </div>
- ))}
- </div>
- </div>
+  </div>
+  ))}
+  </div>
+  </div>
  );
 }
 

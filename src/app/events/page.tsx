@@ -159,7 +159,7 @@ const [heroVideo, setHeroVideo] = useState<string | null>(null);
        row with an explicit gap gives consistent, proper spacing on every
        screen size instead of relying on margins. */}
    <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 mt-2 sm:mt-4">
-   <Link href="/booking" className="px-6 sm:px-10 py-3 sm:py-4 bg-white text-[#111] border-2 border-white text-[12px] sm:text-[15px] font-bold tracking-[0.12em] text-center hover:bg-[#DF3131] hover:text-white hover:border-[#DF3131] transition-all">
+   <Link href="/booking?service=event-photography" className="px-6 sm:px-10 py-3 sm:py-4 bg-white text-[#111] border-2 border-white text-[12px] sm:text-[15px] font-bold tracking-[0.12em] text-center hover:bg-[#DF3131] hover:text-white hover:border-[#DF3131] transition-all">
    BOOK NOW
     </Link>
    <Link href="/events/gallery" className="px-6 sm:px-10 py-3 sm:py-4 bg-transparent text-white border-2 border-white/60 text-[12px] sm:text-[15px] font-bold tracking-[0.12em] text-center hover:bg-white hover:text-[#111] transition-all">
@@ -202,7 +202,7 @@ const [heroVideo, setHeroVideo] = useState<string | null>(null);
  <p className="text-white/80 text-base sm:text-lg lg:text-xl max-w-2xl leading-relaxed mb-4">
  Stay up to date with all our future DIY music events and art shows.
  </p>
- <Link href="/booking" className="inline-block px-8 sm:px-14 py-3 sm:py-5 bg-[#DF3131] text-white text-base sm:text-xl font-bold tracking-[0.12em] hover:bg-white hover:text-[#111] transition-all">
+ <Link href="/booking?service=event-photography" className="inline-block px-8 sm:px-14 py-3 sm:py-5 bg-[#DF3131] text-white text-base sm:text-xl font-bold tracking-[0.12em] hover:bg-white hover:text-[#111] transition-all">
  STAY IN THE LOOP
  </Link>
  </div>

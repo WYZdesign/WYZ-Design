@@ -1675,16 +1675,12 @@ img.h-full {
    it isn't fragile to the bracket syntax in the Tailwind arbitrary-value
    classes alongside it. */
 img.wyz-client-logo {
-  height: 2.5rem !important;
+  /* Responsive client-logo size: scales with the viewport so the strip is
+     never tiny on phones or over-spaced on desktop. Matches LogoCarousel. */
+  height: clamp(52px, 7vw, 84px) !important;
   width: auto !important;
-  max-width: 110px !important;
+  max-width: clamp(150px, 24vw, 260px) !important;
   object-fit: contain !important;
-}
-@media (min-width: 640px) {
-  img.wyz-client-logo {
-    height: 3rem !important;
-    max-width: 150px !important;
-  }
 }
 
 /* ═══════════════════════════════════════════════════════════

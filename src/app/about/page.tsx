@@ -301,7 +301,7 @@ export default function AboutPage() {
                Whether you're an artist launching your brand, a business building your identity, or a studio scaling your presence, we're ready when you are.
             </p>
             <div className="flex flex-nowrap justify-center gap-3 sm:gap-4">
-              <Link href="/booking" className="flex-1 sm:flex-initial whitespace-normal text-center px-3 sm:px-10 py-4 bg-white text-[#111] font-heading font-bold tracking-[0.08em] sm:tracking-[0.12em] uppercase text-[11px] sm:text-[13px] hover:bg-[#DF3131] hover:text-white transition-all">
+              <Link href="/booking?service=consultation" className="flex-1 sm:flex-initial whitespace-normal text-center px-3 sm:px-10 py-4 bg-white text-[#111] font-heading font-bold tracking-[0.08em] sm:tracking-[0.12em] uppercase text-[11px] sm:text-[13px] hover:bg-[#DF3131] hover:text-white transition-all">
                 BOOK A FREE CONSULTATION
               </Link>
               <Link href="/services#plans" className="flex-1 sm:flex-initial whitespace-normal text-center px-3 sm:px-10 py-4 bg-white text-[#111] border-2 border-white font-heading font-bold tracking-[0.08em] sm:tracking-[0.12em] uppercase text-[11px] sm:text-[13px] hover:bg-[#DF3131] hover:text-white hover:border-[#DF3131] transition-all">
