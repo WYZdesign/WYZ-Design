@@ -4,6 +4,7 @@ import { getSiteUrl } from "@/lib/site-url";
 import { listStoreProducts } from "@/lib/printful";
 import { EVENT_GALLERIES, EVENT_KEYS } from "@/lib/data/event-galleries";
 import { DESIGN_CATEGORY_KEYS } from "@/lib/data/design-galleries";
+import { SERVICES } from "@/lib/service-catalog";
 
 const BASE = getSiteUrl();
 
@@ -26,10 +27,7 @@ const PUBLIC_ROUTES: Array<{ path: string; priority?: number; changeFrequency?: 
   { path: "/events/diy-shows", priority: 0.6, changeFrequency: "monthly" },
   { path: "/designs", priority: 0.8, changeFrequency: "weekly" },
   { path: "/services", priority: 0.8, changeFrequency: "monthly" },
-  { path: "/web-design", priority: 0.7, changeFrequency: "monthly" },
   { path: "/packages", priority: 0.8, changeFrequency: "monthly" },
-  { path: "/plans", priority: 0.6, changeFrequency: "monthly" },
-  { path: "/partnerships", priority: 0.5, changeFrequency: "monthly" },
   { path: "/pricing", priority: 0.6, changeFrequency: "monthly" },
   { path: "/guarantee", priority: 0.6, changeFrequency: "monthly" },
   { path: "/gear", priority: 0.6, changeFrequency: "monthly" },
@@ -48,10 +46,6 @@ const PUBLIC_ROUTES: Array<{ path: string; priority?: number; changeFrequency?: 
   { path: "/featured-artist", priority: 0.7, changeFrequency: "weekly" },
  { path: "/community", priority: 0.5, changeFrequency: "weekly" },
   { path: "/loyalty", priority: 0.5, changeFrequency: "monthly" },
-  { path: "/gift-card", priority: 0.5, changeFrequency: "monthly" },
-  { path: "/referral", priority: 0.4, changeFrequency: "monthly" },
-  { path: "/brands", priority: 0.5, changeFrequency: "monthly" },
-  { path: "/nomadic-breed", priority: 0.5, changeFrequency: "monthly" },
   { path: "/nomadic-breed/issue-001", priority: 0.4, changeFrequency: "yearly" },
   { path: "/3pointprogram", priority: 0.4, changeFrequency: "monthly" },
   { path: "/status", priority: 0.3, changeFrequency: "monthly" },
@@ -80,6 +74,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     changeFrequency: r.changeFrequency || "monthly",
     priority: r.priority || 0.5,
   }));
+  // Every catalog service detail page (deduped against the explicit routes above).
+  const listed = new Set(routes.map((r) => r.url));
+  const servicePages: MetadataRoute.Sitemap = SERVICES.map((s) => ({
+    url: `${BASE}/services/${s.slug}`,
+    lastModified: now,
+    changeFrequency: "monthly" as const,
+    priority: 0.6,
+  })).filter((p) => !listed.has(p.url));
   const posts = getAllPosts().map((p) => ({
     url: `${BASE}/blog/${p.slug}`,
     lastModified: new Date(p.dateISO),
@@ -112,5 +114,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     changeFrequency: "monthly" as const,
     priority: 0.5,
   }));
-  return [...routes, ...posts, ...merchProducts, ...designPages, ...eventPages];
+  return [...routes, ...servicePages, ...posts, ...merchProducts, ...designPages, ...eventPages];
 }

@@ -18,7 +18,8 @@ export async function generateMetadata({ params }: ArticleProps): Promise<Metada
   return {
     title: `${article.title} | Nomadic Breed`,
     description: article.excerpt,
-    // Hero/author images for these sample articles are not in /public yet; keep them out of search until they are.
+    // Sample articles: hero uses the real Issue 001 cover, authors without a photo use initials.
+    // Keep these sample articles out of search until real CMS content lands.
     robots: { index: false, follow: false },
     alternates: { canonical: `https://www.wyzdesign.com/nomadic-breed/article/${slug}` },
     openGraph: {
@@ -72,6 +73,31 @@ interface Article {
   featured: boolean;
 }
 
+function authorInitials(name: string): string {
+  return name
+    .replace(/["'\u2018\u2019\u201c\u201d]/g, "")
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((w) => w[0]?.toUpperCase() || "")
+    .join("");
+}
+
+function AuthorAvatar({ name, avatar, size }: { name: string; avatar: string; size: number }) {
+  if (avatar) {
+    return <Image src={avatar} alt={name} width={size} height={size} className="rounded-full shrink-0" />;
+  }
+  return (
+    <span
+      aria-hidden="true"
+      className="rounded-full bg-[#DF3131] text-white flex items-center justify-center font-heading font-bold shrink-0"
+      style={{ width: size, height: size, fontSize: Math.max(10, Math.round(size * 0.4)) }}
+    >
+      {authorInitials(name)}
+    </span>
+  );
+}
+
 function getArticleBySlug(slug: string): Article | null {
   // In production, fetch from CMS/database
   // Mock data for now
@@ -92,8 +118,8 @@ function getArticleBySlug(slug: string): Article | null {
         <p>Jade's garments carry circuit boards instead of sequins. Her latest collection, "Glitch Gospel," debuted in a Shibuya parking garage to an audience of 200 people who found the location via a burned CD left in a convenience store.</p>
         <p>"Fashion is just code you wear," she says. "I'm just debugging the system."</p>
       `,
-      heroImage: "/images/nomadic-breed/articles/nomadic-status-vol-1-hero.jpg",
-      heroAlt: "Collage of featured artists: Mara in Berlin studio, Daze painting mural, Jade in Tokyo workshop",
+      heroImage: "/images/nomadic-breed/issue-001/cover.jpg",
+      heroAlt: "Nomadic Breed Issue 001 cover",
       category: "Nomadic Status",
       tags: ["profiles", "underground", "creative freedom", "Berlin", "Los Angeles", "Tokyo"],
       publishedAt: "2026-01-15T00:00:00Z",
@@ -101,7 +127,7 @@ function getArticleBySlug(slug: string): Article | null {
       author: {
         name: "Torreé Marcel",
         bio: "Creative Director of WYZ Design. Built from Chicago's DIY scene. Photographer, designer, and chronicler of the underground.",
-        avatar: "/images/authors/torre-marcel.jpg",
+        avatar: "/images/torre-marcel.jpg",
         role: "Editor-in-Chief",
       },
       issue: { number: 1, volume: "Vol. 1", title: "Nomadic Breed" },
@@ -120,8 +146,8 @@ function getArticleBySlug(slug: string): Article | null {
         <h2>Detroit: The Heidelberg Project</h2>
         <p>Tyree Guyton's open-air art environment has survived arson, city demolition orders, and gentrification. It's still there. It's still growing.</p>
       `,
-      heroImage: "/images/nomadic-breed/articles/breed-files-hero.jpg",
-      heroAlt: "Abandoned factory with graffiti art, neon lights cutting through broken windows",
+      heroImage: "/images/nomadic-breed/issue-001/cover.jpg",
+      heroAlt: "Nomadic Breed Issue 001 cover",
       category: "Breed Files",
       tags: ["photography", "urban exploration", "street art", "Detroit", "Tokyo"],
       publishedAt: "2026-01-15T00:00:00Z",
@@ -129,7 +155,7 @@ function getArticleBySlug(slug: string): Article | null {
       author: {
         name: "Mara Kuznetsova",
         bio: "Sound artist and documentarian. Based between Berlin and Detroit. Chronicles the spaces between structures.",
-        avatar: "/images/authors/mara-kuznetsova.jpg",
+        avatar: "",
         role: "Contributing Photographer",
       },
       issue: { number: 1, volume: "Vol. 1", title: "Nomadic Breed" },
@@ -148,8 +174,8 @@ function getArticleBySlug(slug: string): Article | null {
         <h2>Entry 3: Tokyo Subway, 3:47 AM</p>
         <p>Last train. The salarymen are asleep. A kid in a Dying Breed Crew hoodie sketches in a notebook. I don't ask what he's drawing. Some things aren't for me.</p>
       `,
-      heroImage: "/images/nomadic-breed/articles/in-transit-hero.jpg",
-      heroAlt: "Train window view blurring into abstract light streaks, night cityscape",
+      heroImage: "/images/nomadic-breed/issue-001/cover.jpg",
+      heroAlt: "Nomadic Breed Issue 001 cover",
       category: "In Transit",
       tags: ["travel", "journal", "Marfa", "Berlin", "Tokyo", "nomadic lifestyle"],
       publishedAt: "2026-01-15T00:00:00Z",
@@ -157,7 +183,7 @@ function getArticleBySlug(slug: string): Article | null {
       author: {
         name: "Diego 'Daze' Morales",
         bio: "Muralist and nomad. Paints walls that disappear. Documents the ones that don't.",
-        avatar: "/images/authors/diego-morales.jpg",
+        avatar: "",
         role: "Contributing Writer",
       },
       issue: { number: 1, volume: "Vol. 1", title: "Nomadic Breed" },
@@ -233,12 +259,9 @@ export default async function ArticlePage({ params }: ArticleProps) {
             <div className="absolute inset-0 bg-gradient-to-t from-[#111]/90 to-transparent" />
             <div className="relative z-10 max-w-4xl mx-auto px-6 h-full flex flex-col justify-end pb-16">
               <div className="mb-4 flex flex-wrap gap-2">
-                <Link
-                  href={`/nomadic-breed/category/${article.category.toLowerCase().replace(/\s+/g, "-")}`}
-                  className="px-3 py-1 bg-[#DF3131]/10 text-[#DF3131] text-[11px] font-bold tracking-[0.15em] uppercase rounded-full"
-                >
+                <span className="px-3 py-1 bg-[#DF3131]/10 text-[#DF3131] text-[11px] font-bold tracking-[0.15em] uppercase rounded-full">
                   {article.category}
-                </Link>
+                </span>
                 <span className="px-3 py-1 bg-white/10 dark:bg-black/10 text-white/60 text-[11px] font-bold tracking-[0.15em] uppercase rounded-full">
                   {article.issue.volume} · Issue {article.issue.number}
                 </span>
@@ -251,7 +274,7 @@ export default async function ArticlePage({ params }: ArticleProps) {
               </p>
               <div className="flex flex-wrap items-center gap-4">
                 <div className="flex items-center gap-2">
-                  <Image src={article.author.avatar} alt={article.author.name} width={32} height={32} className="rounded-full" />
+                  <AuthorAvatar name={article.author.name} avatar={article.author.avatar} size={32} />
                   <div>
                     <p className="text-white font-bold text-[13px]">{article.author.name}</p>
                     <p className="text-white/50 text-[11px]">{article.author.role}</p>
@@ -278,22 +301,21 @@ export default async function ArticlePage({ params }: ArticleProps) {
                 <span className="text-[11px] font-bold tracking-[0.15em] uppercase text-[#666] dark:text-[#aaa]">Tags:</span>
                 <div className="flex flex-wrap gap-2">
                   {article.tags.map((tag) => (
-                    <Link
+                    <span
                       key={tag}
-                      href={`/nomadic-breed/tag/${tag.toLowerCase().replace(/\s+/g, "-")}`}
-                      className="px-3 py-1 bg-[#DF3131]/10 text-[#DF3131] text-[11px] font-bold tracking-[0.08em] uppercase rounded-full hover:bg-[#DF3131] hover:text-white transition-colors"
+                      className="px-3 py-1 bg-[#DF3131]/10 text-[#DF3131] text-[11px] font-bold tracking-[0.08em] uppercase rounded-full"
                     >
                       {tag}
-                    </Link>
+                    </span>
                   ))}
                 </div>
               </div>
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-4">
-                  <Link href={`/author/${article.author.name.toLowerCase().replace(/\s+/g, "-")}`} className="flex items-center gap-2">
-                    <Image src={article.author.avatar} alt={article.author.name} width={24} height={24} className="rounded-full" />
+                  <div className="flex items-center gap-2">
+                    <AuthorAvatar name={article.author.name} avatar={article.author.avatar} size={24} />
                     <span className="text-[13px] font-bold text-[#333] dark:text-white">{article.author.name}</span>
-                  </Link>
+                  </div>
                 </div>
                 <div className="flex items-center gap-3">
                   <button className="p-2 bg-white/5 dark:bg-black/5 border border-white/10 dark:border-white/10 rounded-full hover:bg-[#DF3131]/20 hover:border-[#DF3131] transition-all" aria-label="Bookmark">
@@ -309,7 +331,7 @@ export default async function ArticlePage({ params }: ArticleProps) {
             {/* Author Bio */}
             <section className="mt-16 pt-8 border-t border-[#E2E2E2] dark:border-[#333]">
               <div className="flex gap-6">
-                <Image src={article.author.avatar} alt={article.author.name} width={80} height={80} className="rounded-full shrink-0" />
+                <AuthorAvatar name={article.author.name} avatar={article.author.avatar} size={80} />
                 <div>
                   <h3 className="font-heading font-bold text-[#333] dark:text-white text-[1.1rem] mb-2">{article.author.name}</h3>
                   <p className="text-[#666] dark:text-white/70 text-[13px] mb-2">{article.author.bio}</p>
@@ -323,9 +345,9 @@ export default async function ArticlePage({ params }: ArticleProps) {
               <h2 className="font-heading font-black text-[#333] dark:text-white text-[1.5rem] mb-8">More from Issue {article.issue.number}</h2>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                 {[
-                  { slug: "nomadic-status-vol-1-rogue-visionaries", title: "Nomadic Status Vol. 1: Rogue Visionaries", image: "/images/nomadic-breed/articles/nomadic-status-vol-1-hero.jpg", category: "Nomadic Status" },
-                  { slug: "breed-files-echoes-concrete-jungle", title: "Breed Files: Echoes of the Concrete Jungle", image: "/images/nomadic-breed/articles/breed-files-hero.jpg", category: "Breed Files" },
-                  { slug: "in-transit-postcards-borderless", title: "In Transit: Postcards from the Borderless", image: "/images/nomadic-breed/articles/in-transit-hero.jpg", category: "In Transit" },
+                  { slug: "nomadic-status-vol-1-rogue-visionaries", title: "Nomadic Status Vol. 1: Rogue Visionaries", image: "/images/nomadic-breed/issue-001/cover.jpg", category: "Nomadic Status" },
+                  { slug: "breed-files-echoes-concrete-jungle", title: "Breed Files: Echoes of the Concrete Jungle", image: "/images/nomadic-breed/issue-001/cover.jpg", category: "Breed Files" },
+                  { slug: "in-transit-postcards-borderless", title: "In Transit: Postcards from the Borderless", image: "/images/nomadic-breed/issue-001/cover.jpg", category: "In Transit" },
                 ].map((related) => (
                   <Link key={related.slug} href={`/nomadic-breed/article/${related.slug}`} className="group block">
                     <div className="relative aspect-video bg-[#f5f5f5] dark:bg-[#252528] rounded-xl overflow-hidden mb-3">

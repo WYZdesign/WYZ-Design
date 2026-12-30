@@ -1,5 +1,21 @@
 # HANDOVER
 
+## 2026-12-30 (round 4) -- full site QA sweep: links, sitemap, sample article pages
+
+Ran a full crawl of 148 internal routes (all static app routes + sitemap + service catalog + sample articles) and a Playwright resource/image audit.
+
+**Fixed**
+- Nomadic Breed sample articles (noindex, unreachable from nav): broken hero/avatar/related images now use the real Issue 001 cover as hero and initials avatars for authors without photos (Torree uses existing `/images/torre-marcel.jpg`); removed 404 category, author, and tag links (now plain labels); no remaining 404 requests or dead links on those pages.
+- `src/app/sitemap.ts`: removed 7 URLs that 301 redirect to other pages (`/web-design`, `/plans`, `/partnerships`, `/gift-card`, `/referral`, `/brands`, `/nomadic-breed`); added all 34 catalog `/services/[slug]` detail pages (previously only 4 were listed). Result: 119 canonical URLs, every one 200.
+- `src/components/Footer.tsx`: "Our Brands" links to `/about` directly (was `/brands` -> 301).
+
+**Verified**
+- Internal link check across 148 routes: 265 unique internal hrefs, 0 broken (1 redirect link `/home` from error/not-found pages, expected).
+- Local Playwright image audit: only remaining local 404s are the two `&`-in-filename design images on Windows `next start` (live Vercel optimizer returns 200 for all three tested, including `Hope & Pray 3.jpg` and `K&G Logo.jpg`) and local-only Printful 503 (invalid `.env.local` PRINTFUL_API_KEY; production catalog is 200).
+- Live Supabase boudoir gallery loaded 506/506 images with 0 failures; local asset scan 686 present refs; MinIO 30/30 sampled on disk.
+- tsc clean, build clean, tests 19 files / 168 pass, eslint 0 errors.
+- Deploy + live re-check after push.
+
 ## 2026-12-30 (round 3) -- mobile side-panel polish + Site Theme module
 
 Direct instructions from Torree on the mobile side panel:

@@ -21,7 +21,7 @@ const SITEMAP = {
   ],
   Company: [
     { href: "/about", label: "About" },
-    { href: "/brands", label: "Our Brands" },
+    { href: "/about", label: "Our Brands" },
     { href: "/services#plans", label: "Pricing" },
     { href: "/packages", label: "Packages" },
     { href: "/merch", label: "Merch Store" },
