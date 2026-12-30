@@ -1,5 +1,13 @@
 # HANDOVER
 
+## 2026-12-30 (round 6) -- article structured data repair
+
+- Nomadic Breed article JSON-LD: removed the dead `/author/...` URL (404, no author route exists), made `image` absolute, omitted empty author `image` for initials-avatars, and fixed publisher logo from missing `/wyz-logo.png` to the existing `/wyz-crown-square.png`.
+- Checked every absolute local asset URL in src: only `/wyz-logo.png` was missing; now fixed.
+- Live console/network sweep of 10 main production routes (home, booking, services, merch, photography, designs, contact, loyalty, service detail, cart): 0 console errors, 0 page errors, 0 failed requests.
+- Search flows checked desktop dropdown + mobile side-panel search: both navigate to `/search?q=...` with real results.
+- Note: `/home` links in error/not-found/admin pages intentionally left because tests pin `/home` (301 -> `/` still works).
+
 ## 2026-12-30 (round 5) -- service alias shadowing fix + merch metadata
 
 Found from metadata/SEO audit of 147 routes:

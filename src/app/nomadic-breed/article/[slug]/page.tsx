@@ -211,25 +211,27 @@ export default async function ArticlePage({ params }: ArticleProps) {
     );
   }
 
+  const siteBase = "https://www.wyzdesign.com";
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Article",
     headline: article.title,
     description: article.excerpt,
-    image: article.heroImage,
+    image: article.heroImage.startsWith("http") ? article.heroImage : `${siteBase}${article.heroImage}`,
     datePublished: article.publishedAt,
     dateModified: article.publishedAt,
     author: {
       "@type": "Person",
       name: article.author.name,
       jobTitle: article.author.role,
-      url: `https://www.wyzdesign.com/author/${article.author.name.toLowerCase().replace(/\s+/g, "-")}`,
-      image: article.author.avatar,
+      ...(article.author.avatar
+        ? { image: article.author.avatar.startsWith("http") ? article.author.avatar : `${siteBase}${article.author.avatar}` }
+        : {}),
     },
     publisher: {
       "@type": "Organization",
       name: "Nomadic Breed",
-      logo: { "@type": "ImageObject", url: "https://www.wyzdesign.com/wyz-logo.png" },
+      logo: { "@type": "ImageObject", url: `${siteBase}/wyz-crown-square.png` },
     },
     mainEntityOfPage: {
       "@type": "WebPage",
