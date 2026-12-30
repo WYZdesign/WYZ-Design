@@ -6,6 +6,8 @@ import { SERVICES, getService, formatPriceCents } from "@/lib/service-catalog";
 
 type Props = { params: Promise<{ slug: string }> };
 
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return SERVICES.map((s) => ({ slug: s.slug }));
 }
@@ -13,7 +15,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const service = getService(slug);
-  if (!service) return { title: "Service Not Found" };
+  if (!service) notFound();
   const title = `${service.name} — ${service.priceLabel} | WYZ Design`;
   const url = `https://www.wyzdesign.com/services/${service.slug}`;
   return {

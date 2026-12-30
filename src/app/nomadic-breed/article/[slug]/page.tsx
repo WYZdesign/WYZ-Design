@@ -1,6 +1,7 @@
 import { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
+import { notFound } from "next/navigation";
 import { FiArrowLeft, FiShare2, FiHeart, FiBookmark, FiClock, FiUser, FiTag } from "@/components/icons/wyz-icons";
 import ScrollReveal from "@/components/ScrollReveal";
 
@@ -8,13 +9,23 @@ interface ArticleProps {
   params: Promise<{ slug: string }>;
 }
 
+const ARTICLE_SLUGS = [
+  "nomadic-status-vol-1-rogue-visionaries",
+  "breed-files-echoes-concrete-jungle",
+  "in-transit-postcards-borderless",
+];
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return ARTICLE_SLUGS.map((slug) => ({ slug }));
+}
+
 export async function generateMetadata({ params }: ArticleProps): Promise<Metadata> {
   const { slug } = await params;
   // In production, fetch from CMS/database
   const article = getArticleBySlug(slug);
-  if (!article) {
-    return { title: "Article Not Found" };
-  }
+  if (!article) notFound();
   return {
     title: `${article.title} | Nomadic Breed`,
     description: article.excerpt,
@@ -197,19 +208,7 @@ export default async function ArticlePage({ params }: ArticleProps) {
   const { slug } = await params;
   const article = getArticleBySlug(slug);
 
-  if (!article) {
-    return (
-      <main className="min-h-screen bg-white dark:bg-[#1C1C1E] flex items-center justify-center px-6">
-        <div className="text-center max-w-md">
-          <h1 className="font-heading font-black text-[#333] dark:text-white text-2xl mb-4">Article Not Found</h1>
-          <p className="text-[#666] dark:text-white/70 mb-6">The article you're looking for doesn't exist or has been moved.</p>
-          <Link href="/nomadic-breed" className="inline-block px-6 py-3 bg-[#DF3131] text-white font-bold tracking-[0.1em] uppercase hover:bg-[#B82020]">
-            Back to Magazine
-          </Link>
-        </div>
-      </main>
-    );
-  }
+  if (!article) notFound();
 
   const siteBase = "https://www.wyzdesign.com";
   const jsonLd = {

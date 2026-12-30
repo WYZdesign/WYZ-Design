@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { findCategoryGroup } from "@/lib/data/photography-category-groups";
 
 const CATEGORY_META: Record<string, { label: string; desc: string }> = {
@@ -17,14 +18,22 @@ const CATEGORY_META: Record<string, { label: string; desc: string }> = {
   Commercial: { label: "Commercial", desc: "Brand campaigns, product launches, and commercial advertising work by WYZ Design." },
 };
 
-export async function generateMetadata({ params }: { params: Promise<{ category: string }> }): Promise<Metadata> {
-  const { category } = await params;
+function resolveCategoryMeta(category: string) {
   const decoded = decodeURIComponent(category);
   const group = findCategoryGroup(decoded);
-  const key = decoded.charAt(0).toUpperCase() + decoded.slice(1);
+  const key = Object.keys(CATEGORY_META).find((k) => k.toLowerCase() === decoded.toLowerCase());
   const meta = group
     ? { label: group.label, desc: `${group.desc} Photographed by WYZ Design in Los Angeles.` }
-    : (CATEGORY_META[key] ?? { label: key, desc: `Professional ${decoded} photography by WYZ Design in Los Angeles.` });
+    : key
+      ? CATEGORY_META[key]
+      : null;
+  return { group, meta };
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ category: string }> }): Promise<Metadata> {
+  const { category } = await params;
+  const { group, meta } = resolveCategoryMeta(category);
+  if (!meta) notFound();
   const title = `${meta.label} Photography | WYZ Design`;
   const canonicalSlug = group?.slug ?? category;
   const canonical = `https://www.wyzdesign.com/photography/${encodeURIComponent(canonicalSlug)}`;
@@ -45,6 +54,14 @@ export async function generateMetadata({ params }: { params: Promise<{ category:
   };
 }
 
-export default function CategoryLayout({ children }: { children: React.ReactNode }) {
+export default async function CategoryLayout({
+  children,
+  params,
+}: {
+  children: React.ReactNode;
+  params: Promise<{ category: string }>;
+}) {
+  const { category } = await params;
+  if (!resolveCategoryMeta(category).meta) notFound();
   return <>{children}</>;
 }

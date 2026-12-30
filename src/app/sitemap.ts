@@ -47,8 +47,6 @@ const PUBLIC_ROUTES: Array<{ path: string; priority?: number; changeFrequency?: 
  { path: "/community", priority: 0.5, changeFrequency: "weekly" },
   { path: "/loyalty", priority: 0.5, changeFrequency: "monthly" },
   { path: "/nomadic-breed/issue-001", priority: 0.4, changeFrequency: "yearly" },
-  { path: "/3pointprogram", priority: 0.4, changeFrequency: "monthly" },
-  { path: "/status", priority: 0.3, changeFrequency: "monthly" },
   { path: "/model-archive", priority: 0.6, changeFrequency: "monthly" },
   { path: "/team-headshots", priority: 0.7, changeFrequency: "monthly" },
   { path: "/food-photography", priority: 0.7, changeFrequency: "monthly" },

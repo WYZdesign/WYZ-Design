@@ -1,5 +1,17 @@
 # HANDOVER
 
+## 2026-12-30 (round 7) -- unknown dynamic routes + sitemap/robots consistency + local Printful key
+
+- Sitemap/robots consistency: removed `/status` and `/3pointprogram` from `sitemap.ts` (robots.ts disallows both); local sitemap now 117 URLs with 0 overlap against the disallow list.
+- Unknown dynamic URLs now consistently hit the 404 boundary with noindex (before, `/photography/<bad>` rendered a fake category page and `/merch/<bad>` rendered a Product Not Found UI with 200 + Merch metadata):
+  - `services/[slug]`, `designs/gallery/[category]`, `events/gallery/[event]`, `blog/[slug]`: `dynamicParams = false` + `notFound()` in generateMetadata.
+  - `nomadic-breed/article/[slug]`: `generateStaticParams` for the 3 sample slugs, `dynamicParams = false`, `notFound()`.
+  - `photography/[category]/layout.tsx`: validates category group/original key in generateMetadata and layout, `notFound()` otherwise.
+  - `merch/[id]`: `notFound()` for invalid/missing product (removed 200 Product Not Found UI).
+  - Note: because `app/loading.tsx` streams the shell, Next returns HTTP 200 with `<meta name="robots" content="noindex">` + client-rendered PAGE NOT FOUND for unknown dynamic params (Next streaming notFound behavior); static unknown URLs return true 404. Verified all 6 dynamic families show PAGE NOT FOUND client-side and carry noindex.
+- Local Printful key fixed: new Printful token validated (200, 4 products), vaulted as `PRINTFUL_API_KEY`, written to `V:\wyzdesign\.env.local`; local `/api/printful-catalog` now 200 with 4 products (production still 200 with its own Vercel key).
+- tsc/build clean, 168 tests pass.
+
 ## 2026-12-30 (round 6) -- article structured data repair
 
 - Nomadic Breed article JSON-LD: removed the dead `/author/...` URL (404, no author route exists), made `image` absolute, omitted empty author `image` for initials-avatars, and fixed publisher logo from missing `/wyz-logo.png` to the existing `/wyz-crown-square.png`.

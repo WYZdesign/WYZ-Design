@@ -9,6 +9,8 @@ function bySlug(slug: string) {
   return EVENT_KEYS.find((k) => EVENT_GALLERIES[k].slug === slug);
 }
 
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return EVENT_KEYS.map((k) => ({ event: EVENT_GALLERIES[k].slug }));
 }
@@ -16,7 +18,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ event: string }> }): Promise<Metadata> {
   const { event } = await params;
   const key = bySlug(event);
-  if (!key) return {};
+  if (!key) notFound();
   return {
     title: `${EVENT_GALLERIES[key].label} | WYZ Design`,
     description: `Photos from ${EVENT_GALLERIES[key].label}, shot by WYZ Design.`,

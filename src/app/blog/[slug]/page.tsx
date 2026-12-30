@@ -9,6 +9,8 @@ import ReadTracker from "./ReadTracker";
 
 const SITE = "https://www.wyzdesign.com";
 
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return getAllPosts().map((p) => ({ slug: p.slug }));
 }
@@ -16,7 +18,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const post = getPostBySlug(slug);
-  if (!post) return {};
+  if (!post) notFound();
   const url = `${SITE}/blog/${post.slug}`;
   return {
     title: `${post.title} | WYZ Design`,
