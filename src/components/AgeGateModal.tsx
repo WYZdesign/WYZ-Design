@@ -87,7 +87,7 @@ export default function AgeGateModal({ open, onClose, onVerified, categoryLabel 
       >
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 text-white/40 hover:text-white transition-colors"
+          className="absolute top-4 right-4 w-11 h-11 flex items-center justify-center text-white/40 hover:text-white transition-colors"
           aria-label="Close"
         >
           <FiX className="w-5 h-5" />

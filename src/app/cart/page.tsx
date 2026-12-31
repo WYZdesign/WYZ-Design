@@ -95,28 +95,28 @@ export default function CartPage() {
       <div className="grid gap-10 lg:grid-cols-[1.6fr,1fr]">
         <div className="space-y-5">
           {lines.map((l) => (
-            <div key={l.variantId} className="flex gap-4 border-b border-[#E2E2E2] dark:border-[#333] pb-5">
+            <div key={l.variantId} className="flex gap-3 sm:gap-4 border-b border-[#E2E2E2] dark:border-[#333] pb-5">
               {l.image && (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={l.image} alt={l.title} className="w-24 h-24 object-cover rounded border border-[#E2E2E2] dark:border-[#333]" />
+                <img src={l.image} alt={l.title} className="wyz-cart-thumb object-cover rounded border border-[#E2E2E2] dark:border-[#333] shrink-0" />
               )}
               <div className="flex-1 min-w-0">
                 <p className="font-bold text-[#333] dark:text-white">{l.title}</p>
                 <p className="text-[13px] text-[#666] dark:text-[#aaa]">{[l.color, l.size].filter(Boolean).join(" / ") || l.variantName}</p>
-                <div className="flex items-center gap-3 mt-3">
-                  <button onClick={() => updateQuantity(l.variantId, l.quantity - 1)} aria-label="Decrease quantity" className="p-1.5 border border-[#ccc] dark:border-[#444] rounded">
+                <div className="flex flex-wrap items-center gap-2 sm:gap-3 mt-2 sm:mt-3">
+                  <button onClick={() => updateQuantity(l.variantId, l.quantity - 1)} aria-label="Decrease quantity" className="w-9 h-9 shrink-0 flex items-center justify-center border border-[#ccc] dark:border-[#444] rounded">
                     <FiMinus className="w-3.5 h-3.5" />
                   </button>
-                  <span className="w-6 text-center text-[14px]">{l.quantity}</span>
-                  <button onClick={() => updateQuantity(l.variantId, l.quantity + 1)} aria-label="Increase quantity" className="p-1.5 border border-[#ccc] dark:border-[#444] rounded">
+                  <span className="w-6 shrink-0 text-center text-[14px]">{l.quantity}</span>
+                  <button onClick={() => updateQuantity(l.variantId, l.quantity + 1)} aria-label="Increase quantity" className="w-9 h-9 shrink-0 flex items-center justify-center border border-[#ccc] dark:border-[#444] rounded">
                     <FiPlus className="w-3.5 h-3.5" />
                   </button>
-                  <button onClick={() => removeLine(l.variantId)} aria-label="Remove item" className="ml-2 inline-flex items-center gap-1 text-[12px] text-[#999] hover:text-[#DF3131]">
-                    <FiTrash2 className="w-3.5 h-3.5" /> Remove
+                  <button onClick={() => removeLine(l.variantId)} aria-label="Remove item" className="w-9 h-9 shrink-0 sm:w-auto sm:px-2 sm:ml-2 inline-flex items-center justify-center gap-1 text-[12px] text-[#999] hover:text-[#DF3131]">
+                    <FiTrash2 className="w-3.5 h-3.5" /> <span className="hidden sm:inline">Remove</span>
                   </button>
                 </div>
               </div>
-              <p className="font-bold text-[#333] dark:text-white whitespace-nowrap">{formatUSD(l.unitPriceCents * l.quantity)}</p>
+              <p className="font-bold text-[#333] dark:text-white whitespace-nowrap shrink-0">{formatUSD(l.unitPriceCents * l.quantity)}</p>
             </div>
           ))}
         </div>
@@ -129,9 +129,9 @@ export default function CartPage() {
               {SHIPPING_OPTIONS.map((o) => {
                 const cost = shippingCentsFor(subtotalCents, o.id);
                 return (
-                  <label key={o.id} className="flex items-center justify-between gap-3 cursor-pointer">
+                  <label key={o.id} className="flex items-center justify-between gap-3 cursor-pointer py-2.5">
                     <span className="flex items-center gap-2">
-                      <input type="radio" name="shipping" value={o.id} checked={shipping === o.id} onChange={() => setShipping(o.id)} />
+                      <input type="radio" name="shipping" value={o.id} checked={shipping === o.id} onChange={() => setShipping(o.id)} className="w-4 h-4 accent-[#DF3131]" />
                       <span className="text-[13px]">{o.label}</span>
                     </span>
                     <span className="text-[13px]">{cost === 0 ? "Free" : formatUSD(cost)}</span>

@@ -64,7 +64,7 @@ export function ThemeSwitcher({ compact = false, stretch = false }: { compact?: 
         <p className="text-[11px] text-[#888] dark:text-[#999] mt-1 text-center">
           {mode === "dark" ? "Dark variant" : "Light variant"} &middot; follows the sun/moon toggle
         </p>
-        <button onClick={() => setOpen(false)} className="absolute top-2 right-2 w-9 h-9 flex items-center justify-center text-[#666] dark:text-[#aaa] hover:text-[#DF3131]" aria-label="Close Site Theme">
+        <button onClick={() => setOpen(false)} className="absolute top-1 right-1 w-11 h-11 flex items-center justify-center text-[#666] dark:text-[#aaa] hover:text-[#DF3131]" aria-label="Close Site Theme">
           <FiX className="w-4 h-4" />
         </button>
       </div>

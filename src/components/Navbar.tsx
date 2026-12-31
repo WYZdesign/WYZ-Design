@@ -377,9 +377,9 @@ export default function Navbar() {
       <AnimatePresence>
         {mobileOpen && (
           <motion.div initial={{ opacity: 0, x: "100%" }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: "100%" }} transition={{ type: "tween", duration: .28, ease: [0.22, 1, 0.36, 1] }}
-            id="mobile-navigation" className="fixed inset-0 z-[var(--z-modal)] bg-white dark:bg-[#1C1C1E] min-[1440px]:hidden flex flex-col pt-14"
+            id="mobile-navigation" className="fixed inset-0 z-[var(--z-modal)] bg-white dark:bg-[#1C1C1E] min-[1440px]:hidden flex flex-col pt-14 h-screen"
             data-mobile-menu="true"
-            style={{ height: '100vh', overflowY: 'auto', overscrollBehavior: 'contain' }}
+            style={{ height: '100dvh', overflowY: 'auto', overscrollBehavior: 'contain' }}
             onWheel={(e) => e.stopPropagation()}
             onTouchMove={(e) => e.stopPropagation()}>
             {/* 2026-12-25 (Claude): per direct instruction, the top profile/login
@@ -494,7 +494,7 @@ export default function Navbar() {
               onClick={() => setAcctPanelOpen((v) => !v)}
               aria-expanded={acctPanelOpen}
               aria-label={acctPanelOpen ? "Hide account panel" : "Show account panel"}
-              className="flex items-center justify-center w-full py-1.5 text-[#bbb] dark:text-[#555] hover:text-[#DF3131] transition-colors border-b border-[#E2E2E2] dark:border-[#333]"
+              className="flex items-center justify-center w-full min-h-[44px] py-1.5 text-[#bbb] dark:text-[#555] hover:text-[#DF3131] transition-colors border-b border-[#E2E2E2] dark:border-[#333]"
             >
               <IoChevronDown className={`w-4 h-4 transition-transform duration-300 ${acctPanelOpen ? "rotate-180" : ""}`} />
             </button>

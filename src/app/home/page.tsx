@@ -325,7 +325,7 @@ export default function HomePage() {
                  Join Waitlist
                </div>
              </div>
-             <p className="text-white/50 dark:text-white/40 text-[11px] font-bold tracking-[0.1em] uppercase mt-2">
+             <p className="text-white/50 dark:text-white/40 text-[10px] sm:text-[11px] font-bold tracking-[0.05em] sm:tracking-[0.1em] uppercase mt-2 break-all">
                muse.wyzdesign.com/muse/landing
              </p>
            </div>
@@ -382,7 +382,7 @@ export default function HomePage() {
   <h2 className="text-[clamp(1.4rem,8vw,3rem)] font-heading font-black text-white tracking-[0.1em] sm:tracking-[0.15em] uppercase whitespace-nowrap mb-3 max-w-[calc(100vw-3rem)] mx-auto" style={{ textShadow: "0 2px 12px rgba(0,0,0,0.5)" }}>
   DIGITAL <span className="text-[#DF3131]">PRINTING</span>
   </h2>
-  <p className="text-white/80 tracking-[0.1em] sm:tracking-[0.3em] text-[clamp(0.7rem,3.2vw,0.95rem)] uppercase mb-3 whitespace-nowrap">Flyers | Stickers | Posters | Prints</p>
+  <p className="text-white/80 tracking-[0.04em] sm:tracking-[0.18em] xl:tracking-[0.3em] text-[clamp(0.65rem,3.2vw,0.95rem)] uppercase mb-3 whitespace-normal sm:whitespace-nowrap">Flyers | Stickers | Posters | Prints</p>
   <Link href="/printing" className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-white text-[#111] border-2 border-white text-[14px] font-bold tracking-[0.12em] hover:bg-[#DF3131] hover:text-white hover:border-[#DF3131] transition-all whitespace-nowrap mt-4">
   CUSTOM PRINTING <GlArrowRight aria-hidden="true" className="shrink-0" />
   </Link>

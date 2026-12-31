@@ -351,7 +351,7 @@ function BookingWizard() {
                 type="button"
                 onClick={() => { if (i === 0 || (i === 1 && service) || (i === 2 && service)) setStep(i); }}
                 disabled={(i > 0 && !service) || (i === 2 && !service)}
-                className={`w-full h-full flex items-center justify-center gap-1.5 px-1.5 sm:px-3 py-2 text-[10px] sm:text-[12px] leading-tight text-center font-heading font-bold tracking-[0.04em] sm:tracking-[0.08em] uppercase border transition-colors disabled:opacity-40 ${
+                className={`w-full h-full min-h-[44px] flex items-center justify-center gap-1.5 px-1.5 sm:px-3 py-2 text-[10px] sm:text-[12px] leading-tight text-center font-heading font-bold tracking-[0.04em] sm:tracking-[0.08em] uppercase border transition-colors disabled:opacity-40 ${
                   i === step ? "bg-[#DF3131] text-white border-[#DF3131]" : i < step ? "border-[#DF3131] text-[#DF3131]" : "border-[#E2E2E2] dark:border-[#444] text-[#777] dark:text-[#aaa]"
                 }`}
                 aria-current={i === step ? "step" : undefined}
@@ -429,7 +429,7 @@ function BookingWizard() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {service.options.map((o) => (
                   <label key={o.id} className={`flex items-start gap-3 p-4 border cursor-pointer transition-colors ${optionId === o.id ? "border-[#DF3131] bg-[#fff7f7] dark:bg-[#3a2222]" : "border-[#E2E2E2] dark:border-[#444] hover:border-[#DF3131]"}`}>
-                    <input type="radio" name="service-option" checked={optionId === o.id} onChange={() => setOptionId(o.id)} className="mt-1 accent-[#DF3131]" />
+                    <input type="radio" name="service-option" checked={optionId === o.id} onChange={() => setOptionId(o.id)} className="mt-1 w-4 h-4 shrink-0 accent-[#DF3131]" />
                     <span className="flex-1">
                       <span className="block font-bold text-[14px] text-[#333] dark:text-white">{o.name}</span>
                       {o.note && <span className="block text-[12px] text-[#666] dark:text-[#aaa] mt-1">{o.note}</span>}
@@ -446,7 +446,7 @@ function BookingWizard() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {service.addons.map((a) => (
                     <label key={a.id} className={`flex items-center gap-3 p-3 border cursor-pointer ${addonIds.includes(a.id) ? "border-[#DF3131]" : "border-[#E2E2E2] dark:border-[#444]"}`}>
-                      <input type="checkbox" checked={addonIds.includes(a.id)} onChange={() => toggleAddon(a.id)} className="accent-[#DF3131]" />
+                      <input type="checkbox" checked={addonIds.includes(a.id)} onChange={() => toggleAddon(a.id)} className="accent-[#DF3131] w-4 h-4 shrink-0" />
                       <span className="flex-1 text-[14px] text-[#333] dark:text-white">{a.name}</span>
                       <span className="text-[13px] font-bold text-[#DF3131]">+{formatPriceCents(a.priceCents)}</span>
                     </label>

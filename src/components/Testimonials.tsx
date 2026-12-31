@@ -133,7 +133,7 @@ function TestimonialsSliderInner() {
             <button
               key={i}
               onClick={() => setActive(i)}
-              className="p-1 border-0 bg-transparent flex items-center justify-center min-w-[24px] min-h-[24px] cursor-pointer"
+              className="p-1 border-0 bg-transparent flex items-center justify-center min-w-[44px] min-h-[44px] cursor-pointer"
               aria-label={`Testimonial ${i + 1}`}
             >
               <span className={`rounded-full transition-all ${i === active ? "bg-[#DF3131] w-4 h-1.5" : "w-1.5 h-1.5 bg-white/40 hover:bg-white/70"}`} />

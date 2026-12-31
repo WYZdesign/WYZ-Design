@@ -2742,3 +2742,18 @@ html.is-scrolling ::-webkit-scrollbar-thumb { background: rgba(17, 17, 17, 0.32)
   background: rgba(var(--wyz-primary-rgb), 0.35);
   text-shadow: 0 0 2px rgba(var(--wyz-secondary), 0.4);
 }
+
+/* 2026-12-30: cart/order line-item thumbnails. Tailwind preflight's img
+   height:auto and the force-fit img rule in this file otherwise stretch
+   fixed-size thumbnails to their intrinsic ratio. */
+img.wyz-cart-thumb {
+  width: 64px !important;
+  height: 64px !important;
+  object-fit: cover;
+}
+@media (min-width: 640px) {
+  img.wyz-cart-thumb {
+    width: 96px !important;
+    height: 96px !important;
+  }
+}

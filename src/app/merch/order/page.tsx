@@ -99,7 +99,7 @@ export default function MerchOrderPage() {
               <div key={i} className="flex items-center gap-4 p-4">
                 {it.image && (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img src={it.image} alt={it.name || "Merch"} className="w-16 h-16 object-cover rounded border border-[#E2E2E2] dark:border-[#333]" />
+                  <img src={it.image} alt={it.name || "Merch"} style={{ width: 64, height: 64 }} className="w-16 h-16 object-cover rounded border border-[#E2E2E2] dark:border-[#333] shrink-0" />
                 )}
                 <div className="flex-1 min-w-0">
                   <p className="font-bold text-[#333] dark:text-white truncate">{it.name}</p>

@@ -34,7 +34,7 @@ export default function ThreadList({ visibleThreads, visibleThreadCount, setVisi
                 <button
                   onClick={() => voteThread(t.id, "up")}
                   aria-label={t.voted === "up" ? "Remove upvote" : "Upvote thread"}
-                  className={`p-1 rounded transition-colors ${
+                  className={`min-w-[44px] min-h-[44px] flex items-center justify-center rounded transition-colors ${
                     t.voted === "up"
                       ? "text-[#DF3131] bg-[#DF3131]/10"
                       : "text-[#666] hover:text-[#DF3131]"
@@ -56,7 +56,7 @@ export default function ThreadList({ visibleThreads, visibleThreadCount, setVisi
                 <button
                   onClick={() => voteThread(t.id, "down")}
                   aria-label={t.voted === "down" ? "Remove downvote" : "Downvote thread"}
-                  className={`p-1 rounded transition-colors ${
+                  className={`min-w-[44px] min-h-[44px] flex items-center justify-center rounded transition-colors ${
                     t.voted === "down"
                       ? "text-[#C9A227] bg-[#C9A227]/10"
                       : "text-[#666] hover:text-[#C9A227]"
@@ -98,7 +98,7 @@ export default function ThreadList({ visibleThreads, visibleThreadCount, setVisi
                 <div className="flex items-center justify-center gap-4 mt-3 text-[13px] text-[#666] dark:text-[#b0b0b0]">
                   <button
                     onClick={() => setOpenThread(isOpen ? null : t.id)}
-                    className="flex items-center justify-center gap-1.5 hover:text-[#DF3131] transition-colors text-center"
+                    className="flex items-center justify-center gap-1.5 min-h-[44px] px-2 hover:text-[#DF3131] transition-colors text-center"
                   >
                     <FiMessageSquare className="w-4 h-4" /> {t.replies.length}
                   </button>

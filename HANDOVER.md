@@ -1,5 +1,16 @@
 # HANDOVER
 
+## 2026-12-30 (round 8) -- mobile/tablet touch targets, cart drawer image bug, iOS viewport, home clipping
+
+Full mobile/tablet audit at 320/375/390/768/1024 across 172 routes (0 horizontal overflow):
+- **Cart drawer image bug**: global `.relative img` force-fit CSS stretched the 64px cart thumbnail to 280px, collapsing item text/quantity controls to 0-15px wide. Fixed with inline 64px size; quantity/remove controls 36px, `shrink-0`, tighter gaps. Cart drawer now clean at 320/390/768.
+- **Cart page**: thumbnails fixed to 64px mobile / 96px tablet (`img.wyz-cart-thumb` CSS override, since Tailwind preflight height:auto + force-fit were stretching them to 111px tall); quantity buttons 36px; Remove button keeps 36px height at tablet+; shipping radios enlarged to 16px with taller clickable label rows. Merch order thumbnail pinned 64px.
+- **Mobile side panel**: `100dvh` height (with `h-screen` fallback) so iOS toolbar doesn't clip the panel; chevron expand toggle min-height 44px; ThemeSwitcher close X 44x44 (top-right).
+- **Touch targets**: booking stepper buttons min-height 44px, add-on checkboxes and option radios 16px; featured-artist carousel dots 44x44; AgeGate close X 44x44; community vote buttons 44x44 and reply-count button min-height 44px; testimonial dots 44x44; footer Cookie Preferences py-2.
+- **Home clipping at 320**: Muse URL now `break-all` + smaller tracking at phone; "FLYERS | STICKERS | POSTERS | PRINTS" no longer clips at 320/1024 (reduced mobile/tablet tracking, wraps if needed). Community stat labels tightened at 320.
+- Verified: zero horizontal overflow across all 172 route x 5 width checks; no form input under 16px on mobile (no iOS zoom); tsc/build clean, 168 tests pass.
+- Previous round key detail: `add to cart` now works locally too because Printful catalog is live locally (new key in vault + `.env.local`).
+
 ## 2026-12-30 (round 7) -- unknown dynamic routes + sitemap/robots consistency + local Printful key
 
 - Sitemap/robots consistency: removed `/status` and `/3pointprogram` from `sitemap.ts` (robots.ts disallows both); local sitemap now 117 URLs with 0 overlap against the disallow list.

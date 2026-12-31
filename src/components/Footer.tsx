@@ -203,7 +203,7 @@ export default function Footer() {
               <button
                 type="button"
                 onClick={() => window.dispatchEvent(new Event("wyz:open-cookie-preferences"))}
-                className={`text-[13px] ${precisionColor} hover:text-white transition-colors underline-offset-2 hover:underline`}
+                className={`text-[13px] py-2 ${precisionColor} hover:text-white transition-colors underline-offset-2 hover:underline`}
               >
                 Cookie Preferences
               </button>

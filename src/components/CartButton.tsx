@@ -48,7 +48,7 @@ export default function CartButton() {
               <h2 className="font-heading font-bold tracking-[0.08em] uppercase text-[#333] dark:text-white">
                 Cart ({count})
               </h2>
-              <button onClick={() => setOpen(false)} aria-label="Close" className="p-2 text-[#666] dark:text-[#bbb] hover:text-[#DF3131]">
+              <button onClick={() => setOpen(false)} aria-label="Close" className="w-11 h-11 flex items-center justify-center text-[#666] dark:text-[#bbb] hover:text-[#DF3131]">
                 <FiX className="w-5 h-5" />
               </button>
             </div>
@@ -58,22 +58,22 @@ export default function CartButton() {
                 <div key={l.variantId} className="flex gap-3">
                   {l.image && (
                     // eslint-disable-next-line @next/next/no-img-element
-                    <img src={l.image} alt={l.title} className="w-16 h-16 object-cover rounded border border-[#E2E2E2] dark:border-[#333]" />
+                    <img src={l.image} alt={l.title} style={{ width: 64, height: 64 }} className="w-16 h-16 object-cover rounded border border-[#E2E2E2] dark:border-[#333] shrink-0" />
                   )}
                   <div className="flex-1 min-w-0">
                     <p className="text-[13px] font-bold text-[#333] dark:text-white truncate">{l.title}</p>
                     <p className="text-[12px] text-[#666] dark:text-[#aaa] truncate">
                       {[l.color, l.size].filter(Boolean).join(" / ") || l.variantName}
                     </p>
-                    <div className="flex items-center gap-2 mt-1">
-                      <button onClick={() => updateQuantity(l.variantId, l.quantity - 1)} aria-label="Decrease quantity" className="p-1 border border-[#ccc] dark:border-[#444] rounded">
+                    <div className="flex items-center gap-1.5 mt-1">
+                      <button onClick={() => updateQuantity(l.variantId, l.quantity - 1)} aria-label="Decrease quantity" className="w-9 h-9 shrink-0 flex items-center justify-center border border-[#ccc] dark:border-[#444] rounded">
                         <FiMinus className="w-3 h-3" />
                       </button>
-                      <span className="text-[13px] w-6 text-center">{l.quantity}</span>
-                      <button onClick={() => updateQuantity(l.variantId, l.quantity + 1)} aria-label="Increase quantity" className="p-1 border border-[#ccc] dark:border-[#444] rounded">
+                      <span className="text-[13px] w-6 shrink-0 text-center">{l.quantity}</span>
+                      <button onClick={() => updateQuantity(l.variantId, l.quantity + 1)} aria-label="Increase quantity" className="w-9 h-9 shrink-0 flex items-center justify-center border border-[#ccc] dark:border-[#444] rounded">
                         <FiPlus className="w-3 h-3" />
                       </button>
-                      <button onClick={() => removeLine(l.variantId)} aria-label="Remove item" className="ml-1 p-1 text-[#999] hover:text-[#DF3131]">
+                      <button onClick={() => removeLine(l.variantId)} aria-label="Remove item" className="ml-0.5 w-9 h-9 shrink-0 flex items-center justify-center text-[#999] hover:text-[#DF3131]">
                         <FiTrash2 className="w-3.5 h-3.5" />
                       </button>
                     </div>
