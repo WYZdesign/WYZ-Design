@@ -244,18 +244,18 @@ export default function PhotographyArchivePage() {
 
       <section className="mx-auto max-w-6xl px-6 pb-24">
         <ScrollReveal>
-          <div className="relative mb-10 overflow-hidden rounded-2xl border border-[var(--color-border-subtle)] bg-black/[0.025] dark:bg-white/[0.035] p-3 sm:p-4 shadow-[0_18px_50px_-34px_rgba(0,0,0,0.5)]">
+          <div className="relative mb-10 overflow-hidden rounded-2xl border border-[var(--color-border-subtle)] bg-black/[0.025] dark:bg-white/[0.035] p-2 sm:p-4 shadow-[0_18px_50px_-34px_rgba(0,0,0,0.5)]">
             <div className="pointer-events-none absolute -top-24 right-1/4 h-40 w-40 rounded-full bg-[#DF3131]/10 blur-3xl" />
             <div className="pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-[#DF3131]/70 to-transparent" />
 
             <div className="relative flex flex-col gap-3 lg:flex-row lg:items-center">
               <div className="flex min-w-0 flex-1 items-center gap-2">
-                <div className="flex min-w-0 flex-1 items-center gap-1">
+                <div className="flex min-w-0 flex-1 items-center gap-0.5 sm:gap-1">
                   <button
                     onClick={() => setYearStart((s) => Math.max(0, s - 1))}
                     disabled={yearStart === 0}
                     aria-label="Previous years"
-                    className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[var(--color-border-subtle)] text-muted transition-all hover:text-heading hover:border-heading/40 disabled:opacity-30 disabled:cursor-not-allowed"
+                    className="flex h-11 w-9 sm:w-10 shrink-0 items-center justify-center rounded-xl border border-[var(--color-border-subtle)] text-muted transition-all hover:text-heading hover:border-heading/40 disabled:opacity-30 disabled:cursor-not-allowed"
                   >
                     <FiChevronLeft className="w-4 h-4" />
                   </button>
@@ -285,7 +285,7 @@ export default function PhotographyArchivePage() {
                     onClick={() => setYearStart((s) => Math.min(maxYearStart, s + 1))}
                     disabled={yearStart >= maxYearStart}
                     aria-label="Next years"
-                    className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[var(--color-border-subtle)] text-muted transition-all hover:text-heading hover:border-heading/40 disabled:opacity-30 disabled:cursor-not-allowed"
+                    className="flex h-11 w-9 sm:w-10 shrink-0 items-center justify-center rounded-xl border border-[var(--color-border-subtle)] text-muted transition-all hover:text-heading hover:border-heading/40 disabled:opacity-30 disabled:cursor-not-allowed"
                   >
                     <FiChevronRight className="w-4 h-4" />
                   </button>

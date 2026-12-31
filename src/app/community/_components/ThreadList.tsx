@@ -98,7 +98,7 @@ export default function ThreadList({ visibleThreads, visibleThreadCount, setVisi
                 <div className="flex items-center justify-center gap-4 mt-3 text-[13px] text-[#666] dark:text-[#b0b0b0]">
                   <button
                     onClick={() => setOpenThread(isOpen ? null : t.id)}
-                    className="flex items-center justify-center gap-1.5 min-h-[44px] px-2 hover:text-[#DF3131] transition-colors text-center"
+                    className="flex items-center justify-center gap-1.5 min-h-[44px] min-w-[44px] px-2 hover:text-[#DF3131] transition-colors text-center"
                   >
                     <FiMessageSquare className="w-4 h-4" /> {t.replies.length}
                   </button>

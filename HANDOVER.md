@@ -1,5 +1,13 @@
 # HANDOVER
 
+## 2026-12-30 (round 10) -- last touch targets + form labelling a11y
+
+- `/photography/archive` year controls: prev/next 36x44, card padding trimmed at phone -> year buttons now 38x44 at 320 (were 33 wide); row still fits 320 with no overflow.
+- `/community` reply-count button min-w 44px (was 31px); footer/community small controls addressed earlier.
+- A11y name scan across 125 routes at 390: found 2 unlabeled form fields -> added aria-labels to `/designs` concept textarea ("Describe your design vision") and `/community` newsletter email ("Email address for newsletter"). Scan now clean; all images have alt.
+- Booking UI flow verified at 390: step 2 Continue advances to step 3, promo FIRSTSHOOT50 shows $50 total, zero page errors.
+- tsc/build clean, 168 tests pass.
+
 ## 2026-12-30 (round 9) -- mobile flow checks (age gate, cookie banner, promo deep link)
 
 - Cookie banner mobile: Close button was 30px wide -> now 44x44 with centered icon.

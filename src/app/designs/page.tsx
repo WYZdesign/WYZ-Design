@@ -347,7 +347,7 @@ export default function DesignsPage() {
  )}
  </div>
  <div className="relative mb-4">
-  <textarea value={conceptText} onChange={(e) => setConceptText(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); generateConcept(); } }} rows={2} className="w-full border border-[#E2E2E2] dark:border-[#444] py-3 px-5 pr-12 text-[16px] text-[#333] dark:text-[#e0e0e0] dark:bg-[#252528] focus:outline-none focus:border-[#DF3131] transition-colors rounded-lg resize-none" placeholder="Describe your vision..." />
+  <textarea value={conceptText} onChange={(e) => setConceptText(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); generateConcept(); } }} rows={2} aria-label="Describe your design vision" className="w-full border border-[#E2E2E2] dark:border-[#444] py-3 px-5 pr-12 text-[16px] text-[#333] dark:text-[#e0e0e0] dark:bg-[#252528] focus:outline-none focus:border-[#DF3131] transition-colors rounded-lg resize-none" placeholder="Describe your vision..." />
  <FiSearch className="absolute right-4 top-1/2 -translate-y-1/2 text-[#CBCBCA] w-4 h-4" />
  </div>
  <button onClick={generateConcept} disabled={conceptLoading || !conceptText.trim()} className="w-full py-3 bg-[#DF3131] text-white text-[15px] font-bold tracking-[0.12em] hover:bg-[#B82020] transition-all flex items-center justify-center gap-2 rounded-lg disabled:opacity-50 disabled:cursor-not-allowed"><StarIcon className="w-4 h-4 inline mr-1" /> GENERATE IDEAS</button>

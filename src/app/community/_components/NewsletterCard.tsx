@@ -55,6 +55,7 @@ export default function NewsletterCard() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@email.com"
+                aria-label="Email address for newsletter"
                 className="flex-1 min-w-0 sm:w-56 px-4 py-3 border-2 border-[#E2E2E2] dark:border-[#444] bg-white dark:bg-[#1C1C1E] text-[14px] text-[#333] dark:text-[#e0e0e0] text-center outline-none focus:border-[#DF3131] rounded-lg"
               />
               <button
