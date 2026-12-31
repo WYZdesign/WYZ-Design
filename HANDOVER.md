@@ -1,5 +1,12 @@
 # HANDOVER
 
+## 2026-12-30 (round 9) -- mobile flow checks (age gate, cookie banner, promo deep link)
+
+- Cookie banner mobile: Close button was 30px wide -> now 44x44 with centered icon.
+- Age gate at 320/390: modal fits, buttons are 47-51px tall, Close 47x47, no overflow.
+- `/booking?promo=FIRSTSHOOT50` mobile deep link: Photoshoot preselected, $50 promo price shown, no overflow.
+- Verified screenshots at 390 of home/services/photography/merch/booking/events/product/contact: no layout issues found.
+
 ## 2026-12-30 (round 8) -- mobile/tablet touch targets, cart drawer image bug, iOS viewport, home clipping
 
 Full mobile/tablet audit at 320/375/390/768/1024 across 172 routes (0 horizontal overflow):
