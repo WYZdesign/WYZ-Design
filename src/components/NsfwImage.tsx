@@ -15,6 +15,7 @@ interface NsfwImageProps {
   onReveal?: () => void;
   loading?: "lazy" | "eager";
   sizes?: string;
+  srcSet?: string;
   /** Object-fit mode; defaults to contain so gated photos are never cropped. */
   fit?: "contain" | "cover";
   /** Keep the tile out of sight until the scan resolves safe (or removed by parent). */
@@ -195,6 +196,7 @@ export default function NsfwImage({
   onReveal,
   loading = "lazy",
   sizes,
+  srcSet,
   fit = "contain",
   hideUntilSafe = false,
 }: NsfwImageProps) {
@@ -310,6 +312,7 @@ export default function NsfwImage({
         alt={alt}
         loading={loading}
         sizes={sizes}
+        srcSet={srcSet}
         className={`${className} ${fit === "cover" ? "object-cover" : "object-contain"} transition-all duration-500 ${
           hiddenForSafety ? "opacity-0" : ""
         } ${showBlur && !hideUntilSafe ? "blur-xl scale-110" : ""}`}

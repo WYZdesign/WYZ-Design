@@ -40,7 +40,19 @@ const MODEL_SLIDES = [
   { name: "GRAYSON", title: "New Face" },
   { name: "WOLF", title: "Editorial" },
 ];
-const makeModelSlides = () => MODEL_SLIDES.map((m, i) => ({ ...m, cover: FEATURED_MODEL_COVERS[i] }));
+// Intrinsic dimensions of FEATURED_MODEL_COVERS, in the same order, so each
+// archive card can take its photo's own aspect ratio and fill edge to edge
+// (no cover-crop and no letterboxed bars).
+const MODEL_COVER_DIMS = [
+  [1920, 1280], [1537, 1920], [1920, 1280], [1920, 1280],
+  [960, 1444], [1920, 1281], [1920, 1280],
+] as const;
+const makeModelSlides = () => MODEL_SLIDES.map((m, i) => ({
+  ...m,
+  cover: FEATURED_MODEL_COVERS[i],
+  coverW: MODEL_COVER_DIMS[i]?.[0] ?? 1920,
+  coverH: MODEL_COVER_DIMS[i]?.[1] ?? 1280,
+}));
 
  export default function PhotographyPage() {
  const [activeAlbum, setActiveAlbum] = useState<string | null>(null);
@@ -301,7 +313,7 @@ return (
  >
  {/* Main Featured Card */}
  <div className="absolute inset-0 flex items-center justify-center">
- <div className="relative w-64 h-80 lg:w-72 lg:h-96">
+ <div className="relative w-full h-full">
  {featuredModels.map((m, i) => {
  const offset = (i - modelIdx + featuredModels.length) % featuredModels.length;
  const isActive = offset === 0;
@@ -314,19 +326,17 @@ return (
  return (
  <div
  key={m.name}
- className="absolute inset-0 transition-all duration-700 ease-out cursor-pointer"
+ className="absolute inset-0 flex items-center justify-center transition-all duration-700 ease-out cursor-pointer"
  style={{
- transform: `translateX(${isActive ? 0 : isPrev ? -120 : isNext ? 120 : 0}%) scale(${isActive ? 1 : 0.85}) rotate(${isActive ? 0 : isPrev ? -8 : 8}deg)`,
+ transform: `translateX(${isActive ? 0 : isPrev ? -55 : isNext ? 55 : 0}%) scale(${isActive ? 1 : 0.85}) rotate(${isActive ? 0 : isPrev ? -8 : 8}deg)`,
  opacity: isActive ? 1 : 0.6,
  zIndex: isActive ? 10 : isPrev ? 5 : 3,
  filter: isActive ? "none" : "blur(2px)",
  }}
  onClick={() => { if (isNext) setModelIdx((modelIdx + 1) % featuredModels.length); if (isPrev) setModelIdx((modelIdx - 1 + featuredModels.length) % featuredModels.length); }}
  >
- <div className={`w-full h-full bg-white dark:bg-[#252528] rounded-lg overflow-hidden shadow-2xl ${isActive ? "ring-2 ring-[#DF3131] ring-offset-4 dark:ring-offset-[#252528]" : ""}`}>
- <div className="aspect-[3/4] overflow-hidden relative">
-    <Image src={m.cover} alt={m.name} fill sizes="(max-width:768px) 80vw, 40vw" className="w-full h-full object-contain" />
-  </div>
+ <div className={`relative overflow-hidden rounded-lg bg-white dark:bg-[#252528] shadow-2xl ${isActive ? "ring-2 ring-[#DF3131] ring-offset-4 dark:ring-offset-[#252528]" : ""}`}>
+    <Image src={m.cover} alt={m.name} width={m.coverW} height={m.coverH} sizes="(max-width:768px) 80vw, 40vw" className="block max-h-[400px] lg:max-h-[480px] max-w-full w-auto h-auto" />
  <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent p-4 pt-12">
  <p className="text-white font-heading font-black text-lg tracking-[0.08em] uppercase">{m.name}</p>
  <p className="text-[#DF3131] text-[12px] tracking-[0.1em] uppercase mt-1">{m.title}</p>

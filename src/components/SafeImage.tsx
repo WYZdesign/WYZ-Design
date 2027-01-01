@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
+import { optimizedImageUrl } from "@/lib/optimized-image";
 
 interface SafeImageProps {
   src: string;
@@ -40,26 +41,16 @@ function getWebPSources(src: string): { webp: string; fallback: string } {
 // so we (1) normalize any existing encoding back to the true path, then
 // (2) strictly percent-encode it. Paths with the optimizer-hostile characters
 // skip the optimizer and are served directly (encoded); the rest are optimized.
-const ALLOWED_WIDTHS = [16, 32, 48, 64, 96, 128, 256, 384, 640, 750, 828, 1080, 1200, 1920];
-const ALLOWED_QUALITIES = [75];
-const OPTIMIZER_UNSAFE = /[&?#']/;
-
-function encodePath(p: string): string {
-  // The static handler wants spaces/&/+ percent-encoded but parens and
-  // apostrophes LITERAL (`%28` -> 404, `(` -> 200). encodeURIComponent does
-  // exactly that (encodes space/&/+; leaves !'()* alone).
-  return p.split("/").map(encodeURIComponent).join("/");
-}
-function normalizePath(src: string): string {
-  try { return decodeURIComponent(src); } catch { return src; }
-}
+// Width snapping + local-path encoding now live in @/lib/optimized-image so
+// every hand-built /_next/image URL (SafeImage, archive, category rows,
+// carousels) shares one valid-width list.
 function optimizedSrc(src: string, width?: number, quality = 75): string {
-  if (!src.startsWith("/")) return src; // remote / data: / blob: untouched
-  const path = normalizePath(src);
-  if (!width || OPTIMIZER_UNSAFE.test(path)) return encodePath(path);
-  const w = ALLOWED_WIDTHS.reduce((best, cur) => Math.abs(cur - width) < Math.abs(best - width) ? cur : best, ALLOWED_WIDTHS[0]);
-  const q = ALLOWED_QUALITIES.includes(quality) ? quality : ALLOWED_QUALITIES[0];
-  return `/_next/image?url=${encodeURIComponent(path)}&w=${w}&q=${q}`;
+  // Local paths AND allow-listed remotes (supabase portfolio, minio archive)
+  // route through the optimizer. Without a width this used to skip
+  // optimization entirely and serve the raw original; `fill` callers and
+  // callers that only supplied `sizes` fell into that hole, so fall back to
+  // 1080 (or the pixel value in sizes) instead of bypassing the optimizer.
+  return optimizedImageUrl(src, width ?? 1080, quality);
 }
 
 export default function SafeImage({
@@ -91,7 +82,9 @@ export default function SafeImage({
   const resolvedLoading = priority ? "eager" : (loading || "lazy");
 
   const widthProp = typeof imgProps.width === "number" ? imgProps.width : undefined;
-  const optimizedBase = optimizedSrc(src, widthProp, quality);
+  const sizePx = typeof imgProps.sizes === "string" ? imgProps.sizes.trim().match(/^(\d+(?:\.\d+)?)px$/) : null;
+  const sizeTarget = sizePx ? Math.round(Number(sizePx[1]) * 2) : undefined;
+  const optimizedBase = optimizedSrc(src, widthProp ?? sizeTarget, quality);
   const sources = getWebPSources(optimizedBase);
   const isLocal = src.startsWith("/");
   const bypassed = isLocal && !optimizedBase.startsWith("/_next/image");

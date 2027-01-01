@@ -155,12 +155,15 @@ export default function ModelArchivePage() {
  <>
  <input type="text" placeholder="Search models..." aria-label="Search models" value={search} onChange={e => setSearch(e.target.value)}
  className="block mx-auto w-full max-w-md px-5 py-3 bg-[#F5F5F3] dark:bg-white/10 border border-[#E2E2E2] dark:border-white/20 rounded-full text-center text-[#333] dark:text-white placeholder-[#757575] dark:placeholder-white/40 text-sm outline-none focus:border-[#DF3131] transition-colors mb-8" />
- <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3 sm:gap-4">
+ {/* 2027-01-01: natural-aspect masonry — each card takes its image's own
+     aspect ratio and fills edge to edge (no fixed aspect-video + cover crop,
+     which sliced the top off every portrait model photo). */}
+ <div className="columns-2 sm:columns-3 md:columns-4 lg:columns-5 xl:columns-6 gap-3 sm:gap-4">
   {filtered.map((m, i) => (
-  <ImageHoverReveal key={i}>
+  <ImageHoverReveal key={i} className="mb-3 sm:mb-4 break-inside-avoid">
   <div onClick={() => { if (!nsfwSession.ageVerified) { nsfwSession.requestVerification(); return; } void loadAlbum(m.name); }}
-  className="group relative overflow-hidden rounded-lg cursor-pointer aspect-video">
-     <Image src={m.img} alt={m.name} fill className="w-full h-full object-cover object-top group-hover:scale-[1.02] transition-transform duration-500" />
+  className="group relative overflow-hidden rounded-lg cursor-pointer bg-black/5">
+     <Image src={m.img} alt={m.name} width={960} height={640} sizes="(max-width:640px) 50vw, (max-width:768px) 33vw, (max-width:1024px) 25vw, (max-width:1280px) 20vw, 16vw" className="block w-full h-auto group-hover:scale-[1.02] transition-transform duration-500" />
   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent sm:opacity-0 sm:group-hover:opacity-100 opacity-100 transition-opacity" />
   <div className="absolute bottom-0 left-0 right-0 p-3 text-center sm:translate-y-full sm:group-hover:translate-y-0 translate-y-0 transition-transform">
   <p className="text-white text-xs font-bold tracking-[0.15em] mb-2">{m.name}</p>
@@ -193,7 +196,7 @@ export default function ModelArchivePage() {
  {albumImages.map((src, i) => (
  <div key={i} onClick={() => setLightboxIdx(i)}
  className="cursor-pointer group">
-   <Image src={src} alt={`${selectedModel}`} width={400} height={533} className="w-full h-auto object-cover rounded-sm group-hover:opacity-80 transition-opacity" />
+   <Image src={src} alt={`${selectedModel}`} width={400} height={533} sizes="(max-width:640px) 50vw, (max-width:768px) 33vw, (max-width:1024px) 25vw, 20vw" className="block w-full h-auto rounded-sm group-hover:opacity-80 transition-opacity" />
  </div>
  ))}
  </div>

@@ -11,6 +11,7 @@ import { useNsfwSession } from "@/hooks/useNsfwSession";
 import { useRegisterReadiness } from "@/hooks/usePageReadiness";
 import { FiChevronLeft, FiX, FiChevronRight, FiSearch } from "@/components/icons/wyz-icons";
 import DATED_ALBUMS from "@/lib/data/dated-albums.json";
+import { optimizedImageUrl } from "@/lib/optimized-image";
 
 // 2026-12-24 (Claude): local-path images go through next/image's own
 // optimizer automatically; these album covers/photos are remote
@@ -23,8 +24,15 @@ import DATED_ALBUMS from "@/lib/data/dated-albums.json";
 // resized + re-encoded + cached server-side instead of shipping the raw
 // original to every visitor.
 function optimizedRemote(src: string, width: number, quality = 75): string {
-  if (!src || !src.startsWith("http")) return src;
-  return `/_next/image?url=${encodeURIComponent(src)}&w=${width}&q=${quality}`;
+  if (!src) return src;
+  return optimizedImageUrl(src, width, quality);
+}
+
+// 2027-01-01: cover cards are ~210px wide; offer 256w/384w only (never 640w:
+// a few huge source covers make the optimizer fall back to the raw 300-400KB
+// webp at 640w). Sizes lets phones pick the tiny candidate.
+function optimizedRemoteSrcSet(src: string, widths: number[], quality = 75): string {
+  return widths.map((w) => `${optimizedRemote(src, w, quality)} ${w}w`).join(", ");
 }
 
 type DatedAlbum = {
@@ -70,15 +78,28 @@ function ArchiveScanReadiness() {
       setProgress(1);
       setReady(true);
     };
+    // 2027-01-01: only wait for covers currently in (or just around) the
+    // viewport. Waiting for all ~230 mounted covers' NSFW scans held the gate
+    // ~12s; off-screen covers are lazy-loaded and stay blurred/pending (a safe
+    // resting state) until they scroll in and scan.
     const tick = () => {
       const nodes = Array.from(document.querySelectorAll<HTMLElement>("main [data-nsfw-pending]"));
       if (nodes.length === 0) {
         if (Date.now() - started > 400) finish();
         return;
       }
-      const done = nodes.filter((el) => el.getAttribute("data-nsfw-pending") !== "true").length;
-      setProgress(done / nodes.length);
-      if (done === nodes.length) finish();
+      const vh = window.innerHeight;
+      const near = nodes.filter((el) => {
+        const r = el.getBoundingClientRect();
+        return r.width > 0 && r.height > 0 && r.bottom > -150 && r.top < vh + 150;
+      });
+      if (near.length === 0) {
+        if (Date.now() - started > 400) finish();
+        return;
+      }
+      const done = near.filter((el) => el.getAttribute("data-nsfw-pending") !== "true").length;
+      setProgress(done / near.length);
+      if (done === near.length) finish();
     };
     tick();
     iv = window.setInterval(tick, 150);
@@ -177,21 +198,15 @@ export default function PhotographyArchivePage() {
     strip.scrollTo({ left: Math.max(0, target), behavior: "smooth" });
   }, [active, idx]);
 
+  // Preload the neighbors of the current image so arrow navigation is instant
+  // (through the optimizer at the same 1200w URL the viewer requests — raw
+  // originals here downloaded multi-MB files for nothing).
   useEffect(() => {
     if (!active || idx === null || images.length < 2) return;
     const next = new window.Image();
-    next.src = images[(idx + 1) % images.length];
+    next.src = optimizedRemote(images[(idx + 1) % images.length], 1200);
     const prev = new window.Image();
-    prev.src = images[(idx - 1 + images.length) % images.length];
-  }, [active, images, idx]);
-
-  // Preload the neighbors of the current image so arrow navigation is instant.
-  useEffect(() => {
-    if (!active || idx === null || images.length < 2) return;
-    const next = new window.Image();
-    next.src = images[(idx + 1) % images.length];
-    const prev = new window.Image();
-    prev.src = images[(idx - 1 + images.length) % images.length];
+    prev.src = optimizedRemote(images[(idx - 1 + images.length) % images.length], 1200);
   }, [active, images, idx]);
 
   useEffect(() => {
@@ -334,10 +349,12 @@ export default function PhotographyArchivePage() {
                 className="group relative mb-4 sm:mb-5 block w-full break-inside-avoid overflow-hidden rounded-xl border border-[var(--color-border-subtle)] bg-black text-left">
                 {album.cover ? (
                   <NsfwImage
-                    src={optimizedRemote(album.cover, 640)}
+                    src={optimizedRemote(album.cover, 384)}
+                    srcSet={optimizedRemoteSrcSet(album.cover, [256, 384])}
+                    sizes="(max-width:640px) 50vw, (max-width:1024px) 33vw, (max-width:1280px) 25vw, 20vw"
                     alt={`${fmtShortDate(album.date)} cover`}
                     canReveal={nsfwSession.ageVerified}
-                    loading="eager"
+                    loading="lazy"
                     fit="cover"
                     onNsfwDetected={() => setAnyNsfwInGallery(true)}
                     wrapperClassName="block w-full overflow-hidden"
@@ -407,7 +424,7 @@ export default function PhotographyArchivePage() {
                 <button onClick={() => setIdx((idx - 1 + images.length) % images.length)} className="absolute left-3 md:left-6 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full border border-white/20 text-white flex items-center justify-center hover:bg-white/10 z-10" aria-label="Previous image"><FiChevronLeft /></button>
                 <div key={idx} className="relative w-full max-w-6xl h-full flex items-center justify-center archive-fade">
                   <NsfwImage
-                    src={optimizedRemote(images[idx], 1600)}
+                    src={optimizedRemote(images[idx], 1200)}
                     alt={`${fmtShortDate(active.date)} photo ${idx + 1}`}
                     canReveal={nsfwSession.ageVerified}
                     loading="eager"
@@ -440,7 +457,7 @@ export default function PhotographyArchivePage() {
                     }`}
                   >
                     <NsfwImage
-                      src={optimizedRemote(src, 160)}
+                      src={optimizedRemote(src, 256)}
                       alt={`Thumbnail ${i + 1}`}
                       canReveal={nsfwSession.ageVerified}
                       loading="lazy"

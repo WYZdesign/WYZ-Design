@@ -9,6 +9,7 @@ import { FiChevronLeft, FiChevronRight, FiPlay, FiX } from "@/components/icons/w
 import { useModalA11y } from "@/hooks/useModalA11y";
 import { useZeal } from "@/components/ZealProvider";
 import { getLoopPeriod, requiredCopies, wrapLoopOffset } from "@/lib/carousel-loop";
+import { optimizedImageUrl } from "@/lib/optimized-image";
 
 function markRecapPlayed(earn: (action: string) => Promise<unknown>) {
   try {
@@ -262,7 +263,7 @@ export function VideoCarousel({ items, onPlay, direction = "left" }: { items: { 
        fades in over it on hover when playback starts. */}
    {/* eslint-disable-next-line @next/next/no-img-element */}
    <img
-   src={videoThumb(v.video)}
+   src={optimizedImageUrl(videoThumb(v.video), 828)}
    alt=""
    aria-hidden="true"
    className="h-full w-auto max-w-[80vw] object-contain pointer-events-none select-none transition-opacity duration-200 group-hover:opacity-0"

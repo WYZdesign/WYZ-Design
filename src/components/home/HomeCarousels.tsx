@@ -9,6 +9,7 @@ import NsfwImage from "@/components/NsfwImage";
 import { shuffleArray } from "@/lib/utils";
 import { useRegisterReadiness } from "@/hooks/usePageReadiness";
 import { getLoopPeriod, requiredCopies, wrapLoopOffset, keepIntactCycles, dropCycleContaining } from "@/lib/carousel-loop";
+import { optimizedImageUrl } from "@/lib/optimized-image";
 
 // 2027-01-01: gallery tile heights +25% (290 / 423 / 529 px); width stays auto
 // from each image's true aspect ratio so nothing is cropped.
@@ -42,11 +43,22 @@ function getAlt(item: CarouselItem): string {
 // Next's own image optimizer (w=828, q=75, avif/webp) so tiles are resized,
 // re-encoded, and cached like every other image on the site. Videos and
 // non-local URLs pass through untouched.
-// 2027-01-01: tiles are 25% taller now, so request w=1080 (allowed by Next
-// config) instead of 828 to keep the larger frames sharp.
-function optimizedCarouselSrc(src: string, width = 1080): string {
+// 2027-01-01 (perf follow-up): tiles are 25% taller now (529px tall, up to
+// ~794px wide at 3:2), so serve a responsive srcSet instead of forcing 1080w
+// on every device. At DPR1 desktop 828w covers the full 794px tile (same
+// bytes/speed as before); retina/large screens get 1080w for sharpness, and
+// phones pick the smallest candidate that still looks crisp.
+// 828 is the no-srcset fallback.
+function optimizedCarouselSrc(src: string, width = 828): string {
   if (!src.startsWith("/images/")) return src;
-  return `/_next/image?url=${encodeURIComponent(src)}&w=${width}&q=75`;
+  return optimizedImageUrl(src, width);
+}
+
+const CAROUSEL_SIZES = "(max-width: 1023px) 100vw, 800px";
+
+function carouselSrcSet(src: string): string | undefined {
+  if (!src.startsWith("/images/")) return undefined;
+  return [640, 828, 1080].map((w) => `${optimizedCarouselSrc(src, w)} ${w}w`).join(", ");
 }
 
 // 2026-12-23 (Claude): "diy-video" removed -- the home carousels' gallery
@@ -140,7 +152,13 @@ function preload(item: CarouselItem, capMs: number): Promise<boolean> {
       const img = new window.Image();
       img.onload = () => { (img.decode ? img.decode().catch(() => {}) : Promise.resolve()).then(() => finish(true)); };
       img.onerror = () => finish(false);
-      img.src = optimizedCarouselSrc(getSrc(item));
+      const probeSrc = getSrc(item);
+      const probeSet = carouselSrcSet(probeSrc);
+      if (probeSet) {
+        img.sizes = CAROUSEL_SIZES;
+        img.srcset = probeSet;
+      }
+      img.src = optimizedCarouselSrc(probeSrc);
     }
   });
 }
@@ -548,6 +566,7 @@ export function SmoothCarousel({ items, className = "", speed = 0.7475, directio
             shift once tiles do mount. */}
         {shouldLoad && repeated.map((item, i) => {
           const src = getSrc(item);
+          const srcSet = carouselSrcSet(src);
           const drop = () => setList((prev) => {
             const idx = prev.findIndex((entry) => getSrc(entry) === src);
             if (idx < 0) return prev;
@@ -566,6 +585,8 @@ export function SmoothCarousel({ items, className = "", speed = 0.7475, directio
               ) : isPhotographyTile(item) ? (
                 <NsfwImage
                   src={optimizedCarouselSrc(src)}
+                  srcSet={srcSet}
+                  sizes={srcSet ? CAROUSEL_SIZES : undefined}
                   alt={getAlt(item)}
                   wrapperClassName="relative inline-block overflow-hidden h-full"
                   className="h-full w-auto max-w-none object-contain block"
@@ -578,6 +599,8 @@ export function SmoothCarousel({ items, className = "", speed = 0.7475, directio
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
                   src={optimizedCarouselSrc(src)}
+                  srcSet={srcSet}
+                  sizes={srcSet ? CAROUSEL_SIZES : undefined}
                   alt={getAlt(item)}
                   className="h-full w-auto max-w-none object-contain block"
                   draggable={false}

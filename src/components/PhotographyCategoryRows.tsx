@@ -5,6 +5,7 @@ import SafeImage from "@/components/SafeImage";
 import NsfwImage from "@/components/NsfwImage";
 import { shuffleArray } from "@/lib/utils";
 import { getLoopPeriod, requiredCopies, wrapLoopOffset } from "@/lib/carousel-loop";
+import { optimizedImageUrl } from "@/lib/optimized-image";
 
 type AutoScrollRowProps = {
   images: string[];
@@ -145,7 +146,7 @@ export function AutoScrollRow({ images: rawImages, label, speed, onImageClick, i
                 // always-auto-scrolling row, a lazily-loaded tile just
                 // never fires until scrolled right up to it, which reads as
                 // a gap/missing photo. Eager, like the non-NSFW branch below.
-                <NsfwImage src={src} alt={label} wrapperClassName="relative inline-block h-full overflow-hidden" className="h-full w-auto max-w-none object-contain" alwaysBlurred={isNsfw && !canReveal} canReveal={canReveal} loading="eager" />
+                <NsfwImage src={optimizedImageUrl(src, 828)} alt={label} wrapperClassName="relative inline-block h-full overflow-hidden" className="h-full w-auto max-w-none object-contain" alwaysBlurred={isNsfw && !canReveal} canReveal={canReveal} loading="eager" />
               ) : (
                 <SafeImage src={src} alt={label} width={828} className="h-full w-auto max-w-none object-contain" loading="eager" />
               )}
