@@ -1,13 +1,16 @@
 "use client";
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useMemo } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { FiCamera, FiMonitor, FiVideo, FiMessageCircle, FiGlobe, FiSearch, FiAward } from "@/components/icons/wyz-icons";
 import ScrollReveal from "@/components/ScrollReveal";
 import { SmoothCarousel, LogoCarousel, VideoPlaylist, CarouselFirstFewReadiness, HomeVideoReadiness } from "@/components/home/HomeCarousels";
-import { MIXED_CAROUSEL_1, MIXED_CAROUSEL_2, MIXED_CAROUSEL_3, makeRandomHomeCarousels, type MixedCarouselItem } from "@/lib/data/mixed-carousel";
+import { MIXED_CAROUSEL_1, MIXED_CAROUSEL_2, MIXED_CAROUSEL_3, HOME_CAROUSEL_POOLS, makeRandomHomeCarousels, type MixedCarouselItem } from "@/lib/data/mixed-carousel";
 
 const ALL_HOME_CAROUSEL_ITEMS = [...MIXED_CAROUSEL_1, ...MIXED_CAROUSEL_2, ...MIXED_CAROUSEL_3];
+// Spare photo pool for swapping an unsafe tile in place (keeps 3+1 pattern
+// and guarantees no repeat in any home carousel after a late NSFW flag).
+const HOME_PHOTO_REPLACEMENTS: MixedCarouselItem[] = HOME_CAROUSEL_POOLS.photography.map((src) => ({ src, type: "photography" }));
 import { LOGO_INTROS_RAW, CLIENT_LOGOS_RAW, FAQ_ITEMS } from "@/lib/data/home";
 
 import Testimonials from "@/components/Testimonials";
@@ -52,6 +55,13 @@ export default function HomePage() {
   const [homeCarousels, setHomeCarousels] = useState<[MixedCarouselItem[], MixedCarouselItem[], MixedCarouselItem[]]>([
     MIXED_CAROUSEL_1, MIXED_CAROUSEL_2, MIXED_CAROUSEL_3,
   ]);
+  // Shared across all 3 home carousels: every src currently placed anywhere
+  // on the page, so a replacement swap can never duplicate another row.
+  const homeUsedSrcs = useMemo(() => {
+    const used = new Set<string>();
+    homeCarousels.forEach((row) => row.forEach((item) => used.add(item.src)));
+    return used;
+  }, [homeCarousels]);
 
   useEffect(() => {
   setLogoIntros(shuffleArray(LOGO_INTROS_RAW));
@@ -215,7 +225,7 @@ export default function HomePage() {
 <ScrollReveal animation="fadeIn" duration={1}>
    <ImageReveal direction="up">
    <section className="py-2 w-full relative overflow-hidden">
-   <SmoothCarousel items={homeCarousels[0]} speed={0.82225} direction="right" shuffleOnMount readinessId="home-carousel-1" />
+   <SmoothCarousel items={homeCarousels[0]} speed={0.9455875} direction="right" shuffleOnMount readinessId="home-carousel-1" replacementPool={HOME_PHOTO_REPLACEMENTS} usedSrcs={homeUsedSrcs} />
    </section>
    </ImageReveal>
    </ScrollReveal>
@@ -237,7 +247,7 @@ export default function HomePage() {
   </div>
 {/* Full-width carousel - full bleed stretching to both sides */}
     <div className="relative z-10 my-16 sm:my-24 w-full overflow-hidden">
-       <SmoothCarousel items={homeCarousels[1]} speed={0.82225} shuffleOnMount />
+       <SmoothCarousel items={homeCarousels[1]} speed={0.9455875} shuffleOnMount replacementPool={HOME_PHOTO_REPLACEMENTS} usedSrcs={homeUsedSrcs} />
       {/* 2026-12-25 (Claude): this carousel stays lazy (IntersectionObserver-gated,
           no readinessId) so bandwidth pacing is unchanged -- this sibling just
           preloads its first few tiles quietly and reports that to the splash gate. */}
@@ -402,7 +412,7 @@ export default function HomePage() {
    <div className="max-w-6xl mx-auto px-6 text-center mb-4">
    <h2 className="text-[1.5rem] sm:text-[1.75rem] md:text-[2rem] lg:text-[2.5rem] font-heading font-black text-[#333] dark:text-white tracking-[0.1em] uppercase mb-4">Clients</h2>
   </div>
-  <LogoCarousel items={clientLogos} speed={0.7475} />
+  <LogoCarousel items={clientLogos} speed={0.859625} />
   </section>
   </ScrollReveal>
 
@@ -497,7 +507,7 @@ export default function HomePage() {
 {/* DESIGN SHOWCASE CAROUSEL ═══ */}
   <ScrollReveal animation="fadeIn" duration={1}>
   <section className="py-6">
-  <SmoothCarousel items={homeCarousels[2]} speed={0.82225} shuffleOnMount />
+  <SmoothCarousel items={homeCarousels[2]} speed={0.9455875} shuffleOnMount replacementPool={HOME_PHOTO_REPLACEMENTS} usedSrcs={homeUsedSrcs} />
  <CarouselFirstFewReadiness items={homeCarousels[2]} count={4} readinessId="home-carousel-3-first-few" />
    </section>
    </ScrollReveal>

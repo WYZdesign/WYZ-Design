@@ -172,8 +172,8 @@ export default function PhotoMixersPage() {
     <div className="fixed inset-0 z-[9999] bg-black/95 flex items-center justify-center p-4" onClick={() => setLightbox(null)}>
       <button
         type="button"
-        onClick={() => setLightbox(null)}
-        className="absolute top-4 right-4 sm:top-6 sm:right-6 w-11 h-11 flex items-center justify-center text-white/80 hover:text-white"
+        onClick={(e) => { e.stopPropagation(); setLightbox(null); }}
+        className="absolute top-4 right-4 sm:top-6 sm:right-6 z-20 flex h-12 w-12 min-w-[48px] min-h-[48px] items-center justify-center rounded-full border border-white/25 bg-black/50 text-white/90 hover:bg-white/15 hover:text-white"
         aria-label="Close image"
       >
         <FiX className="w-6 h-6" />

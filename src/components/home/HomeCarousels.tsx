@@ -10,6 +10,7 @@ import { shuffleArray } from "@/lib/utils";
 import { useRegisterReadiness } from "@/hooks/usePageReadiness";
 import { getLoopPeriod, requiredCopies, wrapLoopOffset, keepIntactCycles, dropCycleContaining } from "@/lib/carousel-loop";
 import { optimizedImageUrl } from "@/lib/optimized-image";
+import { isKnownFlaggedSrc, rememberFlaggedSrc } from "@/lib/nsfw-flags";
 
 // 2027-01-01: gallery tile heights +25% (290 / 423 / 529 px); width stays auto
 // from each image's true aspect ratio so nothing is cropped.
@@ -321,7 +322,7 @@ export function HomeVideoReadiness({ items, readinessId }: { items: CarouselItem
   return null;
 }
 
-export function SmoothCarousel({ items, className = "", speed = 0.7475, direction = "left", shuffleOnMount = false, onItemClick, readinessId }: { items: CarouselItem[]; className?: string; speed?: number; direction?: "left" | "right"; shuffleOnMount?: boolean; onItemClick?: (src: string) => void; /** Opt-in: registers this carousel's preload-ready state with the page's loading gate (see usePageReadiness). Only the above-the-fold carousel on home/page.tsx passes this -- the others intentionally stay lazy/ungated, same as before. */ readinessId?: string }) {
+export function SmoothCarousel({ items, className = "", speed = 0.859625, direction = "left", shuffleOnMount = false, onItemClick, readinessId, replacementPool, usedSrcs }: { items: CarouselItem[]; className?: string; speed?: number; direction?: "left" | "right"; shuffleOnMount?: boolean; onItemClick?: (src: string) => void; /** Opt-in: registers this carousel's preload-ready state with the page's loading gate (see usePageReadiness). Only the above-the-fold carousel on home/page.tsx passes this -- the others intentionally stay lazy/ungated, same as before. */ readinessId?: string; /** Full pool of extra items available when an unsafe tile is detected, so the flagged slot is swapped in place (never shrinks the list or breaks the pattern). */ replacementPool?: CarouselItem[]; /** Shared mutable set of srcs currently used across sibling carousels on the same page so replacements can never repeat another carousel's media. */ usedSrcs?: Set<string> }) {
   const trackRef = useRef<HTMLDivElement>(null);
   const offsetRef = useRef(0);
   const periodRef = useRef(0);
@@ -543,6 +544,51 @@ export function SmoothCarousel({ items, className = "", speed = 0.7475, directio
   const repeated: CarouselItem[] = [];
   for (let c = 0; c < copies; c++) repeated.push(...list);
 
+  // 2027-01-01: rewrite of unsafe-tile handling. Dropping a cycle used to
+  // shrink a 7-cycle home carousel down to 1 cycle (image+video repeating
+  // back to back). Instead our caller can supply the full unused pool + a
+  // shared used-src registry; a flagged tile is swapped in place for a brand
+  // new unused, unflagged item of the same type, so list length, the 3-photo
+  // + 1-video pattern, and cross-carousel uniqueness all hold forever.
+  const typeOfItem = (item: CarouselItem) => (typeof item === "string" ? "photography" : item.type || "photography");
+  const pickReplacement = (item: CarouselItem, current: CarouselItem[]): CarouselItem | null => {
+    if (!replacementPool || replacementPool.length === 0) return null;
+    const currentSrcs = new Set(current.map(getSrc));
+    const wantedType = typeOfItem(item);
+    const eligible = replacementPool.filter((candidate) => {
+      const candSrc = getSrc(candidate);
+      if (currentSrcs.has(candSrc)) return false;
+      if (usedSrcs?.has(candSrc)) return false;
+      if (isKnownFlaggedSrc(candSrc)) return false;
+      return typeOfItem(candidate) === wantedType;
+    });
+    if (eligible.length === 0) return null;
+    return eligible[Math.floor(Math.random() * eligible.length)];
+  };
+  const replaceUnsafe = (src: string) => {
+    rememberFlaggedSrc(src);
+    setList((prev) => {
+      const idx = prev.findIndex((entry) => getSrc(entry) === src);
+      if (idx < 0) return prev;
+      const replacement = pickReplacement(prev[idx], prev);
+      if (replacement) {
+        const next = prev.slice();
+        next[idx] = replacement;
+        if (usedSrcs) {
+          usedSrcs.delete(src);
+          usedSrcs.add(getSrc(replacement));
+        }
+        return next;
+      }
+      if (usedSrcs) usedSrcs.delete(src);
+      const isMixed = prev.some((it) => typeof it !== "string" && it.type === "logo-intro");
+      const nextList = isMixed
+        ? dropCycleContaining(prev, idx, 4)
+        : prev.filter((entry) => getSrc(entry) !== src);
+      return nextList.length > 0 ? nextList : prev;
+    });
+  };
+
   return (
     <div ref={sectionRef} aria-hidden="true" className={`overflow-hidden ${CAROUSEL_H} ${className}`} onClick={handleClick} onTouchStart={handleTouchStart} onTouchEnd={handleTouchEnd}>
       <div
@@ -567,14 +613,7 @@ export function SmoothCarousel({ items, className = "", speed = 0.7475, directio
         {shouldLoad && repeated.map((item, i) => {
           const src = getSrc(item);
           const srcSet = carouselSrcSet(src);
-          const drop = () => setList((prev) => {
-            const idx = prev.findIndex((entry) => getSrc(entry) === src);
-            if (idx < 0) return prev;
-            const isMixed = prev.some((it) => typeof it !== "string" && it.type === "logo-intro");
-            return isMixed
-              ? dropCycleContaining(prev, idx, 4)
-              : prev.filter((entry) => getSrc(entry) !== src);
-          });
+          const drop = () => replaceUnsafe(src);
           return (
             <div key={i} className="group flex-none h-full relative overflow-hidden rounded-sm" onClick={onItemClick && !isVideo(item) ? () => onItemClick(src) : undefined}>
               {isVideo(item) ? (
@@ -615,7 +654,7 @@ export function SmoothCarousel({ items, className = "", speed = 0.7475, directio
   );
 }
 
-export function LogoCarousel({ items, speed = 0.7475 }: { items: { name: string; img: string }[]; speed?: number }) {
+export function LogoCarousel({ items, speed = 0.859625 }: { items: { name: string; img: string }[]; speed?: number }) {
  const trackRef = useRef<HTMLDivElement>(null);
  const offsetRef = useRef(0);
  const periodRef = useRef(0);

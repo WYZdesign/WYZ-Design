@@ -82,8 +82,8 @@ export function VideoModal({ video, title, onClose }: { video: string; title: st
 
   return (
   <div className="fixed inset-0 z-[9999] bg-black/90 flex items-center justify-center p-4" onClick={onClose} style={{ animation: "wzFadeIn 0.2s ease-out both" }} role="dialog" aria-modal="true" aria-label="Video player">
-  <button onClick={onClose} className="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors" aria-label="Close">
-  <FiX className="w-5 h-5 text-white" />
+  <button type="button" onClick={(e) => { e.stopPropagation(); onClose(); }} className="absolute top-4 right-4 z-20 w-12 h-12 min-w-[48px] min-h-[48px] rounded-full border border-white/25 bg-black/50 hover:bg-white/20 flex items-center justify-center transition-colors" aria-label="Close">
+  <FiX className="w-6 h-6 text-white" />
   </button>
   <div className="relative w-full max-w-5xl" onClick={(e) => e.stopPropagation()} style={{ animation: "wzScaleIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) both" }}>
    <video ref={videoRef} src={video} controls autoPlay muted playsInline className="w-full h-auto max-h-[85vh] object-contain rounded-lg" />
@@ -154,8 +154,8 @@ export function VideoCarousel({ items, onPlay, direction = "left" }: { items: { 
      periodRef.current = period;
    }
    if (period > 0) {
-     // 2027-01-01: auto-scroll +30% faster (0.575 -> 0.7475)
-     offsetRef.current = wrapLoopOffset(offsetRef.current + (direction === "right" ? 0.7475 : -0.7475), period);
+     // 2027-01-01: auto-scroll +15% faster (0.7475 -> 0.859625)
+     offsetRef.current = wrapLoopOffset(offsetRef.current + (direction === "right" ? 0.859625 : -0.859625), period);
      el.style.transform = `translateX(${offsetRef.current}px)`;
    }
   }

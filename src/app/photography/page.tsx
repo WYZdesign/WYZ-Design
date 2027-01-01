@@ -577,7 +577,7 @@ return (
    <h2 className="text-[1.5rem] sm:text-[1.75rem] md:text-[2rem] lg:text-[2.5rem] font-heading font-black text-[#333] dark:text-white tracking-[0.1em] uppercase mb-4">Clients</h2>
   </div>
   <div className="wyz-carousel-bleed">
-   <LogoCarousel items={CLIENT_LOGOS_RAW} speed={0.97175} />
+   <LogoCarousel items={CLIENT_LOGOS_RAW} speed={1.1175125} />
   </div>
  </section>
  </ScrollReveal>

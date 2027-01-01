@@ -293,9 +293,9 @@ export default function ModelArchivePage() {
 
   {/* Full-size Image Lightbox */}
   {lightboxIdx !== null && albumImages.length > 0 && (
-  <div role="dialog" aria-modal="true" aria-label={`${selectedModel ?? "Photo"} lightbox`} className="fixed inset-0 z-50 bg-black/95 flex items-center justify-center" onClick={() => setLightboxIdx(null)}>
-<button onClick={() => setLightboxIdx(null)} aria-label="Close photo" className="absolute top-4 right-4 min-w-[44px] min-h-[44px] flex items-center justify-center text-white/70 hover:text-white z-10">
-  <FiX className="w-8 h-8" />
+  <div role="dialog" aria-modal="true" aria-label={`${selectedModel ?? "Photo"} lightbox`} className="fixed inset-0 z-[200] bg-black/95 flex items-center justify-center" onClick={() => setLightboxIdx(null)}>
+<button type="button" onClick={(e) => { e.stopPropagation(); setLightboxIdx(null); }} aria-label="Close photo" className="absolute top-4 right-4 z-20 flex h-12 w-12 min-w-[48px] min-h-[48px] items-center justify-center rounded-full border border-white/25 bg-black/50 text-white/90 hover:bg-white/15 hover:text-white">
+  <FiX className="w-6 h-6" />
   </button>
   {lightboxIdx > 0 && (
   <button onClick={(e) => { e.stopPropagation(); setLightboxIdx(i => i! - 1); }}

@@ -437,7 +437,7 @@ export default function PhotographyArchivePage() {
                 {loading ? "Loading..." : images.length > 0 && idx !== null ? `${idx + 1} / ${images.length}` : `${active.stills} photos`}
               </p>
             </div>
-            <button onClick={() => setActive(null)} className="shrink-0 w-11 h-11 rounded-full border border-white/20 text-white flex items-center justify-center hover:bg-white/10" aria-label="Close gallery"><FiX /></button>
+            <button type="button" onClick={() => setActive(null)} className="shrink-0 w-12 h-12 min-w-[48px] min-h-[48px] rounded-full border border-white/25 bg-black/50 text-white flex items-center justify-center hover:bg-white/15" aria-label="Close gallery"><FiX /></button>
           </div>
           {anyNsfwInGallery && !nsfwSession.ageVerified && (
             <div className="flex items-center justify-center gap-3 px-4 py-3 bg-[#DF3131]/15 border-b border-[#DF3131]/30 text-center">

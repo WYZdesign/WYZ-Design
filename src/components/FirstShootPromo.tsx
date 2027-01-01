@@ -124,8 +124,8 @@ export default function FirstShootPromo() {
           data-chat-avoid
           initial={{ opacity: 0, x: -28, y: 36 }}
           animate={{ opacity: 1, x: 0, y: 0 }}
-          exit={{ opacity: 0, x: -36, y: 44 }}
-          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+          exit={{ opacity: 0, y: 20 }}
+          transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
           style={{ willChange: "transform, opacity" }}
           className="fixed bottom-0 left-0 z-40 w-[90vw] max-w-[336px] text-left sm:w-[322px] lg:w-[336px]"
         >
@@ -147,11 +147,11 @@ export default function FirstShootPromo() {
                 </div>
                 <button
                   type="button"
-                  onClick={dismiss}
+                  onClick={(e) => { e.stopPropagation(); dismiss(); }}
                   aria-label="Dismiss offer"
-                  className="-mr-1.5 -mt-1.5 flex h-11 w-11 shrink-0 items-center justify-center text-white/55 transition-colors hover:text-white"
+                  className="-mr-1 -mt-1 flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full border border-white/25 bg-white/10 text-white transition-colors hover:border-white/50 hover:bg-white/20 active:scale-95"
                 >
-                  <FiX className="h-4 w-4" />
+                  <FiX className="h-5 w-5" />
                 </button>
               </div>
 

@@ -1,5 +1,6 @@
 import { HERO_IMAGES_RAW, DESIGN_SHOWCASE_RAW, MODELS_RAW_RECORDS, CLIENT_LOGOS_RAW, LOGO_INTROS_RAW } from "./home";
 import { isNsfwPath } from "@/lib/nsfw-constants";
+import { readKnownFlaggedSrcs } from "@/lib/nsfw-flags";
 
 // Gallery order: 3 photography tiles then 1 logo-intro video, repeating
 // evenly on every home-page carousel, starting with photography. Which
@@ -119,7 +120,11 @@ function randomShuffle<T>(arr: T[]): T[] {
 }
 
 export function makeRandomHomeCarousels(): [MixedCarouselItem[], MixedCarouselItem[], MixedCarouselItem[]] {
-  const photos = randomShuffle(photoPool);
+  // Skip photos nsfwjs already flagged on an earlier visit (persisted cache)
+  // so we only pick from the safe pool; runtime replacements handle any new
+  // flags discovered during this page load.
+  const flagged = readKnownFlaggedSrcs();
+  const photos = randomShuffle(photoPool.filter((src) => !flagged.has(src)));
   const logoIntros = randomShuffle(logoIntroPool);
   const totalCycles = Math.min(Math.floor(photos.length / 3), logoIntros.length);
   const roundsPerCarousel = Math.floor(totalCycles / 3);

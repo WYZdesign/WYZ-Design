@@ -217,9 +217,10 @@ export default function MobileSplashPage() {
                 {selectedConcept.title}
               </h2>
               <button
-                onClick={() => setSelectedConcept(null)}
+                type="button"
+                onClick={(e) => { e.stopPropagation(); setSelectedConcept(null); }}
                 aria-label="Close concept"
-                className="text-[#666] hover:text-white text-xl min-w-[44px] min-h-[44px] flex items-center justify-center"
+                className="flex h-11 w-11 min-w-[44px] min-h-[44px] items-center justify-center rounded-full border border-white/20 bg-white/10 text-white hover:bg-white/20"
               >
                 <GlX aria-hidden="true" />
               </button>
