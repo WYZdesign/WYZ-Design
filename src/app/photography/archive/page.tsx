@@ -103,7 +103,13 @@ function ArchiveScanReadiness() {
     };
     tick();
     iv = window.setInterval(tick, 150);
-    return () => { if (iv !== undefined) window.clearInterval(iv); };
+    // Never let the NSFW model download/shuffle hold the whole archive gate:
+    // covers keep their safe blurred-pending state until each scan resolves.
+    const cap = window.setTimeout(finish, 1500);
+    return () => {
+      if (iv !== undefined) window.clearInterval(iv);
+      window.clearTimeout(cap);
+    };
   }, []);
 
   return null;
@@ -131,6 +137,11 @@ export default function PhotographyArchivePage() {
   // regardless of which folder it came from.
   const nsfwSession = useNsfwSession();
   const [anyNsfwInGallery, setAnyNsfwInGallery] = useState(false);
+  // 2027-01-01: render the album grid in batches of 24 and load the next batch
+  // as the sentinel scrolls near — 301 eager covers hammered the image
+  // optimizer + NSFW scan queue and pushed first paint to ~12s.
+  const [visibleCount, setVisibleCount] = useState(24);
+  const sentinelRef = useRef<HTMLDivElement>(null);
 
   const filtered = useMemo(() => {
     const needle = q.trim().toLowerCase();
@@ -140,6 +151,26 @@ export default function PhotographyArchivePage() {
       return `${a.label} ${a.date} ${fmtShortDate(a.date)} ${a.slug} ${a.tags.join(" ")}`.toLowerCase().includes(needle);
     });
   }, [albums, year, q]);
+
+  useEffect(() => {
+    setVisibleCount(24);
+  }, [year, q]);
+
+  useEffect(() => {
+    if (visibleCount >= filtered.length) return;
+    const el = sentinelRef.current;
+    if (!el) return;
+    const obs = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setVisibleCount((c) => Math.min(filtered.length, c + 24));
+        }
+      },
+      { rootMargin: "1200px 0px" }
+    );
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, [visibleCount, filtered.length]);
 
   // 2026-12-25 (Claude): scroll-lock slideshow viewer. Body scroll is
   // locked while the viewer is open so the page behind doesn't move.
@@ -342,7 +373,7 @@ export default function PhotographyArchivePage() {
             (no letterboxed bars), covers fill their frame edge to edge, and a
             compact date/stats stack slides up over an 80% black hover overlay. */}
         <div className="columns-2 sm:columns-3 lg:columns-4 xl:columns-5 gap-4 sm:gap-5">
-          {filtered.map((album) => {
+          {filtered.slice(0, visibleCount).map((album) => {
             const extraTags = album.tags.filter((t) => t !== "dated").slice(0, 2);
             return (
               <button key={album.slug} onClick={() => setActive(album)}
@@ -351,7 +382,7 @@ export default function PhotographyArchivePage() {
                   <NsfwImage
                     src={optimizedRemote(album.cover, 384)}
                     srcSet={optimizedRemoteSrcSet(album.cover, [256, 384])}
-                    sizes="(max-width:640px) 50vw, (max-width:1024px) 33vw, (max-width:1280px) 25vw, 20vw"
+                    sizes="(max-width:640px) 50vw, (max-width:1024px) 33vw, (max-width:1280px) 25vw, 210px"
                     alt={`${fmtShortDate(album.date)} cover`}
                     canReveal={nsfwSession.ageVerified}
                     loading="lazy"
@@ -383,6 +414,10 @@ export default function PhotographyArchivePage() {
             );
           })}
         </div>
+
+        {filtered.length > visibleCount && (
+          <div ref={sentinelRef} className="h-10" aria-hidden="true" />
+        )}
 
         {filtered.length === 0 && (
           <div className="rounded-2xl border border-[var(--color-border-subtle)] p-10 text-center text-muted">No albums match that filter.</div>
