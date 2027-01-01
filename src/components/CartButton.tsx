@@ -5,6 +5,7 @@ import { useRef } from "react";
 import { FiShoppingBag, FiX, FiPlus, FiMinus, FiTrash2 } from "@/components/icons/wyz-icons";
 import { useCart } from "@/lib/cart";
 import { formatUSD } from "@/lib/merch";
+import { optimizedImageUrl } from "@/lib/optimized-image";
 import { useModalA11y } from "@/hooks/useModalA11y";
 
 /**
@@ -58,7 +59,7 @@ export default function CartButton() {
                 <div key={l.variantId} className="flex gap-3">
                   {l.image && (
                     // eslint-disable-next-line @next/next/no-img-element
-                    <img src={l.image} alt={l.title} style={{ width: 64, height: 64 }} className="w-16 h-16 object-cover rounded border border-[#E2E2E2] dark:border-[#333] shrink-0" />
+                    <img src={optimizedImageUrl(l.image, 256)} alt={l.title} style={{ width: 64, height: 64 }} className="w-16 h-16 object-cover rounded border border-[#E2E2E2] dark:border-[#333] shrink-0" />
                   )}
                   <div className="flex-1 min-w-0">
                     <p className="text-[13px] font-bold text-[#333] dark:text-white truncate">{l.title}</p>

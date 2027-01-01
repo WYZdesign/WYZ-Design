@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { FiPlus, FiMinus, FiTrash2 } from "@/components/icons/wyz-icons";
+import { optimizedImageUrl } from "@/lib/optimized-image";
 import { useCart } from "@/lib/cart";
 import { SHIPPING_OPTIONS, shippingCentsFor, formatUSD } from "@/lib/merch";
 
@@ -98,7 +99,7 @@ export default function CartPage() {
             <div key={l.variantId} className="flex gap-3 sm:gap-4 border-b border-[#E2E2E2] dark:border-[#333] pb-5">
               {l.image && (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={l.image} alt={l.title} className="wyz-cart-thumb object-cover rounded border border-[#E2E2E2] dark:border-[#333] shrink-0" />
+                <img src={optimizedImageUrl(l.image, 256)} alt={l.title} className="wyz-cart-thumb object-cover rounded border border-[#E2E2E2] dark:border-[#333] shrink-0" />
               )}
               <div className="flex-1 min-w-0">
                 <p className="font-bold text-[#333] dark:text-white">{l.title}</p>
