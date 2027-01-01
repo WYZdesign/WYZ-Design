@@ -1,10 +1,11 @@
 import { describe, it, expect } from "vitest";
-import { MIXED_CAROUSEL_1, MIXED_CAROUSEL_2, MIXED_CAROUSEL_3 } from "@/lib/data/mixed-carousel";
+import { MIXED_CAROUSEL_1, MIXED_CAROUSEL_2, MIXED_CAROUSEL_3, makeRandomHomeCarousels } from "@/lib/data/mixed-carousel";
 import {
   FEATURED_MODEL_COVERS,
   PHOTOGRAPHY_CAROUSEL_1,
   PHOTOGRAPHY_CAROUSEL_2,
   PHOTOGRAPHY_CAROUSEL_3,
+  makeRandomPhotographyCarousels,
 } from "@/lib/data/photography-carousels";
 import { getLoopPeriod, requiredCopies, wrapLoopOffset, keepIntactCycles, dropCycleContaining } from "@/lib/carousel-loop";
 
@@ -54,6 +55,40 @@ describe("photography carousel rules", () => {
       expect(new Set(srcs).size).toBe(srcs.length);
       expect(srcs.some((src) => featured.has(src))).toBe(false);
     }
+  });
+});
+
+describe("per-refresh random carousel builders", () => {
+  it("home random builder keeps the 3+1 rhythm, no repeats across all 3 rows, and changes each call", () => {
+    const a = makeRandomHomeCarousels();
+    const b = makeRandomHomeCarousels();
+    for (const carousel of a) {
+      expect(carousel.length).toBeGreaterThan(0);
+      expect(carousel.length % 4).toBe(0);
+      expect(carousel.map((item) => item.type)).toEqual(
+        Array.from({ length: carousel.length / 4 }, () => ["photography", "photography", "photography", "logo-intro"]).flat()
+      );
+      expect(carousel.filter((item) => item.type === "design").length).toBe(0);
+    }
+    const all = a.flat().map((item) => item.src);
+    expect(new Set(all).size).toBe(all.length);
+    expect(all).not.toContain("/images/models/CORI/Cori-159.JPG");
+    expect(a.flat().map((i) => i.src)).not.toEqual(b.flat().map((i) => i.src));
+  });
+
+  it("photography random builder keeps 20-24 per row, no repeats within/across rows or featured covers, and changes each call", () => {
+    const a = makeRandomPhotographyCarousels();
+    const b = makeRandomPhotographyCarousels();
+    const featured = new Set(FEATURED_MODEL_COVERS);
+    for (const row of a) {
+      expect(row.length).toBeGreaterThanOrEqual(20);
+      expect(row.length).toBeLessThanOrEqual(24);
+      expect(row.every((item) => item.type === "photography")).toBe(true);
+      expect(row.some((item) => featured.has(item.src))).toBe(false);
+    }
+    const all = [...a.flat().map((item) => item.src), ...FEATURED_MODEL_COVERS];
+    expect(new Set(all).size).toBe(all.length);
+    expect(a.flat().map((i) => i.src)).not.toEqual(b.flat().map((i) => i.src));
   });
 });
 
