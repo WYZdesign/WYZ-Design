@@ -74,7 +74,7 @@ return (
 }
 
 // 2027-01-01: gallery carousels +15% speed (1.36045 -> 1.5645175).
-export function AutoScrollRow({ items, speed = 1.5645175, className = "", shuffleOnMount = false, readinessId }: { items: CarouselItem[]; speed?: number; className?: string; shuffleOnMount?: boolean; readinessId?: string }) {
+export function AutoScrollRow({ items, speed = 1.5645175, className = "", shuffleOnMount = false, readinessId, replacementPool, usedSrcs }: { items: CarouselItem[]; speed?: number; className?: string; shuffleOnMount?: boolean; readinessId?: string; replacementPool?: CarouselItem[]; usedSrcs?: Set<string> }) {
   // Shared engine: uniform height, natural width, fully preloaded before it shows, seamless loop.
-  return <SmoothCarousel items={items} speed={speed} className={className} shuffleOnMount={shuffleOnMount} readinessId={readinessId} />;
+  return <SmoothCarousel items={items} speed={speed} className={className} shuffleOnMount={shuffleOnMount} readinessId={readinessId} replacementPool={replacementPool} usedSrcs={usedSrcs} />;
 }

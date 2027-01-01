@@ -588,6 +588,20 @@ export function SmoothCarousel({ items, className = "", speed = 0.859625, direct
       return nextList.length > 0 ? nextList : prev;
     });
   };
+  // NsfwImage reports the optimized URL it scanned (`/_next/image?url=…`).
+  // Map it back to the original source path so a late scan from a shifted
+  // index removes the photo that was actually flagged — never a neighbor.
+  const sourceFromScanUrl = (scanned?: string): string => {
+    if (!scanned) return "";
+    let raw = scanned;
+    if (raw.includes("/_next/image")) {
+      try {
+        const inner = new URL(raw, "https://www.wyzdesign.com").searchParams.get("url");
+        if (inner) raw = inner;
+      } catch { /* keep raw */ }
+    }
+    return raw;
+  };
 
   return (
     <div ref={sectionRef} aria-hidden="true" className={`overflow-hidden ${CAROUSEL_H} ${className}`} onClick={handleClick} onTouchStart={handleTouchStart} onTouchEnd={handleTouchEnd}>
@@ -613,9 +627,9 @@ export function SmoothCarousel({ items, className = "", speed = 0.859625, direct
         {shouldLoad && repeated.map((item, i) => {
           const src = getSrc(item);
           const srcSet = carouselSrcSet(src);
-          const drop = () => replaceUnsafe(src);
+          const drop = (scanned?: string) => replaceUnsafe(sourceFromScanUrl(scanned) || src);
           return (
-            <div key={i} className="group flex-none h-full relative overflow-hidden rounded-sm" onClick={onItemClick && !isVideo(item) ? () => onItemClick(src) : undefined}>
+            <div key={`${i}-${src}`} className="group flex-none h-full relative overflow-hidden rounded-sm" onClick={onItemClick && !isVideo(item) ? () => onItemClick(src) : undefined}>
               {isVideo(item) ? (
                 <CarouselVideoTile
                   src={src}

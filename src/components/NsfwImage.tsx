@@ -101,7 +101,7 @@ function getNsfwWorker(): Worker | null {
   }
 }
 
-function classifyWithWorker(img: HTMLImageElement): Promise<NsfwPrediction[]> {
+function classifyWithWorker(img: HTMLImageElement | HTMLCanvasElement): Promise<NsfwPrediction[]> {
   const worker = getNsfwWorker();
   if (!worker) return Promise.reject(new Error("NSFW worker unavailable"));
   const size = 224;
@@ -125,12 +125,29 @@ function classifyWithWorker(img: HTMLImageElement): Promise<NsfwPrediction[]> {
   });
 }
 
-async function classifyImage(img: HTMLImageElement): Promise<NsfwPrediction[]> {
+async function classifyImage(img: HTMLImageElement | HTMLCanvasElement): Promise<NsfwPrediction[]> {
   try {
     return await classifyWithWorker(img);
   } catch {
     const model = await getModel();
-    return model.classify(img);
+    // nsfwjs types say HTMLImageElement, but tf.fromPixels accepts a canvas too.
+    return model.classify(img as HTMLImageElement);
+  }
+}
+
+// Snapshot the pixels at scan time so a later src swap / list reorder on the
+// same DOM node can never classify the wrong photo under an old cache key.
+function snapshotForScan(img: HTMLImageElement): HTMLCanvasElement | HTMLImageElement {
+  try {
+    const canvas = document.createElement("canvas");
+    canvas.width = 224;
+    canvas.height = 224;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return img;
+    ctx.drawImage(img, 0, 0, 224, 224);
+    return canvas;
+  } catch {
+    return img;
   }
 }
 
@@ -161,7 +178,7 @@ function enqueueScan<T>(task: () => Promise<T>): Promise<T> {
   });
 }
 
-function scanOnce(src: string, img: HTMLImageElement): Promise<ScanResult> {
+function scanOnce(src: string, img: HTMLImageElement | HTMLCanvasElement): Promise<ScanResult> {
   const existing = scanPromises.get(src);
   if (existing) return existing;
   const promise = enqueueScan(async () => {
@@ -211,8 +228,15 @@ export default function NsfwImage({
   const [scanResolved, setScanResolved] = useState(false);
   const imgRef = useRef<HTMLImageElement>(null);
   const scannedRef = useRef(false);
+  const srcRef = useRef(src);
+  srcRef.current = src;
+  const mountedRef = useRef(true);
   const onDetectedRef = useRef(onNsfwDetected);
   useEffect(() => { onDetectedRef.current = onNsfwDetected; }, [onNsfwDetected]);
+  useEffect(() => {
+    mountedRef.current = true;
+    return () => { mountedRef.current = false; };
+  }, []);
 
   useEffect(() => {
     setIsNsfw(alwaysBlurred);
@@ -252,21 +276,28 @@ export default function NsfwImage({
         });
       }
 
-      const result = await scanOnce(src, img);
+      const scanSrc = src;
+      const snapshot = snapshotForScan(img);
+      const result = await scanOnce(scanSrc, snapshot);
 
-      if (result.nsfw) {
-        setIsNsfw(true);
-        onDetectedRef.current?.(src, result.label, result.confidence);
-      }
       localStorage.setItem(
-        `nsfw:${src}`,
+        `nsfw:${scanSrc}`,
         JSON.stringify({ label: result.label, nsfw: result.nsfw, confidence: result.confidence, ts: Date.now() })
       );
+      // Ignore a result whose image already changed / unmounted; only the
+      // currently displayed src may react to it.
+      if (srcRef.current !== scanSrc || !mountedRef.current) return;
+      if (result.nsfw) {
+        setIsNsfw(true);
+        onDetectedRef.current?.(scanSrc, result.label, result.confidence);
+      }
     } catch (e) {
       logger.warn("nsfw-image", `Scan failed for ${src}: ${(e as Error).message}`);
     } finally {
-      setScanning(false);
-      setScanResolved(true);
+      if (srcRef.current === src && mountedRef.current) {
+        setScanning(false);
+        setScanResolved(true);
+      }
     }
   }, [src, alwaysBlurred]);
 

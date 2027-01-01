@@ -2,7 +2,7 @@
 import ServiceForm from "@/components/ServiceForm";
 import HeroDots from "@/components/HeroDots";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useMemo } from "react";
 import toast from "react-hot-toast";
 import Image from "next/image";
 import Link from "next/link";
@@ -29,7 +29,8 @@ import { PHOTO_MIXERS_RAW } from "@/lib/data/events";
 import { themeColor } from "@/lib/theme-colors";
 import PageLoadGate from "@/components/PageLoadGate";
 import FirstShootPromo from "@/components/FirstShootPromo";
-import { FEATURED_MODEL_COVERS, PHOTOGRAPHY_CAROUSEL_1, PHOTOGRAPHY_CAROUSEL_2, PHOTOGRAPHY_CAROUSEL_3, makeRandomPhotographyCarousels, type PhotographyCarouselItem } from "@/lib/data/photography-carousels";
+import { FEATURED_MODEL_COVERS, PHOTOGRAPHY_CAROUSEL_1, PHOTOGRAPHY_CAROUSEL_2, PHOTOGRAPHY_CAROUSEL_3, PHOTOGRAPHY_CAROUSEL_POOL, makeRandomPhotographyCarousels, type PhotographyCarouselItem } from "@/lib/data/photography-carousels";
+const PHOTO_REPLACEMENT_ITEMS: PhotographyCarouselItem[] = PHOTOGRAPHY_CAROUSEL_POOL.map((src) => ({ src, type: "photography" }));
 
 const MODEL_SLIDES = [
   { name: "ADRIENNE", title: "Signed Model" },
@@ -99,6 +100,11 @@ const [featuredModels, setFeaturedModels] = useState(makeModelSlides);
 const [photoCarousels, setPhotoCarousels] = useState<[PhotographyCarouselItem[], PhotographyCarouselItem[], PhotographyCarouselItem[]]>([
   PHOTOGRAPHY_CAROUSEL_1, PHOTOGRAPHY_CAROUSEL_2, PHOTOGRAPHY_CAROUSEL_3,
 ]);
+const photoUsedSrcs = useMemo(() => {
+  const used = new Set<string>();
+  photoCarousels.forEach((row) => row.forEach((item) => used.add(item.src)));
+  return used;
+}, [photoCarousels]);
 
 useEffect(() => {
   setFeaturedModels(shuffleArray(makeModelSlides()));
@@ -248,7 +254,7 @@ return (
   </section>
   {/* IMAGE CAROUSEL 1 */}
  <section className="py-2 wyz-carousel-bleed">
-  <AutoScrollRow items={photoCarousels[0]} shuffleOnMount readinessId="photography-carousel-1" />
+  <AutoScrollRow items={photoCarousels[0]} shuffleOnMount readinessId="photography-carousel-1" replacementPool={PHOTO_REPLACEMENT_ITEMS} usedSrcs={photoUsedSrcs} />
  </section>
 
 {/* MODEL ARCHIVE */}
@@ -554,7 +560,7 @@ return (
 
  {/* IMAGE CAROUSEL 2 */}
  <section className="py-6 wyz-carousel-bleed">
-  <AutoScrollRow items={photoCarousels[1]} shuffleOnMount />
+  <AutoScrollRow items={photoCarousels[1]} shuffleOnMount replacementPool={PHOTO_REPLACEMENT_ITEMS} usedSrcs={photoUsedSrcs} />
  </section>
 
  {/* VIDEO RECAPS — outreach says photo/video; surface the recaps here */}
@@ -617,7 +623,7 @@ return (
 
  {/* IMAGE CAROUSEL 3 - bottom above footer */}
  <section className="py-6 wyz-carousel-bleed">
-   <AutoScrollRow items={photoCarousels[2]} shuffleOnMount />
+   <AutoScrollRow items={photoCarousels[2]} shuffleOnMount replacementPool={PHOTO_REPLACEMENT_ITEMS} usedSrcs={photoUsedSrcs} />
  </section>
 
   {activeAlbum && <AlbumModal album={activeAlbum} onClose={() => setActiveAlbum(null)} />}

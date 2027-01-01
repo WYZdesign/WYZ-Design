@@ -1,4 +1,6 @@
 import { isNsfwPath } from "@/lib/nsfw-constants";
+import { HOME_CAROUSEL_POOLS } from "./mixed-carousel";
+import { readKnownFlaggedSrcs } from "@/lib/nsfw-flags";
 
 // Real catalog assets for the /photography page carousels.
 // 2026-12-25 (Claude): per direct instruction, every carousel on the
@@ -207,6 +209,19 @@ export const PHOTOGRAPHY_CAROUSEL_DESIGNS = [
 ];
 
 
+// 2027-01-01: full unique candidate pool for the photography page carousels.
+// The curated wix_* pools (80 non-featured unique) come first, with the
+// already-public-safe model/hero pool as overflow so flagged unsafes can be
+// swapped in place without ever shrinking a row or repeating a photo.
+const FEATURED_COVER_SET = new Set(FEATURED_MODEL_COVERS);
+const PHOTO_BASE_POOL = Array.from(new Set([...PHOTO_POOL_1, ...PHOTO_POOL_2, ...PHOTO_POOL_3]))
+  .filter((src) => !FEATURED_COVER_SET.has(src) && !isNsfwPath(src));
+const PHOTO_BASE_SET = new Set(PHOTO_BASE_POOL);
+const PHOTO_EXTRA_POOL = HOME_CAROUSEL_POOLS.photography.filter(
+  (src) => !FEATURED_COVER_SET.has(src) && !PHOTO_BASE_SET.has(src)
+);
+export const PHOTOGRAPHY_CAROUSEL_POOL = [...PHOTO_BASE_POOL, ...PHOTO_EXTRA_POOL];
+
 // 2026-12-25: raised from 15 -- rows no longer spend half their slots on
 // design tiles, so there's room for more real photos per row. Each pool is
 // capped by whatever unique non-featured photos it actually has (20-24), so
@@ -270,13 +285,21 @@ export function makeRandomPhotographyCarousels(): [
   PhotographyCarouselItem[],
   PhotographyCarouselItem[]
 ] {
-  const featured = new Set(FEATURED_MODEL_COVERS);
-  const pool = Array.from(new Set([...PHOTO_POOL_1, ...PHOTO_POOL_2, ...PHOTO_POOL_3]))
-    .filter((src) => !featured.has(src) && !isNsfwPath(src));
-  for (let i = pool.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [pool[i], pool[j]] = [pool[j], pool[i]];
-  }
+  const flagged = readKnownFlaggedSrcs();
+  const shuffle = <T,>(arr: T[]): T[] => {
+    const copy = [...arr];
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  };
+  // Curated photos first, then the public-safe overflow pool, skipping
+  // anything nsfwjs already flagged on an earlier visit.
+  const pool = [
+    ...shuffle(PHOTO_BASE_POOL.filter((src) => !flagged.has(src))),
+    ...shuffle(PHOTO_EXTRA_POOL.filter((src) => !flagged.has(src))),
+  ];
   const toRow = (srcs: string[]): PhotographyCarouselItem[] => srcs.map((src) => ({ src, type: "photography" }));
   // Same row lengths as the deterministic set (24 / 24 / 22) so density and
   // the >=20 <=24 per-row design rule stay intact.
