@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { optimizedImageUrl } from "@/lib/optimized-image";
 import ScrollReveal from "@/components/ScrollReveal";
 import TextMaskReveal from "@/components/TextMaskReveal";
 import EnhancedMarquee from "@/components/EnhancedMarquee";
@@ -48,7 +49,7 @@ export default function AboutPage() {
         >
           <div className="absolute inset-0">
             <video autoPlay muted loop playsInline preload="metadata"
-              poster="/images/hero-about.jpg"
+              poster={optimizedImageUrl("/images/hero-about.jpg", 1200)}
               className="w-full h-full object-cover opacity-25">
               <source src="/videos/hero-banners/about.mp4" type="video/mp4" />
             </video>

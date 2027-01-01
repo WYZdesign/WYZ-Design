@@ -2,6 +2,7 @@
 
 import { useRef, useEffect, useState } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
+import { optimizedImageUrl } from "@/lib/optimized-image";
 
 interface ParallaxVideoProps {
   src: string;
@@ -89,7 +90,7 @@ export default function ParallaxVideo({
           <video
             ref={videoRef}
             src={src}
-            poster={poster}
+            poster={poster ? optimizedImageUrl(poster, 1200) : undefined}
             autoPlay
             muted
             loop

@@ -30,6 +30,7 @@ import { themeColor } from "@/lib/theme-colors";
 import PageLoadGate from "@/components/PageLoadGate";
 import FirstShootPromo from "@/components/FirstShootPromo";
 import { FEATURED_MODEL_COVERS, PHOTOGRAPHY_CAROUSEL_1, PHOTOGRAPHY_CAROUSEL_2, PHOTOGRAPHY_CAROUSEL_3, PHOTOGRAPHY_CAROUSEL_POOL, makeRandomPhotographyCarousels, type PhotographyCarouselItem } from "@/lib/data/photography-carousels";
+import { optimizedImageUrl } from "@/lib/optimized-image";
 const PHOTO_REPLACEMENT_ITEMS: PhotographyCarouselItem[] = PHOTOGRAPHY_CAROUSEL_POOL.map((src) => ({ src, type: "photography" }));
 
 const MODEL_SLIDES = [
@@ -206,7 +207,7 @@ return (
      {isDesktop === false ? (
        <video
         src="/videos/hero-banners/photography.mp4"
-        poster="/images/hero-photography.jpg"
+        poster={optimizedImageUrl("/images/hero-photography.jpg", 1200)}
         autoPlay muted loop playsInline preload="metadata"
         className="absolute inset-0 w-full h-full object-cover"
         style={{ filter: "saturate(1.2) contrast(1.1)" }}

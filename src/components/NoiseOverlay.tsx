@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { optimizedImageUrl } from "@/lib/optimized-image";
 
 interface NoiseOverlayProps {
   opacity?: number;
@@ -36,7 +37,7 @@ export default function NoiseOverlay({ opacity = 0.035, className = "" }: NoiseO
       className={`pointer-events-none fixed inset-0 z-[9990] ${className}`}
       style={{
         opacity,
-        backgroundImage: "url(/images/noise.png)",
+        backgroundImage: `url("${optimizedImageUrl("/images/noise.png", 256)}")`,
         backgroundRepeat: "repeat",
         backgroundSize: "160px 160px",
       }}

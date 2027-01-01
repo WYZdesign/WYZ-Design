@@ -12,7 +12,9 @@ export const OPTIMIZER_WIDTHS = [
 
 export const OPTIMIZER_QUALITIES = [75] as const;
 
-const OPTIMIZER_UNSAFE = /[&?#']/;
+// Apostrophes and ampersands are fine once percent-encoded inside the `url`
+// param (verified live: Bri'Yanna and Hope & Pray optimize to AVIF cleanly).
+const OPTIMIZER_UNSAFE = /[?#]/;
 
 // Mirrors next.config.mjs images.remotePatterns.
 const OPTIMIZER_REMOTE_PATTERNS: RegExp[] = [
@@ -40,7 +42,9 @@ export function snapImageQuality(quality: number): number {
 }
 
 function encodePath(p: string): string {
-  return p.split("/").map(encodeURIComponent).join("/");
+  // encodeURIComponent leaves ' literal; percent-encode it too so filenames
+  // like Bri'Yanna-194.JPG work through both the optimizer and static path.
+  return p.split("/").map((seg) => encodeURIComponent(seg).replace(/'/g, "%27")).join("/");
 }
 
 function normalizePath(src: string): string {
@@ -64,7 +68,8 @@ export function optimizedImageUrl(src: string, width: number, quality = 75): str
   if (src.startsWith("/")) {
     const path = normalizePath(src);
     if (OPTIMIZER_UNSAFE.test(path)) return encodePath(path);
-    return `/_next/image?url=${encodeURIComponent(path)}&w=${w}&q=${q}`;
+    const encodedPath = encodeURIComponent(path).replace(/'/g, "%27");
+    return `/_next/image?url=${encodedPath}&w=${w}&q=${q}`;
   }
   if (src.startsWith("http") && isOptimizableRemote(src)) {
     return `/_next/image?url=${encodeURIComponent(src)}&w=${w}&q=${q}`;

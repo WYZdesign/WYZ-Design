@@ -42,7 +42,17 @@ describe("optimizedImageUrl", () => {
     expect(isOptimizableRemote("https://minio.wyzmind.tech/m9333/x.webp")).toBe(true);
   });
 
-  it("keeps optimizer-hostile local filenames on the static path", () => {
-    expect(optimizedImageUrl("/images/a&b.jpg", 828)).toBe("/images/a%26b.jpg");
+  it("optimizes local filenames with apostrophes and ampersands (percent-encoded)", () => {
+    const amp = optimizedImageUrl("/images/designs/Hope & Pray 1.jpg", 828);
+    expect(amp).toContain("/_next/image?url=");
+    expect(amp).toContain("%26");
+    const quote = optimizedImageUrl("/images/models/BRIYANNA/Bri'Yanna-194.JPG", 828);
+    expect(quote).toContain("/_next/image?url=");
+    expect(quote).toContain("%27");
+  });
+
+  it("keeps truly invalid ? or # local paths on the static path", () => {
+    expect(optimizedImageUrl("/images/a?b.jpg", 828)).toBe("/images/a%3Fb.jpg");
+    expect(optimizedImageUrl("/images/a#b.jpg", 828)).toBe("/images/a%23b.jpg");
   });
 });

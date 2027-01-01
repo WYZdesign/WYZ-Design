@@ -21,6 +21,7 @@ import { CASE_STUDIES } from "./_components/case-studies";
 import { QuickViewModal } from "@/components/merch/MerchSections";
 import { type Product, fmt } from "@/lib/data/merch";
 import { StarIcon } from "@/components/icons";
+import { optimizedImageUrl } from "@/lib/optimized-image";
 import PageLoadGate from "@/components/PageLoadGate";
 
 function Carousel({ images, direction = "left", onOpen }: { images: string[]; direction?: "left" | "right"; scrollRef?: React.RefObject<HTMLDivElement | null>; onOpen?: (src: string) => void }) {
@@ -109,7 +110,7 @@ export default function DesignsPage() {
     {isDesktop === false ? (
       <video
        src="/videos/hero-banners/designs.mp4"
-       poster="/images/hero-designs.jpg"
+       poster={optimizedImageUrl("/images/hero-designs.jpg", 1200)}
        autoPlay muted loop playsInline
        className="absolute inset-0 w-full h-full object-cover"
        />

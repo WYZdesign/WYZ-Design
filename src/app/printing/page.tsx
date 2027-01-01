@@ -6,6 +6,7 @@ import { useState } from "react";
 import toast from "react-hot-toast";
 import Link from "next/link";
 import Image from "next/image";
+import { optimizedImageUrl } from "@/lib/optimized-image";
 import ScrollReveal from "@/components/ScrollReveal";
 import ParallaxVideo from "@/components/ParallaxVideo";
 import { useIsDesktopViewport } from "@/lib/utils";
@@ -78,7 +79,7 @@ export default function PrintingPage() {
   <div className="lg:hidden absolute inset-0 flex flex-col items-center justify-center text-center">
    <div className="absolute inset-0 z-0">
     {isDesktop === false ? (
-      <video src="/videos/hero-banners/printing.mp4" poster="/images/hero-printing.jpg" autoPlay muted loop playsInline preload="metadata" className="absolute inset-0 w-full h-full object-cover" />
+      <video src="/videos/hero-banners/printing.mp4" poster={optimizedImageUrl("/images/hero-printing.jpg", 1200)} autoPlay muted loop playsInline preload="metadata" className="absolute inset-0 w-full h-full object-cover" />
     ) : (
       // Shown while isDesktop is still null (not yet determined) as well as
       // when it's confirmed true, so this side never mounts a real <video>
