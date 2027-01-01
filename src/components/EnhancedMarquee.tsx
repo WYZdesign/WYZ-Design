@@ -11,12 +11,12 @@ interface EnhancedMarqueeProps {
   gradientFade?: boolean;
 }
 
-// 2026-12-25: all marquee durations +30% (30% slower).
+// 2027-01-01: all marquee durations +25% slower than the previous 12-25 timings.
 const speeds = {
-  slow: "45.5s",
-  semislow: "36.4s",
-  normal: "28.6s",
-  fast: "16.9s",
+  slow: "56.875s",
+  semislow: "45.5s",
+  normal: "35.75s",
+  fast: "21.125s",
 };
 
 export default function EnhancedMarquee({

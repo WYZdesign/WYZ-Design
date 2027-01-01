@@ -104,4 +104,41 @@ export const MIXED_CAROUSEL_1 = carousel1;
 export const MIXED_CAROUSEL_2 = carousel2;
 export const MIXED_CAROUSEL_3 = carousel3;
 
+// 2027-01-01: client-side fresh shuffle on every page load (called from
+// home/page.tsx after mount so SSR stays deterministic). Draws a new random
+// selection + order from the full photo/video pools every refresh, keeps the
+// 3-photos-then-video rhythm, and guarantees no source repeats anywhere
+// across the three home carousels in that refresh.
+function randomShuffle<T>(arr: T[]): T[] {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+export function makeRandomHomeCarousels(): [MixedCarouselItem[], MixedCarouselItem[], MixedCarouselItem[]] {
+  const photos = randomShuffle(photoPool);
+  const logoIntros = randomShuffle(logoIntroPool);
+  const totalCycles = Math.min(Math.floor(photos.length / 3), logoIntros.length);
+  const roundsPerCarousel = Math.floor(totalCycles / 3);
+  const remainder = totalCycles % 3;
+  const carousels: MixedCarouselItem[][] = [];
+  let p = 0;
+  let v = 0;
+  for (let c = 0; c < 3; c++) {
+    const rounds = roundsPerCarousel + (c < remainder ? 1 : 0);
+    const out: MixedCarouselItem[] = [];
+    for (let i = 0; i < rounds; i++) {
+      out.push({ src: photos[p++], type: "photography" });
+      out.push({ src: photos[p++], type: "photography" });
+      out.push({ src: photos[p++], type: "photography" });
+      out.push({ src: logoIntros[v++], type: "logo-intro" });
+    }
+    carousels.push(out);
+  }
+  return [carousels[0], carousels[1], carousels[2]];
+}
+
 export { HERO_IMAGES_RAW, DESIGN_SHOWCASE_RAW, MODELS_RAW_RECORDS, CLIENT_LOGOS_RAW };

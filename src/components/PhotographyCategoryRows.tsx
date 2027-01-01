@@ -20,9 +20,9 @@ export function AutoScrollRow({ images: rawImages, label, speed, onImageClick, i
   // the data file stored them, every single page load -- never shuffled.
   // Shuffle once on mount (naming the state "images" so every existing use
   // below keeps working unchanged against the shuffled order).
-  const [images, setImages] = useState<string[]>(rawImages);
+  const [images, setImages] = useState<string[]>(() => Array.from(new Set(rawImages)));
   useEffect(() => {
-    setImages(shuffleArray(rawImages));
+    setImages(shuffleArray(Array.from(new Set(rawImages))));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   const trackRef = useRef<HTMLDivElement>(null);
@@ -121,12 +121,12 @@ export function AutoScrollRow({ images: rawImages, label, speed, onImageClick, i
         <div className="w-full h-px bg-white/10" />
         <span className="text-[12px] text-[#999] dark:text-white/25 font-mono text-center">{images.length} photos</span>
       </div>
-      <div ref={wrapRef} className="wyz-carousel-bleed cursor-grab min-h-[240px] sm:min-h-[297px] md:min-h-[338px] lg:min-h-[381px]">
+      <div ref={wrapRef} className="wyz-carousel-bleed cursor-grab min-h-[300px] sm:min-h-[371px] md:min-h-[423px] lg:min-h-[476px]">
         <div ref={trackRef} className="flex gap-3 will-change-transform">
           {shouldLoad && repeatedImages.map((src, index) => (
             <div
               key={index}
-              className="flex-shrink-0 h-[240px] sm:h-[297px] md:h-[338px] lg:h-[381px] overflow-hidden group rounded-sm"
+              className="flex-shrink-0 h-[300px] sm:h-[371px] md:h-[423px] lg:h-[476px] overflow-hidden group rounded-sm"
               onClick={() => {
                 paused.current = true;
                 if (resumeTimer.current) clearTimeout(resumeTimer.current);
@@ -145,9 +145,9 @@ export function AutoScrollRow({ images: rawImages, label, speed, onImageClick, i
                 // always-auto-scrolling row, a lazily-loaded tile just
                 // never fires until scrolled right up to it, which reads as
                 // a gap/missing photo. Eager, like the non-NSFW branch below.
-                <NsfwImage src={src} alt={label} className="h-full w-auto" alwaysBlurred={isNsfw && !canReveal} canReveal={canReveal} loading="eager" />
+                <NsfwImage src={src} alt={label} wrapperClassName="relative inline-block h-full overflow-hidden" className="h-full w-auto max-w-none object-contain" alwaysBlurred={isNsfw && !canReveal} canReveal={canReveal} loading="eager" />
               ) : (
-                <SafeImage src={src} alt={label} width={400} className="h-full w-auto object-contain group-hover:scale-[1.02] transition-transform duration-500" loading="eager" />
+                <SafeImage src={src} alt={label} width={400} className="h-full w-auto max-w-none object-contain" loading="eager" />
               )}
             </div>
           ))}
@@ -173,7 +173,7 @@ export function MarqueeTitle({ text }: { text: string }) {
       </div>
       <style>{`
         @keyframes marqueeInfinite { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-        .animate-marquee-infinite { animation: marqueeInfinite 39s linear infinite; }
+        .animate-marquee-infinite { animation: marqueeInfinite 48.75s linear infinite; }
         .scrollbar-hide::-webkit-scrollbar { display: none; }
         .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
       `}</style>

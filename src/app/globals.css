@@ -362,12 +362,10 @@ nav a, nav button { letter-spacing: 0.18em; font-size: 15px; }
   }
   section:last-of-type, .section:last-of-type { margin-bottom: 0 !important; }
 
-  /* Carousel images — 40% smaller + 20% faster */
-  .carousel-track > *,
-  [class*="carousel"] img,
-  [class*="carousel"] video { max-width: 45vw !important; }
+  /* Carousel media: fixed height, natural width, never cropped. Sizing lives on
+     the carousel components (h-[...] + h-full w-auto max-w-none object-contain);
+     no global width/height overrides here so full image dimensions always show. */
   .gallery-grid img, .gallery-grid video { max-width: 100% !important; }
-  [class*="carousel"] .flex-none { height: 10rem !important; }
 
   /* Hero titles */
   .hero-title { font-size: 3rem !important; line-height: 0.9 !important; }
@@ -403,17 +401,18 @@ nav a, nav button { letter-spacing: 0.18em; font-size: 15px; }
     0% { transform: translateX(-50%); }
     100% { transform: translateX(0); }
   }
+  /* 2027-01-01: text marquee durations +25% (25% slower) */
   .animate-marquee-left {
-    animation: marqueeLeft 72s linear infinite;
+    animation: marqueeLeft 90s linear infinite;
   }
   .animate-marquee-right {
-    animation: marqueeRight 72s linear infinite;
+    animation: marqueeRight 90s linear infinite;
   }
   .animate-marquee-left-fast {
-    animation: marqueeLeftFast 67.6s linear infinite;
+    animation: marqueeLeftFast 84.5s linear infinite;
   }
   .animate-marquee-right-fast {
-    animation: marqueeRightFast 67.6s linear infinite;
+    animation: marqueeRightFast 84.5s linear infinite;
   }
 
   /* Hero text readability: handled by an explicit 30% black overlay div in each
@@ -421,13 +420,9 @@ nav a, nav button { letter-spacing: 0.18em; font-size: 15px; }
      ::after gradient here was removed — it stacked on top of the explicit
      overlay on mobile only, causing inconsistent extra darkening vs desktop. */
 
-  /* Carousel images — increase 15% from previous mobile size */
-  [class*="carousel"] .flex-none,
-  .flex-none.w-\[32vw\] { width: 36vw !important; height: 7rem !important; }
-  @media (min-width: 640px) {
-    [class*="carousel"] .flex-none,
-    .flex-none.w-\[32vw\] { width: 260px !important; height: 12rem !important; }
-  }
+  /* Carousel tile sizing is owned by the carousel components (uniform fixed
+     height, width auto from each image's true aspect ratio). No forced tile
+     width or height here — those cropped images to fixed boxes. */
 
   /* Merch product images — increase 50% */
   .merch-grid .aspect-square,
@@ -1676,11 +1671,12 @@ img.h-full {
    it isn't fragile to the bracket syntax in the Tailwind arbitrary-value
    classes alongside it. */
 img.wyz-client-logo {
-  /* Responsive client-logo size: scales with the viewport so the strip is
-     never tiny on phones or over-spaced on desktop. Matches LogoCarousel. */
-  height: clamp(52px, 7vw, 84px) !important;
+  /* Responsive client-logo size: +25% from previous clamp; scales with the
+     viewport so the strip is never tiny on phones or over-spaced on desktop.
+     Matches LogoCarousel. */
+  height: clamp(65px, 8.75vw, 105px) !important;
   width: auto !important;
-  max-width: clamp(150px, 24vw, 260px) !important;
+  max-width: clamp(188px, 30vw, 325px) !important;
   object-fit: contain !important;
 }
 

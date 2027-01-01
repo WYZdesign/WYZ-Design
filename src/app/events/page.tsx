@@ -120,6 +120,7 @@ const [heroVideo, setHeroVideo] = useState<string | null>(null);
           advancing), it just could never be seen. Giving the video its own
           higher z-index (and bumping the dark tint above that) fixes the
           stacking without changing the fallback/tint behavior. */}
+      {/* 2027-01-01: hero background video renders at full dimensions (contain, never cropped) */}
       {heroVideo && (
       <video
        key={heroVideo}
@@ -130,7 +131,7 @@ const [heroVideo, setHeroVideo] = useState<string | null>(null);
        playsInline
        preload="metadata"
        style={{ opacity: heroReady ? 1 : 0, transition: "opacity 0.7s ease-in" }}
-       className="absolute inset-0 w-full h-full object-cover md:[filter:saturate(1.2)_contrast(1.1)] z-[1]"
+       className="absolute inset-0 w-full h-full object-contain md:[filter:saturate(1.2)_contrast(1.1)] z-[1]"
        /* 2026-12-10 (Claude): used to force-seek to the 7s mark on every
           load (onLoadedMetadata). On mobile this made the hero visibly
           jump/skip right as it appeared instead of just starting -- per

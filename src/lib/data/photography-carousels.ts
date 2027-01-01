@@ -259,3 +259,26 @@ const [photoCarousel1, photoCarousel2, photoCarousel3] = buildPhotographyCarouse
 export const PHOTOGRAPHY_CAROUSEL_1 = photoCarousel1;
 export const PHOTOGRAPHY_CAROUSEL_2 = photoCarousel2;
 export const PHOTOGRAPHY_CAROUSEL_3 = photoCarousel3;
+
+// 2027-01-01: fresh random selection + order across the 3 photography rows on
+// every refresh (called client-side after mount; SSR keeps the deterministic
+// constants above). Draws from the full combined pool, excludes the Featured
+// Model covers + NSFW paths, and partitions into 3 disjoint rows so no image
+// repeats anywhere on the page in that refresh.
+export function makeRandomPhotographyCarousels(): [
+  PhotographyCarouselItem[],
+  PhotographyCarouselItem[],
+  PhotographyCarouselItem[]
+] {
+  const featured = new Set(FEATURED_MODEL_COVERS);
+  const pool = Array.from(new Set([...PHOTO_POOL_1, ...PHOTO_POOL_2, ...PHOTO_POOL_3]))
+    .filter((src) => !featured.has(src) && !isNsfwPath(src));
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [pool[i], pool[j]] = [pool[j], pool[i]];
+  }
+  const toRow = (srcs: string[]): PhotographyCarouselItem[] => srcs.map((src) => ({ src, type: "photography" }));
+  // Same row lengths as the deterministic set (24 / 24 / 22) so density and
+  // the >=20 <=24 per-row design rule stay intact.
+  return [toRow(pool.slice(0, 24)), toRow(pool.slice(24, 48)), toRow(pool.slice(48, 70))];
+}

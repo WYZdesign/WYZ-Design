@@ -5,7 +5,7 @@ import Link from "next/link";
 import { FiCamera, FiMonitor, FiVideo, FiMessageCircle, FiGlobe, FiSearch, FiAward } from "@/components/icons/wyz-icons";
 import ScrollReveal from "@/components/ScrollReveal";
 import { SmoothCarousel, LogoCarousel, VideoPlaylist, CarouselFirstFewReadiness, HomeVideoReadiness } from "@/components/home/HomeCarousels";
-import { MIXED_CAROUSEL_1, MIXED_CAROUSEL_2, MIXED_CAROUSEL_3 } from "@/lib/data/mixed-carousel";
+import { MIXED_CAROUSEL_1, MIXED_CAROUSEL_2, MIXED_CAROUSEL_3, makeRandomHomeCarousels, type MixedCarouselItem } from "@/lib/data/mixed-carousel";
 
 const ALL_HOME_CAROUSEL_ITEMS = [...MIXED_CAROUSEL_1, ...MIXED_CAROUSEL_2, ...MIXED_CAROUSEL_3];
 import { LOGO_INTROS_RAW, CLIENT_LOGOS_RAW, FAQ_ITEMS } from "@/lib/data/home";
@@ -47,10 +47,16 @@ export default function HomePage() {
   const [heroVis, setHeroVis] = useState(false);
   const [logoIntros, setLogoIntros] = useState(LOGO_INTROS_RAW);
   const [clientLogos, setClientLogos] = useState(CLIENT_LOGOS_RAW);
+  // 2027-01-01: fresh random selection + order across all 3 home carousels on
+  // every refresh (disjoint, no repeated source anywhere on the page).
+  const [homeCarousels, setHomeCarousels] = useState<[MixedCarouselItem[], MixedCarouselItem[], MixedCarouselItem[]]>([
+    MIXED_CAROUSEL_1, MIXED_CAROUSEL_2, MIXED_CAROUSEL_3,
+  ]);
 
   useEffect(() => {
   setLogoIntros(shuffleArray(LOGO_INTROS_RAW));
   setClientLogos(shuffleArray(CLIENT_LOGOS_RAW));
+  setHomeCarousels(makeRandomHomeCarousels());
   }, []);
 
   useEffect(() => {
@@ -209,7 +215,7 @@ export default function HomePage() {
 <ScrollReveal animation="fadeIn" duration={1}>
    <ImageReveal direction="up">
    <section className="py-2 w-full relative overflow-hidden">
-   <SmoothCarousel items={MIXED_CAROUSEL_1} speed={0.6325} direction="right" shuffleOnMount readinessId="home-carousel-1" />
+   <SmoothCarousel items={homeCarousels[0]} speed={0.82225} direction="right" shuffleOnMount readinessId="home-carousel-1" />
    </section>
    </ImageReveal>
    </ScrollReveal>
@@ -231,11 +237,11 @@ export default function HomePage() {
   </div>
 {/* Full-width carousel - full bleed stretching to both sides */}
     <div className="relative z-10 my-16 sm:my-24 w-full overflow-hidden">
-       <SmoothCarousel items={MIXED_CAROUSEL_2} speed={0.6325} shuffleOnMount />
+       <SmoothCarousel items={homeCarousels[1]} speed={0.82225} shuffleOnMount />
       {/* 2026-12-25 (Claude): this carousel stays lazy (IntersectionObserver-gated,
           no readinessId) so bandwidth pacing is unchanged -- this sibling just
           preloads its first few tiles quietly and reports that to the splash gate. */}
-      <CarouselFirstFewReadiness items={MIXED_CAROUSEL_2} count={4} readinessId="home-carousel-2-first-few" />
+      <CarouselFirstFewReadiness items={homeCarousels[1]} count={4} readinessId="home-carousel-2-first-few" />
     </div>
   <div className="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
   {/* Animated tab switcher. data-chat-avoid (2026-10-10, Claude): this pair
@@ -396,7 +402,7 @@ export default function HomePage() {
    <div className="max-w-6xl mx-auto px-6 text-center mb-4">
    <h2 className="text-[1.5rem] sm:text-[1.75rem] md:text-[2rem] lg:text-[2.5rem] font-heading font-black text-[#333] dark:text-white tracking-[0.1em] uppercase mb-4">Clients</h2>
   </div>
-  <LogoCarousel items={clientLogos} speed={0.575} />
+  <LogoCarousel items={clientLogos} speed={0.7475} />
   </section>
   </ScrollReveal>
 
@@ -491,8 +497,8 @@ export default function HomePage() {
 {/* DESIGN SHOWCASE CAROUSEL ═══ */}
   <ScrollReveal animation="fadeIn" duration={1}>
   <section className="py-6">
-  <SmoothCarousel items={MIXED_CAROUSEL_3} speed={0.6325} shuffleOnMount />
- <CarouselFirstFewReadiness items={MIXED_CAROUSEL_3} count={4} readinessId="home-carousel-3-first-few" />
+  <SmoothCarousel items={homeCarousels[2]} speed={0.82225} shuffleOnMount />
+ <CarouselFirstFewReadiness items={homeCarousels[2]} count={4} readinessId="home-carousel-3-first-few" />
    </section>
    </ScrollReveal>
 

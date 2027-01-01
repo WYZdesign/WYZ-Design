@@ -11,7 +11,7 @@ import { SmoothCarousel, type CarouselItem } from "@/components/home/HomeCarouse
 import { useSwipe } from "@/hooks/useSwipe";
 import { useModalA11y } from "@/hooks/useModalA11y";
 
-const CAROUSEL_H = "h-[232px] sm:h-[338px] md:h-[423px]";
+const CAROUSEL_H = "h-[290px] sm:h-[423px] md:h-[529px]";
 
 export function Lightbox({ images, index, onClose, onPrev, onNext, album }: {
   images: string[]; index: number; onClose: () => void; onPrev: () => void; onNext: () => void; album?: string;
@@ -73,10 +73,8 @@ return (
   );
 }
 
-// 2026-12-26: photography-page carousel speed +30% (0.805 -> 1.0465) per
-// Torree's request (all photography-page carousels except the mixer video
-// rows).
-export function AutoScrollRow({ items, speed = 1.0465, className = "", shuffleOnMount = false, readinessId }: { items: CarouselItem[]; speed?: number; className?: string; shuffleOnMount?: boolean; readinessId?: string }) {
+// 2027-01-01: gallery carousels +30% speed again (1.0465 -> 1.36045).
+export function AutoScrollRow({ items, speed = 1.36045, className = "", shuffleOnMount = false, readinessId }: { items: CarouselItem[]; speed?: number; className?: string; shuffleOnMount?: boolean; readinessId?: string }) {
   // Shared engine: uniform height, natural width, fully preloaded before it shows, seamless loop.
   return <SmoothCarousel items={items} speed={speed} className={className} shuffleOnMount={shuffleOnMount} readinessId={readinessId} />;
 }

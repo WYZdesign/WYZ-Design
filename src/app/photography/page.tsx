@@ -29,7 +29,7 @@ import { PHOTO_MIXERS_RAW } from "@/lib/data/events";
 import { themeColor } from "@/lib/theme-colors";
 import PageLoadGate from "@/components/PageLoadGate";
 import FirstShootPromo from "@/components/FirstShootPromo";
-import { FEATURED_MODEL_COVERS, PHOTOGRAPHY_CAROUSEL_1, PHOTOGRAPHY_CAROUSEL_2, PHOTOGRAPHY_CAROUSEL_3 } from "@/lib/data/photography-carousels";
+import { FEATURED_MODEL_COVERS, PHOTOGRAPHY_CAROUSEL_1, PHOTOGRAPHY_CAROUSEL_2, PHOTOGRAPHY_CAROUSEL_3, makeRandomPhotographyCarousels, type PhotographyCarouselItem } from "@/lib/data/photography-carousels";
 
 const MODEL_SLIDES = [
   { name: "ADRIENNE", title: "Signed Model" },
@@ -83,9 +83,14 @@ const makeModelSlides = () => MODEL_SLIDES.map((m, i) => ({ ...m, cover: FEATURE
  const albumCovers = ALBUM_COVERS_STATIC;
 
 const [featuredModels, setFeaturedModels] = useState(makeModelSlides);
+// 2027-01-01: fresh random selection + order of the 3 photo carousels every refresh.
+const [photoCarousels, setPhotoCarousels] = useState<[PhotographyCarouselItem[], PhotographyCarouselItem[], PhotographyCarouselItem[]]>([
+  PHOTOGRAPHY_CAROUSEL_1, PHOTOGRAPHY_CAROUSEL_2, PHOTOGRAPHY_CAROUSEL_3,
+]);
 
 useEffect(() => {
   setFeaturedModels(shuffleArray(makeModelSlides()));
+  setPhotoCarousels(makeRandomPhotographyCarousels());
 }, []);
  const [modelIdx, setModelIdx] = useState(0);
  const [modelAutoPlay, setModelAutoPlay] = useState(true);
@@ -231,7 +236,7 @@ return (
   </section>
   {/* IMAGE CAROUSEL 1 */}
  <section className="py-2 wyz-carousel-bleed">
-  <AutoScrollRow items={PHOTOGRAPHY_CAROUSEL_1} shuffleOnMount readinessId="photography-carousel-1" />
+  <AutoScrollRow items={photoCarousels[0]} shuffleOnMount readinessId="photography-carousel-1" />
  </section>
 
 {/* MODEL ARCHIVE */}
@@ -320,7 +325,7 @@ return (
  >
  <div className={`w-full h-full bg-white dark:bg-[#252528] rounded-lg overflow-hidden shadow-2xl ${isActive ? "ring-2 ring-[#DF3131] ring-offset-4 dark:ring-offset-[#252528]" : ""}`}>
  <div className="aspect-[3/4] overflow-hidden relative">
-    <Image src={m.cover} alt={m.name} fill sizes="(max-width:768px) 80vw, 40vw" className="w-full h-full object-cover object-top" />
+    <Image src={m.cover} alt={m.name} fill sizes="(max-width:768px) 80vw, 40vw" className="w-full h-full object-contain" />
   </div>
  <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent p-4 pt-12">
  <p className="text-white font-heading font-black text-lg tracking-[0.08em] uppercase">{m.name}</p>
@@ -539,7 +544,7 @@ return (
 
  {/* IMAGE CAROUSEL 2 */}
  <section className="py-6 wyz-carousel-bleed">
-  <AutoScrollRow items={PHOTOGRAPHY_CAROUSEL_2} shuffleOnMount />
+  <AutoScrollRow items={photoCarousels[1]} shuffleOnMount />
  </section>
 
  {/* VIDEO RECAPS — outreach says photo/video; surface the recaps here */}
@@ -562,7 +567,7 @@ return (
    <h2 className="text-[1.5rem] sm:text-[1.75rem] md:text-[2rem] lg:text-[2.5rem] font-heading font-black text-[#333] dark:text-white tracking-[0.1em] uppercase mb-4">Clients</h2>
   </div>
   <div className="wyz-carousel-bleed">
-   <LogoCarousel items={CLIENT_LOGOS_RAW} speed={0.7475} />
+   <LogoCarousel items={CLIENT_LOGOS_RAW} speed={0.97175} />
   </div>
  </section>
  </ScrollReveal>
@@ -602,7 +607,7 @@ return (
 
  {/* IMAGE CAROUSEL 3 - bottom above footer */}
  <section className="py-6 wyz-carousel-bleed">
-   <AutoScrollRow items={PHOTOGRAPHY_CAROUSEL_3} shuffleOnMount />
+   <AutoScrollRow items={photoCarousels[2]} shuffleOnMount />
  </section>
 
   {activeAlbum && <AlbumModal album={activeAlbum} onClose={() => setActiveAlbum(null)} />}

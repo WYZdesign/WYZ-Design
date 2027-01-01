@@ -258,9 +258,9 @@ describe("carousel scale", () => {
     // designs: carousel delegated to SmoothCarousel (HomeCarousels) which uses
     // uncropped fixed-height / auto-width: h-full w-auto max-w-none
     expect(read("components", "home", "HomeCarousels.tsx")).toMatch(/h-full\s+w-auto\s+max-w-none/);
-    expect(read("components", "home", "HomeCarousels.tsx")).toMatch(/md:h-\[423px\]/);
+    expect(read("components", "home", "HomeCarousels.tsx")).toMatch(/md:h-\[529px\]/);
     expect(read("components", "photography", "PhotographyModals.tsx")).toMatch(/max-w-\[90vw\]/);
-    expect(read("components", "PhotographyCategoryRows.tsx")).toMatch(/lg:h-\[381px\]/);
+    expect(read("components", "PhotographyCategoryRows.tsx")).toMatch(/lg:h-\[476px\]/);
     expect(read("components", "events", "EventsVideo.tsx")).toMatch(/max-w-\[80vw\]/);
   });
 });

@@ -376,20 +376,39 @@ export default function Navbar() {
 
       <AnimatePresence>
         {mobileOpen && (
-          <motion.div initial={{ opacity: 0, x: "100%" }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: "100%" }} transition={{ type: "tween", duration: .28, ease: [0.22, 1, 0.36, 1] }}
-            id="mobile-navigation" className="fixed inset-0 z-[var(--z-modal)] bg-white dark:bg-[#1C1C1E] min-[1440px]:hidden flex flex-col pt-14 h-screen"
+          <motion.div
+            key="mobile-menu-overlay"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+            onClick={() => setMobileOpen(false)}
+            aria-hidden="true"
+            className="fixed inset-0 z-[var(--z-modal)] bg-black/60 min-[1440px]:hidden"
+          />
+        )}
+      </AnimatePresence>
+      <AnimatePresence>
+        {mobileOpen && (
+          <motion.div
+            key="mobile-menu-panel"
+            initial={{ x: "100%" }}
+            animate={{ x: 0 }}
+            exit={{ x: "100%" }}
+            transition={{ type: "tween", duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+            id="mobile-navigation"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Mobile navigation"
+            className="fixed top-0 right-0 bottom-0 z-[var(--z-modal)] w-[85vw] max-w-[420px] bg-white dark:bg-[#1C1C1E] min-[1440px]:hidden flex flex-col pt-14 border-l border-black/10 dark:border-white/10 shadow-[-24px_0_60px_-20px_rgba(0,0,0,0.65)]"
             data-mobile-menu="true"
-            style={{ height: '100dvh', overflowY: 'auto', overscrollBehavior: 'contain' }}
+            style={{ height: '100dvh', overflowY: 'auto', overscrollBehavior: 'contain', willChange: 'transform', zIndex: 'calc(var(--z-modal) + 1)' }}
             onWheel={(e) => e.stopPropagation()}
             onTouchMove={(e) => e.stopPropagation()}>
-            {/* 2026-12-25 (Claude): per direct instruction, the top profile/login
-                section now stretches edge-to-edge (no more pr-16 reserved
-                gutter below), so the close button moved up into its own
-                clear strip in the very top-right corner instead of floating
-                over that content -- the panel's own top padding (pt-12
-                above) makes room for it. */}
+            {/* 2027-01-01: 85vw panel anchored right, dimmed black overlay on the
+                left strip, close X in the panel's top-left corner. */}
             <button aria-label="Close menu" onClick={() => setMobileOpen(false)}
-              className="absolute top-2 right-2 z-30 w-11 h-11 flex items-center justify-center text-[#333] dark:text-[#e0e0e0] active:scale-95 transition-transform">
+              className="absolute top-2 left-2 z-30 w-11 h-11 flex items-center justify-center text-[#333] dark:text-[#e0e0e0] active:scale-95 transition-transform">
               <HiX className="w-6 h-6" />
             </button>
             {/* Profile / Account / Login.
@@ -404,7 +423,7 @@ export default function Navbar() {
                 2026-12-09, Claude: the collapse itself is a tap on the
                 chevron handle below, via a CSS grid-row transition (no JS
                 height measuring needed); tapping it again brings it back. */}
-            <div className="pl-6 pr-[3.25rem] pt-3 pb-1">
+            <div className="pl-6 pr-6 pt-3 pb-1">
               {session?.user ? (
                 <div className="flex items-center gap-3 mb-3">
                   <div className="w-12 h-12 rounded-full overflow-hidden border-2 border-[#DF3131] flex items-center justify-center bg-[#DF3131]/10 shrink-0">

@@ -117,7 +117,8 @@ export function VideoCarousel({ items, onPlay, direction = "left" }: { items: { 
   // a hardcoded number to always be enough.
   const [copies, setCopies] = useState(3);
 
-  const CAROUSEL_H = "h-[232px] sm:h-[338px] md:h-[423px]";
+  // 2027-01-01: tile height +25% (matches gallery carousels); natural width, uncropped.
+  const CAROUSEL_H = "h-[290px] sm:h-[423px] md:h-[529px]";
 
   // Videos use metadata preload on the <video> tags themselves.
   // Avoid eager preloading every carousel video; it slows initial page load.
@@ -152,7 +153,8 @@ export function VideoCarousel({ items, onPlay, direction = "left" }: { items: { 
      periodRef.current = period;
    }
    if (period > 0) {
-     offsetRef.current = wrapLoopOffset(offsetRef.current + (direction === "right" ? 0.575 : -0.575), period);
+     // 2027-01-01: auto-scroll +30% faster (0.575 -> 0.7475)
+     offsetRef.current = wrapLoopOffset(offsetRef.current + (direction === "right" ? 0.7475 : -0.7475), period);
      el.style.transform = `translateX(${offsetRef.current}px)`;
    }
   }
@@ -271,7 +273,7 @@ export function VideoCarousel({ items, onPlay, direction = "left" }: { items: { 
     muted
     preload="none"
     data-video-id={v.title}
-    className="absolute inset-0 w-full h-full object-contain opacity-0 group-hover:opacity-100 group-hover:scale-[1.02] transition-all duration-300"
+    className="absolute inset-0 w-full h-full object-contain opacity-0 group-hover:opacity-100 transition-all duration-300"
    ref={(el) => { if (el) { el.volume = 0.3; } }}
    onLoadedMetadata={(e) => { e.currentTarget.currentTime = 6; }}
    onMouseEnter={(e) => {

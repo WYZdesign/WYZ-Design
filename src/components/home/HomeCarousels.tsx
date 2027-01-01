@@ -10,7 +10,9 @@ import { shuffleArray } from "@/lib/utils";
 import { useRegisterReadiness } from "@/hooks/usePageReadiness";
 import { getLoopPeriod, requiredCopies, wrapLoopOffset, keepIntactCycles, dropCycleContaining } from "@/lib/carousel-loop";
 
-const CAROUSEL_H = "h-[232px] sm:h-[338px] md:h-[423px]";
+// 2027-01-01: gallery tile heights +25% (290 / 423 / 529 px); width stays auto
+// from each image's true aspect ratio so nothing is cropped.
+const CAROUSEL_H = "h-[290px] sm:h-[423px] md:h-[529px]";
 
 // Items may be plain paths or objects. type "video" renders a muted looping
 // <video>; everything else renders an <img>. Every tile has the same height
@@ -194,7 +196,7 @@ function CarouselVideoTile({ src, onError }: { src: string; onError: (e: React.S
     <video
       ref={ref}
       src={src}
-      className="h-full w-auto max-w-none block"
+      className="h-full w-auto max-w-none object-contain block"
       muted
       loop
       playsInline
@@ -299,7 +301,7 @@ export function HomeVideoReadiness({ items, readinessId }: { items: CarouselItem
   return null;
 }
 
-export function SmoothCarousel({ items, className = "", speed = 0.575, direction = "left", shuffleOnMount = false, onItemClick, readinessId }: { items: CarouselItem[]; className?: string; speed?: number; direction?: "left" | "right"; shuffleOnMount?: boolean; onItemClick?: (src: string) => void; /** Opt-in: registers this carousel's preload-ready state with the page's loading gate (see usePageReadiness). Only the above-the-fold carousel on home/page.tsx passes this -- the others intentionally stay lazy/ungated, same as before. */ readinessId?: string }) {
+export function SmoothCarousel({ items, className = "", speed = 0.7475, direction = "left", shuffleOnMount = false, onItemClick, readinessId }: { items: CarouselItem[]; className?: string; speed?: number; direction?: "left" | "right"; shuffleOnMount?: boolean; onItemClick?: (src: string) => void; /** Opt-in: registers this carousel's preload-ready state with the page's loading gate (see usePageReadiness). Only the above-the-fold carousel on home/page.tsx passes this -- the others intentionally stay lazy/ungated, same as before. */ readinessId?: string }) {
   const trackRef = useRef<HTMLDivElement>(null);
   const offsetRef = useRef(0);
   const periodRef = useRef(0);
@@ -564,7 +566,7 @@ export function SmoothCarousel({ items, className = "", speed = 0.575, direction
                   src={optimizedCarouselSrc(src)}
                   alt={getAlt(item)}
                   wrapperClassName="relative inline-block overflow-hidden h-full"
-                  className="h-full w-auto max-w-none block transition-transform duration-300 group-hover:scale-[1.035]"
+                  className="h-full w-auto max-w-none object-contain block"
                   canReveal={false}
                   loading="eager"
                   hideUntilSafe
@@ -575,7 +577,7 @@ export function SmoothCarousel({ items, className = "", speed = 0.575, direction
                 <img
                   src={optimizedCarouselSrc(src)}
                   alt={getAlt(item)}
-                  className="h-full w-auto max-w-none block transition-transform duration-300 group-hover:scale-[1.035]"
+                  className="h-full w-auto max-w-none object-contain block"
                   draggable={false}
                   onError={(e) => { e.currentTarget.style.setProperty("visibility", "hidden"); }}
                 />
@@ -588,7 +590,7 @@ export function SmoothCarousel({ items, className = "", speed = 0.575, direction
   );
 }
 
-export function LogoCarousel({ items, speed = 0.575 }: { items: { name: string; img: string }[]; speed?: number }) {
+export function LogoCarousel({ items, speed = 0.7475 }: { items: { name: string; img: string }[]; speed?: number }) {
  const trackRef = useRef<HTMLDivElement>(null);
  const offsetRef = useRef(0);
  const periodRef = useRef(0);
@@ -747,14 +749,15 @@ export function LogoCarousel({ items, speed = 0.575 }: { items: { name: string; 
  const repeated: { name: string; img: string }[] = [];
  for (let c = 0; c < copies; c++) repeated.push(...uniqueLogos);
 
- const logoH = "clamp(52px, 7vw, 84px)";
- const logoMaxW = "clamp(150px, 24vw, 260px)";
+ // 2027-01-01: logo strip +25% image height (uncropped, natural width).
+ const logoH = "clamp(65px, 8.75vw, 105px)";
+ const logoMaxW = "clamp(188px, 30vw, 325px)";
  const logoGap = "clamp(20px, 2.4vw, 44px)";
  const trackPad = "clamp(10px, 1.2vw, 16px)";
  return (
  // min-height tracks the clamp'd logo height + vertical padding so the strip
  // reserves exactly the right space while shouldLoad is false (no layout shift).
- <div ref={sectionRef} className="overflow-hidden" style={{ minHeight: "clamp(72px, 9.4vw, 116px)" }} onClick={handleClick} onTouchStart={handleTouchStart} onTouchEnd={handleTouchEnd}>
+ <div ref={sectionRef} className="overflow-hidden" style={{ minHeight: "clamp(90px, 11.75vw, 145px)" }} onClick={handleClick} onTouchStart={handleTouchStart} onTouchEnd={handleTouchEnd}>
   <div
    ref={trackRef}
    className="flex items-center will-change-transform cursor-pointer transition-opacity duration-500"

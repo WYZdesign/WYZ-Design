@@ -25,8 +25,8 @@ import PageLoadGate from "@/components/PageLoadGate";
 
 function Carousel({ images, direction = "left", onOpen }: { images: string[]; direction?: "left" | "right"; scrollRef?: React.RefObject<HTMLDivElement | null>; onOpen?: (src: string) => void }) {
   // Shared carousel: uniform height, natural width, preloaded before it shows, seamless loop.
-  // 2026-12-26: cover art, flyers and logos carousels +30% speed (0.6325 -> 0.82225)
-  return <SmoothCarousel items={images} direction={direction} speed={0.82225} onItemClick={onOpen} />;
+  // 2027-01-01: cover art, flyers and logos carousels +30% speed again (0.82225 -> 1.068925)
+  return <SmoothCarousel items={images} direction={direction} speed={1.068925} onItemClick={onOpen} />;
 }
 
 export default function DesignsPage() {

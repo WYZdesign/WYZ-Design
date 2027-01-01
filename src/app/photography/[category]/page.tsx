@@ -111,7 +111,7 @@ export default function CategoryPage() {
   key={i}
   images={album.images}
   label={album.name}
-  speed={0.3795 + (i % 3) * 0.18975}
+  speed={0.49335 + (i % 3) * 0.246675}
   onImageClick={openSlideshow}
   isNsfw={isGated}
   canReveal={nsfwSession.ageVerified}
