@@ -147,7 +147,7 @@ export function AutoScrollRow({ images: rawImages, label, speed, onImageClick, i
                 // a gap/missing photo. Eager, like the non-NSFW branch below.
                 <NsfwImage src={src} alt={label} wrapperClassName="relative inline-block h-full overflow-hidden" className="h-full w-auto max-w-none object-contain" alwaysBlurred={isNsfw && !canReveal} canReveal={canReveal} loading="eager" />
               ) : (
-                <SafeImage src={src} alt={label} width={400} className="h-full w-auto max-w-none object-contain" loading="eager" />
+                <SafeImage src={src} alt={label} width={828} className="h-full w-auto max-w-none object-contain" loading="eager" />
               )}
             </div>
           ))}

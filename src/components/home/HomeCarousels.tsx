@@ -42,7 +42,9 @@ function getAlt(item: CarouselItem): string {
 // Next's own image optimizer (w=828, q=75, avif/webp) so tiles are resized,
 // re-encoded, and cached like every other image on the site. Videos and
 // non-local URLs pass through untouched.
-function optimizedCarouselSrc(src: string, width = 828): string {
+// 2027-01-01: tiles are 25% taller now, so request w=1080 (allowed by Next
+// config) instead of 828 to keep the larger frames sharp.
+function optimizedCarouselSrc(src: string, width = 1080): string {
   if (!src.startsWith("/images/")) return src;
   return `/_next/image?url=${encodeURIComponent(src)}&w=${width}&q=75`;
 }
