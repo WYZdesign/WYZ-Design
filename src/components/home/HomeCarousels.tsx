@@ -10,7 +10,7 @@ import { shuffleArray } from "@/lib/utils";
 import { useRegisterReadiness } from "@/hooks/usePageReadiness";
 import { getLoopPeriod, requiredCopies, wrapLoopOffset, keepIntactCycles, dropCycleContaining } from "@/lib/carousel-loop";
 import { optimizedImageUrl, localVariantSrcSet } from "@/lib/optimized-image";
-import { preferredVideoSrc } from "@/lib/video-sources";
+import { preferredVideoSrc, VideoSources } from "@/lib/video-sources";
 import { isKnownFlaggedSrc, rememberFlaggedSrc } from "@/lib/nsfw-flags";
 
 // 2027-01-01: gallery tile heights +25% (290 / 423 / 529 px); width stays auto
@@ -217,7 +217,6 @@ function CarouselVideoTile({ src, onError }: { src: string; onError: (e: React.S
   return (
     <video
       ref={ref}
-      src={src}
       className="h-full w-auto max-w-none object-contain block"
       muted
       loop
@@ -225,7 +224,7 @@ function CarouselVideoTile({ src, onError }: { src: string; onError: (e: React.S
       preload={loaded ? "auto" : "metadata"}
       tabIndex={-1}
       onError={onError}
-    />
+    ><VideoSources src={src} /></video>
   );
 }
 
