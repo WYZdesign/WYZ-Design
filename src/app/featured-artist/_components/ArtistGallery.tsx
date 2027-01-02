@@ -87,7 +87,7 @@ export default function ArtistGallery() {
  </div>
   {lbIdx !== null && ARTIST_GALLERY[lbIdx].src && (
   <div className="fixed inset-0 z-[200] bg-black/95 flex items-center justify-center" onClick={() => setLbIdx(null)} role="dialog" aria-modal="true" aria-label="Artwork preview">
- <button type="button" onClick={(e) => { e.stopPropagation(); setLbIdx(null); }} aria-label="Close artwork" className="absolute top-4 right-4 z-20 flex h-11 w-11 items-center justify-center rounded-full border border-white/25 bg-black/50 text-white/90 hover:bg-white/15 hover:text-white"><FiX className="w-6 h-6" /></button>
+ <button type="button" onClick={(e) => { e.stopPropagation(); setLbIdx(null); }} aria-label="Close artwork" className="absolute top-4 right-4 z-20 flex h-11 w-11 items-center justify-center rounded-full text-white/45 hover:text-white hover:bg-white/10 transition-colors"><FiX className="w-4 h-4" /></button>
    {lbIdx > 0 && (
    <button onClick={(e) => { e.stopPropagation(); setLbIdx(i => i! - 1); }} aria-label="Previous artwork" className="absolute left-4 text-white/70 hover:text-white z-10">
    <FiChevronLeft className="w-10 h-10" />

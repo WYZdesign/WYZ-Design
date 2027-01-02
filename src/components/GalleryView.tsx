@@ -222,8 +222,8 @@ export default function GalleryView({
           aria-modal="true"
           aria-label={`${label} image viewer`}
         >
-          <button type="button" aria-label="Close viewer" className="absolute top-4 right-4 z-20 flex h-12 w-12 min-w-[48px] min-h-[48px] items-center justify-center rounded-full border border-white/25 bg-black/50 text-white/90 hover:bg-white/15 hover:text-white" onClick={(e) => { e.stopPropagation(); setIdx(null); }}>
-            <FiX className="w-6 h-6" />
+          <button type="button" aria-label="Close viewer" className="absolute top-4 right-4 z-20 flex h-11 w-11 items-center justify-center rounded-full text-white/45 hover:text-white hover:bg-white/10 transition-colors" onClick={(e) => { e.stopPropagation(); setIdx(null); }}>
+            <FiX className="w-4 h-4" />
           </button>
           <button
             aria-label="Previous image"
