@@ -2,22 +2,11 @@
 
 import { useEffect, useState } from "react";
 import Script from "next/script";
-
-const CONSENT_KEY = "wyz_cookie_consent";
-
-interface Consent {
-  necessary: boolean;
-  analytics: boolean;
-  marketing: boolean;
-}
+import { CONSENT_KEY, readConsent, type CookieConsent as Consent } from "@/lib/cookie-consent";
 
 function getConsent(): Consent {
   if (typeof window === "undefined") return { necessary: true, analytics: false, marketing: false };
-  try {
-    const raw = localStorage.getItem(CONSENT_KEY);
-    if (raw) return JSON.parse(raw);
-  } catch {}
-  return { necessary: true, analytics: false, marketing: false };
+  return readConsent() || { necessary: true, analytics: false, marketing: false };
 }
 
 export default function AnalyticsProvider() {

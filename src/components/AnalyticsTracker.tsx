@@ -3,18 +3,13 @@
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import { captureFirstTouch, readUtm } from "@/lib/attribution";
-
-const CONSENT_KEY = "wyz_cookie_consent";
+import { readConsent } from "@/lib/cookie-consent";
 
 // Exported so other client-side trackers (e.g. web-vitals-tracker.ts) can
 // share this one check instead of duplicating the consent-key logic.
 export function hasAnalyticsConsent(): boolean {
   if (typeof window === "undefined") return false;
-  try {
-    const raw = localStorage.getItem(CONSENT_KEY);
-    if (raw) return JSON.parse(raw).analytics === true;
-  } catch {}
-  return false;
+  return readConsent()?.analytics === true;
 }
 
 let _sid = "";

@@ -3,19 +3,14 @@
 import { useEffect, useState } from "react";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-
-const CONSENT_KEY = "wyz_cookie_consent";
+import { CONSENT_KEY, readConsent } from "@/lib/cookie-consent";
 
 export default function ConsentGatedAnalytics() {
   const [consent, setConsent] = useState(false);
 
   useEffect(() => {
     try {
-      const raw = localStorage.getItem(CONSENT_KEY);
-      if (raw) {
-        const c = JSON.parse(raw);
-        setConsent(c.analytics === true);
-      }
+      setConsent(readConsent()?.analytics === true);
     } catch {}
 
     const handleStorage = (e: StorageEvent) => {
@@ -31,8 +26,7 @@ export default function ConsentGatedAnalytics() {
     // change, so the banner dispatches this event when the user saves a choice.
     const handleLocal = () => {
       try {
-        const raw = localStorage.getItem(CONSENT_KEY);
-        if (raw) setConsent(JSON.parse(raw).analytics === true);
+        setConsent(readConsent()?.analytics === true);
       } catch {}
     };
     window.addEventListener("wyz:consent-changed", handleLocal);

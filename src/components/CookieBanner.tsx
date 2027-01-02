@@ -2,14 +2,7 @@
 
 import { useState, useEffect, useRef } from "react";
 import { FiX, FiGlobe } from "@/components/icons/wyz-icons";
-
-interface CookieConsent {
-  necessary: boolean;
-  analytics: boolean;
-  marketing: boolean;
-}
-
-const CONSENT_KEY = "wyz_cookie_consent";
+import { readConsentRaw, writeConsent, type CookieConsent } from "@/lib/cookie-consent";
 
 export default function CookieBanner() {
   const [show, setShow] = useState(false);
@@ -22,12 +15,11 @@ export default function CookieBanner() {
   const closeBtnRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    let saved: string | null = null;
-    try { saved = localStorage.getItem(CONSENT_KEY); } catch {}
+    const saved = readConsentRaw(); // localStorage OR first-party cookie (www + apex)
     if (saved) {
       try {
         const parsed = JSON.parse(saved);
-        setConsent({ ...consent, ...parsed });
+        setConsent((c) => ({ ...c, ...parsed }));
       } catch {}
     } else {
       setShow(true);
@@ -56,6 +48,9 @@ export default function CookieBanner() {
 
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
+        // Remember the dismissal (necessary-only) instead of popping again next visit
+        writeConsent({ necessary: true, analytics: false, marketing: false });
+        try { window.dispatchEvent(new CustomEvent("wyz:consent-changed", { detail: { necessary: true, analytics: false, marketing: false } })); } catch {}
         setShow(false);
         return;
       }
@@ -83,7 +78,7 @@ export default function CookieBanner() {
   }, [show]);
 
   const saveConsent = (c: CookieConsent) => {
-    try { localStorage.setItem(CONSENT_KEY, JSON.stringify(c)); } catch {}
+    writeConsent(c);
     try { window.dispatchEvent(new CustomEvent("wyz:consent-changed", { detail: c })); } catch {}
     setShow(false);
   };

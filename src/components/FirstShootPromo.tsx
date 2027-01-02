@@ -6,8 +6,9 @@ import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { FiArrowRight, FiX } from "@/components/icons/wyz-icons";
 
+import { readConsentRaw } from "@/lib/cookie-consent";
+
 const STORAGE_KEY = "wyz-firstshoot50-dismissed";
-const CONSENT_KEY = "wyz_cookie_consent";
 const PROMO_CODE = "FIRSTSHOOT50";
 
 /**
@@ -38,12 +39,7 @@ export default function FirstShootPromo() {
     }
     if (dismissed) return;
 
-    let hasConsent = false;
-    try {
-      hasConsent = !!localStorage.getItem(CONSENT_KEY);
-    } catch {
-      hasConsent = false;
-    }
+    const hasConsent = !!readConsentRaw();
     if (hasConsent) {
       setConsented(true);
       return;
