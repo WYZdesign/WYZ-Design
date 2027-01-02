@@ -65,6 +65,13 @@ describe("optimizedImageUrl", () => {
     );
     const webp = localVariantSrcSet("/images/designs/Hope & Pray 1.jpg", "webp");
     expect(webp).toContain("Hope%20%26%20Pray%201-640.webp 640w");
+    // Already-encoded src (staticSrc output) must not double-encode "+" (%252B -> 404).
+    const plus = localVariantSrcSet("/images/models/TED%20%2B%20SYLVIA/Edited-12.jpg", "avif");
+    expect(plus).toContain("/images/models/TED%20%2B%20SYLVIA/Edited-12-640.avif 640w");
+    expect(plus).not.toContain("%252B");
+    expect(localVariantSrcSet("/images/models/TED + SYLVIA/Edited-12.jpg", "avif")).toContain(
+      "/images/models/TED%20%2B%20SYLVIA/Edited-12-640.avif 640w"
+    );
     expect(localVariantSrcSet("https://minio.wyzmind.tech/m9333/a.webp", "avif")).toBeUndefined();
     expect(localVariantSrcSet("https://ccznkpcmpadgftqhwvdx.supabase.co/a.jpg", "webp")).toBeUndefined();
     expect(hasLocalVariants("/images/a.png")).toBe(true);

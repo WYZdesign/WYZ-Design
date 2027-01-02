@@ -403,16 +403,18 @@ export default function Navbar() {
             aria-label="Mobile navigation"
             className="fixed top-0 left-0 bottom-0 z-[var(--z-modal)] w-[82vw] max-w-[400px] bg-white dark:bg-[#1C1C1E] min-[1440px]:hidden flex flex-col pt-14 border-r border-black/10 dark:border-white/10 shadow-[24px_0_60px_-20px_rgba(0,0,0,0.65)]"
             data-mobile-menu="true"
-            style={{ height: '100dvh', overflowY: 'auto', overscrollBehavior: 'contain', willChange: 'transform', zIndex: 'calc(var(--z-modal) + 1)' }}
+            style={{ height: '100dvh', overflow: 'hidden', willChange: 'transform', zIndex: 'calc(var(--z-modal) + 1)' }}
             onWheel={(e) => e.stopPropagation()}
             onTouchMove={(e) => e.stopPropagation()}>
             {/* 2027-01-02 (Torree): mirrored to the left side, ~15% wider dimmed
                 gap on the right (82vw panel), close X moved to the panel's
-                top-right corner, subtle and snug. */}
+                top-right corner, subtle and snug. The inner content scrolls on
+                its own so the close X stays pinned while the menu scrolls. */}
             <button aria-label="Close menu" onClick={() => setMobileOpen(false)}
               className="absolute top-2 right-2 z-30 flex h-10 w-10 items-center justify-center text-[#999] dark:text-[#777] hover:text-[#DF3131] dark:hover:text-[#e0e0e0] active:scale-95 transition-colors">
               <HiX className="w-5 h-5" />
             </button>
+            <div className="flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain" style={{ touchAction: "pan-y" }}>
             {/* Profile / Account / Login.
                 2026-12-10 (Claude): split into an always-visible header
                 (profile row when signed in, or a plain wide Login button
@@ -546,6 +548,7 @@ export default function Navbar() {
                   ))}
                 </div>
               ))}
+            </div>
             </div>
           </motion.div>
         )}

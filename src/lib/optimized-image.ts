@@ -60,7 +60,10 @@ export const FINISH_VARIANT_WIDTHS = [640, 1080, 1920] as const;
 /** Base path for our prebuilt responsive variants: /images/x/name.jpg -> /images/x/name */
 export function localImageVariantBase(src: string): string | null {
   if (!src || !src.startsWith("/images/")) return null;
-  const clean = src.split("?")[0];
+  // Decode first: callers may hand us an already-encoded staticSrc() path
+  // (e.g. "TED%20%2B%20SYLVIA/...") and localVariantSrcSet encodes the base
+  // again -- without this, "+" became %252B and the variant 404'd.
+  const clean = normalizePath(src).split("?")[0];
   const slash = clean.lastIndexOf("/");
   const dot = clean.lastIndexOf(".");
   if (dot <= slash) return clean;
