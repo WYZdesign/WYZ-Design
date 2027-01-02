@@ -202,7 +202,11 @@ function HomeEntryGate() {
       )}
       <div
         aria-hidden={!entered}
-        inert={!entered || !allRegisteredReady ? true : undefined}
+        // 2027-01-02 (Torree mobile audit): once the splash is dismissed the
+        // homepage MUST be interactive. Previously this also stayed inert /
+        // pointer-events:none whenever allRegisteredReady was false, so a slow
+        // or stalled video preload left every button on the home page dead.
+        inert={!entered ? true : undefined}
         style={{
           // 2026-12-23 (Claude): fade the homepage in over the SAME EXIT_MS
           // window the overlay fades out over (driven by the same `closing`
@@ -212,7 +216,7 @@ function HomeEntryGate() {
           // crossfade -- flat color dissolving while the real page
           // simultaneously resolves underneath -- rather than a snap.
           opacity: closing || entered ? 1 : 0,
-          pointerEvents: entered && allRegisteredReady ? undefined : "none",
+          pointerEvents: entered ? undefined : "none",
           transition: closing && !entered ? `opacity ${EXIT_MS}ms ease` : undefined,
         }}
       >

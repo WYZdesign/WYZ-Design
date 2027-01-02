@@ -27,7 +27,7 @@ export default function LeadMagnet() {
 
   if (done) {
     return (
-      <section className="relative overflow-hidden section-gap hero-grad-services mt-12">
+      <section className="relative overflow-hidden section-gap hero-grad-services mt-12 wyz-lead-magnet">
       <div className="absolute inset-0 bg-black/20" aria-hidden="true" />
         <div className="relative z-10 max-w-2xl mx-auto px-6 text-center text-white">
           <FiCheck className="w-10 h-10 mx-auto mb-3" />
@@ -39,7 +39,7 @@ export default function LeadMagnet() {
   }
 
   return (
-    <section className="relative overflow-hidden section-gap hero-grad-services mt-12">
+    <section className="relative overflow-hidden section-gap hero-grad-services mt-12 wyz-lead-magnet">
       <div className="absolute inset-0 bg-black/20" aria-hidden="true" />
       <div className="relative z-10 max-w-2xl mx-auto px-6 text-center text-white">
         <h3 className="text-xl sm:text-2xl font-heading font-bold mb-2 break-words">Free Brand Audit Guide</h3>

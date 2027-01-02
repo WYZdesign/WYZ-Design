@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { VideoSources } from "@/lib/video-sources";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { FiMenu as HiMenu, FiX as HiX } from "@/components/icons/wyz-icons";
@@ -160,7 +161,7 @@ export default function Navbar() {
       <nav aria-label="Main navigation" className={`fixed top-0 left-0 right-0 z-50 transition-all duration-700 ${visible ? "opacity-100" : "opacity-0 -translate-y-2 pointer-events-none"}`}>
         <div className="absolute inset-0 overflow-hidden wyz-red-gradient">
           {isDesktop && (
-            <video src="/videos/wyz-nav-bg-new.mp4" className="absolute inset-0 w-full h-full object-cover" style={{ objectPosition: "center top" }} autoPlay muted loop playsInline preload="none" />
+            <video className="absolute inset-0 w-full h-full object-cover" style={{ objectPosition: "center top" }} autoPlay muted loop playsInline preload="none"><VideoSources src="/videos/wyz-nav-bg-new.mp4" /></video>
           )}
         </div>
         <div className="relative z-10 mx-auto w-full px-4">
@@ -200,7 +201,7 @@ export default function Navbar() {
                     <motion.div id="more-navigation" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 8 }}
                       className="absolute top-full left-1/2 -translate-x-1/2 mt-1 w-64 shadow-xl z-50 rounded-lg overflow-hidden">
                       <div className="absolute inset-0 overflow-hidden wyz-red-gradient">
-                        <video src="/videos/wyz-nav-bg-new.mp4" className="hidden lg:block absolute inset-0 w-full h-full object-cover" style={{ objectPosition: "center top" }} autoPlay muted loop playsInline preload="none" />
+                        <video className="hidden lg:block absolute inset-0 w-full h-full object-cover" style={{ objectPosition: "center top" }} autoPlay muted loop playsInline preload="none"><VideoSources src="/videos/wyz-nav-bg-new.mp4" /></video>
                       </div>
                       <div className="relative z-10 py-1">
                         {MORE_GROUPS.map((g) => (
@@ -366,7 +367,7 @@ export default function Navbar() {
 
             <div className="min-[1440px]:hidden ml-auto flex items-center gap-3">
               <ThemeToggle />
-              <button aria-label={mobileOpen ? "Close menu" : "Open menu"} aria-expanded={mobileOpen} aria-controls="mobile-navigation" className="flex h-11 w-11 items-center justify-center text-white" onClick={() => setMobileOpen(!mobileOpen)}>
+              <button aria-label={mobileOpen ? "Close menu" : "Open menu"} aria-expanded={mobileOpen} aria-controls="mobile-navigation" className={`flex h-11 w-11 items-center justify-center text-white transition-opacity ${mobileOpen ? "pointer-events-none opacity-0" : ""}`} onClick={() => setMobileOpen(!mobileOpen)}>
                 {mobileOpen ? <HiX className="w-6 h-6" /> : <HiMenu className="w-6 h-6" />}
               </button>
             </div>
@@ -392,24 +393,25 @@ export default function Navbar() {
         {mobileOpen && (
           <motion.div
             key="mobile-menu-panel"
-            initial={{ x: "100%" }}
+            initial={{ x: "-100%" }}
             animate={{ x: 0 }}
-            exit={{ x: "100%" }}
+            exit={{ x: "-100%" }}
             transition={{ type: "tween", duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
             id="mobile-navigation"
             role="dialog"
             aria-modal="true"
             aria-label="Mobile navigation"
-            className="fixed top-0 right-0 bottom-0 z-[var(--z-modal)] w-[85vw] max-w-[420px] bg-white dark:bg-[#1C1C1E] min-[1440px]:hidden flex flex-col pt-14 border-l border-black/10 dark:border-white/10 shadow-[-24px_0_60px_-20px_rgba(0,0,0,0.65)]"
+            className="fixed top-0 left-0 bottom-0 z-[var(--z-modal)] w-[82vw] max-w-[400px] bg-white dark:bg-[#1C1C1E] min-[1440px]:hidden flex flex-col pt-14 border-r border-black/10 dark:border-white/10 shadow-[24px_0_60px_-20px_rgba(0,0,0,0.65)]"
             data-mobile-menu="true"
             style={{ height: '100dvh', overflowY: 'auto', overscrollBehavior: 'contain', willChange: 'transform', zIndex: 'calc(var(--z-modal) + 1)' }}
             onWheel={(e) => e.stopPropagation()}
             onTouchMove={(e) => e.stopPropagation()}>
-            {/* 2027-01-01: 85vw panel anchored right, dimmed black overlay on the
-                left strip, close X in the panel's top-left corner. */}
+            {/* 2027-01-02 (Torree): mirrored to the left side, ~15% wider dimmed
+                gap on the right (82vw panel), close X moved to the panel's
+                top-right corner, subtle and snug. */}
             <button aria-label="Close menu" onClick={() => setMobileOpen(false)}
-              className="absolute top-2 left-2 z-30 w-11 h-11 flex items-center justify-center text-[#333] dark:text-[#e0e0e0] active:scale-95 transition-transform">
-              <HiX className="w-6 h-6" />
+              className="absolute top-2 right-2 z-30 flex h-10 w-10 items-center justify-center text-[#999] dark:text-[#777] hover:text-[#DF3131] dark:hover:text-[#e0e0e0] active:scale-95 transition-colors">
+              <HiX className="w-5 h-5" />
             </button>
             {/* Profile / Account / Login.
                 2026-12-10 (Claude): split into an always-visible header
@@ -461,7 +463,7 @@ export default function Navbar() {
                     those -- this overrides just its rendered width/
                     alignment here via descendant selectors scoped to this
                     wrapper only. */}
-                <div className="mb-3 pr-7 [&>div]:w-full [&>div>button]:w-full [&>div>button]:justify-center">
+                <div className="mb-3 [&>div]:w-full [&>div>button]:w-full [&>div>button]:justify-center">
                   <ThemeSwitcher stretch />
                 </div>
 
@@ -521,7 +523,7 @@ export default function Navbar() {
               {NAV_LINKS.map((l, i) => (
                 <motion.div key={l.href} initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.03 }}>
                   <Link href={l.href} onClick={() => setMobileOpen(false)}
-                    className={`block py-3 text-[15px] tracking-[0.15em] font-semibold ${
+                    className={`block py-3 text-center text-[15px] tracking-[0.15em] font-semibold ${
                       isActive(l.href) ? "text-[#DF3131]" : "text-[#333333] dark:text-[#e0e0e0] hover:text-[#DF3131]"
                     }`}
                     aria-current={isActive(l.href) ? "page" : undefined}>
@@ -534,7 +536,7 @@ export default function Navbar() {
                   {g.links.map((l, i) => (
                     <motion.div key={l.href} initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.03 }}>
                       <Link href={l.href} onClick={() => setMobileOpen(false)}
-                        className={`block py-3 text-[15px] tracking-[0.15em] font-semibold ${
+                        className={`block py-3 text-center text-[15px] tracking-[0.15em] font-semibold ${
                           isActive(l.href) ? "text-[#DF3131]" : "text-[#333333] dark:text-[#e0e0e0] hover:text-[#DF3131]"
                         }`}
                         aria-current={isActive(l.href) ? "page" : undefined}>

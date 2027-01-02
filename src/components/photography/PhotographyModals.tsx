@@ -29,7 +29,7 @@ export function Lightbox({ images, index, onClose, onPrev, onNext, album }: {
   if (!images.length) return null;
 return (
   <div className="fixed inset-0 z-[200] bg-black/90 flex items-center justify-center" onClick={onClose} {...swipe} tabIndex={0} style={{ animation: "wzFadeIn 0.2s ease-out both" }} role="dialog" aria-modal="true" aria-label="Image gallery">
-  <button type="button" onClick={(e) => { e.stopPropagation(); onClose(); }} className="absolute top-4 right-4 z-[220] flex h-12 w-12 min-w-[48px] min-h-[48px] items-center justify-center rounded-full border border-white/25 bg-black/50 text-white/90 hover:bg-white/15 hover:text-white transition-colors" aria-label="Close"><FiX className="w-6 h-6" /></button>
+  <button type="button" onClick={(e) => { e.stopPropagation(); onClose(); }} className="absolute top-4 right-4 z-[220] flex h-11 w-11 items-center justify-center rounded-full text-white/45 hover:text-white hover:bg-white/10 transition-colors" aria-label="Close"><FiX className="w-4 h-4" /></button>
   <button onClick={(e) => { e.stopPropagation(); onPrev(); }} className="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 z-[210] w-12 h-12 flex items-center justify-center bg-white/10 hover:bg-white/20 rounded-full text-white transition-colors min-w-[44px] min-h-[44px]" aria-label="Previous image"><FiChevronLeft className="w-6 h-6" /></button>
   <div className="max-w-[90vw] max-h-[85vh] flex items-center justify-center" onClick={(e) => e.stopPropagation()} style={{ animation: "wzScaleIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) both" }}>
     <Image src={images[index]} alt={album ? `${album} photo` : "Gallery photo"} width={1200} height={800} className="max-w-full max-h-[85vh] object-contain select-none" loading="lazy" />
@@ -51,7 +51,7 @@ return (
   <div className="bg-white max-w-5xl w-full max-h-[85vh] overflow-y-auto rounded-lg" onClick={e => e.stopPropagation()} style={{ animation: "wzScaleIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) both" }}>
   <div className="sticky top-0 bg-white border-b border-[#E2E2E2] px-6 py-4 flex items-center justify-between z-10">
   <h3 className="font-heading font-bold text-[#333] text-lg tracking-[0.05em] uppercase mb-3">{album}</h3>
-   <button onClick={onClose} className="text-[#666] hover:text-[#333] transition-colors min-w-[44px] min-h-[44px] flex items-center justify-center" aria-label="Close"><FiX className="w-6 h-6" /></button>
+   <button onClick={onClose} className="text-[#999] hover:text-[#333] transition-colors min-w-[44px] min-h-[44px] flex items-center justify-center" aria-label="Close"><FiX className="w-5 h-5" /></button>
   </div>
   <div className="p-6">
   {imgs.length === 0 ? (

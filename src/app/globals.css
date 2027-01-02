@@ -384,6 +384,13 @@ nav a, nav button { letter-spacing: 0.18em; font-size: 15px; }
   /* Cookie banner spacing — prevent content from hiding behind fixed banner */
   main { padding-bottom: 3.5rem !important; }
 
+  /* 2027-01-02 (Torree): on mobile remove the white gap between the footer and
+     the Free Brand Audit Guide section when it is the last block on the page. */
+  @media (max-width: 767px) {
+    main:has(> .wyz-lead-magnet:last-child),
+    main:has(> section:last-child .wyz-lead-magnet:last-child) { padding-bottom: 0 !important; }
+  }
+
   /* Marquee animations for YouTube logo rows and other scrolling strips */
   @keyframes marqueeLeft {
     0% { transform: translateX(0); }
@@ -1250,7 +1257,23 @@ a[href*="register"] {
   max-width: 100vw !important;
   margin-left: calc(50% - 50vw) !important;
   margin-right: calc(50% - 50vw) !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
   overflow: hidden;
+}
+
+/* 2027-01-02 (Torree): photography photo strips run as one seamless band edge
+   to edge -- no gutters between tiles, no right padding seam, no rounded
+   corners, so every photo reads as coming in from off the page. */
+.wyz-photo-strip .flex.flex-nowrap,
+.wyz-photo-strip .flex.gap-3 {
+  gap: 0 !important;
+  padding-right: 0 !important;
+}
+.wyz-photo-strip .flex-none,
+.wyz-photo-strip .flex-shrink-0,
+.wyz-photo-strip .rounded-sm {
+  border-radius: 0 !important;
 }
 
 /* ParallaxVideo full width fix */

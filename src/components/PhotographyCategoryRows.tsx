@@ -122,7 +122,7 @@ export function AutoScrollRow({ images: rawImages, label, speed, onImageClick, i
         <div className="w-full h-px bg-white/10" />
         <span className="text-[12px] text-[#999] dark:text-white/25 font-mono text-center">{images.length} photos</span>
       </div>
-      <div ref={wrapRef} className="wyz-carousel-bleed cursor-grab min-h-[300px] sm:min-h-[371px] md:min-h-[423px] lg:min-h-[476px]">
+      <div ref={wrapRef} className="wyz-carousel-bleed wyz-photo-strip cursor-grab min-h-[300px] sm:min-h-[371px] md:min-h-[423px] lg:min-h-[476px]">
         <div ref={trackRef} className="flex gap-3 will-change-transform">
           {shouldLoad && repeatedImages.map((src, index) => (
             <div
@@ -160,8 +160,8 @@ export function AutoScrollRow({ images: rawImages, label, speed, onImageClick, i
 
 export function MarqueeTitle({ text }: { text: string }) {
   return (
-    <div className="overflow-hidden whitespace-nowrap mb-6 border-b border-white/5 pb-6">
-      <div className="inline-flex animate-marquee-infinite">
+    <div className="overflow-hidden whitespace-nowrap my-6 border-b border-white/5 py-4">
+      <div className="inline-flex animate-marquee-infinite leading-[1.1]">
         {[...Array(8)].map((_, repeat) => (
           <span key={repeat} className="text-[2rem] sm:text-[2.5rem] md:text-[3.5rem] font-heading font-black tracking-[0.08em] inline-flex">
             {text.split("").map((character, index) => {

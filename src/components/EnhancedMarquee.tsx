@@ -55,7 +55,10 @@ export default function EnhancedMarquee({
         /* One size for every text marquee on the site, regardless of the
            inline size classes a page passes in. Placement/format already come
            from this shared component. */
-        .wyz-marquee-track { font-size: 2.25rem; }
+        /* 2027-01-02 (Torree): line-height 1.75 was adding big invisible gaps
+           above and below every marquee word; 1.1 gives even, snug spacing top
+           and bottom with no glyph crop and no excess section height. */
+        .wyz-marquee-track { font-size: 2.25rem; line-height: 1.1; }
         @media (min-width: 640px) { .wyz-marquee-track { font-size: 2.5rem; } }
         @media (min-width: 768px) { .wyz-marquee-track { font-size: 3rem; } }
         .wyz-marquee-track span { font-size: inherit !important; }

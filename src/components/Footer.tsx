@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import { optimizedImageUrl } from "@/lib/optimized-image";
+import { VideoSources } from "@/lib/video-sources";
 import Link from "next/link";
 import { FiTwitter, FiFacebook, FiInstagram, FiLinkedin, FiYoutube, FiArrowRight, FiMapPin, FiPhone, FiMail } from "@/components/icons/wyz-icons";
 import toast from "react-hot-toast";
@@ -90,7 +91,7 @@ export default function Footer() {
     <>
       <div className="absolute inset-0 wyz-red-gradient dark:wyz-red-gradient-light" />
       {isDesktop && (
-        <video src="/videos/wyz-nav-bg-new.mp4" poster={optimizedImageUrl("/images/hero-footer.jpg", 1200)} className="absolute inset-0 w-full h-full object-cover" style={{ objectPosition: "left top", transform: "scale(1.18)" }} autoPlay muted loop playsInline preload="none" />
+        <video poster={optimizedImageUrl("/images/hero-footer.jpg", 1200)} className="absolute inset-0 w-full h-full object-cover" style={{ objectPosition: "left top", transform: "scale(1.18)" }} autoPlay muted loop playsInline preload="none"><VideoSources src="/videos/wyz-nav-bg-new.mp4" /></video>
       )}
       <div className="absolute inset-0 bg-black/15 dark:bg-black/15" />
       <div className="absolute inset-0" style={{ background: "linear-gradient(to right, rgba(0,0,0,0) 40%, rgba(0,0,0,0.6) 70%, rgba(0,0,0,0.98) 100%)" }} />

@@ -7,6 +7,7 @@ import ScrollReveal from "@/components/ScrollReveal";
 import EnhancedMarquee from "@/components/EnhancedMarquee";
 import TextSplit from "@/components/TextSplit";
 import { VideoMuteProvider, VideoCarousel, VideoModal } from "@/components/events/EventsVideo";
+import { VideoSources } from "@/lib/video-sources";
 import { DIY_SHOWS_RAW, DIY_HERO_CLIPS } from "@/lib/data/events";
 import { shuffleArray } from "@/lib/utils";
 import PageLoadGate from "@/components/PageLoadGate";
@@ -80,7 +81,6 @@ export default function DIYShowsPage() {
         {heroVideo && (
         <video
          key={heroVideo}
-         src={heroVideo}
          autoPlay
          muted
          loop
@@ -90,7 +90,7 @@ export default function DIYShowsPage() {
          className="absolute inset-0 w-full h-full object-cover md:[filter:saturate(1.2)_contrast(1.1)] z-[1]"
          /* 2026-12-10: removed a forced seek to 7s on load (task #92 asked this hero start at 0 immediately, not jump ahead) — same fix as the main /events hero. */
          onCanPlay={(e) => { void e.currentTarget.play().catch(() => {}); setHeroReady(true); }}
-        />
+        ><VideoSources src={heroVideo} /></video>
         )}
         <div className="absolute inset-0 bg-black z-0" />
         <div className="absolute inset-0 bg-black/75 z-[2]" />

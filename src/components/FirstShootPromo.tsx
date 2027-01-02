@@ -149,9 +149,9 @@ export default function FirstShootPromo() {
                   type="button"
                   onClick={(e) => { e.stopPropagation(); dismiss(); }}
                   aria-label="Dismiss offer"
-                  className="-mr-1 -mt-1 flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full border border-white/25 bg-white/10 text-white transition-colors hover:border-white/50 hover:bg-white/20 active:scale-95"
+                  className="-mr-1.5 -mt-1.5 flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full text-white/40 transition-colors hover:bg-white/[0.06] hover:text-white active:scale-95"
                 >
-                  <FiX className="h-5 w-5" />
+                  <FiX className="h-3.5 w-3.5" />
                 </button>
               </div>
 

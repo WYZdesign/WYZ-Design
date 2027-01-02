@@ -11,6 +11,7 @@ import EnhancedMarquee from "@/components/EnhancedMarquee";
 import TextSplit from "@/components/TextSplit";
 import { getSiteUrl } from "@/lib/site-url";
 import { VideoMuteProvider, VideoCarousel, VideoModal } from "@/components/events/EventsVideo";
+import { VideoSources } from "@/lib/video-sources";
 import PageLoadGate from "@/components/PageLoadGate";
 
 import YouTubeSection from "./_components/YouTubeSection";
@@ -124,7 +125,6 @@ const [heroVideo, setHeroVideo] = useState<string | null>(null);
       {heroVideo && (
       <video
        key={heroVideo}
-       src={heroVideo}
        autoPlay
        muted
        loop
@@ -138,7 +138,7 @@ const [heroVideo, setHeroVideo] = useState<string | null>(null);
           direct instruction, the video now plays from 0 like any other
           autoplaying background video. */
        onCanPlay={(e) => { void e.currentTarget.play().catch(() => {}); setHeroReady(true); }}
-      />
+      ><VideoSources src={heroVideo} /></video>
       )}
       <div className="absolute inset-0 bg-black z-0" />
       <div className="absolute inset-0 bg-black/75 z-[2]" />

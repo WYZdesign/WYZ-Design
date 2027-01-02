@@ -31,6 +31,7 @@ import PageLoadGate from "@/components/PageLoadGate";
 import FirstShootPromo from "@/components/FirstShootPromo";
 import { FEATURED_MODEL_COVERS, PHOTOGRAPHY_CAROUSEL_1, PHOTOGRAPHY_CAROUSEL_2, PHOTOGRAPHY_CAROUSEL_3, PHOTOGRAPHY_CAROUSEL_POOL, makeRandomPhotographyCarousels, type PhotographyCarouselItem } from "@/lib/data/photography-carousels";
 import { optimizedImageUrl } from "@/lib/optimized-image";
+import { VideoSources } from "@/lib/video-sources";
 const PHOTO_REPLACEMENT_ITEMS: PhotographyCarouselItem[] = PHOTOGRAPHY_CAROUSEL_POOL.map((src) => ({ src, type: "photography" }));
 
 const MODEL_SLIDES = [
@@ -189,11 +190,10 @@ return (
     <div className="absolute inset-0 z-0">
     {isDesktop === true ? (
       <video
-       src="/videos/hero-banners/photography.mp4"
        autoPlay muted loop playsInline
        className="absolute inset-0 w-full h-full object-cover"
        style={{ filter: "saturate(1.2) contrast(1.1)" }}
-       />
+       ><VideoSources src="/videos/hero-banners/photography.mp4" /></video>
     ) : (
       // Shown until isDesktop is confirmed true -- see note above.
       <Image src="/images/hero-photography.jpg" alt="" fill sizes="50vw" className="object-cover" style={{ filter: "saturate(1.2) contrast(1.1)" }} />
@@ -206,12 +206,11 @@ return (
     <div className="md:hidden absolute inset-0 z-0">
      {isDesktop === false ? (
        <video
-        src="/videos/hero-banners/photography.mp4"
         poster={optimizedImageUrl("/images/hero-photography.jpg", 1200)}
         autoPlay muted loop playsInline preload="metadata"
         className="absolute inset-0 w-full h-full object-cover"
         style={{ filter: "saturate(1.2) contrast(1.1)" }}
-        />
+        ><VideoSources src="/videos/hero-banners/photography.mp4" /></video>
      ) : (
        // Shown until isDesktop is confirmed false -- see note above.
        <Image src="/images/hero-photography.jpg" alt="" fill sizes="100vw" className="object-cover" style={{ filter: "saturate(1.2) contrast(1.1)" }} />
@@ -254,7 +253,7 @@ return (
   </EnhancedMarquee>
   </section>
   {/* IMAGE CAROUSEL 1 */}
- <section className="py-2 wyz-carousel-bleed">
+ <section className="py-2 wyz-carousel-bleed wyz-photo-strip">
   <AutoScrollRow items={photoCarousels[0]} shuffleOnMount readinessId="photography-carousel-1" replacementPool={PHOTO_REPLACEMENT_ITEMS} usedSrcs={photoUsedSrcs} />
  </section>
 
@@ -560,7 +559,7 @@ return (
  </ScrollReveal>
 
  {/* IMAGE CAROUSEL 2 */}
- <section className="py-6 wyz-carousel-bleed">
+ <section className="py-6 wyz-carousel-bleed wyz-photo-strip">
   <AutoScrollRow items={photoCarousels[1]} shuffleOnMount replacementPool={PHOTO_REPLACEMENT_ITEMS} usedSrcs={photoUsedSrcs} />
  </section>
 
@@ -623,7 +622,7 @@ return (
  </ScrollReveal>
 
  {/* IMAGE CAROUSEL 3 - bottom above footer */}
- <section className="py-6 wyz-carousel-bleed">
+ <section className="py-6 wyz-carousel-bleed wyz-photo-strip">
    <AutoScrollRow items={photoCarousels[2]} shuffleOnMount replacementPool={PHOTO_REPLACEMENT_ITEMS} usedSrcs={photoUsedSrcs} />
  </section>
 

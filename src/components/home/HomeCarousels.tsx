@@ -10,6 +10,7 @@ import { shuffleArray } from "@/lib/utils";
 import { useRegisterReadiness } from "@/hooks/usePageReadiness";
 import { getLoopPeriod, requiredCopies, wrapLoopOffset, keepIntactCycles, dropCycleContaining } from "@/lib/carousel-loop";
 import { optimizedImageUrl, localVariantSrcSet } from "@/lib/optimized-image";
+import { preferredVideoSrc } from "@/lib/video-sources";
 import { isKnownFlaggedSrc, rememberFlaggedSrc } from "@/lib/nsfw-flags";
 
 // 2027-01-01: gallery tile heights +25% (290 / 423 / 529 px); width stays auto
@@ -289,15 +290,29 @@ export function HomeVideoReadiness({ items, readinessId }: { items: CarouselItem
       return;
     }
     let cancelled = false;
+    let finished = false;
     let done = 0;
     let next = 0;
+    const finishAll = () => {
+      if (cancelled || finished) return;
+      finished = true;
+      setProgress(1);
+      setReady(true);
+    };
+    // 2027-01-02: hard cap so a slow mobile connection or a stalled video
+    // request can never keep the splash readiness signal (and the home page)
+    // waiting indefinitely.
+    const hardCap = window.setTimeout(finishAll, 6000);
     const loadOne = async (src: string) => {
+      const ctrl = new AbortController();
+      const t = window.setTimeout(() => ctrl.abort(), 8000);
       try {
-        const res = await fetch(src, { cache: "force-cache" });
+        const res = await fetch(src, { cache: "force-cache", signal: ctrl.signal });
         if (res.ok) await res.arrayBuffer();
       } catch {
         // A broken clip must never trap the splash gate.
       }
+      window.clearTimeout(t);
       done += 1;
       if (!cancelled) setProgress(done / videoSrcs.length);
     };
@@ -310,13 +325,8 @@ export function HomeVideoReadiness({ items, readinessId }: { items: CarouselItem
     };
     Promise.all(
       Array.from({ length: Math.min(4, videoSrcs.length) }, () => worker())
-    ).then(() => {
-      if (!cancelled) {
-        setProgress(1);
-        setReady(true);
-      }
-    });
-    return () => { cancelled = true; };
+    ).then(finishAll);
+    return () => { cancelled = true; window.clearTimeout(hardCap); };
   }, [items]);
 
   return null;
@@ -888,7 +898,7 @@ export function VideoPlaylist({ videos, readinessId }: { videos: string[]; /** O
  idxRef.current = (idxRef.current + 1) % videos.length;
  const el = videoRef.current;
  if (el) {
- el.src = videos[idxRef.current];
+ el.src = preferredVideoSrc(videos[idxRef.current]);
  el.load();
  el.play().catch(() => {});
  }
@@ -898,7 +908,7 @@ export function VideoPlaylist({ videos, readinessId }: { videos: string[]; /** O
  idxRef.current = 0;
  const el = videoRef.current;
  if (el && videos.length > 0) {
- el.src = videos[0];
+ el.src = preferredVideoSrc(videos[0]);
  el.load();
  el.play().catch(() => {});
  }

@@ -22,6 +22,7 @@ import { QuickViewModal } from "@/components/merch/MerchSections";
 import { type Product, fmt } from "@/lib/data/merch";
 import { StarIcon } from "@/components/icons";
 import { optimizedImageUrl } from "@/lib/optimized-image";
+import { VideoSources } from "@/lib/video-sources";
 import PageLoadGate from "@/components/PageLoadGate";
 
 function Carousel({ images, direction = "left", onOpen }: { images: string[]; direction?: "left" | "right"; scrollRef?: React.RefObject<HTMLDivElement | null>; onOpen?: (src: string) => void }) {
@@ -109,11 +110,10 @@ export default function DesignsPage() {
   <div className="md:hidden absolute inset-0 z-0">
     {isDesktop === false ? (
       <video
-       src="/videos/hero-banners/designs.mp4"
        poster={optimizedImageUrl("/images/hero-designs.jpg", 1200)}
        autoPlay muted loop playsInline
        className="absolute inset-0 w-full h-full object-cover"
-       />
+       ><VideoSources src="/videos/hero-banners/designs.mp4" /></video>
     ) : (
       // Shown until isDesktop is confirmed false -- see note above.
       <Image src="/images/hero-designs.jpg" alt="" fill sizes="100vw" className="object-cover" />

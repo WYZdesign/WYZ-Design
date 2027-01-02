@@ -3,6 +3,7 @@
 import { useState, useRef, useEffect } from "react";
 
 import { FiSearch, FiMessageCircle, FiZap, FiCamera, FiLayout, FiCalendar, FiPrinter, FiSend, FiHelpCircle } from "@/components/icons/wyz-icons";
+import { VideoSources } from "@/lib/video-sources";
 import ScrollReveal from "@/components/ScrollReveal";
 import TextReveal from "@/components/TextReveal";
 import ChatRichText from "@/components/ChatRichText";
@@ -104,7 +105,7 @@ export default function FAQPage() {
         <ScrollReveal animation="fadeUp" duration={1}>
           <div className="relative overflow-hidden mb-12">
             <div className="relative overflow-hidden flex items-center justify-center min-h-[60vh] max-h-[600px] bg-gradient-to-br from-[#DF3131]/20 via-transparent to-[#1a1a1a]/20">
-              <video src="/videos/wyz-nav-bg.mp4" muted loop autoPlay playsInline preload="none" className="absolute inset-0 w-full h-full object-cover opacity-30" />
+              <video muted loop autoPlay playsInline preload="none" className="absolute inset-0 w-full h-full object-cover opacity-30"><VideoSources src="/videos/wyz-nav-bg.mp4" /></video>
               <div className="absolute inset-0 bg-gradient-to-br from-[#DF3131]/60 to-[#1a1a1a]/80" />
               <div className="relative z-10 text-center px-8">
                 <div className="w-16 h-16 bg-white rounded-full flex items-center justify-center mb-6 shadow-lg mx-auto">

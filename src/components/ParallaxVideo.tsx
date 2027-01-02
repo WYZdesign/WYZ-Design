@@ -3,6 +3,7 @@
 import { useRef, useEffect, useState } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { optimizedImageUrl } from "@/lib/optimized-image";
+import { VideoSources } from "@/lib/video-sources";
 
 interface ParallaxVideoProps {
   src: string;
@@ -89,7 +90,6 @@ export default function ParallaxVideo({
       <motion.div className="w-[125%] h-[125%] -ml-[12.5%] -mt-[12.5%]" style={{ y }}>
           <video
             ref={videoRef}
-            src={src}
             poster={poster ? optimizedImageUrl(poster, 1200) : undefined}
             autoPlay
             muted
@@ -98,7 +98,9 @@ export default function ParallaxVideo({
             preload="metadata"
             className={`w-full h-full object-cover ${className}`}
             style={{ opacity }}
-          />
+          >
+            <VideoSources src={src} />
+          </video>
       </motion.div>
       {overlayOpacity !== undefined && (
         <div className="absolute inset-0 bg-black pointer-events-none" style={{ opacity: overlayOpacity }} />
