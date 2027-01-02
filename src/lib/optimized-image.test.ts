@@ -5,6 +5,8 @@ import {
   snapImageWidth,
   snapImageQuality,
   isOptimizableRemote,
+  localVariantSrcSet,
+  hasLocalVariants,
 } from "@/lib/optimized-image";
 
 describe("optimizedImageUrl", () => {
@@ -54,5 +56,18 @@ describe("optimizedImageUrl", () => {
   it("keeps truly invalid ? or # local paths on the static path", () => {
     expect(optimizedImageUrl("/images/a?b.jpg", 828)).toBe("/images/a%3Fb.jpg");
     expect(optimizedImageUrl("/images/a#b.jpg", 828)).toBe("/images/a%23b.jpg");
+  });
+
+  it("builds prebuilt AVIF/WebP srcsets for local /images assets only", () => {
+    const avif = localVariantSrcSet("/images/models/STAR.jpg", "avif");
+    expect(avif).toBe(
+      "/images/models/STAR-640.avif 640w, /images/models/STAR-1080.avif 1080w, /images/models/STAR-1920.avif 1920w"
+    );
+    const webp = localVariantSrcSet("/images/designs/Hope & Pray 1.jpg", "webp");
+    expect(webp).toContain("Hope%20%26%20Pray%201-640.webp 640w");
+    expect(localVariantSrcSet("https://minio.wyzmind.tech/m9333/a.webp", "avif")).toBeUndefined();
+    expect(localVariantSrcSet("https://ccznkpcmpadgftqhwvdx.supabase.co/a.jpg", "webp")).toBeUndefined();
+    expect(hasLocalVariants("/images/a.png")).toBe(true);
+    expect(hasLocalVariants("/videos/a.mp4")).toBe(false);
   });
 });

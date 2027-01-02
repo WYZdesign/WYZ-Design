@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
-import { optimizedImageUrl } from "@/lib/optimized-image";
+import { optimizedImageUrl, localVariantSrcSet, hasLocalVariants } from "@/lib/optimized-image";
 
 interface SafeImageProps {
   src: string;
@@ -99,14 +99,22 @@ export default function SafeImage({
   }
 
   const baseStyle: React.CSSProperties = { ...style };
+  const useVariants = hasLocalVariants(src);
+  const avifSet = useVariants ? localVariantSrcSet(src, "avif") : undefined;
+  const webpSet = useVariants ? localVariantSrcSet(src, "webp") : undefined;
+  const variantSizes = typeof imgProps.sizes === "string" && imgProps.sizes ? imgProps.sizes : "100vw";
 
   if (imgProps.fill) {
     return (
       <picture>
-        {!bypassed && <source srcSet={sources.webp} type="image/webp" />}
+        {avifSet && <source srcSet={avifSet} sizes={variantSizes} type="image/avif" />}
+        {webpSet && <source srcSet={webpSet} sizes={variantSizes} type="image/webp" />}
+        {!useVariants && !bypassed && <source srcSet={sources.webp} type="image/webp" />}
         <img
           ref={imgRef}
           src={sources.fallback}
+          srcSet={webpSet}
+          sizes={webpSet ? variantSizes : undefined}
           alt={alt}
           className={`${className} ${loaded ? "opacity-100" : "opacity-0"} transition-opacity duration-300`}
           loading={resolvedLoading}
@@ -122,10 +130,14 @@ export default function SafeImage({
 
   return (
     <picture>
-      {!bypassed && <source srcSet={sources.webp} type="image/webp" />}
+      {avifSet && <source srcSet={avifSet} sizes={variantSizes} type="image/avif" />}
+      {webpSet && <source srcSet={webpSet} sizes={variantSizes} type="image/webp" />}
+      {!useVariants && !bypassed && <source srcSet={sources.webp} type="image/webp" />}
       <img
         ref={imgRef}
         src={sources.fallback}
+        srcSet={webpSet}
+        sizes={webpSet ? variantSizes : undefined}
         alt={alt}
         className={`${className} ${loaded ? "opacity-100" : "opacity-0"} transition-opacity duration-300`}
         loading={resolvedLoading}

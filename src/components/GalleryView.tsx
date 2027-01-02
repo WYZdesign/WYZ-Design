@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { staticSrc } from "@/lib/static-src";
+import { localVariantSrcSet } from "@/lib/optimized-image";
 import { useEffect, useMemo, useState } from "react";
 import { FiChevronLeft, FiChevronRight, FiX } from "@/components/icons/wyz-icons";
 import { MarqueeTitle } from "@/components/PhotographyCategoryRows";
@@ -169,6 +170,9 @@ export default function GalleryView({
                 {scanNsfw ? (
                   <NsfwImage
                     src={optimizedGallerySrc(it.src, 828)}
+                    pictureAvif={localVariantSrcSet(it.src, "avif")}
+                    pictureWebp={localVariantSrcSet(it.src, "webp")}
+                    pictureSizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                     alt={it.title}
                     canReveal={nsfwSession.ageVerified}
                     onNsfwDetected={() => setAnyNsfwDetected(true)}
@@ -232,6 +236,9 @@ export default function GalleryView({
             {scanNsfw ? (
               <NsfwImage
                 src={optimizedGallerySrc(active.src, 1200)}
+                pictureAvif={localVariantSrcSet(active.src, "avif")}
+                pictureWebp={localVariantSrcSet(active.src, "webp")}
+                pictureSizes="(max-width: 768px) 100vw, 1200px"
                 alt={active.title}
                 canReveal={nsfwSession.ageVerified}
                 onNsfwDetected={() => setAnyNsfwDetected(true)}

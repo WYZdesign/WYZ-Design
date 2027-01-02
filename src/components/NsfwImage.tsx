@@ -16,6 +16,10 @@ interface NsfwImageProps {
   loading?: "lazy" | "eager";
   sizes?: string;
   srcSet?: string;
+  /** Prebuilt responsive variants (direct storage); emitted as <picture> sources. */
+  pictureAvif?: string;
+  pictureWebp?: string;
+  pictureSizes?: string;
   /** Object-fit mode; defaults to contain so gated photos are never cropped. */
   fit?: "contain" | "cover";
   /** Keep the tile out of sight until the scan resolves safe (or removed by parent). */
@@ -214,6 +218,9 @@ export default function NsfwImage({
   loading = "lazy",
   sizes,
   srcSet,
+  pictureAvif,
+  pictureWebp,
+  pictureSizes,
   fit = "contain",
   hideUntilSafe = false,
 }: NsfwImageProps) {
@@ -336,14 +343,17 @@ export default function NsfwImage({
     // circularly from its own intrinsic aspect ratio) and letting this
     // wrapper just shrink-to-fit removes the circularity entirely.
     <div className={wrapperClassName} data-nsfw-pending={pendingScan ? "true" : "false"}>
+      <picture style={{ display: "contents" }}>
+        {pictureAvif && <source srcSet={pictureAvif} sizes={pictureSizes || sizes || "100vw"} type="image/avif" />}
+        {pictureWebp && <source srcSet={pictureWebp} sizes={pictureSizes || sizes || "100vw"} type="image/webp" />}
       {/* eslint-disable-next-line @next/next/no-img-element -- needs a raw ref + onLoad gate for the NSFW blur overlay */}
       <img
         ref={imgRef}
         src={src}
         alt={alt}
         loading={loading}
-        sizes={sizes}
-        srcSet={srcSet}
+        sizes={pictureSizes || sizes}
+        srcSet={pictureWebp || srcSet}
         className={`${className} ${fit === "cover" ? "object-cover" : "object-contain"} transition-all duration-500 ${
           hiddenForSafety ? "opacity-0" : ""
         } ${showBlur && !hideUntilSafe ? "blur-xl scale-110" : ""}`}
@@ -357,6 +367,7 @@ export default function NsfwImage({
           setScanResolved(true);
         }}
       />
+      </picture>
 
       {!hideUntilSafe && scanning && (
         <div className="absolute top-2 right-2 bg-black/60 text-[10px] text-white/60 px-2 py-1 font-mono z-10">

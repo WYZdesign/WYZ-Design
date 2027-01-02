@@ -9,7 +9,7 @@ import NsfwImage from "@/components/NsfwImage";
 import { shuffleArray } from "@/lib/utils";
 import { useRegisterReadiness } from "@/hooks/usePageReadiness";
 import { getLoopPeriod, requiredCopies, wrapLoopOffset, keepIntactCycles, dropCycleContaining } from "@/lib/carousel-loop";
-import { optimizedImageUrl } from "@/lib/optimized-image";
+import { optimizedImageUrl, localVariantSrcSet } from "@/lib/optimized-image";
 import { isKnownFlaggedSrc, rememberFlaggedSrc } from "@/lib/nsfw-flags";
 
 // 2027-01-01: gallery tile heights +25% (290 / 423 / 529 px); width stays auto
@@ -627,6 +627,8 @@ export function SmoothCarousel({ items, className = "", speed = 0.859625, direct
         {shouldLoad && repeated.map((item, i) => {
           const src = getSrc(item);
           const srcSet = carouselSrcSet(src);
+          const variantAvif = localVariantSrcSet(src, "avif");
+          const variantWebp = localVariantSrcSet(src, "webp");
           const drop = (scanned?: string) => replaceUnsafe(sourceFromScanUrl(scanned) || src);
           return (
             <div key={`${i}-${src}`} className="group flex-none h-full relative overflow-hidden rounded-sm" onClick={onItemClick && !isVideo(item) ? () => onItemClick(src) : undefined}>
@@ -638,8 +640,11 @@ export function SmoothCarousel({ items, className = "", speed = 0.859625, direct
               ) : isPhotographyTile(item) ? (
                 <NsfwImage
                   src={optimizedCarouselSrc(src)}
-                  srcSet={srcSet}
-                  sizes={srcSet ? CAROUSEL_SIZES : undefined}
+                  srcSet={variantWebp || srcSet}
+                  sizes={variantWebp || srcSet ? CAROUSEL_SIZES : undefined}
+                  pictureAvif={variantAvif}
+                  pictureWebp={variantWebp}
+                  pictureSizes={CAROUSEL_SIZES}
                   alt={getAlt(item)}
                   wrapperClassName="relative inline-block overflow-hidden h-full"
                   className="h-full w-auto max-w-none object-contain block"
@@ -652,8 +657,8 @@ export function SmoothCarousel({ items, className = "", speed = 0.859625, direct
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
                   src={optimizedCarouselSrc(src)}
-                  srcSet={srcSet}
-                  sizes={srcSet ? CAROUSEL_SIZES : undefined}
+                  srcSet={variantWebp || srcSet}
+                  sizes={variantWebp || srcSet ? CAROUSEL_SIZES : undefined}
                   alt={getAlt(item)}
                   className="h-full w-auto max-w-none object-contain block"
                   draggable={false}

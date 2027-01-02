@@ -55,6 +55,34 @@ export function isOptimizableRemote(src: string): boolean {
   return OPTIMIZER_REMOTE_PATTERNS.some((re) => re.test(src));
 }
 
+export const FINISH_VARIANT_WIDTHS = [640, 1080, 1920] as const;
+
+/** Base path for our prebuilt responsive variants: /images/x/name.jpg -> /images/x/name */
+export function localImageVariantBase(src: string): string | null {
+  if (!src || !src.startsWith("/images/")) return null;
+  const clean = src.split("?")[0];
+  const slash = clean.lastIndexOf("/");
+  const dot = clean.lastIndexOf(".");
+  if (dot <= slash) return clean;
+  return clean.slice(0, dot);
+}
+
+/**
+ * srcSet for prebuilt AVIF/WebP variants written by the WYZ media finish
+ * pipeline (same folder as the original, e.g. STAR-640.avif / STAR-1080.avif).
+ * Returns undefined for remote or unknown paths so callers fall back to the
+ * Next optimizer URL.
+ */
+export function localVariantSrcSet(src: string, fmt: "avif" | "webp"): string | undefined {
+  const base = localImageVariantBase(src);
+  if (!base) return undefined;
+  return FINISH_VARIANT_WIDTHS.map((w) => `${encodePath(base)}-${w}.${fmt} ${w}w`).join(", ");
+}
+
+export function hasLocalVariants(src: string): boolean {
+  return localImageVariantBase(src) !== null;
+}
+
 /**
  * Build a /_next/image URL for a local path or allow-listed remote URL.
  * Returns the original src untouched when it is neither, when the local
